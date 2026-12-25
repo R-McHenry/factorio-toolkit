@@ -16,15 +16,15 @@ GOODS = {"lab": 16, "requester-chest": 8, "fast-inserter": 16, "medium-electric-
 lua = lambda d: "{" + ", ".join(f'["{k}"] = {v}' for k, v in d.items()) + "}"
 def cargo():
     src = open(os.path.join(OUT, "cargo_gleba.lua")).read(); i, j = src.index("local TRIPS = {"), src.index("local FROM = ")
-    trips = {"labs": GOODS, "stock": {**{p: 1000 for p in HOME + list(FAR) + ["cryogenic-science-pack"]}}, "load": {**{p: 1800 for p in HOME}, **{p: 1000 for p in FAR}}, "fiber": {"carbon-fiber": 100}}
+    trips = {"labs": GOODS, "stock": {**{p: 1000 for p in HOME + list(FAR) + ["cryogenic-science-pack"]}}, "load": {**{p: 1800 for p in HOME}, **{p: 1000 for p in FAR}}, "fiber": {"carbon-fiber": 100}, "plates": {"iron-plate": 3000}}
     return src[:i] + "local TRIPS = {" + ", ".join(f'["{k}"] = {lua(v)}' for k, v in trips.items()) + "}\n" + src[j:]
 def plan():
     """The plan's lines. The pad's own stock and the ship's load each lie in a list of their own; the packs of Gleba stay there."""
     L = "  game --file out/cargo_glabs.lua "
     bays = ["[ # and two bays more for it all: seven kinds from home, eighteen hundred each, filled her 239 slots to the last four", "  when finished @56,-106 >= 5", "  when have cargo-bay >= 2", "  game --file lua/wider.lua surface=platform-2 box=-20,6,-17,13", "  at +5m", "  paste out/wider3.fkp @0,0 ghosts on platform-2", "]"]
     return bays + ["[ # sixteen labs on Gleba, whose packs do not keep (make_glabs.py), when purple works", "  when finished @56,-106 >= 5", L + "hub=swallow trip=labs as=glabs", L + "pad=-84,-278 trip=labs as=glabs", "  ga: paste out/glabs_a.fkp @0,0 ghosts force on gleba", "  gb: paste out/glabs_b.fkp @0,0 ghosts force on gleba",
-      L + "pad=-84,-278 trip=stock as=packs", L + "hub=swallow trip=load as=packs", L + "hub=swallow trip=fiber as=home3      # and none of Gleba's packs go home", 
-      "  game --file " + threeround([("low-density-structure", 200), ("processing-unit", 200), ("rocket-fuel", 200), ("chemical-science-pack", 900), ("space-science-pack", 900)], "calcite>1900,", full=True),
+      L + "pad=-84,-278 trip=stock as=packs", L + "hub=swallow trip=load as=packs", L + "hub=swallow trip=fiber as=home3      # and none of Gleba's packs go home", L + "hub=swallow trip=plates as=round      # and plates for the press: with three and a half thousand she came home from the packs' round with four rounds left", 
+      "  game --file " + threeround([("low-density-structure", 200), ("processing-unit", 200), ("rocket-fuel", 200), ("chemical-science-pack", 900), ("space-science-pack", 900)], "calcite>1900,", full=True).replace("iron-plate>2400", "iron-plate>3800"),
       "  when built ga", L + "hub=swallow trip=0 as=glabs", "  when built gb", L + "pad=-84,-278 trip=0 as=glabs", "  save glabs", "]"]
 if __name__ == "__main__":
     for n, E in (("a", EAST), ("b", WEST)):
