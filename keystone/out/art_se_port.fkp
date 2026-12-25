@@ -1,0 +1,11 @@
+fkp 3 art_se_port
+e ser roboport 379,188
+e seq medium-electric-pole 374,190
+e ses big-electric-pole 381,162
+e sew0 medium-electric-pole 379,170
+e sew1 medium-electric-pole 377,178
+e sew2 medium-electric-pole 376,186
+w 0 copper ses sew0
+w 0 copper sew0 sew1
+w 0 copper sew1 sew2
+w 0 copper sew2 seq

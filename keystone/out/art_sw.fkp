@@ -1,0 +1,4 @@
+fkp 3 art_sw
+e swg artillery-turret 46,195
+e swi fast-inserter 46,197 S
+e swc requester-chest 46,198 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"artillery-shell","quality":"normal"}],"index":1}]}'

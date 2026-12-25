@@ -268,6 +268,7 @@ def threeround(parts, lime="", full=False):
     m, a, e = (1500, "quiet>60", 1500) if full else (600, "agricultural-science-pack>450", 300)
     return "lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100," + ",".join(f"{i}>{n}" for i, n in parts) + f" vulcanus:metallurgic-science-pack>{m},{lime}quiet>60,ice>100 gleba:{a} fulgora:electromagnetic-science-pack>{e},quiet>60"
 PACKS = "metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400"
+SPARES = " electromagnetic-plant=6 foundry=4 big-mining-drill=5"      # what an attack takes and nobody at home makes
 SPIDER = " spidertron=1"      # Gleba's comes home with the freighter and waits in the pad for Albatross: beside the egg cells it died in one chain, away from the guns in another      # what home's labs keep by them; the rest goes to Gleba. And what is left in the freighter's hold: packs gone bad and motors took fourteen slots, and no rocket of plates went in any more
 PLATES = "game --file out/cargo_yard.lua hub=swallow trip=round as=round      # fifteen hundred plates over her own fifteen hundred: the round's rounds"
 

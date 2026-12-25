@@ -1,0 +1,13 @@
+fkp 3 art_nw_port
+e nwr roboport 76,-140
+e nwq medium-electric-pole 76,-144
+e nws medium-electric-pole 54,-117
+e nww0 medium-electric-pole 58,-124
+e nww1 medium-electric-pole 60,-132
+e nww2 medium-electric-pole 67,-136
+e nww3 medium-electric-pole 73,-141
+w 0 copper nws nww0
+w 0 copper nww0 nww1
+w 0 copper nww1 nww2
+w 0 copper nww2 nww3
+w 0 copper nww3 nwq

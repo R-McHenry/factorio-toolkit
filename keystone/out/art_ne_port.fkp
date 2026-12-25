@@ -1,0 +1,7 @@
+fkp 3 art_ne_port
+e ner roboport 502,-129
+e neq medium-electric-pole 503,-134
+e nes big-electric-pole 496,-127
+e new0 medium-electric-pole 502,-132
+w 0 copper nes new0
+w 0 copper new0 neq

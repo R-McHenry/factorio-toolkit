@@ -18,15 +18,18 @@ GOODS = {"lab": 16, "productivity-module": 32, "requester-chest": 8, "fast-inser
 lua = lambda d: "{" + ", ".join(f'["{k}"] = {v}' for k, v in d.items()) + "}"
 def cargo():
     src = open(os.path.join(OUT, "cargo_gleba.lua")).read(); i, j = src.index("local TRIPS = {"), src.index("local FROM = ")
-    trips = {"labs": GOODS, "stock": {**{p: 1000 for p in HOME + list(FAR) + ["cryogenic-science-pack"]}}, "load": {**{p: 1800 for p in HOME}, **{p: 1000 for p in FAR}}, "fiber": {"carbon-fiber": 100}, "plates": {"iron-plate": 4500}}
+    trips = {"labs": GOODS, "stock": {**{p: 1000 for p in HOME + list(FAR) + ["cryogenic-science-pack"]}}, "load": {**{p: 1800 for p in HOME}, **{p: 1000 for p in FAR}}, "fiber": {"carbon-fiber": 100}, "plates": {"iron-plate": 4500}, "spares": {"electromagnetic-plant": 6, "foundry": 4, "big-mining-drill": 3}}
     return src[:i] + "local TRIPS = {" + ", ".join(f'["{k}"] = {lua(v)}' for k, v in trips.items()) + "}\n" + src[j:]
 def swap():
     """Productivity in the four processing units' plants (13 more in a hundred from the same copper, all the far field's drills give) and the four silos (16 rockets for 14): with twenty units a rocket's fifth the freighter stood an hour and a half at home for each round. Power: 41 MW of 110 are used."""
     return ["[ # productivity where the rockets are made of it", "  when finished @56,-106 >= 20 and have productivity-module < 30", "  at +1m"] + goods("b", "productivity-module", 0, [("electronic-circuit", 200)], [("advanced-circuit", 200)])[:-1] + ["  when have productivity-module >= 36", "  game --file lua/swapmods.lua productivity-module recipe=processing-unit", "  game --file lua/swapmods.lua productivity-module name=rocket-silo", "  recipe @286,190 assembling-machine-2 requester-chest", "]"]
+def spares():
+    """What an attack takes and nobody at home makes: four of purple's electromagnetic plants went at hour 44, there was none in store, and purple stood for good."""
+    return ["[ # spares from the planets", "  when finished @56,-106 >= 20", "  game --file out/cargo_glabs.lua hub=swallow trip=spares as=spares", "]"]
 def copper():
     """Four big drills at the north and the south end of the far copper, whose small ones stand on worked-out ground beside rich: ore is what the units, the structures and with them every launch wait for. Vulcanus has sixteen in store. And no more foundries: the list for purple's eighteen would fetch them again each round."""
-    pad = "  request @38,157 cargo-landing-pad space-science-pack=6000 " + PACKS + " carbon-fiber=200 calcite=3000 tungsten-plate=1200"      # no spider any more: it lies in the pad by then, and an order for it would take it out of Albatross again
-    return ["[ # big drills for the far copper (make_glabs.py, copper)", "  when finished @56,-106 >= 20 and done j", "  game --file out/cargo_yard.lua hub=swallow trip=lime as=yardv", "  game --file out/cargo_yard.lua hub=swallow trip=drills as=yardd", pad + " big-mining-drill=5",
+    pad = "  request @38,157 cargo-landing-pad space-science-pack=6000 " + PACKS + " carbon-fiber=200 calcite=3000 tungsten-plate=1200" + SPARES      # no spider any more: it lies in the pad by then, and an order for it would take it out of Albatross again
+    return ["[ # big drills for the far copper (make_glabs.py, copper)", "  when finished @56,-106 >= 20 and done j", "  game --file out/cargo_yard.lua hub=swallow trip=lime as=yardv", "  game --file out/cargo_yard.lua hub=swallow trip=drills as=yardd", pad,
       "  when have big-mining-drill >= 4", "  bc: paste out/bigcopper.fkp @0,0 ghosts force", "  when built bc", "  game --file out/cargo_yard.lua hub=swallow trip=0 as=yardd", pad, "]"]
 def plan():
     """The plan's lines. The pad's own stock and the ship's load each lie in a list of their own; the packs of Gleba stay there."""

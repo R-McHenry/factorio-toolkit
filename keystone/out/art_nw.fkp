@@ -1,0 +1,4 @@
+fkp 3 art_nw
+e nwg artillery-turret 75,-146
+e nwi fast-inserter 75,-144 S
+e nwc requester-chest 75,-143 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"artillery-shell","quality":"normal"}],"index":1}]}'

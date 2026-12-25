@@ -1,0 +1,11 @@
+fkp 3 art_n_port
+e nr roboport 273,-214
+e nq medium-electric-pole 272,-219
+e ns medium-electric-pole 301,-224
+e nw0 medium-electric-pole 293,-222
+e nw1 medium-electric-pole 285,-220
+e nw2 medium-electric-pole 277,-219
+w 0 copper ns nw0
+w 0 copper nw0 nw1
+w 0 copper nw1 nw2
+w 0 copper nw2 nq

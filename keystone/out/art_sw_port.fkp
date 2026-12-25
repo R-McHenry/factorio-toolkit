@@ -1,0 +1,13 @@
+fkp 3 art_sw_port
+e swr roboport 52,195
+e swq medium-electric-pole 47,197
+e sws medium-electric-pole 43,158
+e sww0 medium-electric-pole 45,166
+e sww1 medium-electric-pole 47,174
+e sww2 medium-electric-pole 47,182
+e sww3 medium-electric-pole 47,190
+w 0 copper sws sww0
+w 0 copper sww0 sww1
+w 0 copper sww1 sww2
+w 0 copper sww2 sww3
+w 0 copper sww3 swq

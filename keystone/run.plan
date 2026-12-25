@@ -4122,9 +4122,97 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +1h
       game --file ../spine/lua/first.lua military-3 military-4 artillery      # to the queue's front
     ]
-    [ when research artillery and made artillery-turret >= 1
-      m11_as: paste out/art_sites.fkp @0,0 ghosts force
-      when built m11_as
+    [ when research artillery and made artillery-turret >= 1      # each gun behind stands of its own, that are full before it fires
+      m11_p_n: paste out/art_n_port.fkp @0,0 ghosts force
+      when built m11_p_n
+      when have gun-turret >= 60
+      m11_n0: paste out/guns12.fkp @260,-220 ghosts force
+      at +2m
+      game --file lua/arm.lua 259,-221,267,-215 firearm-magazine=15 better=piercing-rounds-magazine
+      when have gun-turret >= 60
+      m11_n1: paste out/guns12.fkp @276,-229 ghosts force
+      at +2m
+      game --file lua/arm.lua 275,-230,283,-224 firearm-magazine=15 better=piercing-rounds-magazine
+      when built m11_n0 and built m11_n1 and have artillery-turret >= 1
+      at +5m
+      m11_a_n: paste out/art_n.fkp @0,0 ghosts force
+      when built m11_a_n
+      at +40m
+      m11_p_nw: paste out/art_nw_port.fkp @0,0 ghosts force
+      when built m11_p_nw
+      when have gun-turret >= 60
+      m11_nw0: paste out/guns12.fkp @64,-154 ghosts force
+      at +2m
+      game --file lua/arm.lua 63,-155,71,-149 firearm-magazine=15 better=piercing-rounds-magazine
+      when have gun-turret >= 60
+      m11_nw1: paste out/guns12.fkp @64,-145 ghosts force
+      at +2m
+      game --file lua/arm.lua 63,-146,71,-140 firearm-magazine=15 better=piercing-rounds-magazine
+      when have gun-turret >= 60
+      m11_nw2: paste out/guns12.fkp @80,-154 ghosts force
+      at +2m
+      game --file lua/arm.lua 79,-155,87,-149 firearm-magazine=15 better=piercing-rounds-magazine
+      when built m11_nw0 and built m11_nw1 and built m11_nw2 and have artillery-turret >= 1
+      at +5m
+      m11_a_nw: paste out/art_nw.fkp @0,0 ghosts force
+      when built m11_a_nw
+      at +40m
+      m11_p_sw: paste out/art_sw_port.fkp @0,0 ghosts force
+      when built m11_p_sw
+      when have gun-turret >= 60
+      m11_sw0: paste out/guns12.fkp @35,187 ghosts force
+      at +2m
+      game --file lua/arm.lua 34,186,42,192 firearm-magazine=15 better=piercing-rounds-magazine
+      when have gun-turret >= 60
+      m11_sw1: paste out/guns12.fkp @35,196 ghosts force
+      at +2m
+      game --file lua/arm.lua 34,195,42,201 firearm-magazine=15 better=piercing-rounds-magazine
+      when have gun-turret >= 60
+      m11_sw2: paste out/guns12.fkp @51,187 ghosts force
+      at +2m
+      game --file lua/arm.lua 50,186,58,192 firearm-magazine=15 better=piercing-rounds-magazine
+      when built m11_sw0 and built m11_sw1 and built m11_sw2 and have artillery-turret >= 1
+      at +5m
+      m11_a_sw: paste out/art_sw.fkp @0,0 ghosts force
+      when built m11_a_sw
+      at +40m
+      m11_p_ne: paste out/art_ne_port.fkp @0,0 ghosts force
+      when built m11_p_ne
+      when have gun-turret >= 60
+      m11_ne0: paste out/guns12.fkp @491,-144 ghosts force
+      at +2m
+      game --file lua/arm.lua 490,-145,498,-139 firearm-magazine=15 better=piercing-rounds-magazine
+      when have gun-turret >= 60
+      m11_ne1: paste out/guns12.fkp @507,-144 ghosts force
+      at +2m
+      game --file lua/arm.lua 506,-145,514,-139 firearm-magazine=15 better=piercing-rounds-magazine
+      when have gun-turret >= 60
+      m11_ne2: paste out/guns12.fkp @507,-135 ghosts force
+      at +2m
+      game --file lua/arm.lua 506,-136,514,-130 firearm-magazine=15 better=piercing-rounds-magazine
+      when built m11_ne0 and built m11_ne1 and built m11_ne2 and have artillery-turret >= 1
+      at +5m
+      m11_a_ne: paste out/art_ne.fkp @0,0 ghosts force
+      when built m11_a_ne
+      at +40m
+      m11_p_se: paste out/art_se_port.fkp @0,0 ghosts force
+      when built m11_p_se
+      when have gun-turret >= 60
+      m11_se0: paste out/guns12.fkp @362,180 ghosts force
+      at +2m
+      game --file lua/arm.lua 361,179,369,185 firearm-magazine=15 better=piercing-rounds-magazine
+      when have gun-turret >= 60
+      m11_se1: paste out/guns12.fkp @362,189 ghosts force
+      at +2m
+      game --file lua/arm.lua 361,188,369,194 firearm-magazine=15 better=piercing-rounds-magazine
+      when have gun-turret >= 60
+      m11_se2: paste out/guns12.fkp @378,180 ghosts force
+      at +2m
+      game --file lua/arm.lua 377,179,385,185 firearm-magazine=15 better=piercing-rounds-magazine
+      when built m11_se0 and built m11_se1 and built m11_se2 and have artillery-turret >= 1
+      at +5m
+      m11_a_se: paste out/art_se.fkp @0,0 ghosts force
+      when built m11_a_se
       game --file out/cargo_yard.lua hub=swallow trip=0 as=yards
       sv_guns: save guns
     ]
@@ -4192,16 +4280,20 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file lua/swapmods.lua productivity-module name=rocket-silo
       recipe @286,190 assembling-machine-2 requester-chest
     ]
+    [ # spares from the planets
+      when finished @56,-106 >= 20
+      game --file out/cargo_glabs.lua hub=swallow trip=spares as=spares
+    ]
     [ # big drills for the far copper (make_glabs.py, copper)
       when finished @56,-106 >= 20 and done m11_j
       game --file out/cargo_yard.lua hub=swallow trip=lime as=yardv
       game --file out/cargo_yard.lua hub=swallow trip=drills as=yardd
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 big-mining-drill=5
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 electromagnetic-plant=6 foundry=4 big-mining-drill=5
       when have big-mining-drill >= 4
       m11_bc: paste out/bigcopper.fkp @0,0 ghosts force
       when built m11_bc
       game --file out/cargo_yard.lua hub=swallow trip=0 as=yardd
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 electromagnetic-plant=6 foundry=4 big-mining-drill=5
     ]
   )
 ]
@@ -4230,7 +4322,7 @@ paste out/opening_frame.fkp @0,0 ghosts
   (
     [ # she loads while the study still runs, but not before the two that lead to it are known: given at once her lists took every rocket for two hours, and the freighter and the labs waited
       when research advanced-asteroid-processing and research asteroid-reprocessing
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 tungsten-carbide=500      # the pad lets go of the spider
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 tungsten-carbide=500 electromagnetic-plant=6 foundry=4 big-mining-drill=5      # the pad lets go of the spider
       game --file out/cargo_yard.lua hub=swallow trip=tungsten as=aquilo
       game --file out/cargo_aquilo.lua hub=albatross trip=1 as=west
       game --file out/cargo_aquilo.lua hub=albatross trip=2
@@ -4325,7 +4417,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       decon 20,-27,20,-26 on aquilo
       game --file out/cargo_aquilo.lua pad=-28,10 trip=keep
       game --file out/cargo_aquilo.lua hub=albatross trip=keep
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 tungsten-carbide=500
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 tungsten-carbide=500 electromagnetic-plant=6 foundry=4 big-mining-drill=5
       sv_aquilo: save aquilo
     ]
     [ when built aquilo_brine and research quantum-processor and research speed-module-2
@@ -4395,7 +4487,7 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # Aquilo's railguns and ice, home with the packs
       when research railgun
       game --file out/cargo_guns.lua hub=albatross trip=guns as=guns
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=400 calcite=3000 tungsten-plate=1200 tungsten-carbide=500 railgun-turret=30 ice=3500 carbon=300
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=400 calcite=3000 tungsten-plate=1200 tungsten-carbide=500 electromagnetic-plant=6 foundry=4 big-mining-drill=5 railgun-turret=30 ice=3500 carbon=300
     ]
     [ # the presses have filled her hold: 2,900 railgun rounds, 12,500 rockets and 7,500 magazines beside what lies on the belts, and not a study missing
       when built ram_hull and research stellar-discovery-solar-system-edge

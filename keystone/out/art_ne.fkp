@@ -1,0 +1,4 @@
+fkp 3 art_ne
+e neg artillery-turret 502,-136
+e nei fast-inserter 502,-134 S
+e nec requester-chest 502,-133 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"artillery-shell","quality":"normal"}],"index":1}]}'
