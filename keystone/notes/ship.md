@@ -85,3 +85,9 @@ Four with Spine's Albatross, all lost: `cards.md`. Their lesson holds: thousands
 - **From her own yard** (24 December, `lab/rambench.py`): floor, hull, load and voyage by `ram.plan` on the base M11 leaves, only Aquilo's and Gleba's goods and the studies lent. Hull 40 minutes after its paste; the presses made 22,000 steel, 35,000 cable and 20,000 explosives into 3,500 railgun rounds, 13,200 rockets and 9,800 magazines in some five hours; **the edge reached 92 minutes after Nauvis with the whole floor, 42 guns, 19 of 20 railguns and 11 of 20 launchers**. In the hold: no railgun round, no spare gun, 280 floor, but 3,500 magazines and half the ice. The load has been shifted since: 2,900 rounds, 7,500 magazines, 2,800 ice, and steel for the presses on the way.
 - What nearly kept her at home: a fixed hour at which her raw goods stopped (the presses were not done), a hold so full that no rocket would come up (ten slots must be free), spare railguns asked for from Aquilo while she hung over Nauvis. She leaves by what is aboard, item by item, now.
 - On a bench with `lua/peace.lua` no ship fires: the asteroids are of the enemy's force. The first flight was lost that way.
+
+## Ram in the chain (`raid3`, 25 December)
+| flight | load | how it went |
+|---|---|---|
+| ch1, hour 162 to 165 | 2,890 railgun rounds, 12,500 rockets, 7,500 piercing; 20 railguns, eleven of them taken aboard over Aquilo in 28 minutes, **two spare**; bullets 6 and 6, explosives 6 | home to Aquilo with nine railguns: no harm, 1,370 rockets and 620 magazines used. Whole to 0.68 of the last leg, then a railgun lost every few minutes with none to put in its place; engine room hit at 0.95, thrust gone, drifted back, **lost**. 360 rounds and 2,300 rockets were left |
+| ch2 | the same with fourteen spare, railgun speed 1 and damage 1 studied while she loads | under way |

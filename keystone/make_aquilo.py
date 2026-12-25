@@ -24,8 +24,8 @@ i = t.index('["keep"] = {'); j = t.index("}", i); keep = t[i:j]
 for g, n in {"carbon-fiber": 1300, "holmium-plate": 600, "processing-unit": 1700, "low-density-structure": 600, "rocket-fuel": 600, "superconductor": 1800, "tungsten-carbide": 1000, "tungsten-plate": 450}.items(): keep, k = re.subn(r'(\["%s"\] = )\d+' % g, r"\g<1>%d" % n, keep); assert k == 1, g
 t = t[:i] + keep + t[j:]
 i = t.index('["4"] = {'); j = t.index("}", i); t = t[:i] + more(t[i:j], cargo_bay=6) + t[j:]
-# and what lies there for Ram's visit: twenty-four launches of a railgun each, fifty of a kind to a rocket
-i = t.index('["keep"] = {'); t = t[:i] + '["launches"] = {["low-density-structure"] = 1300, ["rocket-fuel"] = 1300, ["processing-unit"] = 2300}, ' + t[i:]
+# and what lies there for Ram's visit: thirty-four launches of a railgun each, fifty of a kind to a rocket
+i = t.index('["keep"] = {'); t = t[:i] + '["launches"] = {["low-density-structure"] = 1800, ["rocket-fuel"] = 1800, ["processing-unit"] = 2800}, ' + t[i:]
 i = t.index('["1"] = {'); t = t[:i] + '["cryo"] = {["cryogenic-science-pack"] = 3000}, ' + t[i:]      # two trips for the 5,500 the last studies eat, not three: each is three hours
 put("cargo_aquilo.lua", least(t))
 fkp("aquilo_mark", ["r radar 309,212"])

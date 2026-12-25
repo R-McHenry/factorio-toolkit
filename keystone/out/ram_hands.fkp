@@ -1,0 +1,3 @@
+fkp 3 ram_hands
+e hull/p/src1 bulk-inserter 2,4 circuit_set_filters=true use_filters=true override_stack_size=4
+e hull/p/src2 bulk-inserter 3,4 circuit_set_filters=true use_filters=true override_stack_size=4
