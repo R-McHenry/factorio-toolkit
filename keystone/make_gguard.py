@@ -44,7 +44,8 @@ L = "  game --file out/cargo_glabs.lua "
 def lab(trip, name, pad=True): return [L + f"hub=swallow trip={trip} as={name}"] + ([L + f"pad=-84,-278 trip={trip} as={name}"] if pad else [])
 STRAIGHT = "  game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100,land-mine>500,gun-turret>10,lab>12,chemical-science-pack>1000,space-science-pack>1000 gleba:quiet>60"
 # As soon as she has brought the fibre she goes there and back with nothing else but them, and only when they stand on her round again. On the round of three planets she waited over Nauvis for two hundred structures from hour 45 on; at 52 the guns that stand from hour 40 had fallen
-TO = "  game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>1400,ice>100,rocket-turret>17,rocket>300,land-mine>250 gleba:quiet>60"
+# (No plates asked: sixteen hundred magazines do for two legs, and at six rockets an hour she hung four hours over Nauvis for them.)
+TO = "  game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,ice>100,rocket-turret>17,rocket>300,land-mine>250 gleba:quiet>60"
 AFTER = "  game --file " + threeround([("low-density-structure", 200), ("processing-unit", 200), ("rocket-fuel", 200)], "calcite>1900,")
 def stage(route):
     """The end of Gleba's own stage. Its guard and its labs used to wait for the parts shop and for purple packs: in the play from the kit pentapods had the whole of it seven hours after it was founded, while the ship stood at home for structures. Now her first flight goes straight there with mines, guns and sixteen labs, the two studies to the rocket turret are done on the spot, and ROUTE (the round of three planets) begins after."""
