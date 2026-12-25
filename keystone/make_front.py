@@ -73,7 +73,8 @@ def shore():
             return w
         keep |= set(min((way(k) for k in ok), key=len))
     W = [f"w 0 copper {k} {par[k]}" for k in keep if par[k]]
-    open(os.path.join(OUT, "north_a.fkp"), "w").write("fkp 3 north_a\n" + "\n".join([P[k][0] for k in sorted(keep)] + ports + W) + "\n"); print("north_a", len(keep), "poles")
+    f, t = os.path.join(OUT, "north_a.fkp"), "fkp 3 north_a\n" + "\n".join([P[k][0] for k in sorted(keep)] + ports + W) + "\n"
+    if not os.path.exists(f) or sorted(open(f).read().split("\n")) != sorted(t.split("\n")): open(f, "w").write(t)      # the wires come out of a set: the same ones in another order sent a play back to hour 6; print("north_a", len(keep), "poles")
 def split(frame, ports, tag, far):
     """A stage's poles and ports in two parts, near and far, with the wires that belong to each."""
     A = open(os.path.join(OUT, frame + ".fkp")).read().split("\n") + [l for l in open(os.path.join(OUT, ports + ".fkp")).read().split("\n") if l.startswith("e ")]; at = {l.split()[1]: tuple(map(int, l.split()[3].split(","))) for l in A if l.startswith("e ")}
