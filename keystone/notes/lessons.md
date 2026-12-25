@@ -167,3 +167,6 @@
 - **Look at what a thing weighs before planning who carries it.** A railgun is a whole rocket. Brought home by Albatross and lifted to Ram, thirty are sixty launches; Ram passes Aquilo and takes them there.
 - **A ship's belts get nothing until the hull stands.** The hands' limits read the ring of belts; while it is being laid they read nothing and load without end. Fifty ore on a lane for eight: no steel, nothing pressed for nine hours (`raid3`, hour 142 to 151).
 - **"Quiet for a minute" is shorter than the time between two launches** of a single silo (three minutes): Albatross left Aquilo after the first or second thousand packs of three.
+- **A gauge must see everything between the hand and itself.** Ram's ring was read, the seven belts from the hands to it were not: twenty-six pieces nobody counted, every limit passed by as much, two jams. Read them too and the limits hold to within three.
+- **What every load asks for is made to stock, not to a count.** Concrete stopped the ship twice, by 177 and by 31; `out/concreteworks.fkp` keeps 1,500.
+- **Do not save on what a test said was the cure.** Fourteen spare railguns had brought Ram through three times of three; I sent her with two, for the sake of a dozen launches, and lost her at 0.95.

@@ -1344,7 +1344,7 @@ e hull/p/77 fast-transport-belt 2,5 E
 e hull/p/78 fast-transport-belt 3,5 S
 e hull/p/79 fast-transport-belt 3,6 S
 e hull/p/80 fast-transport-belt 3,7 S
-e hull/p/81 fast-transport-belt 3,8 S
+e hull/p/81 fast-transport-belt 3,8 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
 e hull/p/82 fast-transport-belt 3,9 S
 e hull/p/83 fast-transport-belt 3,10 S
 e hull/p/84 fast-transport-belt 3,11 S
@@ -1649,3 +1649,5 @@ e ~water/p26 pipe -22,19 E net=water
 e ~water/p27 pipe -22,20 E net=water
 e ~water/p28 pipe -21,15 E net=water
 e ~water/p29 pipe -21,16 E net=water
+w have green hull/p/81 p6/l/p
+w have green p6/l/p =have/p3

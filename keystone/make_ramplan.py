@@ -27,6 +27,10 @@ for k, l in enumerate(X):
     if " constant-combinator 9,21 " in l or " constant-combinator -9,21 " in l:
         for g, a, b in (("explosives", 30, 26), ("steel-plate", 36, 28), ("iron-plate", 60, 44), ("copper-cable", 60, 44)): X[k] = X[k].replace(f'"count":{a},"index":{1 if g in ("explosives", "iron-plate") else 2},"name":"{g}"', f'"count":{b},"index":{1 if g in ("explosives", "iron-plate") else 2},"name":"{g}"')
 assert sum("override_stack_size" in l for l in X) == 2 and sum('"count":44' in l for l in X) == 1
+# and the seven belts between those hands and the ring are read as well: the gauge saw the ring alone, twenty-six pieces lay where nobody counted them, and every limit was passed by as much (two jams, hours 142 and 155)
+k = next(i for i, l in enumerate(X) if l.startswith("e hull/p/81 ")); assert " 3,8 S" in X[k]; X[k] += " circuit_contents_read_mode=2 circuit_read_hand_contents=true"
+X = [l for l in X if l] + ["w have green hull/p/81 p6/l/p", "w have green p6/l/p =have/p3", ""]
+two = {"p6/l/p", "=have/p3"}; put("ram_hands.fkp", "fkp 3 ram_hands\n" + "\n".join(l for l in X if l.startswith("e ") and (l.split()[1] in two | {"hull/p/src1", "hull/p/src2", "hull/p/81"} or "constant-combinator" in l and " 21 " not in l) or l.startswith("w ") and set(l.split()[3:5]) <= two | {"hull/p/81"}) + "\n")      # the same as a patch, for a ship that flies already
 put("ramx_hull.fkp", "\n".join(l for l in X if l not in G)); put("ramx_guns.fkp", "fkp 3 ramx_guns\n" + "\n".join("e g%d " % k + l.split(" ", 2)[2] for k, l in enumerate(G)) + "\n")
 P = ["# B2: Ram, her load and her voyage (written by make_ramplan.py)", "from aquilo",
   "[ # her pack and her floor: four thousand tiles, eighty rockets", "  when have space-platform-starter-pack >= 1", "  game --file platform.lua create name=ram", "  when used space-platform-starter-pack >= 4", "  at +2m", f"  game --file ship/out/ramx_floor.lua surface={P4}", "  at +2h",

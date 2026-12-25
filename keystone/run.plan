@@ -3877,6 +3877,9 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +1m
       recipe @62,37 assembling-machine-2 concrete
     ]
+    [ when built m7_mw and built sv_struck and have requester-chest >= 1      # (make_mines.py)
+      paste out/concreteworks.fkp @0,0 ghosts
+    ]
   )
 ]
 # ---- fulgora

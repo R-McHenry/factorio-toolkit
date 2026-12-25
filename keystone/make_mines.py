@@ -14,6 +14,11 @@ def works():
     E += ["old medium-electric-pole 65,35", "p medium-electric-pole 73,34", "q medium-electric-pole 82,34", "r medium-electric-pole 88,34", "s medium-electric-pole 92,34", "u medium-electric-pole 87,39", "port roboport 90,40", "t inserter 59,31 W " + TAP, "tc passive-provider-chest 60,31"]
     W = [("old", "p"), ("p", "q"), ("q", "r"), ("r", "s"), ("r", "u")]
     open(os.path.join(OUT, "mineworks.fkp"), "w").write("fkp 3 mineworks\n" + "".join(f"e {l}\n" for l in E) + "".join(f"w 0 copper {a} {b}\n" for a, b in W))
+def concrete():
+    """Concrete kept in store. Every load for a planet counted on what one bench had been given bricks for, less what others took meanwhile: Vulcanus' ship stood for 177, Fulgora's for 31. Its water comes from the mine works'."""
+    lim = "connect_to_logistic_network=true logistic_condition='{\"comparator\":\"<\",\"constant\":1500,\"first_signal\":{\"name\":\"concrete\",\"type\":\"item\"}}'"
+    E = ["w0 pipe 84,30", "g0 pipe-to-ground 84,31 N", "g1 pipe-to-ground 84,39 S"] + [f"w{x} pipe {x},40" for x in (84, 83, 82, 81)] + ["m assembling-machine-2 81,42 recipe=concrete", "i inserter 79,42 W", "c requester-chest 78,42 " + ask([("stone-brick", 50), ("iron-ore", 20)]), "o inserter 83,42 W " + lim, "p passive-provider-chest 84,42", "q medium-electric-pole 82,34", "r medium-electric-pole 80,40"]
+    open(os.path.join(OUT, "concreteworks.fkp"), "w").write("fkp 3 concreteworks\n" + "".join(f"e {l}\n" for l in E) + "w 0 copper q r\n")
 # two ports further out, over the ground from which the nests shot home's south line
 SOUTH = [(43, 193), (14, 194)]
 def south(): open(os.path.join(OUT, "south_out.fkp"), "w").write("fkp 3 south_out\ne s medium-electric-pole 65,162\ne a big-electric-pole 64,170\ne b big-electric-pole 46,192\ne c big-electric-pole 17,193\n" + "".join(f"e p{k} roboport {x},{y}\n" for k, (x, y) in enumerate(SOUTH)) + "w 0 copper s a\nw 0 copper a b\nw 0 copper b c\n")
@@ -65,5 +70,6 @@ TAKE = clear(HOMES[0]) + out("south_out") + all_(SOUTH, 3) + clear(HOMES[1], 1) 
      + all_(EAST, 2) + out("out_e", "out_f", "out_g") + clear(at("out_e")) + clear(at("out_f")) + clear(at("out_g")) + sow("east", 600) + clear((205, -176), 2) + out("out_n") + clear(at("out_n")) + sow("north", 400) + sow("home", 300)
 # and again at set hours, to the run's end: what has settled in reach since, and every third time the field itself
 AGAIN = ["[ when built sv_struck      # a look every quarter of an hour over the held ground: hourly ones met fourteen nests at once, and those cost three hundred builders (make_mines.py)"] + [l for k in range(480) for l in ["  at +15m", "  game --file lua/mineround.lua most=300"] + (["  game --file out/sown.lua sown all"] if k % 12 == 11 else [])] + ["]"]
+CONCRETE = ["[ when built mw and built sv_struck and have requester-chest >= 1      # (make_mines.py)", "  paste out/concreteworks.fkp @0,0 ghosts", "]"]
 if __name__ == "__main__":
-    works(); south(); more(); print(sown())
+    works(); concrete(); south(); more(); print(sown())

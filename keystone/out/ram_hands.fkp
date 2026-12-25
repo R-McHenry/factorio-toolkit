@@ -1,3 +1,10 @@
 fkp 3 ram_hands
+e =have/p3 medium-electric-pole 2,18
+e hull/p/81 fast-transport-belt 3,8 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
 e hull/p/src1 bulk-inserter 2,4 circuit_set_filters=true use_filters=true override_stack_size=4
 e hull/p/src2 bulk-inserter 3,4 circuit_set_filters=true use_filters=true override_stack_size=4
+e loads/l/k constant-combinator 9,21 sections='{"sections":[{"filters":[{"comparator":"=","count":26,"index":1,"name":"explosives","quality":"normal","type":"item"},{"comparator":"=","count":28,"index":2,"name":"steel-plate","quality":"normal","type":"item"},{"comparator":"=","count":10,"index":3,"name":"firearm-magazine","quality":"normal","type":"item"},{"comparator":"=","count":8,"index":4,"name":"iron-ore","quality":"normal","type":"item"}],"index":1}]}'
+e p6/l/p medium-electric-pole 3,14
+e plates/l/k constant-combinator -9,21 sections='{"sections":[{"filters":[{"comparator":"=","count":44,"index":1,"name":"iron-plate","quality":"normal","type":"item"},{"comparator":"=","count":44,"index":2,"name":"copper-cable","quality":"normal","type":"item"},{"comparator":"=","count":10,"index":3,"name":"copper-plate","quality":"normal","type":"item"},{"comparator":"=","count":8,"index":4,"name":"carbon","quality":"normal","type":"item"},{"comparator":"=","count":8,"index":5,"name":"calcite","quality":"normal","type":"item"}],"index":1}]}'
+w have green hull/p/81 p6/l/p
+w have green p6/l/p =have/p3
