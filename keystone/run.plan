@@ -3953,15 +3953,11 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry concrete 100 in @289,195 --name steel-chest --slot 10
       carry concrete 100 in @289,195 --name steel-chest --slot 11
       when made cargo-landing-pad >= 3
-      recipe @286,194 assembling-machine-2 copper-cable
-      when have copper-plate >= 170
-      carry copper-plate 100 in @289,193 --name steel-chest --slot 12
-      carry copper-plate 70 in @289,193 --name steel-chest --slot 13
-      when have copper-cable >= 290
+      game --file ../spine/lua/limit.lua 30,0 400      # cable from the mall: made on this bench, some of its copper was left in the chest and the hand, and nothing took it: at hour 20 the lightning rods waited for steel behind it, and Fulgora for them
       recipe @286,194 assembling-machine-2 lightning-rod
       when have steel-plate >= 176
-      carry steel-plate 100 in @289,193 --name steel-chest --slot 14
-      carry steel-plate 76 in @289,193 --name steel-chest --slot 15
+      carry steel-plate 100 in @289,193 --name steel-chest --slot 12
+      carry steel-plate 76 in @289,193 --name steel-chest --slot 13
       when have copper-cable >= 264
       carry copper-cable 200 in @289,194 --name steel-chest --slot 9
       carry copper-cable 64 in @289,194 --name steel-chest --slot 10
@@ -3970,13 +3966,13 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made lightning-rod >= 22
       recipe @286,194 assembling-machine-2 boiler
       when have pipe >= 16
-      carry pipe 16 in @289,193 --name steel-chest --slot 16
+      carry pipe 16 in @289,193 --name steel-chest --slot 14
       when have stone-furnace >= 4
       carry stone-furnace 4 in @289,194 --name steel-chest --slot 11
       when made boiler >= 4
       recipe @286,194 assembling-machine-2 substation
       when have steel-plate >= 30
-      carry steel-plate 30 in @289,193 --name steel-chest --slot 17
+      carry steel-plate 30 in @289,193 --name steel-chest --slot 15
       when have copper-cable >= 18
       carry copper-cable 18 in @289,194 --name steel-chest --slot 12
       when have advanced-circuit >= 15
@@ -3984,7 +3980,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made substation >= 4
       recipe @286,194 assembling-machine-2 requester-chest
       when have steel-chest >= 6
-      carry steel-chest 6 in @289,193 --name steel-chest --slot 18
+      carry steel-chest 6 in @289,193 --name steel-chest --slot 16
       when have electronic-circuit >= 18
       carry electronic-circuit 18 in @289,194 --name steel-chest --slot 13
       when have advanced-circuit >= 6
@@ -3992,7 +3988,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made requester-chest >= 55
       recipe @286,194 assembling-machine-2 storage-chest
       when have steel-chest >= 4
-      carry steel-chest 4 in @289,193 --name steel-chest --slot 19
+      carry steel-chest 4 in @289,193 --name steel-chest --slot 17
       when have electronic-circuit >= 12
       carry electronic-circuit 12 in @289,194 --name steel-chest --slot 14
       when have advanced-circuit >= 4
@@ -4338,7 +4334,7 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # bench c
       recipe @286,194 assembling-machine-2 cargo-landing-pad
       when have steel-plate >= 25
-      carry steel-plate 25 in @289,193 --name steel-chest --slot 20
+      carry steel-plate 25 in @289,193 --name steel-chest --slot 18
       when have processing-unit >= 10
       carry processing-unit 10 in @289,194 --name steel-chest --slot 15
       when have concrete >= 200
@@ -4347,30 +4343,30 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made cargo-landing-pad >= 4
       recipe @286,194 assembling-machine-2 boiler
       when have pipe >= 32
-      carry pipe 32 in @289,193 --name steel-chest --slot 21
+      carry pipe 32 in @289,193 --name steel-chest --slot 19
       when have stone-furnace >= 8
       carry stone-furnace 8 in @289,194 --name steel-chest --slot 16
       when made boiler >= 12
       recipe @286,194 assembling-machine-2 heat-pipe
       when have copper-plate >= 360
+      carry copper-plate 100 in @289,193 --name steel-chest --slot 20
+      carry copper-plate 100 in @289,193 --name steel-chest --slot 21
       carry copper-plate 100 in @289,193 --name steel-chest --slot 22
-      carry copper-plate 100 in @289,193 --name steel-chest --slot 23
-      carry copper-plate 100 in @289,193 --name steel-chest --slot 24
-      carry copper-plate 60 in @289,193 --name steel-chest --slot 25
+      carry copper-plate 60 in @289,193 --name steel-chest --slot 23
       when have steel-plate >= 180
       carry steel-plate 100 in @289,194 --name steel-chest --slot 17
       carry steel-plate 80 in @289,194 --name steel-chest --slot 18
       when made heat-pipe >= 24
       recipe @286,194 assembling-machine-2 burner-inserter
       when have iron-plate >= 1
-      carry iron-plate 1 in @289,193 --name steel-chest --slot 26
+      carry iron-plate 1 in @289,193 --name steel-chest --slot 24
       when have iron-gear-wheel >= 1
       carry iron-gear-wheel 1 in @289,194 --name steel-chest --slot 19
       when made burner-inserter >= 1
       when research heating-tower      # opened by the first copper stromatolite the spider picks: the ship waits over Nauvis for them
       recipe @286,194 assembling-machine-2 heating-tower
       when have boiler >= 6
-      carry boiler 6 in @289,193 --name steel-chest --slot 27
+      carry boiler 6 in @289,193 --name steel-chest --slot 25
       when have heat-pipe >= 15
       carry heat-pipe 15 in @289,194 --name steel-chest --slot 20
       when have concrete >= 60

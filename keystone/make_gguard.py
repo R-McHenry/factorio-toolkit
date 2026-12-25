@@ -17,7 +17,7 @@ def files():
     src = open(os.path.join(OUT, "cargo_gleba.lua")).read(); i, j = src.index("local TRIPS = {"), src.index("local FROM = ")
     # carbon for Gleba's fibre: each takes one, the freighter brought fifty a round out of her own crushers, and three thousand fibre took a hundred and thirty hours. The railguns want 2,600, the guard's launchers 600. Two plants on Vulcanus make it for the carbide and stand with full hands
     put("vulcan_carbon.fkp", "fkp 3 vulcan_carbon\ne i inserter -12,-67 W connect_to_logistic_network=true logistic_condition='{\"comparator\":\"<\",\"constant\":2000,\"first_signal\":{\"name\":\"carbon\",\"type\":\"item\"}}'\ne c passive-provider-chest -11,-67\n")
-    assert '["carbon"] = "aboard"' in src; src = src.replace('["carbon"] = "aboard"', '["carbon"] = "vulcanus"')
+    assert '["carbon"] = "aboard"' in src; assert "game.surfaces[PLANET]" in src; src = src.replace('["carbon"] = "aboard"', '["carbon"] = "vulcanus"').replace("game.surfaces[PLANET]", "game.surfaces[kv.on or PLANET]"); j = src.index("local FROM = ")
     put("cargo_guard.lua", src[:i] + "local TRIPS = {" + ", ".join(f'["{k}"] = {lua(v)}' for k, v in TRIPS.items()) + "}\n" + src[j:])
 G = "  game --file out/cargo_guard.lua "
 def lists(trip): return [G + f"hub=swallow trip={trip} as=guard", G + f"pad=-84,-278 trip={trip} as=guard"]

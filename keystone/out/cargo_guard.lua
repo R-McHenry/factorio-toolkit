@@ -26,7 +26,7 @@ if kv.hub then
   for _, p in pairs(game.forces.player.platforms) do if p.name == kv.hub then e = p.hub end end
 else
   local x, y = kv.pad:match("^(-?%d+),(-?%d+)$")
-  e = game.surfaces[PLANET].find_entities_filtered{name = "cargo-landing-pad", position = {tonumber(x), tonumber(y)}, radius = 3}[1]
+  e = game.surfaces[kv.on or PLANET].find_entities_filtered{name = "cargo-landing-pad", position = {tonumber(x), tonumber(y)}, radius = 3}[1]
 end
 if not e then rcon.print("no " .. (kv.hub or "pad " .. kv.pad)) return end
 local point, name = e.get_logistic_sections(), "cargo-" .. (kv.hub or PLANET) .. "-" .. (kv.as or "trip")

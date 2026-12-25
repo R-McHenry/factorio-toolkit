@@ -65,10 +65,7 @@ from m7
   when have concrete >= 200
   carry concrete 200 in @289,195 --name steel-chest
   when made cargo-landing-pad >= 3
-  recipe @286,194 assembling-machine-2 copper-cable
-  when have copper-plate >= 170
-  carry copper-plate 170 in @289,193 --name steel-chest
-  when have copper-cable >= 290
+  game --file ../spine/lua/limit.lua 30,0 400      # cable from the mall: made on this bench, some of its copper was left in the chest and the hand, and nothing took it: at hour 20 the lightning rods waited for steel behind it, and Fulgora for them
   recipe @286,194 assembling-machine-2 lightning-rod
   when have steel-plate >= 176
   carry steel-plate 176 in @289,193 --name steel-chest
