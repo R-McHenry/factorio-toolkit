@@ -20,6 +20,12 @@ PAD = "space-science-pack=6000 " + PACKS + " carbon-fiber=400 calcite=3000 tungs
 W = f"{S}/lua/"
 # The hull without its railguns, which would keep it unbuilt until Aquilo; they are pasted when the rest stands
 X = open(os.path.join(HERE, "ship", "out", "ramx.fkp")).read().split("\n"); G = [l for l in X if l.startswith("e ") and l.split()[2] == "railgun-turret"]; ids = {l.split()[1] for l in G}; assert len(G) == 20 and not any(l.startswith("w ") and set(l.split()[3:5]) & ids for l in X)
+# Her two loading hands: with the late studies a bulk hand takes twelve at once and passes every limit by up to eleven; the ring of 331 places filled up, first with ore, then with steel and cable, and stood. Four at a time, and the large limits lower
+for k, l in enumerate(X):
+    if l.startswith(("e hull/p/src1 ", "e hull/p/src2 ")): X[k] = l + " override_stack_size=4"
+    if " constant-combinator 9,21 " in l or " constant-combinator -9,21 " in l:
+        for g, a, b in (("explosives", 30, 26), ("steel-plate", 36, 28), ("iron-plate", 60, 44), ("copper-cable", 60, 44)): X[k] = X[k].replace(f'"count":{a},"index":{1 if g in ("explosives", "iron-plate") else 2},"name":"{g}"', f'"count":{b},"index":{1 if g in ("explosives", "iron-plate") else 2},"name":"{g}"')
+assert sum("override_stack_size" in l for l in X) == 2 and sum('"count":44' in l for l in X) == 1
 put("ramx_hull.fkp", "\n".join(l for l in X if l not in G)); put("ramx_guns.fkp", "fkp 3 ramx_guns\n" + "\n".join("e g%d " % k + l.split(" ", 2)[2] for k, l in enumerate(G)) + "\n")
 P = ["# B2: Ram, her load and her voyage (written by make_ramplan.py)", "from aquilo",
   "[ # her pack and her floor: four thousand tiles, eighty rockets", "  when have space-platform-starter-pack >= 1", "  game --file platform.lua create name=ram", "  when used space-platform-starter-pack >= 4", "  at +2m", f"  game --file ship/out/ramx_floor.lua surface={P4}", "  at +2h",

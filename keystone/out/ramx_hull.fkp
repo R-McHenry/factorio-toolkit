@@ -1447,11 +1447,11 @@ e hull/p/cell inserter 0,20 circuit_condition='{"first_signal":{"type":"virtual"
 e hull/p/cells inserter 0,4 circuit_condition='{"first_signal":{"type":"item","name":"uranium-fuel-cell"},"comparator":"<","constant":2}' circuit_enabled=true filters='[{"index":1,"name":"uranium-fuel-cell","quality":"normal","comparator":"="}]' use_filters=true
 e hull/p/post medium-electric-pole -2,-5
 e hull/p/read fast-transport-belt -19,13 W circuit_contents_read_mode=2 circuit_read_hand_contents=true
-e hull/p/src1 bulk-inserter 2,4 circuit_set_filters=true use_filters=true
-e hull/p/src2 bulk-inserter 3,4 circuit_set_filters=true use_filters=true
+e hull/p/src1 bulk-inserter 2,4 circuit_set_filters=true use_filters=true override_stack_size=4
+e hull/p/src2 bulk-inserter 3,4 circuit_set_filters=true use_filters=true override_stack_size=4
 e hull/p/way fast-transport-belt 0,5 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
 e loads/l/d decider-combinator 10,21 decider_conditions='{"conditions":[{"comparator":">","first_signal":{"name":"signal-each","type":"virtual"},"first_signal_networks":{"green":false,"red":true},"second_signal":{"name":"signal-each","type":"virtual"},"second_signal_networks":{"green":true,"red":false}}],"outputs":[{"copy_count_from_input":false,"signal":{"name":"signal-each","type":"virtual"}}]}'
-e loads/l/k constant-combinator 9,21 sections='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"explosives","quality":"normal","type":"item"},{"comparator":"=","count":36,"index":2,"name":"steel-plate","quality":"normal","type":"item"},{"comparator":"=","count":10,"index":3,"name":"firearm-magazine","quality":"normal","type":"item"},{"comparator":"=","count":8,"index":4,"name":"iron-ore","quality":"normal","type":"item"}],"index":1}]}'
+e loads/l/k constant-combinator 9,21 sections='{"sections":[{"filters":[{"comparator":"=","count":26,"index":1,"name":"explosives","quality":"normal","type":"item"},{"comparator":"=","count":28,"index":2,"name":"steel-plate","quality":"normal","type":"item"},{"comparator":"=","count":10,"index":3,"name":"firearm-magazine","quality":"normal","type":"item"},{"comparator":"=","count":8,"index":4,"name":"iron-ore","quality":"normal","type":"item"}],"index":1}]}'
 e oxid/m/m chemical-plant 19,16 E recipe=advanced-thruster-oxidizer
 e p1/l/a fast-inserter -16,14 circuit_condition='{"comparator":"<","constant":2900,"first_signal":{"name":"railgun-ammo","type":"item"}}' circuit_enabled=true
 e p1/l/m assembling-machine-3 -15,16 recipe=railgun-ammo items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
@@ -1504,7 +1504,7 @@ e p10/l/o fast-inserter 15,18
 e p10/l/p medium-electric-pole 15,14
 e p10/l/q medium-electric-pole 16,18
 e plates/l/d decider-combinator -8,21 decider_conditions='{"conditions":[{"comparator":">","first_signal":{"name":"signal-each","type":"virtual"},"first_signal_networks":{"green":false,"red":true},"second_signal":{"name":"signal-each","type":"virtual"},"second_signal_networks":{"green":true,"red":false}}],"outputs":[{"copy_count_from_input":false,"signal":{"name":"signal-each","type":"virtual"}}]}'
-e plates/l/k constant-combinator -9,21 sections='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-plate","quality":"normal","type":"item"},{"comparator":"=","count":60,"index":2,"name":"copper-cable","quality":"normal","type":"item"},{"comparator":"=","count":10,"index":3,"name":"copper-plate","quality":"normal","type":"item"},{"comparator":"=","count":8,"index":4,"name":"carbon","quality":"normal","type":"item"},{"comparator":"=","count":8,"index":5,"name":"calcite","quality":"normal","type":"item"}],"index":1}]}'
+e plates/l/k constant-combinator -9,21 sections='{"sections":[{"filters":[{"comparator":"=","count":44,"index":1,"name":"iron-plate","quality":"normal","type":"item"},{"comparator":"=","count":44,"index":2,"name":"copper-cable","quality":"normal","type":"item"},{"comparator":"=","count":10,"index":3,"name":"copper-plate","quality":"normal","type":"item"},{"comparator":"=","count":8,"index":4,"name":"carbon","quality":"normal","type":"item"},{"comparator":"=","count":8,"index":5,"name":"calcite","quality":"normal","type":"item"}],"index":1}]}'
 e r/m/m nuclear-reactor 0,23 fuel=uranium-fuel-cell read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
 e se1/m/m steam-turbine 7,23 E
 e se2/m/m steam-turbine 12,23 E

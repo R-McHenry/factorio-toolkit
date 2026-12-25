@@ -1508,6 +1508,10 @@ paste out/stone_pit.fkp @0,0 ghosts
   game --file lua/mineround.lua most=300
   game --file out/sown.lua sown all
 ]
+[ when made refined-concrete >= 360      # the bench uses up its bricks (make_m7.py)
+  at +1m
+  recipe @62,37 assembling-machine-2 concrete
+]
 on tails repeat 15m when done sent do game --file lua/tails.lua      # the last few of a list
 on clean repeat 10m when research efficiency-module and made efficiency-module >= 12 do game --file lua/clean.lua efficiency-module electric-mining-drill pumpjack big-mining-drill assembling-machine-2 assembling-machine-1 chemical-plant oil-refinery      # what holds no module yet, drills first, as far as the stock goes
 on keep repeat 1m when alert no-research do research radar repair-pack space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba circuit-network efficiency-module speed-module-2      # none that wants military packs: nobody makes those now, and what stands at the head of the queue without its packs stops all twenty labs
