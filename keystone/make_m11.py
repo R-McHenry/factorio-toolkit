@@ -1,6 +1,6 @@
 """M11: plastic from coal, purple and yellow science: m11.plan, from the save m10. Drawn by make_m11a/b/c.py, benched together (lab/m11bench.py): purple 25 a minute, yellow till the processing units ran out, structures 37 a minute."""
 from base import *
-import make_glabs, make_northcopper, make_reds
+import make_glabs, make_northcopper, make_reds, make_stone
 from make_m10 import GUARD, goods
 from make_gasfuel import GAS
 MORE = [(316, -242), (262, -234), (206, -222), (174, -196), (418, -174), (148, -118), (100, -130), (60, -130), (22, -120), (22, -78)]
@@ -25,10 +25,10 @@ if __name__ == "__main__":
     P += ["[ # plastic", "  when built f and built p and done s1 and have fast-transport-belt >= 200 and have oil-refinery >= 6", paste("w", "m11a_water"), paste("g", "m11a_gp"), paste("l", "m11a"), paste("m", "m11a_mine"), "  when built w and built g and built l and built m", *GAS, "  save m11a", "]"]
     P += ["[ # yellow: robots feed it", paste("y", "m11c_frame"), paste("z", "m11c"), "  when built z", "  save m11c", "]"]
     P += ["[ # six hundred carriers more: with eighty every one was in the air, and what the shop, the yard and yellow asked for waited", "  when done s1"] + [q for x, y in 2 * ((224, -16), (230, -45), (167, -47), (254, -98), (195, -28), (278, -24)) for q in ("  when have logistic-robot >= 50", f"  carry logistic-robot 50 in @{x},{y} --name roboport", "  at +2m")][:-1] + ["]"]
-    P += ["[ # purple", "  when built q and built r and have foundry >= 9 and have electromagnetic-plant >= 8 and have bulk-inserter >= 10", paste("b", "m11b"), "  when built b", paste("o", "m11b_ore", " force"), "  save m11b", "  when have foundry >= 9", paste("t", "m11d_frame"), paste("u", "m11d"), "  when built t and built u", paste("v", "m11d_ore", " force"), "  paste out/loops.fkp @0,0 ghosts      # and the new ground's poles into a mesh",
+    P += ["[ # purple", "  when built q and built r and have foundry >= 9 and have electromagnetic-plant >= 8 and have bulk-inserter >= 10", paste("b", "m11b_q"), "  paste out/quarry_big.fkp @0,0 ghosts force      # purple's stone (make_stone.py)", "  when built b", paste("o", "m11b_ore", " force"), "  save m11b", "  when have foundry >= 9", paste("t", "m11d_frame"), paste("u", "m11d"), "  when built t and built u", paste("v", "m11d_ore", " force"), "  paste out/loops.fkp @0,0 ghosts      # and the new ground's poles into a mesh",
           "  when have chemical-plant >= 6", paste("x", "m11e_frame", " force"), paste("i", "m11e", " force"), "  when built x and built i", paste("j", "m11e_coal", " force"), "  save m11", "]"]
     from make_artillery import ART
     P += ART
-    P += make_glabs.plan() + make_reds.FIRST + make_reds.MALL + make_glabs.swap() + make_glabs.spares() + make_glabs.copper() + make_northcopper.PLAN
+    P += make_glabs.plan() + make_stone.PLAN + make_reds.FIRST + make_reds.MALL + make_glabs.swap() + make_glabs.spares() + make_glabs.copper() + make_northcopper.PLAN
     P += ["on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 mining-productivity-2", "end +900m", ""]
     open(os.path.join(HERE, "m11.plan"), "w").write("\n".join(P)); print(len(P), "lines")

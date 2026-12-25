@@ -1,2 +1,2 @@
 fkp 3 quarry_big
-e d big-mining-drill 69,-22 S
+e d big-mining-drill 69,-22 S items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2},{"inventory":2,"stack":3}]}}]'

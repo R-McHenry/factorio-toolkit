@@ -1,0 +1,25 @@
+fkp 3 bricks
+e f0 electric-furnace 44,170
+e i0 fast-inserter 43,172 S
+e c0 requester-chest 43,173 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e o0 fast-inserter 45,172 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"stone-brick","type":"item"}}'
+e p0 passive-provider-chest 45,173
+e q0 medium-electric-pole 44,172
+e f1 electric-furnace 48,170
+e i1 fast-inserter 47,172 S
+e c1 requester-chest 47,173 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e o1 fast-inserter 49,172 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"stone-brick","type":"item"}}'
+e p1 passive-provider-chest 49,173
+e q1 medium-electric-pole 48,172
+e f2 electric-furnace 52,170
+e i2 fast-inserter 51,172 S
+e c2 requester-chest 51,173 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e o2 fast-inserter 53,172 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"stone-brick","type":"item"}}'
+e p2 passive-provider-chest 53,173
+e q2 medium-electric-pole 52,172
+e r medium-electric-pole 55,168
+e old medium-electric-pole 57,163
+w 0 copper old r
+w 0 copper r q2
+w 0 copper q2 q1
+w 0 copper q1 q0

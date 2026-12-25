@@ -4095,7 +4095,8 @@ paste out/opening_frame.fkp @0,0 ghosts
     ]
     [ # purple
       when built m11_q and built m11_r and have foundry >= 9 and have electromagnetic-plant >= 8 and have bulk-inserter >= 10
-      m11_b: paste out/m11b.fkp @0,0 ghosts
+      m11_b: paste out/m11b_q.fkp @0,0 ghosts
+      paste out/quarry_big.fkp @0,0 ghosts force      # purple's stone (make_stone.py)
       when built m11_b
       m11_o: paste out/m11b_ore.fkp @0,0 ghosts force
       sv_m11b: save m11b
@@ -4233,10 +4234,6 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made productivity-module >= 40
       recipe @286,190 assembling-machine-2 requester-chest
     ]
-    [ # a big drill on home's stone, which takes half as much out of the ground for a piece: purple eats twelve a pack, a hundred thousand for the way to the edge, and in the chain the field ran dry with half of it made
-      when built m11_b and have big-mining-drill >= 1
-      paste out/quarry_big.fkp @0,0 ghosts force
-    ]
     [ # sixteen labs on Gleba, whose packs do not keep (make_glabs.py), when purple works
       when finished @56,-106 >= 5
       game --file out/cargo_glabs.lua hub=swallow trip=labs as=glabs
@@ -4257,6 +4254,10 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # big drills into the middle of Vulcanus' calcite: Spine's four small ones stand on its edge and are done after 29,000; in the chain the foundries there and the freighter over them stood still from hour 69 on
       when have foundry >= 5
       paste out/calcite_big.fkp @0,0 ghosts on vulcanus
+    ]
+    [ # raw stone out of the store into bricks (make_stone.py)
+      when have electric-furnace >= 3 and have requester-chest >= 3
+      paste out/bricks.fkp @0,0 ghosts
     ]
     [ # plastic from the north for the launch yard's red circuits (make_reds.py)
       when built m11_m and have requester-chest >= 4 and have roboport >= 2
