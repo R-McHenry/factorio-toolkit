@@ -4294,6 +4294,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       paste out/aquilo_mark.fkp @0,0 ghosts
       game --file out/cargo_aquilo.lua hub=albatross trip=0 as=west
       game --file spider.lua drop platform=albatross x=-20 y=2 spiders=0 concrete=208 medium-electric-pole=31 chemical-plant=3 transport-belt=12 underground-belt=6 fast-inserter=6 inserter=6 storage-chest=4 requester-chest=6
+      game --file spider.lua drop platform=albatross x=-20 y=9 spiders=0 requester-chest=6      # once more: the first pod went down without them, and nothing else brings any before the works stand
       game --file spider.lua drop platform=albatross x=-20 y=9 spiders=0 passive-provider-chest=3 solar-panel=11 cargo-landing-pad=1 roboport=1 heating-tower=3 pumpjack=1 offshore-pump=1 burner-inserter=4 steam-turbine=2
       game --file spider.lua drop platform=albatross x=-14 y=10 spiders=0 heat-exchanger=2 pipe-to-ground=18 pipe=42 heat-pipe=10 assembling-machine-2=1
       game --file spider.lua drop platform=albatross x=-20 y=5 spiders=0 rocket-fuel=200
