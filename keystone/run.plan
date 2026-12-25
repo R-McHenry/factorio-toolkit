@@ -3885,6 +3885,9 @@ paste out/opening_frame.fkp @0,0 ghosts
       paste out/arms_cap.fkp @0,0 ghosts force
       paste out/arms_on.fkp @0,0 ghosts force      # and their grenades and walls: the hands were taken away when the counted ones were made
     ]
+    [ when built sv_struck      # (make_m7.py)
+      paste out/arms_req.fkp @0,0 ghosts
+    ]
   )
 ]
 # ---- fulgora

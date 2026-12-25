@@ -101,7 +101,7 @@ trip = ["[ when research physical-projectile-damage-5 and research weapon-shooti
 # back to concrete when the refined is done: the landing pad's two hundred and the refined's seven hundred left the ship a hundred and seventy-seven short of her thousand, with bricks for four hundred and sixty lying in this bench's chest
 BACK = ["[ when made refined-concrete >= 360      # the bench uses up its bricks (make_m7.py)", "  at +1m", "  recipe @62,37 assembling-machine-2 concrete", "]"]
 # requester chests to stock, beside the ports' maker: the mines, the concrete and the packs took twelve that were counted for Gleba, and at hour 36 her second load waited for five
-from make_front import buffer
+from make_mines import ask as buffer
 CHESTS = ["[ when built sv_struck      # (make_m7.py)", "  paste out/arms_req.fkp @0,0 ghosts", "]"]
 open(os.path.join(OUT, "arms_req.fkp"), "w").write("fkp 3 arms_req\n" + "".join(f"e {l}\n" for l in ["m assembling-machine-2 200,173 recipe=requester-chest", "a fast-inserter 199,171 N", "o inserter 201,171 S connect_to_logistic_network=true logistic_condition='{\"comparator\":\"<\",\"constant\":15,\"first_signal\":{\"name\":\"requester-chest\",\"type\":\"item\"}}'",
     "r buffer-chest 199,170 " + buffer([("steel-chest", 5), ("electronic-circuit", 15), ("advanced-circuit", 5)]), "p passive-provider-chest 201,170", "q medium-electric-pole 200,171", "s medium-electric-pole 194,171"]) + "w 0 copper s q\n")
