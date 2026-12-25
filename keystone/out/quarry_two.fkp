@@ -9,6 +9,8 @@ e q medium-electric-pole 69,-7
 e r medium-electric-pole 74,-11
 e s medium-electric-pole 70,-17
 e t small-electric-pole 69,-3
+e i inserter 72,-18 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"stone","type":"item"}}'
+e c passive-provider-chest 72,-17
 w 0 copper s p
 w 0 copper p r
 w 0 copper r q

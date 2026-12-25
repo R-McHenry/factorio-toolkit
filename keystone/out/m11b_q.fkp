@@ -339,7 +339,7 @@ e rg/r3/m/m electromagnetic-plant 125,-83 S recipe=advanced-circuit
 e rg/r4/m/m electromagnetic-plant 125,-93 S recipe=advanced-circuit
 e st/l/b transport-belt 34,-108 S
 e st/l/c passive-provider-chest 34,-106
-e st/l/h fast-inserter 34,-107
+e st/l/h fast-inserter 34,-107 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"production-science-pack","type":"item"}}'
 e ~a/b0 transport-belt 195,-71 net=a
 e ~a/b1 transport-belt 195,-72 net=a
 e ~a/b2 transport-belt 195,-73 net=a
