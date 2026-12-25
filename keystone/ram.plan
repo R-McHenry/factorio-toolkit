@@ -7,14 +7,15 @@ from aquilo
   at +2m
   game --file ship/out/ramx_floor.lua surface=platform-4
   at +2h
-  hull: paste ship/out/ramx.fkp @0,0 ghosts on platform-4
+  hull: paste out/ramx_hull.fkp @0,0 ghosts on platform-4
   game --file ../spine/lua/meter.lua surface=platform-4
+  when built hull      # nothing for her belts before: their limits hold only when the last belt of the ring lies, and in the chain the hands had laid fifty ore on a lane for eight, no steel got on, and she pressed nothing for nine hours
+  save ramhull
+  paste out/ramx_guns.fkp @0,0 ghosts on platform-4
   game --file out/cargo_ram.lua hub=ram trip=own as=own
   at +20m
   when research quantum-processor      # Albatross' first round comes before: in the chain Ram's raw goods took every rocket for three hours, and the last studies waited for plates
   game --file out/cargo_ram.lua hub=ram trip=raw as=raw      # what her presses eat, kept at a level while they press
-  when built hull
-  save ramhull
   at +1h      # fifty rockets of spare floor would stand before the presses' first steel
   game --file out/cargo_ram.lua hub=ram trip=spares as=spares
   at +2h
@@ -23,12 +24,12 @@ from aquilo
 [ # Aquilo's railguns and ice, home with the packs
   when research railgun
   game --file out/cargo_guns.lua hub=albatross trip=guns as=guns
-  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=4000 electric-engine-unit=400 carbon-fiber=400 calcite=3000 tungsten-plate=1200 tungsten-carbide=1500 electromagnetic-plant=6 foundry=4 big-mining-drill=5 railgun-turret=30 ice=3500 carbon=300
+  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=4000 electric-engine-unit=400 carbon-fiber=400 calcite=3000 tungsten-plate=1200 tungsten-carbide=1500 electromagnetic-plant=6 foundry=4 big-mining-drill=5 ice=3500 carbon=300
 ]
 [ # the presses have filled her hold: 2,900 railgun rounds, 12,500 rockets and 7,500 magazines beside what lies on the belts, and not a study missing
   when built hull and research stellar-discovery-solar-system-edge
   save ramready      # no fixed hour: her presses stop at their own counts, and the route below lets her go when what the voyage takes is aboard, by name: `loaded` would wait for the last raw steel, which has no room; what raw goods are left she presses on the way
-  sail: game --file ../spine/lua/route.lua name=ram nauvis:railgun-ammo>2800,rocket>12300,piercing-rounds-magazine>7300,ice>2300,space-platform-foundation>2400,rocket-turret>25,gun-turret>45,railgun-turret>8,repair-pack>350,uranium-fuel-cell>30,carbon>200,calcite>200 fulgora:quiet>120,keeps aquilo:quiet>120,keeps solar-system-edge:quiet>600
+  sail: game --file ../spine/lua/route.lua name=ram nauvis:railgun-ammo>2800,rocket>12300,piercing-rounds-magazine>7300,ice>2300,space-platform-foundation>2400,rocket-turret>25,gun-turret>45,repair-pack>350,uranium-fuel-cell>30,carbon>200,calcite>200 fulgora:quiet>120,keeps aquilo:railgun-turret>3,quiet>120,keeps solar-system-edge:quiet>600
   save sail
 ]
 on edge repeat 1m when done sail do game --file lua/edge_tell.lua

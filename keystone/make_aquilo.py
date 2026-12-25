@@ -21,9 +21,11 @@ for n in ('["4"] = {', '["keep"] = {'):
     i = t.index(n); j = t.index("}", i); t = t[:i] + more(t[i:j], low_density_structure=100, rocket_fuel=100, processing_unit=100) + t[j:]
 # Thirty railguns are three thousand quantum processors: 2,000 units, 2,000 carbide, 3,500 superconductors, 2,600 carbon fibre, 900 tungsten plates and 800 holmium with the packs' own. The standing list was the packs' alone, 300 fibre a round, and Ram would have waited nine rounds of five hours. Two or three rounds of this; and two bays for the pad, whose eighty slots were full
 i = t.index('["keep"] = {'); j = t.index("}", i); keep = t[i:j]
-for g, n in {"carbon-fiber": 1300, "holmium-plate": 600, "processing-unit": 1200, "superconductor": 1800, "tungsten-carbide": 1000, "tungsten-plate": 450}.items(): keep, k = re.subn(r'(\["%s"\] = )\d+' % g, r"\g<1>%d" % n, keep); assert k == 1, g
+for g, n in {"carbon-fiber": 1300, "holmium-plate": 600, "processing-unit": 1700, "low-density-structure": 600, "rocket-fuel": 600, "superconductor": 1800, "tungsten-carbide": 1000, "tungsten-plate": 450}.items(): keep, k = re.subn(r'(\["%s"\] = )\d+' % g, r"\g<1>%d" % n, keep); assert k == 1, g
 t = t[:i] + keep + t[j:]
-i = t.index('["4"] = {'); j = t.index("}", i); t = t[:i] + more(t[i:j], cargo_bay=2) + t[j:]
+i = t.index('["4"] = {'); j = t.index("}", i); t = t[:i] + more(t[i:j], cargo_bay=6) + t[j:]
+# and what lies there for Ram's visit: twenty-four launches of a railgun each, fifty of a kind to a rocket
+i = t.index('["keep"] = {'); t = t[:i] + '["launches"] = {["low-density-structure"] = 1300, ["rocket-fuel"] = 1300, ["processing-unit"] = 2300}, ' + t[i:]
 i = t.index('["1"] = {'); t = t[:i] + '["cryo"] = {["cryogenic-science-pack"] = 3000}, ' + t[i:]      # two trips for the 5,500 the last studies eat, not three: each is three hours
 put("cargo_aquilo.lua", least(t))
 fkp("aquilo_mark", ["r radar 309,212"])
@@ -36,7 +38,7 @@ PACKS_REST = "connect_to_logistic_network=true logistic_condition='{\"comparator
 open(os.path.join(OUT, "aquilo_ketone.fkp"), "w").write("fkp 3 aquilo_ketone\n" + "".join(f"e {l}\n" for l in ["m cryogenic-plant 4,7 E recipe=fluoroketone circuit_enabled=true circuit_condition='{\"comparator\":\"<\",\"constant\":40,\"first_signal\":{\"name\":\"fluoroketone-cold\",\"type\":\"fluid\"}}'",
     f"p1 cryogenic-plant -5,-4 E recipe=cryogenic-science-pack {PACKS_REST}", f"p2 cryogenic-plant 3,-4 E recipe=cryogenic-science-pack {PACKS_REST}", f"p3 cryogenic-plant 11,-4 E recipe=cryogenic-science-pack {PACKS_REST}", f"p4 cryogenic-plant 12,4 W recipe=cryogenic-science-pack read_contents=true {PACKS_REST}",
     "q electromagnetic-plant -5,-14 recipe=quantum-processor read_contents=true", "a medium-electric-pole -5,-11", "b medium-electric-pole 0,-4", "c medium-electric-pole 7,0"]) + "w 0 copper b c\nw 0 red q a\nw 0 red a b\nw 0 red b c\nw 0 red c m\nw 0 red c p4\n")
-fkp("aquilo_bays", ["a cargo-bay -30,16", "b cargo-bay -26,16"])
+fkp("aquilo_bays", [f"b{x}{y} cargo-bay {x},{y}".replace("b-", "b") for y in (16, 20, 24) for x in (-30, -26)])
 fkp("aquilo_fuel", ["a requester-chest -23,-24", "b requester-chest -23,-18", "c requester-chest -18,10 " + SOLID, "d requester-chest -16,12 " + SOLID])
 t = open(os.path.join(HERE, S, "spine.plan")).read().split("\n")
 i0 = next(i for i, l in enumerate(t) if l.strip() == "# aquilo {"); i1 = next(i for i, l in enumerate(t) if l.strip() == "# aquilo }"); L = t[i0 + 1:i1]
@@ -78,14 +80,14 @@ if __name__ == "__main__":
     k = next(i for i, l in enumerate(out) if "silo1a: paste" in l); out[k:k] = ["  game --file lua/bayaquilo.lua"]
     # what the far stores keep ready for the ship: at four to six hundred nothing gathered while she was away
     k = next(i for i, l in enumerate(out) if "when built silo1a" in l); out[k + 1:k + 1] = ["  game --file lua/bayaquilo.lua      # the ice lies: concrete on it", "  at +5m", "  paste out/aquilo_bays.fkp @0,0 ghosts on aquilo      # only now: the game refuses them on bare ice"] + [f"  game --file {S}/lua/limit.lua {x},{y} {n} surface={p}" for x, y, n, p in ((-57, -92, 2500, "fulgora"), (-39, -85, 1200, "fulgora"), (-77, -295, 2000, "gleba"), (-16, -75, 2000, "vulcanus"), (-2, -86, 1200, "vulcanus"))]
-    k = next(i for i, l in enumerate(out) if "pad=-28,10 trip=keep" in l); out[k] += " only=yes      # not what the trips brought any more"
+    k = next(i for i, l in enumerate(out) if "pad=-28,10 trip=keep" in l); out[k] += " only=yes      # not what the trips brought any more"; out[k + 1:k + 1] = ["  game --file out/cargo_aquilo.lua pad=-28,10 trip=launches as=launches only=yes"]
     # the first way out: Gleba, where the spider boards, before Fulgora. From Vulcanus to Fulgora the way leads back past Nauvis: five legs of six hundred rockets, and she stood over Gleba with 2,300, turned home before the spider was up, and would have for ever
     k = next(i for i, l in enumerate(out) if "route.lua" in l); a, b = " fulgora:loaded,keeps gleba:spidertron>0,keeps", " gleba:loaded,keeps fulgora:loaded,keeps"; assert a in out[k], out[k]; out[k] = out[k].replace(a, b)
     k = next(i for i, l in enumerate(out) if "route.lua" in l); out[k] = out[k].replace("rocket>4400", "rocket>6400,spidertron>0")
     k = next(i for i, l in enumerate(out) if "requester-chest=6" in l and "drop platform" in l); out[k + 1:k + 1] = ["  game --file spider.lua drop platform=albatross x=-20 y=9 spiders=0 requester-chest=6      # once more: the first pod went down without them, and nothing else brings any before the works stand"]
     k = next(i for i, l in enumerate(out) if "cargo_nauvis.lua hub=albatross trip=aquilo as=home4" in l); out[k] = "  game --file out/cargo_aquilo.lua hub=albatross trip=cryo as=home4"
     # her standing round: Fulgora, Aquilo, then Gleba, where the labs stand (make_glabs.py) and her cryogenic packs come down, then home: four legs, 600, 1,700, 1,700 and 600 rockets
-    TAIL = "fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000 gleba:loaded,quiet>60"; n = 0
+    TAIL = "fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>240,ice>110,thruster-fuel>15000 gleba:loaded,quiet>60"; n = 0      # four minutes of quiet over Aquilo: its one silo takes three from launch to launch, and with one she left after the first or second thousand packs
     for k, l in enumerate(out):
         if "route.lua" not in l: continue
         assert " vulcanus:loaded,keeps" in l, l; l = l.replace(" vulcanus:loaded,keeps", "").replace("rocket>4400", "rocket>6400")

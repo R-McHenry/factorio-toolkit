@@ -56,7 +56,7 @@ from albatross
   game --file out/cargo_aquilo.lua pad=-28,10 trip=2
   game --file out/cargo_aquilo.lua pad=-28,10 trip=3 as=lines
   at +10m                            # the hold is empty: home, for the last trip once the works ask for it
-  game --file ../spine/lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>6400,firearm-magazine>1500,carbon>200,low-density-structure>0 fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000 gleba:loaded,quiet>60
+  game --file ../spine/lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>6400,firearm-magazine>1500,carbon>200,low-density-structure>0 fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>240,ice>110,thruster-fuel>15000 gleba:loaded,quiet>60
   at +25m                            # warm, and it makes its own fuel
   game --file spider.lua requests construction-robot=0:50 unit=spider-a
   game --file spider.lua trash unrequested=yes unit=spider-a
@@ -89,7 +89,7 @@ from albatross
   game --file out/cargo_aquilo.lua pad=-28,10 trip=0 as=lines
   game --file out/cargo_aquilo.lua pad=-28,10 trip=4
   game --file out/cargo_aquilo.lua hub=albatross trip=cryo as=home4
-  game --file ../spine/lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>6400,firearm-magazine>1500,carbon>200 fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000 gleba:loaded,quiet>60
+  game --file ../spine/lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>6400,firearm-magazine>1500,carbon>200 fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>240,ice>110,thruster-fuel>15000 gleba:loaded,quiet>60
   game --file lua/bayaquilo.lua
   silo1a: paste ../spine/out/aquilo_silo.fkp @0,0 ghosts on aquilo
   when built silo1a
@@ -107,6 +107,7 @@ from albatross
   decon 19,-22,19,-21 on aquilo
   decon 20,-27,20,-26 on aquilo
   game --file out/cargo_aquilo.lua pad=-28,10 trip=keep only=yes      # not what the trips brought any more
+  game --file out/cargo_aquilo.lua pad=-28,10 trip=launches as=launches only=yes
   game --file out/cargo_aquilo.lua hub=albatross trip=keep
   request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=4000 electric-engine-unit=400 carbon-fiber=600 calcite=3000 tungsten-plate=1200 tungsten-carbide=1500 electromagnetic-plant=6 foundry=4 big-mining-drill=5
   save aquilo

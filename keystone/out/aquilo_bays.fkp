@@ -1,3 +1,7 @@
 fkp 3 aquilo_bays
-e a cargo-bay -30,16
-e b cargo-bay -26,16
+e b3016 cargo-bay -30,16
+e b2616 cargo-bay -26,16
+e b3020 cargo-bay -30,20
+e b2620 cargo-bay -26,20
+e b3024 cargo-bay -30,24
+e b2624 cargo-bay -26,24
