@@ -2855,284 +2855,284 @@ paste out/opening_frame.fkp @0,0 ghosts
     ]
     [ when built sv_struck      # the hourly look over the held ground (make_mines.py)
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       at +1h
-      game --file lua/mineround.lua
+      game --file lua/mineround.lua each=4
       game --file out/sown.lua sown all
     ]
   )

@@ -64,6 +64,6 @@ at = lambda n: MORE[n][0]
 TAKE = clear(HOMES[0]) + out("south_out") + all_(SOUTH, 3) + clear(HOMES[1], 1) + sow("south", 400) + all_(WELLS, 2) + out("out_w", "out_x", "out_y") + clear(at("out_w")) + clear(at("out_x")) + clear(at("out_y")) + sow("wells", 500) \
      + all_(EAST, 2) + out("out_e", "out_f", "out_g") + clear(at("out_e")) + clear(at("out_f")) + clear(at("out_g")) + sow("east", 600) + clear((205, -176), 2) + out("out_n") + clear(at("out_n")) + sow("north", 400) + sow("home", 300)
 # and again at set hours, to the run's end: what has settled in reach since, and every third time the field itself
-AGAIN = ["[ when built sv_struck      # the hourly look over the held ground (make_mines.py)"] + [l for k in range(120) for l in ["  at +1h", "  game --file lua/mineround.lua"] + (["  game --file out/sown.lua sown all"] if k % 3 == 2 else [])] + ["]"]
+AGAIN = ["[ when built sv_struck      # the hourly look over the held ground (make_mines.py)"] + [l for k in range(120) for l in ["  at +1h", "  game --file lua/mineround.lua each=4"] + (["  game --file out/sown.lua sown all"] if k % 3 == 2 else [])] + ["]"]
 if __name__ == "__main__":
     works(); south(); more(); print(sown())

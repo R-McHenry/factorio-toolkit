@@ -1,6 +1,6 @@
 -- The hourly look over the held ground, as a player at the map would: mines beside every nest and worm in any port's reach, and what was laid beside one that is gone taken up again if it lies outside the field (more than FIELD cells from every port): left there it is laid anew for ever, for the next nests' idlers.
 -- ARGS [surface=PLANET] [each=4] [most=300] [field=38]
-local kv, F = ARGS.kv, game.forces.player local s = game.surfaces[kv.surface or "nauvis"] local each, most, field = tonumber(kv.each or 4), tonumber(kv.most or 300), tonumber(kv.field or 38)
+local kv, F = ARGS and ARGS.kv or {}, game.forces.player local s = game.surfaces[kv.surface or "nauvis"] local each, most, field = tonumber(kv.each or 4), tonumber(kv.most or 300), tonumber(kv.field or 38)
 local P, seen, foes, n, up = {}, {}, {}, 0, 0
 for _, p in pairs(s.find_entities_filtered{name = "roboport", force = F}) do P[#P + 1] = p.position end
 local function put(x, y)
