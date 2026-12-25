@@ -578,5 +578,5 @@ from m10
   game --file lua/mineround.lua surface=gleba
   game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
 ]
-on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 mining-productivity-2
+on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack stronger-explosives-2 stronger-explosives-3 asteroid-reprocessing mining-productivity-2
 end +900m
