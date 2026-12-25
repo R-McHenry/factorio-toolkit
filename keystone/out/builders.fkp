@@ -1,0 +1,10 @@
+fkp 3 builders
+e m assembling-machine-2 215,194 recipe=construction-robot
+e a fast-inserter 213,194 W
+e b inserter 217,194 E
+e c requester-chest 218,194 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e o inserter 216,192 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"construction-robot","type":"item"}}'
+e p passive-provider-chest 216,191
+e q medium-electric-pole 214,192
+e s medium-electric-pole 215,186
+w 0 copper s q
