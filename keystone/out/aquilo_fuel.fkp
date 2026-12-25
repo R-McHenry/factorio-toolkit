@@ -1,0 +1,5 @@
+fkp 3 aquilo_fuel
+e a requester-chest -23,-24
+e b requester-chest -23,-18
+e c requester-chest -18,10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
+e d requester-chest -16,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'

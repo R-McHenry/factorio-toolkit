@@ -92,6 +92,7 @@ from albatross
   game --file ../spine/lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>6400,firearm-magazine>1500,carbon>200 fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000 gleba:loaded,quiet>60
   silo1a: paste ../spine/out/aquilo_silo.fkp @0,0 ghosts on aquilo
   when built silo1a
+  paste out/aquilo_fuel.fkp @0,0 ghosts on aquilo
   decon 19,-25,21,-23 on aquilo
   decon 19,-22,19,-21 on aquilo
   decon 20,-27,20,-26 on aquilo
@@ -139,6 +140,9 @@ from albatross
   paste ../spine/out/aquilo_west.fkp @0,0 ghosts on aquilo
   paste ../spine/out/aquilo.fkp @0,0 ghosts on aquilo
   paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
+  at +30m
+  when built silo1a
+  paste out/aquilo_fuel.fkp @0,0 ghosts on aquilo      # last: the works laid again ask for rocket fuel again
 ]
 on study2 repeat 1m when alert no-research do research quantum-processor railgun fusion-reactor stellar-discovery-solar-system-edge
 on boarda repeat 5m when done folda and stands radar < 4 do game --file lua/spider.lua board x=-65 y=-279 unit=spider-g surface=gleba ship=albatross aboard=cargo-landing-pad:1,roboport:1,concrete:200,heat-pipe:253,rocket-fuel:600,heating-tower:3,chemical-plant:3,medium-electric-pole:30,solar-panel:11,requester-chest:6,storage-chest:3,steam-turbine:2,heat-exchanger:2,offshore-pump:1,pumpjack:1,ice:50,construction-robot:50,logistic-robot:10
