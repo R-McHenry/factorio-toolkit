@@ -85,6 +85,25 @@ y: paste out/yard.fkp @0,0 ghosts
   when have stone-brick >= 10
   carry stone-brick 10 in @289,195 --name steel-chest
 ]
+[ when have roboport >= 3 and have gun-turret >= 60 and have big-electric-pole >= 6      # the pocket between the mines and the works, while it is empty (make_front.py)
+  pb: paste out/pocket_b.fkp @0,0 ghosts force
+  ga: paste out/guns12.fkp @434,-30 ghosts force
+  game --file lua/arm.lua 433,-31,441,-25 firearm-magazine=12
+  gb: paste out/guns12.fkp @453,-30 ghosts force
+  game --file lua/arm.lua 452,-31,460,-25 firearm-magazine=12
+  when built pb and built ga and built gb
+  pd: paste out/pocket_d.fkp @0,0 ghosts force
+  ge: paste out/guns12.fkp @482,4 ghosts force
+  game --file lua/arm.lua 481,3,489,9 firearm-magazine=12
+  gf: paste out/guns12.fkp @502,4 ghosts force
+  game --file lua/arm.lua 501,3,509,9 firearm-magazine=12
+  when built pd and built ge and built gf and have gun-turret >= 24
+  pc: paste out/pocket_c.fkp @0,0 ghosts force
+  gc: paste out/guns12.fkp @434,20 ghosts force
+  game --file lua/arm.lua 433,19,441,25 firearm-magazine=12
+  gd: paste out/guns12.fkp @453,20 ghosts force
+  game --file lua/arm.lua 452,19,460,25 firearm-magazine=12
+]
 [ when built y and made asteroid-collector >= 4 and made crusher >= 3 and made solar-panel >= 10
   at +25m
   save m6

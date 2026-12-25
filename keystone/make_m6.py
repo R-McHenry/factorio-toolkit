@@ -23,6 +23,7 @@ def block(lines):
     while lines[-1].startswith("  when "): lines = lines[:-1]
     return lines + ["]"]
 if __name__ == "__main__":
+    from make_front import HOLD_IT
     keep = set().union(*(cells(read_layout(os.path.join(OUT, n + ".fkp"))) for n in ("m4", "m4_silo", "m4_ports", "m4_frame", "m4_ports", "m4_water", "m4_wells", "m8_trunk", "carriers", "ring2_port")))
     keep |= {(x + i, y + j) for l in open(os.path.join(HERE, "ents", "ring2.txt")).read().split() for x, y in [map(int, l.split(","))] for i in range(4) for j in range(4)}
     open(os.path.join(OUT, "yard_frame.fkp"), "w").write("fkp 3 yard_frame\n" + "".join(f"e p{i} medium-electric-pole {x},{y}\n" for i, (x, y) in enumerate(POLES)) + "".join(f"w 0 copper p{i} p{i + 1}\n" for i in range(len(POLES) - 1)))
@@ -42,7 +43,7 @@ if __name__ == "__main__":
     yard = ["y: paste out/yard.fkp @0,0 ghosts", "[ when built y and research solar-energy and used space-platform-starter-pack >= 1"] + job("b", "solar-panel", 10, 10) + ["  game --file lua/ask.lua hub=lantern least=5 solar-panel=10", "  at +15m", "  game --file lua/ask.lua hub=lantern"]
     yard = block(yard) + block([ "[ when built y and used space-platform-starter-pack >= 1"] + job("c", "crusher", 3, 3) + job("c", "electric-furnace", 1, 1))
     end = ["[ when built y and made asteroid-collector >= 4 and made crusher >= 3 and made solar-panel >= 10", "  at +25m", "  save m6", "]", "end +180m", ""]
-    open(os.path.join(HERE, "m6.plan"), "w").write("# M6: the first platform and white science (written by make_m6.py)\n" + "\n".join(first + station + down[1:-1] + ["]"] + yard + end))
+    open(os.path.join(HERE, "m6.plan"), "w").write("# M6: the first platform and white science (written by make_m6.py)\n" + "\n".join(first + station + down[1:-1] + ["]"] + yard + HOLD_IT + end))      # and the pocket in the east held two and a half hours sooner than from M7 on: in one play seven nests stood there before the guns came, and nine hundred builders died on the way
     # the same on a bench, from the save m6b (a pack launched, floor lent): BENCH.plan
     open(os.path.join(HERE, "m6_bench.plan"), "w").write("# bench: M6's station from the save m6b, floor lent\n" + "\n".join(["from m6b", "paste out/m4_tap.fkp @0,0 ghosts", "paste out/spent.fkp @0,0 ghosts", "paste out/yard_frame.fkp @0,0 ghosts", "research solar-energy", ] + block(["[ at +1s"] + station) + yard + end).replace(" and used space-platform-starter-pack >= 1", ""))
     open(os.path.join(HERE, "m6pad_bench.plan"), "w").write("# bench: the pad and the white packs' way to the labs, from the save m6\n" + "\n".join(["from m6"] + down + ["on keep repeat 1m when alert no-research do research space-platform-thruster planet-discovery-vulcanus logistic-system", "end +60m", ""]))
