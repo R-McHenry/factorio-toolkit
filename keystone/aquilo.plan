@@ -1,14 +1,14 @@
 # M12: Aquilo (written by make_aquilo.py)
 from albatross
-[ # she loads while the study still runs
+[ # she loads while the study still runs, but not before the two that lead to it are known: given at once her lists took every rocket for two hours, and the freighter and the labs waited
+  when research advanced-asteroid-processing and research asteroid-reprocessing
+  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200      # the pad lets go of the spider
   game --file out/cargo_aquilo.lua hub=albatross trip=1 as=west
   game --file out/cargo_aquilo.lua hub=albatross trip=2
   game --file out/cargo_aquilo.lua hub=albatross trip=3 as=lines
   when research planet-discovery-aquilo
-  game --file ../spine/lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>6400,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps gleba:loaded,spidertron>0,keeps fulgora:loaded,keeps aquilo:quiet>36000      # it waits for the spider; over Aquilo it shoots 1100 rockets an hour, and the way home wants 1500
+  game --file ../spine/lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>6400,spidertron>0,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps gleba:loaded,keeps fulgora:loaded,keeps aquilo:quiet>36000      # it waits for the spider; over Aquilo it shoots 1100 rockets an hour, and the way home wants 1500
   at +1h
-  game --file spider.lua go -90,-290 -76,-284 unit=spider-g      # back beside the silo (make_glabs.py sent it west)
-  at +3m
   game --file ../spine/lua/launchers.lua off                      # it boards empty: launchers, trunk and trash
   game --file spider.lua trash construction-robot unrequested=yes unit=spider-g
   at +5m

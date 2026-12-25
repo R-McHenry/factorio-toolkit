@@ -880,8 +880,8 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file lua/arm.lua 147,-119,155,-113 firearm-magazine=12
       at +30s
       when have gun-turret >= 50
-      north_gl1: paste out/guns12.fkp @100,-130 ghosts force
-      game --file lua/arm.lua 99,-131,107,-125 firearm-magazine=12
+      north_gl1: paste out/guns12.fkp @100,-126 ghosts force
+      game --file lua/arm.lua 99,-127,107,-121 firearm-magazine=12
       at +30s
       when have gun-turret >= 50
       north_gl2: paste out/guns12.fkp @60,-130 ghosts force
@@ -2762,66 +2762,6 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +3m
       game --file lua/creep.lua back port=88,165 reach=70 keep=162,188,167,193;148,189,153,194;124,183,129,188;100,181,105,186;76,179,81,184;53,177,58,182;29,175,34,180
       paste out/front_north.fkp @0,0 ghosts force
-      at +10m
-      when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
-      game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=296,-156 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
-      at +1m
-      game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=296,-156 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
-      at +1m
-      game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=296,-156 reach=70 keep=285,-84,294,-77;363,-156,372,-149;299,-159,308,-152;261,-157,270,-150;315,-168,324,-161;359,-197,368,-190;369,-215,378,-208;261,-235,270,-228
-      at +4m
-      when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
-      game --file lua/creep.lua go port=344,-178 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua go port=344,-178 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=344,-178 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
-      at +1m
-      game --file lua/creep.lua go port=344,-178 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=344,-178 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
-      at +1m
-      game --file lua/creep.lua go port=344,-178 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=344,-178 reach=70 keep=363,-156,372,-149;391,-171,400,-164;421,-151,430,-144;379,-129,388,-122;299,-159,308,-152;315,-168,324,-161;359,-197,368,-190;369,-215,378,-208;315,-243,324,-236;413,-178,422,-171
-      at +4m
-      when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
-      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=204,-134 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
-      at +1m
-      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=204,-134 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
-      at +1m
-      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=204,-134 reach=70 keep=265,-74,274,-67;211,-56,216,-51;192,-67,197,-62;165,-66,170,-61;141,-65,146,-60;261,-157,270,-150;213,-143,222,-136;197,-105,206,-98;173,-197,182,-190;147,-119,156,-112
-      at +4m
-      when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
-      game --file lua/creep.lua go port=32,-103 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua go port=32,-103 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=32,-103 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
-      at +1m
-      game --file lua/creep.lua go port=32,-103 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=32,-103 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
-      at +1m
-      game --file lua/creep.lua go port=32,-103 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=32,-103 reach=70 keep=93,-63,98,-58;69,-63,74,-58;45,-63,50,-58;21,-63,26,-58;-1,-58,4,-53;-15,-42,-10,-37;-27,-29,-22,-24;99,-131,108,-124;59,-131,68,-124;21,-121,30,-114;21,-79,30,-72
       sv_struck: save struck
     ]
     [ when done m7_works1      # landed (base.py, ahead)
@@ -3583,8 +3523,13 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file ../spine/out/cargo_nauvis.lua hub=swallow trip=gleba as=home3
       game --file out/cargo_yard.lua hub=swallow trip=round as=round      # fifteen hundred plates over her own fifteen hundred: the round's rounds
       game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100,low-density-structure>60,processing-unit>60 vulcanus:metallurgic-science-pack>600,quiet>60,ice>100 gleba:agricultural-science-pack>450 fulgora:electromagnetic-science-pack>300,quiet>60
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26 big-mining-drill=14 carbon-fiber=100
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26 big-mining-drill=14 carbon-fiber=100 spidertron=1
       sv_gleba: save gleba
+      game --file ../spine/lua/launchers.lua off                      # and the spider goes home (base.py, SPIDER): it boards empty, launchers, trunk and trash
+      game --file spider.lua trash construction-robot unrequested=yes unit=spider-g
+      at +5m
+      game --file spider.lua requests clear trash=no unit=spider-g
+      gleba_foldn: game --file spider.lua list
     ]
     [ when done gleba_heat1g      # landed (base.py, ahead)
       at +20s
@@ -3677,9 +3622,9 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry stone-furnace 2 in @289,190 --name steel-chest --slot 41
       when made boiler >= 14
       recipe @286,190 assembling-machine-2 barrel
-      when have steel-plate >= 14
-      carry steel-plate 14 in @289,189 --name steel-chest --slot 12
-      when made barrel >= 24
+      when have steel-plate >= 24
+      carry steel-plate 24 in @289,189 --name steel-chest --slot 12
+      when made barrel >= 54
       recipe @286,190 assembling-machine-2 cargo-bay
       when have steel-plate >= 40
       carry steel-plate 40 in @289,189 --name steel-chest --slot 13
@@ -3971,7 +3916,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_yard.lua hub=swallow trip=lime as=yardv
       game --file out/cargo_yard.lua hub=swallow trip=round as=round      # fifteen hundred plates over her own fifteen hundred: the round's rounds
       game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200 vulcanus:metallurgic-science-pack>600,calcite>1900,quiet>60,ice>100 gleba:agricultural-science-pack>450 fulgora:electromagnetic-science-pack>300,quiet>60
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=1500
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=1500 spidertron=1
       sv_m10: save m10
     ]
     [ when built m10_c1 and built m10_c2 and have electromagnetic-plant >= 8      # purple's eight, over and above M10c's eighteen: in the chain the order went off with the eighteen, and purple stood
@@ -4033,13 +3978,13 @@ paste out/opening_frame.fkp @0,0 ghosts
     ]
     [ # eighteen foundries more from Vulcanus
       game --file out/cargo_yard.lua hub=swallow trip=more as=yardv
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=1500 foundry=18 electromagnetic-plant=8
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=1500 foundry=18 electromagnetic-plant=8 spidertron=1
     ]
     [ # eight cargo bays to the landing pad: its eighty slots hold six thousand white packs and little else, and calcite alone wants sixty, Ram's ice seventy
       when done m11_s1 and have cargo-bay >= 8
       m11_pb: paste out/pad_bays.fkp @0,0 ghosts force
       when built m11_pb
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 foundry=18 electromagnetic-plant=8
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 foundry=18 electromagnetic-plant=8 spidertron=1
     ]
     [ # the new ground and its guards, taken in M7 (make_front.py): what is missing
       m11_p: paste out/m11a_ports.fkp @0,0 ghosts
@@ -4214,39 +4159,21 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_glabs.lua pad=-84,-278 trip=stock as=packs
       game --file out/cargo_glabs.lua hub=swallow trip=load as=packs
       game --file out/cargo_glabs.lua hub=swallow trip=fiber as=home3      # and none of Gleba's packs go home
-      game --file out/cargo_glabs.lua hub=swallow trip=plates as=round      # and plates for the press: with three and a half thousand she came home from the packs' round with four rounds left
-      game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>3800,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200,chemical-science-pack>900,space-science-pack>900 vulcanus:metallurgic-science-pack>1500,calcite>1900,quiet>60,ice>100 gleba:quiet>60 fulgora:electromagnetic-science-pack>1500,quiet>60
+      game --file out/cargo_glabs.lua hub=swallow trip=plates as=round      # and plates for the press: with three and a half thousand she came home from the packs' round with four rounds left, with five from one of two hours with 152
+      game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>5200,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200,chemical-science-pack>900,space-science-pack>900 vulcanus:metallurgic-science-pack>1500,calcite>1900,quiet>60,ice>100 gleba:quiet>60 fulgora:electromagnetic-science-pack>1500,quiet>60
       when built m11_ga
       game --file out/cargo_glabs.lua hub=swallow trip=0 as=glabs
       when built m11_gb
       game --file out/cargo_glabs.lua pad=-84,-278 trip=0 as=glabs
       sv_glabs: save glabs
     ]
-    [ # red circuits from the north for the processing units (make_reds.py)
-      when finished @56,-106 >= 5
-      paste out/reds.fkp @0,0 ghosts
-    ]
     [ # big drills into the middle of Vulcanus' calcite: Spine's four small ones stand on its edge and are done after 29,000; in the chain the foundries there and the freighter over them stood still from hour 69 on
       when have foundry >= 5
       paste out/calcite_big.fkp @0,0 ghosts on vulcanus
     ]
-    [ # Gleba's spider goes and stands in the west till Albatross comes for it: beside the egg cells it died in the chain, an hour after the works stood, in the one bad hatching there was; no other one can be had, and Aquilo's landing hangs on it
-      at +10m
-      game --file spider.lua go -90,-290 -126,-276 unit=spider-g
-    ]
     [ # plastic from the north for the launch yard's red circuits (make_reds.py)
       when built m11_m and have requester-chest >= 4 and have roboport >= 2
       paste out/plastic_hand.fkp @0,0 ghosts
-    ]
-    [ # and shut again: these two plants share their green circuits with purple's modules, which fell to half; plastic does the same for the yard
-      when finished @56,-106 >= 20
-      game --file ../spine/lua/limit.lua 126,-95 50
-      game --file ../spine/lua/limit.lua 136,-95 50
-    ]
-    [ # two rockets of plates more for the freighter: over a round of two hours, waiting for calcite, she came home with 152 rounds left
-      when finished @56,-106 >= 20
-      game --file out/cargo_yard.lua hub=swallow trip=round as=round2
-      game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>5200,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200,chemical-science-pack>900,space-science-pack>900 vulcanus:metallurgic-science-pack>1500,calcite>1900,quiet>60,ice>100 gleba:quiet>60 fulgora:electromagnetic-science-pack>1500,quiet>60
     ]
     [ # productivity where the rockets are made of it
       when finished @56,-106 >= 20 and have productivity-module < 30
@@ -4297,15 +4224,15 @@ paste out/opening_frame.fkp @0,0 ghosts
 # ---- aquilo
 [ when built sv_albatross
   (
-    [ # she loads while the study still runs
+    [ # she loads while the study still runs, but not before the two that lead to it are known: given at once her lists took every rocket for two hours, and the freighter and the labs waited
+      when research advanced-asteroid-processing and research asteroid-reprocessing
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200      # the pad lets go of the spider
       game --file out/cargo_aquilo.lua hub=albatross trip=1 as=west
       game --file out/cargo_aquilo.lua hub=albatross trip=2
       game --file out/cargo_aquilo.lua hub=albatross trip=3 as=lines
       when research planet-discovery-aquilo
-      game --file lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>6400,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps gleba:loaded,spidertron>0,keeps fulgora:loaded,keeps aquilo:quiet>36000      # it waits for the spider; over Aquilo it shoots 1100 rockets an hour, and the way home wants 1500
+      game --file lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>6400,spidertron>0,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps gleba:loaded,keeps fulgora:loaded,keeps aquilo:quiet>36000      # it waits for the spider; over Aquilo it shoots 1100 rockets an hour, and the way home wants 1500
       at +1h
-      game --file spider.lua go -90,-290 -76,-284 unit=spider-g      # back beside the silo (make_glabs.py sent it west)
-      at +3m
       game --file ../spine/lua/launchers.lua off                      # it boards empty: launchers, trunk and trash
       game --file spider.lua trash construction-robot unrequested=yes unit=spider-g
       at +5m
@@ -4516,6 +4443,8 @@ on gleba_boardg repeat 5m when done gleba_foldg and stands radar < 3 and built s
 on gleba_upg repeat 10m when done gleba_foldg and stands radar < 3 and built sv_fulgora do game --file lua/spider.lua launch x=6 y=-10 platform=swallow surface=fulgora with=spidertron
 on gleba_downg repeat 10m when done gleba_lateg and stands radar < 3 and built sv_fulgora do game --file lua/spider.lua drop platform=swallow over=gleba x=-102 y=-292 construction-robot=50 logistic-robot=10
 on gleba_landg repeat 1m when done gleba_lateg and stands radar < 3 and built sv_fulgora do game --file spider.lua deploy surface=gleba x=-102 y=-292 radius=6 label=spider-g
+on gleba_boardn repeat 5m when done gleba_foldn and stands radar < 4 and built sv_fulgora do game --file lua/spider.lua board x=-65 y=-279 unit=spider-g surface=gleba ship=swallow
+on gleba_upn repeat 1m when done gleba_foldn and stands radar < 4 and built sv_fulgora do game --file lua/spider.lua launch x=-65 y=-279 platform=swallow surface=gleba with=spidertron
 on m10_keep repeat 1m when alert no-research and built sv_fulgora do research coal-liquefaction
 on m11_keep repeat 1m when alert no-research and built sv_m10 do research production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 mining-productivity-2
 on albatross_study repeat 1m when alert no-research and built sv_shop do research circuit-network automation-3 production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 stronger-explosives-3 stronger-explosives-4 carbon-fiber rocket-turret asteroid-reprocessing advanced-asteroid-processing planet-discovery-aquilo physical-projectile-damage-6 weapon-shooting-speed-6 stronger-explosives-6 speed-module-2 speed-module

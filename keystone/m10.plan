@@ -72,9 +72,9 @@ game --file ../spine/lua/limit.lua 304,185 6000
   carry stone-furnace 2 in @289,190 --name steel-chest
   when made boiler >= 14
   recipe @286,190 assembling-machine-2 barrel
-  when have steel-plate >= 14
-  carry steel-plate 14 in @289,189 --name steel-chest
-  when made barrel >= 24
+  when have steel-plate >= 24
+  carry steel-plate 24 in @289,189 --name steel-chest
+  when made barrel >= 54
   recipe @286,190 assembling-machine-2 cargo-bay
   when have steel-plate >= 40
   carry steel-plate 40 in @289,189 --name steel-chest
@@ -317,7 +317,7 @@ game --file ../spine/lua/limit.lua 304,185 6000
   game --file out/cargo_yard.lua hub=swallow trip=lime as=yardv
   game --file out/cargo_yard.lua hub=swallow trip=round as=round      # fifteen hundred plates over her own fifteen hundred: the round's rounds
   game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200 vulcanus:metallurgic-science-pack>600,calcite>1900,quiet>60,ice>100 gleba:agricultural-science-pack>450 fulgora:electromagnetic-science-pack>300,quiet>60
-  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=1500
+  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=1500 spidertron=1
   save m10
 ]
 [ when built c1 and built c2 and have electromagnetic-plant >= 8      # purple's eight, over and above M10c's eighteen: in the chain the order went off with the eighteen, and purple stood

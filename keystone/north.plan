@@ -68,8 +68,8 @@ from m3b
   game --file lua/arm.lua 147,-119,155,-113 firearm-magazine=12
   at +30s
   when have gun-turret >= 50
-  gl1: paste out/guns12.fkp @100,-130 ghosts force
-  game --file lua/arm.lua 99,-131,107,-125 firearm-magazine=12
+  gl1: paste out/guns12.fkp @100,-126 ghosts force
+  game --file lua/arm.lua 99,-127,107,-121 firearm-magazine=12
   at +30s
   when have gun-turret >= 50
   gl2: paste out/guns12.fkp @60,-130 ghosts force
