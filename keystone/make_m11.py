@@ -1,6 +1,6 @@
 """M11: plastic from coal, purple and yellow science: m11.plan, from the save m10. Drawn by make_m11a/b/c.py, benched together (lab/m11bench.py): purple 25 a minute, yellow till the processing units ran out, structures 37 a minute."""
 from base import *
-import make_glabs, make_reds
+import make_glabs, make_northcopper, make_reds
 from make_m10 import GUARD, goods
 from make_gasfuel import GAS
 MORE = [(316, -242), (262, -234), (206, -222), (174, -196), (418, -174), (148, -118), (100, -130), (60, -130), (22, -120), (22, -78)]
@@ -29,6 +29,6 @@ if __name__ == "__main__":
           "  when have chemical-plant >= 6", paste("x", "m11e_frame", " force"), paste("i", "m11e", " force"), "  when built x and built i", paste("j", "m11e_coal", " force"), "  save m11", "]"]
     from make_artillery import ART
     P += ART
-    P += make_glabs.plan() + make_reds.FIRST + make_reds.MALL + make_glabs.swap() + make_glabs.spares() + make_glabs.copper()
+    P += make_glabs.plan() + make_reds.FIRST + make_reds.MALL + make_glabs.swap() + make_glabs.spares() + make_glabs.copper() + make_northcopper.PLAN
     P += ["on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 mining-productivity-2", "end +900m", ""]
     open(os.path.join(HERE, "m11.plan"), "w").write("\n".join(P)); print(len(P), "lines")

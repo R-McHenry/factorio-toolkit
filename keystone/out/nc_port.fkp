@@ -1,0 +1,29 @@
+fkp 3 nc_port
+e o medium-electric-pole 73,-141
+e p0 medium-electric-pole 69,-148
+e p1 medium-electric-pole 67,-156
+e p2 medium-electric-pole 63,-163
+e p3 medium-electric-pole 59,-170
+e p4 medium-electric-pole 55,-177
+e p5 medium-electric-pole 51,-184
+e p6 medium-electric-pole 47,-191
+e p7 medium-electric-pole 41,-196
+e p8 medium-electric-pole 36,-202
+e p9 medium-electric-pole 30,-207
+e z medium-electric-pole 25,-213
+e q0 medium-electric-pole 43,-184
+e q medium-electric-pole 40,-184
+e r roboport 38,-184
+w 0 copper o p0
+w 0 copper p0 p1
+w 0 copper p1 p2
+w 0 copper p2 p3
+w 0 copper p3 p4
+w 0 copper p4 p5
+w 0 copper p5 p6
+w 0 copper p6 p7
+w 0 copper p7 p8
+w 0 copper p8 p9
+w 0 copper p9 z
+w 0 copper p5 q0
+w 0 copper q0 q

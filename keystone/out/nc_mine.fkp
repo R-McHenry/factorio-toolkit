@@ -1,0 +1,18 @@
+fkp 3 nc_mine
+e a big-mining-drill 21,-216 E
+e b big-mining-drill 27,-216 W
+e c big-mining-drill 21,-210 E
+e d big-mining-drill 27,-210 W
+e m-218 transport-belt 24,-218 S
+e m-217 transport-belt 24,-217 S
+e m-216 transport-belt 24,-216 S
+e m-215 transport-belt 24,-215 S
+e m-214 transport-belt 24,-214 S
+e m-213 transport-belt 24,-213 S
+e m-212 transport-belt 24,-212 S
+e m-211 transport-belt 24,-211 S
+e m-210 transport-belt 24,-210 S
+e m-209 transport-belt 24,-209 S
+e m-208 transport-belt 24,-208 S
+e m-207 transport-belt 24,-207 S
+e m-206 transport-belt 24,-206 S

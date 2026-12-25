@@ -30,7 +30,7 @@ def copper():
     """Four big drills at the north and the south end of the far copper, whose small ones stand on worked-out ground beside rich: ore is what the units, the structures and with them every launch wait for. Vulcanus has sixteen in store. And no more foundries: the list for purple's eighteen would fetch them again each round."""
     pad = "  request @38,157 cargo-landing-pad space-science-pack=6000 " + PACKS + " carbon-fiber=200 calcite=3000 tungsten-plate=1200" + SPARES      # no spider any more: it lies in the pad by then, and an order for it would take it out of Albatross again
     return ["[ # big drills for the far copper (make_glabs.py, copper)", "  when finished @56,-106 >= 20 and done j", "  game --file out/cargo_yard.lua hub=swallow trip=lime as=yardv", "  game --file out/cargo_yard.lua hub=swallow trip=drills as=yardd", pad,
-      "  when have big-mining-drill >= 4", "  bc: paste out/bigcopper.fkp @0,0 ghosts force", "  when built bc", "  game --file out/cargo_yard.lua hub=swallow trip=0 as=yardd", pad, "]"]
+      "  when have big-mining-drill >= 4", "  bc: paste out/bigcopper.fkp @0,0 ghosts force", "]"]      # (the list goes when the north copper has its four: make_northcopper.py)
 def plan():
     """The plan's lines. The pad's own stock and the ship's load each lie in a list of their own; the packs of Gleba stay there."""
     L = "  game --file out/cargo_glabs.lua "

@@ -361,9 +361,24 @@ from m10
   request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 electromagnetic-plant=6 foundry=4 big-mining-drill=5
   when have big-mining-drill >= 4
   bc: paste out/bigcopper.fkp @0,0 ghosts force
-  when built bc
+]
+[ # the next copper field (make_northcopper.py)
+  when built a_nw
+  at +30m
+  nc_p: paste out/nc_port.fkp @0,0 ghosts force
+  when built nc_p and have gun-turret >= 60
+  nc0: paste out/guns12.fkp @33,-222 ghosts force
+  at +2m
+  game --file lua/arm.lua 32,-223,40,-217 firearm-magazine=15 better=piercing-rounds-magazine
+  nc1: paste out/guns12.fkp @6,-214 ghosts force
+  at +2m
+  game --file lua/arm.lua 5,-215,13,-209 firearm-magazine=15 better=piercing-rounds-magazine
+  when built nc0 and built nc1 and built bc and have big-mining-drill >= 4 and have transport-belt >= 300
+  nc_m: paste out/nc_mine.fkp @0,0 ghosts force
+  nc_w: paste out/nc_way.fkp @0,0 ghosts force
+  when built nc_m and built nc_w
   game --file out/cargo_yard.lua hub=swallow trip=0 as=yardd
-  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 electromagnetic-plant=6 foundry=4 big-mining-drill=5
+  save northcopper
 ]
 on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 mining-productivity-2
 end +900m
