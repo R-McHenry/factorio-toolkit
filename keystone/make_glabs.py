@@ -27,6 +27,11 @@ def margin():
 def swap():
     """Productivity in the four processing units' plants (13 more in a hundred from the same copper, all the far field's drills give) and the four silos (16 rockets for 14): with twenty units a rocket's fifth the freighter stood an hour and a half at home for each round. Power: 41 MW of 110 are used."""
     return ["[ # productivity where the rockets are made of it", "  when finished @56,-106 >= 20 and have productivity-module < 30", "  at +1m"] + goods("b", "productivity-module", 0, [("electronic-circuit", 200)], [("advanced-circuit", 200)])[:-1] + ["  when have productivity-module >= 36", "  game --file lua/swapmods.lua productivity-module recipe=processing-unit", "  game --file lua/swapmods.lua productivity-module name=rocket-silo", "  recipe @286,190 assembling-machine-2 requester-chest", "]"]
+def copper():
+    """Four big drills at the north and the south end of the far copper, whose small ones stand on worked-out ground beside rich: ore is what the units, the structures and with them every launch wait for. Vulcanus has sixteen in store. And no more foundries: the list for purple's eighteen would fetch them again each round."""
+    pad = "  request @38,157 cargo-landing-pad space-science-pack=6000 " + PACKS + " carbon-fiber=200 calcite=3000 tungsten-plate=1200"
+    return ["[ # big drills for the far copper (make_glabs.py, copper)", "  when finished @56,-106 >= 20 and done j", "  game --file out/cargo_yard.lua hub=swallow trip=lime as=yardv", "  game --file out/cargo_yard.lua hub=swallow trip=drills as=yardd", pad + " big-mining-drill=5",
+      "  when have big-mining-drill >= 4", "  bc: paste out/bigcopper.fkp @0,0 ghosts force", "  when built bc", "  game --file out/cargo_yard.lua hub=swallow trip=0 as=yardd", pad, "]"]
 def plan():
     """The plan's lines. The pad's own stock and the ship's load each lie in a list of their own; the packs of Gleba stay there."""
     L = "  game --file out/cargo_glabs.lua "
@@ -48,5 +53,6 @@ if __name__ == "__main__":
     open(os.path.join(OUT, "quarry_big.fkp"), "w").write("fkp 3 quarry_big\ne d big-mining-drill 69,-22 S\n")
     big = [f"d{k} big-mining-drill {x},{y} {d}" for k, (x, y, d) in enumerate([(162, 79, "S"), (162, 85, "N"), (168, 79, "S"), (168, 85, "N")])] + [f"b{x} transport-belt {x},82 W" for x in range(154, 171)] + ["p0 medium-electric-pole 154,80", "p1 medium-electric-pole 159,81", "p2 medium-electric-pole 165,81"]
     open(os.path.join(OUT, "calcite_big.fkp"), "w").write("fkp 3 calcite_big\n" + "".join(f"e {l}\n" for l in big) + "w 0 copper p0 p1\nw 0 copper p1 p2\n")
+    open(os.path.join(OUT, "bigcopper.fkp"), "w").write("fkp 3 bigcopper\ne a big-mining-drill 541,-159 S\ne b big-mining-drill 547,-159 S\ne c big-mining-drill 542,-132 N\ne d big-mining-drill 548,-132 N\n")
     open(os.path.join(OUT, "wider3.fkp"), "w").write("fkp 3 wider3\ne a cargo-bay -18,8\ne b cargo-bay -18,12\n")
     open(os.path.join(OUT, "cargo_glabs.lua"), "w").write(cargo())
