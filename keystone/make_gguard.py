@@ -5,14 +5,16 @@ import os
 from make_mines import HERE, OUT, ask
 AT = [(-84, -300), (-100, -300), (-69, -302), (-111, -289), (-51, -286), (-120, -300), (-84, -262), (-100, -262), (-66, -262), (-43, -270), (-131, -320), (-150, -335), (-90, -303), (-76, -304), (-104, -306), (-62, -306), (-48, -292), (-40, -282), (-34, -268), (-118, -310), (-116, -275), (-165, -380), (-127, -289), (-128, -279), (-110, -268), (-122, -272), (-130, -302), (-110, -314), (-96, -312), (-129, -312)]
 CHESTS = [-75, -74, -73, -71, -70, -69, -68, -67, -66, -65]
-GUNS = AT[:16]      # until there are rocket turrets a gun stands on each of these places
-TRIPS = {"early": {"land-mine": 700, "gun-turret": 16, "piercing-rounds-magazine": 160, "landfill": 30}, "first": {"land-mine": 500, "cargo-bay": 3, "storage-chest": 10, "landfill": 30}, "guns": {"landfill": 45, "rocket-turret": len(AT), "rocket": 500, "land-mine": 300}, "chest": {"passive-provider-chest": 1}, "fibre": {"carbon": 1200}, "tungsten": {"tungsten-carbide": 1000, "tungsten-plate": 450},      # home's, for Albatross to take on to Aquilo (make_aquilo.py)
+GUNS = AT[:16]      # guns stand on these, from the first flight on
+# and beside each a rocket turret. Drawn onto the guns' own places, the order took all sixteen guns away an hour before a turret had landed, and Gleba was gone again (hour 46)
+TURRETS = [(-87, -300), (-103, -300), (-69, -305), (-114, -289), (-51, -283), (-123, -300), (-87, -262), (-103, -262), (-69, -262), (-43, -273), (-134, -320), (-153, -335), (-93, -303), (-79, -304), (-107, -306), (-65, -306)] + AT[16:]
+TRIPS = {"early": {"land-mine": 700, "gun-turret": 16, "piercing-rounds-magazine": 160, "landfill": 30}, "first": {"land-mine": 500, "cargo-bay": 3, "storage-chest": 10, "landfill": 30}, "guns": {"landfill": 45, "rocket-turret": len(TURRETS), "rocket": 500, "land-mine": 300}, "chest": {"passive-provider-chest": 1}, "fibre": {"carbon": 1200}, "tungsten": {"tungsten-carbide": 1000, "tungsten-plate": 450},      # home's, for Albatross to take on to Aquilo (make_aquilo.py)
          "keep": {"rocket-turret": 3, "rocket": 200, "land-mine": 300}}
 lua = lambda d: "{" + ", ".join(f'["{k}"] = {v}' for k, v in d.items()) + "}"
 def files():
     put = lambda n, t: open(os.path.join(OUT, n), "w").write(t)
     put("gguard_bays.fkp", "fkp 3 gguard_bays\ne a cargo-bay -82,-284\ne b cargo-bay -83,-272\ne c cargo-bay -79,-272\n" + "".join(f"e s{k} storage-chest {x},-274\n" for k, x in enumerate(CHESTS)))
-    put("gguard_turrets.fkp", "fkp 3 gguard_turrets\n" + "".join(f"e t{k} rocket-turret {x},{y}\n" for k, (x, y) in enumerate(AT)))
+    put("gguard_turrets.fkp", "fkp 3 gguard_turrets\n" + "".join(f"e t{k} rocket-turret {x},{y}\n" for k, (x, y) in enumerate(TURRETS)))
     lim = "connect_to_logistic_network=true logistic_condition='{\"comparator\":\"<\",\"constant\":600,\"first_signal\":{\"name\":\"rocket\",\"type\":\"item\"}}'"
     put("gguard_guns.fkp", "fkp 3 gguard_guns\n" + "".join(f"e n{k} gun-turret {x},{y}\n" for k, (x, y) in enumerate(GUNS)))
     # explosives for the rockets from the mine works' own plant
