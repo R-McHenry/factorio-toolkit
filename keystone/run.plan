@@ -5701,6 +5701,10 @@ paste out/opening_frame.fkp @0,0 ghosts
       when finished @352,-210 >= 40 and have barrel >= 10
       carry barrel 10 in @278,117 --name steel-chest --slot 5
     ]
+    [ # purple's second quarry (make_stone.py)
+      when built m11_nc_m and have big-mining-drill >= 1 and have speed-module >= 4
+      paste out/quarry_two.fkp @0,0 ghosts force
+    ]
   )
 ]
 # ---- albatross

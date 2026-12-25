@@ -1,0 +1,15 @@
+fkp 3 quarry_two
+e d big-mining-drill 69,-11 N items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2},{"inventory":2,"stack":3}]}}]'
+e u underground-belt 69,-14 N ug=in
+e v underground-belt 69,-16 N ug=out
+e w transport-belt 69,-17 N
+e x transport-belt 69,-18 N
+e p medium-electric-pole 72,-14
+e q medium-electric-pole 69,-7
+e r medium-electric-pole 74,-11
+e s medium-electric-pole 70,-17
+e t small-electric-pole 69,-3
+w 0 copper s p
+w 0 copper p r
+w 0 copper r q
+w 0 copper q t
