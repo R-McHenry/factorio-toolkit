@@ -103,7 +103,8 @@ BACK = ["[ when made refined-concrete >= 360      # the bench uses up its bricks
 # military packs by robot as soon as there are chests for it, not only from the shop on: the hand-carried ones were counted to the last, the mines' study took a hundred, and Gleba's rockets waited at 0.77 of theirs
 PACKS_AUTO = ["[ when built sv_struck and have requester-chest >= 12      # (make_m7.py)", "  paste out/arms_auto.fkp @0,0 ghosts force", "  paste out/arms_cap.fkp @0,0 ghosts force", "  paste out/arms_on.fkp @0,0 ghosts force      # and their grenades and walls: the hands were taken away when the counted ones were made", "]"]
 STOP = lambda item, n: "connect_to_logistic_network=true logistic_condition='{\"comparator\":\"<\",\"constant\":%d,\"first_signal\":{\"name\":\"%s\",\"type\":\"item\"}}'" % (n, item)
-open(os.path.join(OUT, "arms_on.fkp"), "w").write("fkp 3 arms_on\n" + "".join(f"e {l}\n" for l in ["h0 fast-inserter -23,86 N", "h1 fast-inserter -17,86 N", "o0 inserter -23,90 N " + STOP("grenade", 200), "o1 inserter -17,90 N " + STOP("grenade", 200), "h fast-inserter 81,-9 S", "o inserter 81,-13 S " + STOP("stone-wall", 400)]))
+open(os.path.join(OUT, "arms_on.fkp"), "w").write("fkp 3 arms_on\n" + "".join(f"e {l}\n" for l in ["h0 fast-inserter -23,86 N", "h1 fast-inserter -17,86 N", "o0 inserter -23,90 N " + STOP("grenade", 200), "o1 inserter -17,90 N " + STOP("grenade", 200), "c requester-chest -20,88 " + __import__("make_mines").ask([("iron-plate", 100), ("coal", 50)]), "j0 inserter -21,88 E", "j1 inserter -19,88 W",      # their belt has no iron any more: home's first field is done by hour 30
+    "h fast-inserter 81,-9 S", "o inserter 81,-13 S " + STOP("stone-wall", 400)]))
 if __name__ == "__main__":
     fly[-2] = "  sent: " + fly[-2].strip()
     from make_clean import CLEAN

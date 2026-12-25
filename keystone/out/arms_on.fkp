@@ -3,5 +3,8 @@ e h0 fast-inserter -23,86 N
 e h1 fast-inserter -17,86 N
 e o0 inserter -23,90 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"grenade","type":"item"}}'
 e o1 inserter -17,90 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"grenade","type":"item"}}'
+e c requester-chest -20,88 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"coal","quality":"normal"}],"index":1}]}'
+e j0 inserter -21,88 E
+e j1 inserter -19,88 W
 e h fast-inserter 81,-9 S
 e o inserter 81,-13 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"stone-wall","type":"item"}}'
