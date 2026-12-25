@@ -317,6 +317,8 @@ from m10
   gb: paste out/glabs_b.fkp @0,0 ghosts force on gleba
   game --file out/cargo_glabs.lua pad=-84,-278 trip=stock as=packs
   game --file out/cargo_glabs.lua hub=swallow trip=load as=packs
+  game --file out/cargo_glabs.lua hub=swallow trip=store as=store      # and what an attack breaks there: one pole gone at hour 97 of the chain, none in store, half the base dark, the eggs dead and with them Gleba's packs for good
+  game --file out/cargo_glabs.lua pad=-84,-278 trip=store as=store
   game --file out/cargo_glabs.lua hub=swallow trip=fiber as=home3      # and none of Gleba's packs go home
   game --file out/cargo_glabs.lua hub=swallow trip=plates as=round      # and plates for the press: with three and a half thousand she came home from the packs' round with four rounds left, with five from one of two hours with 152
   game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:quiet>240,firearm-magazine>1600,iron-plate>4200,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200 vulcanus:metallurgic-science-pack>1500,calcite>1900,quiet>60,ice>100 gleba:quiet>60 fulgora:electromagnetic-science-pack>1500,quiet>60
