@@ -241,5 +241,9 @@ from m10
   when finished @56,-106 >= 5
   paste out/reds.fkp @0,0 ghosts
 ]
+[ # big drills into the middle of Vulcanus' calcite: Spine's four small ones stand on its edge and are done after 29,000; in the chain the foundries there and the freighter over them stood still from hour 69 on
+  when have foundry >= 5
+  paste out/calcite_big.fkp @0,0 ghosts on vulcanus
+]
 on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 mining-productivity-2
 end +900m

@@ -1,0 +1,27 @@
+fkp 3 calcite_big
+e d0 big-mining-drill 162,79 S
+e d1 big-mining-drill 162,85 N
+e d2 big-mining-drill 168,79 S
+e d3 big-mining-drill 168,85 N
+e b154 transport-belt 154,82 W
+e b155 transport-belt 155,82 W
+e b156 transport-belt 156,82 W
+e b157 transport-belt 157,82 W
+e b158 transport-belt 158,82 W
+e b159 transport-belt 159,82 W
+e b160 transport-belt 160,82 W
+e b161 transport-belt 161,82 W
+e b162 transport-belt 162,82 W
+e b163 transport-belt 163,82 W
+e b164 transport-belt 164,82 W
+e b165 transport-belt 165,82 W
+e b166 transport-belt 166,82 W
+e b167 transport-belt 167,82 W
+e b168 transport-belt 168,82 W
+e b169 transport-belt 169,82 W
+e b170 transport-belt 170,82 W
+e p0 medium-electric-pole 154,80
+e p1 medium-electric-pole 159,81
+e p2 medium-electric-pole 165,81
+w 0 copper p0 p1
+w 0 copper p1 p2
