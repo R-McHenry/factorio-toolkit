@@ -4160,7 +4160,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_glabs.lua hub=swallow trip=load as=packs
       game --file out/cargo_glabs.lua hub=swallow trip=fiber as=home3      # and none of Gleba's packs go home
       game --file out/cargo_glabs.lua hub=swallow trip=plates as=round      # and plates for the press: with three and a half thousand she came home from the packs' round with four rounds left, with five from one of two hours with 152
-      game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>5200,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200,chemical-science-pack>900,space-science-pack>900 vulcanus:metallurgic-science-pack>1500,calcite>1900,quiet>60,ice>100 gleba:quiet>60 fulgora:electromagnetic-science-pack>1500,quiet>60
+      game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:quiet>240,firearm-magazine>1600,iron-plate>5200,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200 vulcanus:metallurgic-science-pack>1500,calcite>1900,quiet>60,ice>100 gleba:quiet>60 fulgora:electromagnetic-science-pack>1500,quiet>60
       when built m11_ga
       game --file out/cargo_glabs.lua hub=swallow trip=0 as=glabs
       when built m11_gb
@@ -4174,6 +4174,10 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # plastic from the north for the launch yard's red circuits (make_reds.py)
       when built m11_m and have requester-chest >= 4 and have roboport >= 2
       paste out/plastic_hand.fkp @0,0 ghosts
+    ]
+    [ # and for the mall's six red-circuit makers, which feed the blue packs: with home's coal and oil going the blue ones came at ten a minute, then not at all, and the freighter with Gleba's packs waited for nine hundred
+      when have plastic-bar >= 1500 and have requester-chest >= 6
+      paste out/plastic_mall.fkp @0,0 ghosts
     ]
     [ # productivity where the rockets are made of it
       when finished @56,-106 >= 20 and have productivity-module < 30
@@ -4226,12 +4230,13 @@ paste out/opening_frame.fkp @0,0 ghosts
   (
     [ # she loads while the study still runs, but not before the two that lead to it are known: given at once her lists took every rocket for two hours, and the freighter and the labs waited
       when research advanced-asteroid-processing and research asteroid-reprocessing
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200      # the pad lets go of the spider
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 tungsten-carbide=500      # the pad lets go of the spider
+      game --file out/cargo_yard.lua hub=swallow trip=tungsten as=aquilo
       game --file out/cargo_aquilo.lua hub=albatross trip=1 as=west
       game --file out/cargo_aquilo.lua hub=albatross trip=2
       game --file out/cargo_aquilo.lua hub=albatross trip=3 as=lines
       when research planet-discovery-aquilo
-      game --file lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>6400,spidertron>0,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps gleba:loaded,keeps fulgora:loaded,keeps aquilo:quiet>36000      # it waits for the spider; over Aquilo it shoots 1100 rockets an hour, and the way home wants 1500
+      game --file lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>6400,spidertron>0,firearm-magazine>1500,carbon>200 gleba:loaded,keeps fulgora:loaded,keeps aquilo:quiet>36000      # it waits for the spider; over Aquilo it shoots 1100 rockets an hour, and the way home wants 1500
       at +1h
       game --file ../spine/lua/launchers.lua off                      # it boards empty: launchers, trunk and trash
       game --file spider.lua trash construction-robot unrequested=yes unit=spider-g
@@ -4279,7 +4284,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_aquilo.lua pad=-28,10 trip=2
       game --file out/cargo_aquilo.lua pad=-28,10 trip=3 as=lines
       at +10m                            # the hold is empty: home, for the last trip once the works ask for it
-      game --file lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200,low-density-structure>0 vulcanus:loaded,keeps gleba:loaded,keeps fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000
+      game --file lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>6400,firearm-magazine>1500,carbon>200,low-density-structure>0 fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000 gleba:loaded,quiet>60
       at +25m                            # warm, and it makes its own fuel
       game --file spider.lua requests construction-robot=0:50 unit=spider-a
       game --file spider.lua trash unrequested=yes unit=spider-a
@@ -4312,7 +4317,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_aquilo.lua pad=-28,10 trip=0 as=lines
       game --file out/cargo_aquilo.lua pad=-28,10 trip=4
       game --file ../spine/out/cargo_nauvis.lua hub=albatross trip=aquilo as=home4
-      game --file lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000 gleba:loaded,quiet>60
+      game --file lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>6400,firearm-magazine>1500,carbon>200 fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000 gleba:loaded,quiet>60
       aquilo_silo1a: paste ../spine/out/aquilo_silo.fkp @0,0 ghosts on aquilo
       when built aquilo_silo1a
       decon 19,-25,21,-23 on aquilo
@@ -4320,7 +4325,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       decon 20,-27,20,-26 on aquilo
       game --file out/cargo_aquilo.lua pad=-28,10 trip=keep
       game --file out/cargo_aquilo.lua hub=albatross trip=keep
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 tungsten-carbide=500
       sv_aquilo: save aquilo
     ]
     [ when built aquilo_brine and research quantum-processor and research speed-module-2
@@ -4390,7 +4395,7 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # Aquilo's railguns and ice, home with the packs
       when research railgun
       game --file out/cargo_guns.lua hub=albatross trip=guns as=guns
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=400 calcite=3000 railgun-turret=30 ice=3500 carbon=300
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=400 calcite=3000 tungsten-plate=1200 tungsten-carbide=500 railgun-turret=30 ice=3500 carbon=300
     ]
     [ # the presses have filled her hold: 2,900 railgun rounds, 12,500 rockets and 7,500 magazines beside what lies on the belts, and not a study missing
       when built ram_hull and research stellar-discovery-solar-system-edge

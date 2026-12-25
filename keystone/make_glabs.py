@@ -37,7 +37,8 @@ def plan():
     lime = ["[ # big drills into the middle of Vulcanus' calcite: Spine's four small ones stand on its edge and are done after 29,000; in the chain the foundries there and the freighter over them stood still from hour 69 on", "  when have foundry >= 5", "  paste out/calcite_big.fkp @0,0 ghosts on vulcanus", "]"]
     return bays + mods + stone + ["[ # sixteen labs on Gleba, whose packs do not keep (make_glabs.py), when purple works", "  when finished @56,-106 >= 5", L + "hub=swallow trip=labs as=glabs", L + "pad=-84,-278 trip=labs as=glabs", "  ga: paste out/glabs_a.fkp @0,0 ghosts force on gleba", "  gb: paste out/glabs_b.fkp @0,0 ghosts force on gleba",
       L + "pad=-84,-278 trip=stock as=packs", L + "hub=swallow trip=load as=packs", L + "hub=swallow trip=fiber as=home3      # and none of Gleba's packs go home", L + "hub=swallow trip=plates as=round      # and plates for the press: with three and a half thousand she came home from the packs' round with four rounds left, with five from one of two hours with 152", 
-      "  game --file " + threeround([("low-density-structure", 200), ("processing-unit", 200), ("rocket-fuel", 200), ("chemical-science-pack", 900), ("space-science-pack", 900)], "calcite>1900,", full=True).replace("iron-plate>2400", "iron-plate>5200"),
+      "  game --file " + threeround([("low-density-structure", 200), ("processing-unit", 200), ("rocket-fuel", 200)], "calcite>1900,", full=True).replace("nauvis:firearm", "nauvis:quiet>240,firearm").replace("iron-plate>2400", "iron-plate>5200"),
+      # (she leaves four minutes after the last rocket: a wait for nine hundred blue packs held her for good once they ran out)
       "  when built ga", L + "hub=swallow trip=0 as=glabs", "  when built gb", L + "pad=-84,-278 trip=0 as=glabs", "  save glabs", "]"] + lime
 if __name__ == "__main__":
     for n, E in (("a", EAST), ("b", WEST)):

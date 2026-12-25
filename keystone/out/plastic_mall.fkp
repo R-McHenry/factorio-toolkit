@@ -1,0 +1,13 @@
+fkp 3 plastic_mall
+e c0 requester-chest 131,75 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"plastic-bar","quality":"normal"}],"index":1}]}'
+e i0 long-handed-inserter 131,73 S
+e c1 requester-chest 134,75 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"plastic-bar","quality":"normal"}],"index":1}]}'
+e i1 long-handed-inserter 134,73 S
+e c2 requester-chest 135,75 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"plastic-bar","quality":"normal"}],"index":1}]}'
+e i2 long-handed-inserter 135,73 S
+e c3 requester-chest 140,75 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"plastic-bar","quality":"normal"}],"index":1}]}'
+e i3 long-handed-inserter 140,73 S
+e c4 requester-chest 143,75 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"plastic-bar","quality":"normal"}],"index":1}]}'
+e i4 long-handed-inserter 143,73 S
+e c5 requester-chest 144,75 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"plastic-bar","quality":"normal"}],"index":1}]}'
+e i5 long-handed-inserter 144,73 S

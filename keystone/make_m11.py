@@ -29,6 +29,6 @@ if __name__ == "__main__":
           "  when have chemical-plant >= 6", paste("x", "m11e_frame", " force"), paste("i", "m11e", " force"), "  when built x and built i", paste("j", "m11e_coal", " force"), "  save m11", "]"]
     from make_artillery import ART
     P += ART
-    P += make_glabs.plan() + make_reds.FIRST + make_glabs.swap() + make_glabs.copper()
+    P += make_glabs.plan() + make_reds.FIRST + make_reds.MALL + make_glabs.swap() + make_glabs.copper()
     P += ["on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 mining-productivity-2", "end +900m", ""]
     open(os.path.join(HERE, "m11.plan"), "w").write("\n".join(P)); print(len(P), "lines")
