@@ -27,8 +27,7 @@ if __name__ == "__main__":
     P += ["[ # six hundred carriers more: with eighty every one was in the air, and what the shop, the yard and yellow asked for waited", "  when done s1"] + [q for x, y in 2 * ((224, -16), (230, -45), (167, -47), (254, -98), (195, -28), (278, -24)) for q in ("  when have logistic-robot >= 50", f"  carry logistic-robot 50 in @{x},{y} --name roboport", "  at +2m")][:-1] + ["]"]
     P += ["[ # purple", "  when built q and built r and have foundry >= 9 and have electromagnetic-plant >= 8 and have bulk-inserter >= 10", paste("b", "m11b_q"), "  paste out/quarry_big.fkp @0,0 ghosts force      # purple's stone (make_stone.py)", "  when built b", paste("o", "m11b_ore", " force"), "  save m11b", "  when have foundry >= 9", paste("t", "m11d_frame"), paste("u", "m11d"), "  when built t and built u", paste("v", "m11d_ore", " force"), "  paste out/loops.fkp @0,0 ghosts      # and the new ground's poles into a mesh",
           "  when have chemical-plant >= 6", paste("x", "m11e_frame", " force"), paste("i", "m11e", " force"), "  when built x and built i", paste("j", "m11e_coal", " force"), "  save m11", "]"]
-    from make_artillery import ART
-    P += ART
-    P += make_glabs.plan() + make_stone.PLAN + make_reds.FIRST + make_reds.MALL + make_glabs.swap() + make_glabs.spares() + make_glabs.copper() + make_northcopper.PLAN
+    # no artillery (make_artillery.py): each time its guns got shells every nest in reach came at once, 300 turrets and 25 labs the first time, the far copper the second; with them silent the ring lost twenty turrets an hour
+    P += make_glabs.plan() + make_stone.PLAN + make_reds.FIRST + make_reds.MALL + make_glabs.swap() + make_glabs.spares() + make_glabs.copper() + make_northcopper.plan()
     P += ["on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 mining-productivity-2", "end +900m", ""]
     open(os.path.join(HERE, "m11.plan"), "w").write("\n".join(P)); print(len(P), "lines")

@@ -1,5 +1,5 @@
 """The next copper: home's is gone by hour 6, the far field (520,-160) by hour 65 of the play from the kit (90 in the chain, where units fell to seventeen a minute), and every launch, yellow pack and yard of Ram's cable hangs on it. The only other field known, 0,-240: 431,000, twice that for big drills. Four of them round one belt, a port, two stands of guns, a hundred cells south and a hundred and eighty east to the head of the smelters' two ore lines, over the coal and under them, half to each.
-It lies in reach of the north-west gun (make_artillery.py) and is built when that one has fired half an hour. The way: lab/northcopper.py. Writes out/nc_port.fkp, nc_mine.fkp, nc_way.fkp."""
+Nests stand between: a port and stands in the north-west (their places are make_artillery.py's), a strike from there and one from the field's own port come first. The way: lab/northcopper.py. Writes out/nc_port.fkp, nc_mine.fkp, nc_way.fkp."""
 import json
 from base import *
 sys.path.insert(0, os.path.join(HERE, "lab"))
@@ -7,8 +7,13 @@ from way import pieces
 J = json.load(open(os.path.join(HERE, "ents", "northcopper.json")))
 def write(name, E, W=()): open(os.path.join(OUT, name + ".fkp"), "w").write(f"fkp 3 {name}\n" + "".join(f"e {l}\n" for l in E) + "".join(f"w 0 copper {w}\n" for w in W)); print(name, len(E))
 def arm(k, x, y): return [f"  nc{k}: paste out/guns12.fkp @{x},{y} ghosts force", "  at +2m", f"  game --file lua/arm.lua {x - 1},{y - 1},{x + 7},{y + 5} firearm-magazine=15 better=piercing-rounds-magazine"]
-PLAN = ["[ # the next copper field (make_northcopper.py)", "  when built a_nw", "  at +30m", "  nc_p: paste out/nc_port.fkp @0,0 ghosts force", "  when built nc_p and have gun-turret >= 60"] + [l for k, (x, y) in enumerate(J["stands"]) for l in arm(k, x, y)] + [
-    "  when built nc0 and built nc1 and built bc and have big-mining-drill >= 4 and have transport-belt >= 300", "  nc_m: paste out/nc_mine.fkp @0,0 ghosts force", "  nc_w: paste out/nc_way.fkp @0,0 ghosts force", "  when built nc_m and built nc_w", "  game --file out/cargo_yard.lua hub=swallow trip=0 as=yardd", "  save northcopper", "]"]
+NW, NC = (76, -140), tuple(J["at"]); G = json.load(open(os.path.join(HERE, "ents", "art_guns.json")))["nw"]
+def plan():
+    """A port and three stands in the north-west, a strike from it, the field's own port, a strike from there, then the mine and its way."""
+    from make_front import rounds
+    return ["[ # the next copper field (make_northcopper.py)", "  at +30m      # the ground early, while it is empty", "  nc_o: paste out/art_nw_port.fkp @0,0 ghosts force", "  when built nc_o and have gun-turret >= 60"] + [l for k, (x, y) in enumerate(G) for l in arm(k + 2, x, y)] + ["  when built nc2 and built nc3 and built nc4"] + rounds(NW) + [
+        "  nc_p: paste out/nc_port.fkp @0,0 ghosts force", "  when built nc_p and have gun-turret >= 60"] + [l for k, (x, y) in enumerate(J["stands"]) for l in arm(k, x, y)] + ["  when built nc0 and built nc1"] + rounds(NC) + [
+        "  when built bc and have big-mining-drill >= 4 and have transport-belt >= 300", "  nc_m: paste out/nc_mine.fkp @0,0 ghosts force", "  nc_w: paste out/nc_way.fkp @0,0 ghosts force", "  when built nc_m and built nc_w", "  game --file out/cargo_yard.lua hub=swallow trip=0 as=yardd", "  save northcopper", "]"]
 if __name__ == "__main__":
     c, n = J["poles"], J["port"]; i = min(range(len(c)), key=lambda i: abs(c[i][0] - J["at"][0]) + abs(c[i][1] - J["at"][1]))
     write("nc_port", ["o medium-electric-pole 73,-141"] + [f"p{k} medium-electric-pole {x},{y}" for k, (x, y) in enumerate(c)] + ["z medium-electric-pole 25,-213"] + [f"q{k} medium-electric-pole {x},{y}" for k, (x, y) in enumerate(n)] + ["q medium-electric-pole %d,%d" % (J["at"][0] + 2, J["at"][1]), "r roboport %d,%d" % tuple(J["at"])],
