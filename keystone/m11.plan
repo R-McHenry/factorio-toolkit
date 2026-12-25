@@ -283,7 +283,6 @@ from m10
   at +5m
   a_se: paste out/art_se.fkp @0,0 ghosts force
   when built a_se
-  game --file out/cargo_yard.lua hub=swallow trip=0 as=yards
   save guns
 ]
 [ # and two bays more for it all: seven kinds from home, eighteen hundred each, filled her 239 slots to the last four
