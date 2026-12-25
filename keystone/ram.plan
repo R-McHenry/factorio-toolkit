@@ -27,7 +27,7 @@ from aquilo
   request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=4000 electric-engine-unit=400 carbon-fiber=400 calcite=3000 tungsten-plate=1200 tungsten-carbide=1500 electromagnetic-plant=6 foundry=4 big-mining-drill=5 ice=3500 carbon=300
 ]
 [ # the presses have filled her hold: 2,900 railgun rounds, 12,500 rockets and 7,500 magazines beside what lies on the belts, and not a study missing
-  when built hull and research stellar-discovery-solar-system-edge
+  when built hull and research stellar-discovery-solar-system-edge and finished @-1,-20 >= 34      # and all her railguns made on Aquilo: she waited an hour over it for the last four, and an hour there costs a thousand rockets
   research railgun-shooting-speed-1 railgun-damage-1      # the labs have nothing else to do while she loads
   save ramready      # no fixed hour: her presses stop at their own counts, and the route below lets her go when what the voyage takes is aboard, by name: `loaded` would wait for the last raw steel, which has no room; what raw goods are left she presses on the way
   sail: game --file ../spine/lua/route.lua name=ram nauvis:railgun-ammo>2800,rocket>12300,piercing-rounds-magazine>7300,ice>2300,space-platform-foundation>2400,rocket-turret>25,gun-turret>45,repair-pack>350,uranium-fuel-cell>30,carbon>200,calcite>200 fulgora:quiet>120,keeps aquilo:railgun-turret>13,quiet>120,keeps solar-system-edge:quiet>600

@@ -90,4 +90,6 @@ Four with Spine's Albatross, all lost: `cards.md`. Their lesson holds: thousands
 | flight | load | how it went |
 |---|---|---|
 | ch1, hour 162 to 165 | 2,890 railgun rounds, 12,500 rockets, 7,500 piercing; 20 railguns, eleven of them taken aboard over Aquilo in 28 minutes, **two spare**; bullets 6 and 6, explosives 6 | home to Aquilo with nine railguns: no harm, 1,370 rockets and 620 magazines used. Whole to 0.68 of the last leg, then a railgun lost every few minutes with none to put in its place; engine room hit at 0.95, thrust gone, drifted back, **lost**. 360 rounds and 2,300 rockets were left |
-| ch2 | the same with fourteen spare, railgun speed 1 and damage 1 studied while she loads | under way |
+| **ch2**, hour 158.4 to 161.1 | the same from home; ten spare (Aquilo had no more), railgun speed 1 and damage 1 | **reached the edge**: 55 minutes over the last leg, hub unhurt, all 20 railguns and three spares left, 1,416 floor; but 279 railgun rounds, 678 rockets and 2,134 magazines. An hour and more over Aquilo waiting for guns had cost 1,300 rockets: the plan now lets her sail when 34 are made |
+
+The map these plays run on carries no script of the game's own, so nothing calls the run won there; the ship stands at the edge.
