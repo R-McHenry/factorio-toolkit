@@ -3894,6 +3894,21 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ when built sv_struck      # (make_m7.py)
       paste out/builders.fkp @0,0 ghosts
     ]
+    [ when built sv_struck and built north_n4 and have roboport >= 2 and have big-electric-pole >= 2      # (make_mines.py)
+      m7_oh: paste out/out_h.fkp @0,0 ghosts force
+      at +2m
+      when have land-mine >= 100
+      game --file lua/sow.lua nest port=252,-228 reach=55 each=4 most=200
+      at +3m
+      game --file lua/sow.lua nest port=252,-228 reach=55 each=4 most=200
+      at +3m
+      game --file lua/sow.lua nest port=252,-228 reach=55 each=4 most=200
+      at +5m
+      when have land-mine >= 400
+      game --file lua/sow.lua field 218,-262,288,-238 step=4
+      game --file lua/sow.lua field 274,-236,288,-222 step=4
+      game --file lua/sow.lua field 204,-262,216,-228 step=4
+    ]
   )
 ]
 # ---- fulgora

@@ -1529,6 +1529,21 @@ paste out/stone_pit.fkp @0,0 ghosts
 [ when built sv_struck      # (make_m7.py)
   paste out/builders.fkp @0,0 ghosts
 ]
+[ when built sv_struck and built north_n4 and have roboport >= 2 and have big-electric-pole >= 2      # (make_mines.py)
+  oh: paste out/out_h.fkp @0,0 ghosts force
+  at +2m
+  when have land-mine >= 100
+  game --file lua/sow.lua nest port=252,-228 reach=55 each=4 most=200
+  at +3m
+  game --file lua/sow.lua nest port=252,-228 reach=55 each=4 most=200
+  at +3m
+  game --file lua/sow.lua nest port=252,-228 reach=55 each=4 most=200
+  at +5m
+  when have land-mine >= 400
+  game --file lua/sow.lua field 218,-262,288,-238 step=4
+  game --file lua/sow.lua field 274,-236,288,-222 step=4
+  game --file lua/sow.lua field 204,-262,216,-228 step=4
+]
 on tails repeat 15m when done sent do game --file lua/tails.lua      # the last few of a list
 on clean repeat 10m when research efficiency-module and made efficiency-module >= 12 do game --file lua/clean.lua efficiency-module electric-mining-drill pumpjack big-mining-drill assembling-machine-2 assembling-machine-1 chemical-plant oil-refinery      # what holds no module yet, drills first, as far as the stock goes
 on keep repeat 1m when alert no-research do research radar repair-pack space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba circuit-network efficiency-module speed-module-2      # none that wants military packs: nobody makes those now, and what stands at the head of the queue without its packs stops all twenty labs

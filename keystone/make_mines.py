@@ -70,6 +70,10 @@ TAKE = clear(HOMES[0]) + out("south_out") + all_(SOUTH, 3) + clear(HOMES[1], 1) 
      + all_(EAST, 2) + out("out_e", "out_f", "out_g") + clear(at("out_e")) + clear(at("out_f")) + clear(at("out_g")) + sow("east", 600) + clear((205, -176), 2) + out("out_n") + clear(at("out_n")) + sow("north", 400) + sow("home", 300)
 # and again at set hours, to the run's end: what has settled in reach since, and every third time the field itself
 AGAIN = ["[ when built sv_struck      # a look every quarter of an hour over the held ground: hourly ones met fourteen nests at once, and those cost three hundred builders (make_mines.py)"] + [l for k in range(480) for l in ["  at +15m", "  game --file lua/mineround.lua most=300"] + (["  game --file out/sown.lua sown all"] if k % 12 == 11 else [])] + ["]"]
+# the corner north-east of the refineries: its two gun posts stood 40 cells from a dozen nests no port reached, and one or two guns an hour went there; from hour 48 thirty. Apart from MORE, for out/sown.lua is of an early hour and a change to it sends every play back there.
+CORNER = (252, -228)
+def corner(): open(os.path.join(OUT, "out_h.fkp"), "w").write("fkp 3 out_h\ne s medium-electric-pole 238,-212\ne a big-electric-pole 242,-217\ne b big-electric-pole 249,-228\ne p roboport 252,-228\ne h roboport 235,-200\nw 0 copper s a\nw 0 copper a b\n")
+CORNER_ = ["[ when built sv_struck and built north_n4 and have roboport >= 2 and have big-electric-pole >= 2      # (make_mines.py)", "  oh: paste out/out_h.fkp @0,0 ghosts force", "  at +2m"] + clear(CORNER) + ["  at +5m", "  when have land-mine >= 400", "  game --file lua/sow.lua field 218,-262,288,-238 step=4", "  game --file lua/sow.lua field 274,-236,288,-222 step=4", "  game --file lua/sow.lua field 204,-262,216,-228 step=4", "]"]
 CONCRETE = ["[ when built mw and built sv_struck and have requester-chest >= 1      # (make_mines.py)", "  paste out/concreteworks.fkp @0,0 ghosts", "]"]
 if __name__ == "__main__":
-    works(); concrete(); south(); more(); print(sown())
+    works(); concrete(); south(); more(); corner(); print(sown())
