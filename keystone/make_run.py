@@ -49,4 +49,4 @@ if __name__ == "__main__":
     a = sys.argv[1:] or ["opening"]; first, last = a[0], (a + [STAGES[-1]])[1] if len(a) > 1 else STAGES[-1]
     begin, L, O = run(first, last); head = f"# The run, {first} to {last}, in one plan (written by make_run.py)"
     f = os.path.join(HERE, "run.plan" if first == "opening" else f"run_{first}.plan")
-    open(f, "w").write("\n".join([head] + ([f"from {begin}"] if begin else []) + slots(settle(L)) + O + ["end +4800m", ""])); print(f, len(L), "lines", len(O), "standing orders")
+    open(f, "w").write("\n".join([head] + ([f"from {begin}"] if begin else []) + slots(settle(L)) + O + ["end +9600m", ""])); print(f, len(L), "lines", len(O), "standing orders")
