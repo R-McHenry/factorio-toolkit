@@ -1,0 +1,24 @@
+-- A player's look and click, once per call: ghosts of landmines. Robots bring them from stock, twenty and more at once.
+--   nest port=X,Y [reach=55] [each=4] [most=200]     beside every nest and worm in the port's reach, the nearest to it first
+--   field X0,Y0,X1,Y1 [step=4]                       a field: one every STEP cells, on ground a roboport reaches, clear of what stands and of the ways between
+--   sown REGION                                      the open ground of a region (out/sown.lua, written by make_mines.py, has SOWN above this)
+--   all take surface=PLANET (Nauvis if nothing is said)
+local kv, F, W = ARGS.kv, game.forces.player, ARGS.words local s = game.surfaces[kv.surface or "nauvis"]
+local n = 0
+local function put(x, y)
+  if s.can_place_entity{name = "land-mine", position = {x, y}, force = F, build_check_type = defines.build_check_type.manual_ghost} and s.count_entities_filtered{name = "entity-ghost", position = {x, y}, radius = 1} == 0 and #s.find_logistic_networks_by_construction_area({x, y}, F) > 0 then
+    s.create_entity{name = "entity-ghost", inner_name = "land-mine", position = {x, y}, force = F, expires = false} n = n + 1 return true end
+end
+if W[1] == "nest" then
+  local px, py = kv.port:match("(-?%d+),(-?%d+)") px, py = tonumber(px), tonumber(py) local R, each, most = tonumber(kv.reach or 55), tonumber(kv.each or 4), tonumber(kv.most or 200)
+  local foes = s.find_entities_filtered{type = {"turret", "unit-spawner"}, force = "enemy", area = {{px - R - 4, py - R - 4}, {px + R + 4, py + R + 4}}}
+  table.sort(foes, function(a, b) return (a.position.x - px) ^ 2 + (a.position.y - py) ^ 2 < (b.position.x - px) ^ 2 + (b.position.y - py) ^ 2 end)
+  for _, f in pairs(foes) do local k, b = 0, f.bounding_box
+    for r = 1, 3 do for a = 0, 15 do if k < each and n < most then local x, y = f.position.x + ((b.right_bottom.x - b.left_top.x) / 2 + r * .7) * math.cos(a * math.pi / 8 * 5), f.position.y + ((b.right_bottom.y - b.left_top.y) / 2 + r * .7) * math.sin(a * math.pi / 8 * 5) if put(math.floor(x) + .5, math.floor(y) + .5) then k = k + 1 end end end end end
+  rcon.print(#foes .. " worms and nests in reach; " .. n .. " mines ordered") return
+end
+if W[1] == "sown" then local foes = s.find_entities_filtered{type = {"turret", "unit-spawner"}, force = "enemy", area = {{-250, -400}, {800, 480}}}      -- not beside a living nest: its own idlers eat them
+  local function far(x, y) for _, f in pairs(foes) do local a, b = f.position.x - x, f.position.y - y if a * a + b * b < 900 then return false end end return true end
+  for y, xs in pairs(SOWN[W[2]]) do for _, x in pairs(xs) do if far(x, y) then put(x + .5, y + .5) end end end rcon.print(n .. " mines ordered") return end
+local x0, y0, x1, y1 = W[2]:match("(-?%d+),(-?%d+),(-?%d+),(-?%d+)") local step = tonumber(kv.step or 4)
+for x = tonumber(x0), tonumber(x1), step do for y = tonumber(y0), tonumber(y1), step do put(x + .5, y + .5) end end rcon.print(n .. " mines ordered")

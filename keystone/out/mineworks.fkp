@@ -1,0 +1,44 @@
+fkp 3 mineworks
+e w67 pipe 67,30
+e w68 pipe 68,30
+e w69 pipe 69,30
+e w70 pipe 70,30
+e w71 pipe 71,30
+e w72 pipe 72,30
+e w84 pipe 84,30
+e w85 pipe 85,30
+e w86 pipe 86,30
+e w87 pipe 87,30
+e w88 pipe 88,30
+e w89 pipe 89,30
+e g0 pipe-to-ground 73,30 W
+e g1 pipe-to-ground 83,30 E
+e x chemical-plant 90,32 recipe=explosives
+e xi inserter 90,34 S
+e xc requester-chest 90,35 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"sulfur","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"coal","quality":"normal"}],"index":1}]}'
+e am assembling-machine-2 86,32 recipe=land-mine
+e ah inserter 88,32 E
+e ai inserter 87,34 S
+e ac requester-chest 87,35 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"steel-plate","quality":"normal"}],"index":1}]}'
+e ao inserter 85,34 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"land-mine","type":"item"}}'
+e ap passive-provider-chest 85,35
+e bm assembling-machine-2 94,32 recipe=land-mine
+e bh inserter 92,32 W
+e bi inserter 95,34 S
+e bc requester-chest 95,35 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"steel-plate","quality":"normal"}],"index":1}]}'
+e bo inserter 93,34 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"land-mine","type":"item"}}'
+e bp passive-provider-chest 93,35
+e old medium-electric-pole 65,35
+e p medium-electric-pole 73,34
+e q medium-electric-pole 82,34
+e r medium-electric-pole 88,34
+e s medium-electric-pole 92,34
+e u medium-electric-pole 87,39
+e port roboport 90,40
+e t inserter 59,31 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"sulfur","type":"item"}}'
+e tc passive-provider-chest 60,31
+w 0 copper old p
+w 0 copper p q
+w 0 copper q r
+w 0 copper r s
+w 0 copper r u

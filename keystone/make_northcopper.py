@@ -10,9 +10,9 @@ def arm(k, x, y): return [f"  nc{k}: paste out/guns12.fkp @{x},{y} ghosts force"
 NW, NC = (76, -140), tuple(J["at"]); G = json.load(open(os.path.join(HERE, "ents", "art_guns.json")))["nw"]
 def plan():
     """A port and three stands in the north-west, a strike from it, the field's own port, a strike from there, then the mine and its way."""
-    from make_front import rounds
-    return ["[ # the next copper field (make_northcopper.py)", "  at +30m      # the ground early, while it is empty", "  nc_o: paste out/art_nw_port.fkp @0,0 ghosts force", "  when built nc_o and have gun-turret >= 60"] + [l for k, (x, y) in enumerate(G) for l in arm(k + 2, x, y)] + ["  when built nc2 and built nc3 and built nc4"] + rounds(NW) + [
-        "  nc_p: paste out/nc_port.fkp @0,0 ghosts force", "  when built nc_p and have gun-turret >= 60"] + [l for k, (x, y) in enumerate(J["stands"]) for l in arm(k, x, y)] + ["  when built nc0 and built nc1"] + rounds(NC) + [
+    from make_mines import clear
+    return ["[ # the next copper field (make_northcopper.py)", "  at +30m      # the ground early, while it is empty", "  nc_o: paste out/art_nw_port.fkp @0,0 ghosts force", "  when built nc_o and have gun-turret >= 60"] + [l for k, (x, y) in enumerate(G) for l in arm(k + 2, x, y)] + ["  when built nc2 and built nc3 and built nc4"] + clear(NW) + [
+        "  nc_p: paste out/nc_port.fkp @0,0 ghosts force", "  when built nc_p and have gun-turret >= 60"] + [l for k, (x, y) in enumerate(J["stands"]) for l in arm(k, x, y)] + ["  when built nc0 and built nc1"] + clear(NC) + [
         "  when built bc and have big-mining-drill >= 4 and have transport-belt >= 300", "  nc_m: paste out/nc_mine.fkp @0,0 ghosts force", "  nc_w: paste out/nc_way.fkp @0,0 ghosts force", "  when built nc_m and built nc_w", "  game --file out/cargo_yard.lua hub=swallow trip=0 as=yardd", "  save northcopper", "]"]
 if __name__ == "__main__":
     c, n = J["poles"], J["port"]; i = min(range(len(c)), key=lambda i: abs(c[i][0] - J["at"][0]) + abs(c[i][1] - J["at"][1]))

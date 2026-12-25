@@ -1,0 +1,10 @@
+fkp 3 south_out
+e s medium-electric-pole 65,162
+e a big-electric-pole 64,170
+e b big-electric-pole 46,192
+e c big-electric-pole 17,193
+e p0 roboport 43,193
+e p1 roboport 14,194
+w 0 copper s a
+w 0 copper a b
+w 0 copper b c

@@ -1,0 +1,62 @@
+# bench: the mine works on what the base has at hour 16.9 (from the play full2), then the ground cleared and sown; nothing lent
+from nest0
+[
+  game --file ../spine/lua/first.lua explosives land-mine stronger-explosives-2
+  mw: paste out/mineworks.fkp @0,0 ghosts
+]
+[
+  when have land-mine >= 100
+  game --file lua/sow.lua nest port=62,165 reach=55 each=4 most=200
+  at +3m
+  game --file lua/sow.lua nest port=62,165 reach=55 each=4 most=200
+  at +3m
+  game --file lua/sow.lua nest port=62,165 reach=55 each=4 most=200
+  so: paste out/south_out.fkp @0,0 ghosts force
+  when built so
+  when have land-mine >= 100
+  game --file lua/sow.lua nest port=43,193 reach=55 each=4 most=200
+  at +3m
+  game --file lua/sow.lua nest port=43,193 reach=55 each=4 most=200
+  at +3m
+  game --file lua/sow.lua nest port=43,193 reach=55 each=4 most=200
+  when have land-mine >= 100
+  game --file lua/sow.lua nest port=14,194 reach=55 each=4 most=200
+  at +3m
+  game --file lua/sow.lua nest port=14,194 reach=55 each=4 most=200
+  when have land-mine >= 100
+  game --file lua/sow.lua nest port=194,224 reach=55 each=4 most=200
+  at +3m
+  game --file lua/sow.lua nest port=194,224 reach=55 each=4 most=200
+  at +3m
+  game --file lua/sow.lua nest port=194,224 reach=55 each=4 most=200
+  when have land-mine >= 100
+  game --file lua/sow.lua nest port=88,165 reach=55 each=4 most=200
+  at +5m
+  when have land-mine >= 400
+  game --file out/sown.lua sown south
+  at +5m
+  when have land-mine >= 600
+  game --file out/sown.lua sown wells
+  when have land-mine >= 100
+  game --file lua/sow.lua nest port=528,-48 reach=55 each=4 most=200
+  at +3m
+  game --file lua/sow.lua nest port=528,-48 reach=55 each=4 most=200
+  when have land-mine >= 100
+  game --file lua/sow.lua nest port=493,-128 reach=55 each=4 most=200
+  at +3m
+  game --file lua/sow.lua nest port=493,-128 reach=55 each=4 most=200
+  when have land-mine >= 100
+  game --file lua/sow.lua nest port=572,-112 reach=55 each=4 most=200
+  at +3m
+  game --file lua/sow.lua nest port=572,-112 reach=55 each=4 most=200
+  at +5m
+  when have land-mine >= 800
+  game --file out/sown.lua sown east
+  at +5m
+  when have land-mine >= 500
+  game --file out/sown.lua sown north
+  at +5m
+  when have land-mine >= 300
+  game --file out/sown.lua sown home
+]
+end +8h

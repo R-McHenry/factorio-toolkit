@@ -3,6 +3,7 @@ Writes out/front.fkp and gives the plan FRONT (depots, then the strikes north-ea
 from make_m7 import *
 from make_creep import STANDS
 from make_m10 import GUARD
+from make_mines import WORKS, TAKE
 def buffer(goods): return "request_filters='{\"sections\":[{\"filters\":[" + ",".join('{"comparator":"=","count":%d,"index":%d,"name":"%s","quality":"normal"}' % (n, i + 1, g) for i, (g, n) in enumerate(goods)) + "],\"index\":1}]}'"
 FULL = 300      # construction robots the whole net is to hold
 FEED = "circuit_enabled=true circuit_condition='{\"comparator\":\"<\",\"constant\":%d,\"first_signal\":{\"name\":\"signal-T\",\"type\":\"virtual\"}}'" % FULL
@@ -94,10 +95,7 @@ def arms_more():
 FRONT = ["[ when research logistic-system and made buffer-chest >= 3", "  paste out/arms_more.fkp @0,0 ghosts      # turrets and ports by robot (make_front.py)", "]", "[ when research logistic-system and made buffer-chest >= 18      # the far ports hold turrets, rounds and robots of their own (make_front.py)", "  decon 217,185,217,185      # the carriers' works asks for its own red circuits from here on: hour 21 had ninety-seven carriers and not one free", "  at +1m", "  paste out/carriers_ask.fkp @0,0 ghosts force", "  game --file ../spine/lua/limit.lua 218,188 100", "  f: paste out/front.fkp @0,0 ghosts force", "  save front", "]",
          "[ when built f"] + [q for x, y in PORTS for q in ("  when have logistic-robot >= 50", f"  carry logistic-robot 50 in @{x},{y} --name roboport", "  at +2m")][:-1] + ["]",      # the stock must show what left it, or all six orders fall on the first fifty
         
-         "[ when built f      # and the nests in reach of the stands are taken out, once, while the worms are weak: at evolution .66 the same strikes cost two hundred turrets an hour, where a home that left its neighbours alone at forty cells had lost none in nine"] + ["  e: paste out/front_east.fkp @0,0 ghosts force"] + rounds(NE1, OIL, MID) + ["  at +4m", "  when built e"] + rounds(NE3, SW) + ["  paste out/front_north.fkp @0,0 ghosts force", "  save struck", "]"]      # no strikes from the northern ports: nothing lives on their ground since the north was taken at hour 6, and the four rounds cost a hundred turrets and a hundred builders
-HOME = (62, 165)      # the port at home's south, ninety builders in it: twelve nests settled at 0,205 an hour after the front's rounds, just out of the sight of 88,165, and three big worms of theirs took 270 turrets an hour out of the south line
-# Home's south and the wells again: at once, and every four hours while the worms are weak. A round that finds nothing costs nothing. It waits for the front's save (run.plan's name for it), and stands last in the stage, so that plays under way go on
-AGAIN = ["[ when built sv_struck      # home's south again and again (make_front.py)"] + "\n  at +4h\n".join(["\n".join(rounds(HOME, OIL))] * 6).split("\n") + ["]"]
+         *WORKS, "[ when built f and built mw      # and the ground round it all is taken with mines: clear, step out, sow (make_mines.py). Before, five rounds of turret stands: a hundred and more turrets each, and the nests came back", "  e: paste out/front_east.fkp @0,0 ghosts force"] + TAKE + ["  paste out/front_north.fkp @0,0 ghosts force", "  save struck", "]"]
 if __name__ == "__main__":
     shore(); open(os.path.join(HERE, "north.plan"), "w").write("\n".join(NORTH_PLAN)); arms_more(); split("m11b_frame", "m11b_ports", "m11b", lambda x, y: y < -112)
     write("front", {"a": (NE1, 1), "b": (NE2, 1), "c": (SW, 1), "d": (MID, 1)}, [(524, -49, "medium-electric-pole", "dq"), (92, 161, "medium-electric-pole", "cq"), (496, -127, "big-electric-pole", "aq"), (533, -112, "medium-electric-pole", "bq")])

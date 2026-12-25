@@ -1,0 +1,68 @@
+"""Home guarded by ground and mines instead of guns alone. The works that make them (out/mineworks.fkp, beside the silo works' water: a plant for explosives, two benches, three chests robots fill, a port of its own), the ports further out (out/south_out.fkp), and out/sown.lua, the open ground round everything that ever stands, one mine to four cells, by region.
+Measured (lab/mines.md): a nest of fourteen that ground down 340 turrets an hour, and that a strike by turret stands could not take for two hundred, fell to 193 mines in eight minutes; nothing has settled on sown ground since. In all three plays no spawner stood in smoke: turrets die only where a nest has settled within some 45 cells."""
+import os
+from collections import deque
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "out"); read = lambda n: open(os.path.join(HERE, "ents", n)).read().split()
+ask = lambda goods: "request_filters='{\"sections\":[{\"filters\":[" + ",".join('{"comparator":"=","count":%d,"index":%d,"name":"%s","quality":"normal"}' % (n, i + 1, g) for i, (g, n) in enumerate(goods)) + "],\"index\":1}]}'"
+STORE = 2000      # what lies ready
+LIM = "connect_to_logistic_network=true logistic_condition='{\"comparator\":\"<\",\"constant\":%d,\"first_signal\":{\"name\":\"land-mine\",\"type\":\"item\"}}'" % STORE
+TAP = "connect_to_logistic_network=true logistic_condition='{\"comparator\":\"<\",\"constant\":400,\"first_signal\":{\"name\":\"sulfur\",\"type\":\"item\"}}'"      # as in Gleba's rockets (make_gleba.py): the same two pieces
+def works():
+    E = [f"w{x} pipe {x},30" for x in [*range(67, 73), *range(84, 90)]] + ["g0 pipe-to-ground 73,30 W", "g1 pipe-to-ground 83,30 E", "x chemical-plant 90,32 recipe=explosives", "xi inserter 90,34 S", "xc requester-chest 90,35 " + ask([("sulfur", 50), ("coal", 50)])]
+    for t, x, hand, face, si, so in (("a", 86, 88, "E", 87, 85), ("b", 94, 92, "W", 95, 93)):
+        E += [f"{t}m assembling-machine-2 {x},32 recipe=land-mine", f"{t}h inserter {hand},32 {face}", f"{t}i inserter {si},34 S", f"{t}c requester-chest {si},35 " + ask([("steel-plate", 50)]), f"{t}o inserter {so},34 N {LIM}", f"{t}p passive-provider-chest {so},35"]
+    E += ["old medium-electric-pole 65,35", "p medium-electric-pole 73,34", "q medium-electric-pole 82,34", "r medium-electric-pole 88,34", "s medium-electric-pole 92,34", "u medium-electric-pole 87,39", "port roboport 90,40", "t inserter 59,31 W " + TAP, "tc passive-provider-chest 60,31"]
+    W = [("old", "p"), ("p", "q"), ("q", "r"), ("r", "s"), ("r", "u")]
+    open(os.path.join(OUT, "mineworks.fkp"), "w").write("fkp 3 mineworks\n" + "".join(f"e {l}\n" for l in E) + "".join(f"w 0 copper {a} {b}\n" for a, b in W))
+# two ports further out, over the ground from which the nests shot home's south line
+SOUTH = [(43, 193), (14, 194)]
+def south(): open(os.path.join(OUT, "south_out.fkp"), "w").write("fkp 3 south_out\ne s medium-electric-pole 65,162\ne a big-electric-pole 64,170\ne b big-electric-pole 46,192\ne c big-electric-pole 17,193\n" + "".join(f"e p{k} roboport {x},{y}\n" for k, (x, y) in enumerate(SOUTH)) + "w 0 copper s a\nw 0 copper a b\nw 0 copper b c\n")
+# where a nest leant on the edge of the sown ground it ate a thousand mines and a hundred builders an hour: a port further out there, and its nests are in reach (sites: lua/outpost.lua)
+MORE = {"out_w": ((196, 266), "s medium-electric-pole 190,237|a big-electric-pole 191,244|b big-electric-pole 193,266"), "out_x": ((300, 214), "s medium-electric-pole 294,184|a big-electric-pole 297,191|b big-electric-pole 297,214"),
+        "out_e": ((541, -3), "s medium-electric-pole 527,-46|a big-electric-pole 529,-39|b big-electric-pole 536,-12|c big-electric-pole 538,-3"), "out_f": ((612, -114), "s big-electric-pole 569,-112|a big-electric-pole 596,-113|b big-electric-pole 609,-114"),
+        "out_n": ((162, -190), "s medium-electric-pole 201,-184|a big-electric-pole 195,-185|b big-electric-pole 167,-190|c big-electric-pole 165,-190")}
+def more():
+    for n, ((x, y), poles) in MORE.items():
+        P = poles.split("|"); T = [q.split()[0] for q in P]
+        open(os.path.join(OUT, n + ".fkp"), "w").write(f"fkp 3 {n}\n" + "".join(f"e {q}\n" for q in P) + f"e p roboport {x},{y}\n" + "".join(f"w 0 copper {a} {b}\n" for a, b in zip(T, T[1:])))
+# the regions: a point belongs to its nearest port's
+def region(p):
+    x, y = p
+    return "south" if y > 85 and x < 130 else "wells" if y > 85 else "east" if x > 430 else "north" if y < -55 else "home"
+def sown(near=12, step=4, reach=52):
+    """Points out in the open, NEAR cells from anything that ever stands there (three plays' late bases, ents/late_base.txt), 3 from poles, ports and guns, within reach of a port; what lies shut in between the works is left alone."""
+    L = {tuple(map(int, q[1:].split(","))): q[0] for q in read("late_base.txt")}; ports = [tuple(map(int, q.split(","))) for q in read("ports_h15.txt")] + SOUTH + [q for q, _ in MORE.values()]
+    for x, y in SOUTH + [(64, 170), (46, 192), (17, 193)] + [q for q, _ in MORE.values()] + [tuple(map(int, l.split()[2].split(","))) for _, w in MORE.values() for l in w.split("|")]: L[x // 2, y // 2] = "r"
+    def grow(S, r): return {(x + a, y + b) for x, y in S for a in range(-r, r + 1) for b in range(-r, r + 1) if a * a + b * b <= r * r}
+    shut = grow({k for k, v in L.items() if v == "b"}, near // 2) | grow(set(L), 1); X0, X1, Y0, Y1 = -80, 360, -170, 200; out = {(X0, Y0)}; q = deque(out)
+    while q:
+        x, y = q.popleft()
+        for c in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if X0 <= c[0] <= X1 and Y0 <= c[1] <= Y1 and c not in out and c not in shut: out.add(c); q.append(c)
+    R = {}
+    for y in range(2 * Y0, 2 * Y1, step):
+        for x in range(2 * X0, 2 * X1, step):
+            if (x // 2, y // 2) not in out: continue
+            p = min(ports, key=lambda p: max(abs(x - p[0]), abs(y - p[1])))
+            if max(abs(x - p[0]), abs(y - p[1])) <= reach: R.setdefault(region(p), {}).setdefault(y, []).append(x)
+    body = open(os.path.join(HERE, "lua", "sow.lua")).read()
+    open(os.path.join(OUT, "sown.lua"), "w").write("local SOWN = {" + ", ".join(f'{r} = {{' + ", ".join(f"[{y}] = {{{','.join(map(str, xs))}}}" for y, xs in sorted(d.items())) + "}" for r, d in sorted(R.items())) + "}\n" + body)
+    return {r: sum(map(len, d.values())) for r, d in R.items()}
+def clear(port, times=3, reach=55):
+    """Every nest and worm the port's robots reach, by mines laid beside it."""
+    return ["  when have land-mine >= 100"] + [l for k in range(times) for l in ((["  at +3m"] if k else []) + [f"  game --file lua/sow.lua nest port={port[0]},{port[1]} reach={reach} each=4 most=200"])]
+def sow(region, n): return ["  at +5m", f"  when have land-mine >= {n}", f"  game --file out/sown.lua sown {region}"]
+WORKS = ["[ when research logistic-system      # mines: ground nobody settles on (make_mines.py)", "  game --file ../spine/lua/first.lua explosives land-mine stronger-explosives-2", "]",
+         "[ when research logistic-system and have requester-chest >= 3 and have roboport >= 1 and have chemical-plant >= 1", "  mw: paste out/mineworks.fkp @0,0 ghosts", "]"]
+def out(*names): return [l for n in names for l in ("  when have roboport >= 1 and have big-electric-pole >= 3", f"  {n}: paste out/{n}.fkp @0,0 ghosts force", f"  when built {n}")]
+HOMES, WELLS, EAST = [(62, 165), (88, 165)], [(194, 224), (258, 176), (302, 172)], [(528, -48), (493, -128), (572, -112)]
+all_ = lambda P, t: [l for p in P for l in clear(p, t)]
+at = lambda n: MORE[n][0]
+# in order of what each has cost: home's south, the wells, the far mines, the north
+TAKE = clear(HOMES[0]) + out("south_out") + all_(SOUTH, 3) + clear(HOMES[1], 1) + sow("south", 400) + all_(WELLS, 2) + out("out_w", "out_x") + clear(at("out_w")) + clear(at("out_x")) + sow("wells", 500) \
+     + all_(EAST, 2) + out("out_e", "out_f") + clear(at("out_e")) + clear(at("out_f")) + sow("east", 600) + clear((205, -176), 2) + out("out_n") + clear(at("out_n")) + sow("north", 400) + sow("home", 300)
+# and again at set hours: what has settled in reach since, and what was skipped beside a living nest
+ROUND = all_(HOMES + SOUTH + WELLS + [at("out_w"), at("out_x")] + EAST + [at("out_e"), at("out_f"), at("out_n"), (205, -176), (300, -179)], 1) + [l for r in ("south", "wells", "east", "north", "home") for l in sow(r, 100)]
+AGAIN = ["[ when built sv_struck      # the rounds over the held ground (make_mines.py)"] + [l for k in range(8) for l in ["  at +3h"] + ROUND] + ["]"]
+if __name__ == "__main__":
+    works(); south(); more(); print(sown())
