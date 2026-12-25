@@ -25,7 +25,7 @@ if W[1] == "nest" then
   rcon.print(#foes .. " worms and nests in reach; " .. n .. " mines ordered") return
 end
 if W[1] == "sown" then local foes = s.find_entities_filtered{type = {"turret", "unit-spawner"}, force = "enemy", area = {{-250, -400}, {800, 480}}}      -- not beside a living nest: its own idlers eat them
-  local function far(x, y) for _, f in pairs(foes) do local a, b = f.position.x - x, f.position.y - y if a * a + b * b < 900 then return false end end return true end
+  local function far(x, y) for _, f in pairs(foes) do local a, b = f.position.x - x, f.position.y - y if a * a + b * b < 1225 then return false end end return true end
   for r, d in pairs(SOWN) do if W[2] == "all" or r == W[2] then for y, xs in pairs(d) do for _, x in pairs(xs) do if far(x, y) then put(x + .5, y + .5) end end end end end rcon.print(n .. " mines ordered") return end
 if W[1] == "ring" then local a, b, c, d = W[2]:match("(-?%d+),(-?%d+),(-?%d+),(-?%d+)") local I, O, step = tonumber(kv["in"] or 6), tonumber(kv.out or 24), tonumber(kv.step or 3) local D = {}
   for _, e in pairs(s.find_entities_filtered{area = {{tonumber(a), tonumber(b)}, {tonumber(c), tonumber(d)}}, force = F}) do local n = e.name

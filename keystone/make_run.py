@@ -30,6 +30,13 @@ def slots(L):
             pre = re.sub(r"[^ \t]", " ", pre); rest = ""
         at[cell] = k
     return out
+def settle(L):
+    """Half a minute between a count that is full and the next recipe on the bench: the last piece still lies in its hands, and a change of recipe throws it out. One boiler of four, at hour 17.8, and Fulgora waited eight hours for it."""
+    out = []
+    for i, l in enumerate(L):
+        out.append(l)
+        if re.match(r"\s*when made \S+ >= \d+\s*(#.*)?$", l) and i + 1 < len(L) and re.match(r"\s*recipe @", L[i + 1]): out.append(re.match(r"\s*", l)[0] + "at +30s")
+    return out
 def run(first, last):
     names = STAGES[STAGES.index(first):STAGES.index(last) + 1]; L, O, begin = [], [], None
     for n in names:
@@ -42,4 +49,4 @@ if __name__ == "__main__":
     a = sys.argv[1:] or ["opening"]; first, last = a[0], (a + [STAGES[-1]])[1] if len(a) > 1 else STAGES[-1]
     begin, L, O = run(first, last); head = f"# The run, {first} to {last}, in one plan (written by make_run.py)"
     f = os.path.join(HERE, "run.plan" if first == "opening" else f"run_{first}.plan")
-    open(f, "w").write("\n".join([head] + ([f"from {begin}"] if begin else []) + slots(L) + O + ["end +4800m", ""])); print(f, len(L), "lines", len(O), "standing orders")
+    open(f, "w").write("\n".join([head] + ([f"from {begin}"] if begin else []) + slots(settle(L)) + O + ["end +4800m", ""])); print(f, len(L), "lines", len(O), "standing orders")

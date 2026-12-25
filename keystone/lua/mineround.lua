@@ -17,6 +17,13 @@ if not kv.surface then
   for _, e in pairs(s.find_entities_filtered{name = "entity-ghost", ghost_name = "land-mine"}) do if not inside(e.position) and not by(e.position, 7) then e.destroy() up = up + 1 end end
   for _, e in pairs(s.find_entities_filtered{name = "land-mine", force = F}) do if not inside(e.position) and not by(e.position, 7) and not e.to_be_deconstructed() then e.order_deconstruction(F) up = up + 1 end end
 end
+-- What lies in the shadow of a nest nobody can reach is given up: its idlers set the mines off all day, and the builders who laid them anew died faster than they were made, 270 an hour, from three hundred to nineteen in five hours.
+if not kv.surface and #P > 0 then
+  local X0, Y0, X1, Y1 = 1e9, 1e9, -1e9, -1e9 for _, q in pairs(P) do X0, Y0, X1, Y1 = math.min(X0, q.x), math.min(Y0, q.y), math.max(X1, q.x), math.max(Y1, q.y) end
+  for _, f in pairs(s.find_entities_filtered{type = {"turret", "unit-spawner"}, force = "enemy", area = {{X0 - 100, Y0 - 100}, {X1 + 100, Y1 + 100}}}) do if not seen[f.unit_number] then
+    for _, e in pairs(s.find_entities_filtered{name = "entity-ghost", ghost_name = "land-mine", position = f.position, radius = 34}) do e.destroy() up = up + 1 end
+    for _, e in pairs(s.find_entities_filtered{name = "land-mine", position = f.position, radius = 34}) do if not e.to_be_deconstructed() and not by(e.position, 7) then e.order_deconstruction(F) up = up + 1 end end end end
+end
 local free = 0 for _, w in pairs(F.logistic_networks[s.name] or {}) do free = math.max(free, math.min(w.available_construction_robots, w.get_item_count("land-mine"))) end
 local function takes(f) local r = f.prototype.resistances and f.prototype.resistances.explosion or {} local hit = (250 * (1 + F.get_ammo_damage_modifier("landmine")) - (r.decrease or 0)) * (1 - (r.percent or 0)) return math.ceil(f.max_health / hit) + 1 end
 local function off(f) local d = 1e9 for _, q in pairs(P) do d = math.min(d, math.max(math.abs(f.position.x - q.x), math.abs(f.position.y - q.y))) end return d end

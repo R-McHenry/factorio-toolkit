@@ -161,3 +161,6 @@
 - **A loop wants a gauge, not a guess.** Aquilo's coolant maker ran by the count of packs in store; with packs waiting it never ran, and the processors use coolant up. A plant shows what lies in it to a wire (`read_contents`): the maker now hears the two that matter.
 - **A paste over a machine sets all of it**: a line without its direction turned two plants away from their pipes; one without a pole's copper wire cut it.
 - **A bench that changes its recipe must have eaten what it holds.** Two minutes after the count, or the hand holds the old goods for ever.
+- **A change of recipe throws out what lies finished in the bench.** The count was full, the piece still in the slot: one boiler of four, and Fulgora waited eight hours. `make_run.py` (`settle`) puts half a minute before every such change; there were fifty places.
+- **Give up the mines in the shadow of a nest that cannot be reached.** Renewed, they cost 270 builders an hour, twice what is made; taken up, none.
+- **A watch has to name what a stage waits for**, not only that the base is well: the replay stood eight hours behind one boiler with every number I looked at in order. `lua/lacks.lua` over the ship belongs in it.

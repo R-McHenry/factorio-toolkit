@@ -999,6 +999,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry processing-unit 100 in @69,37 --name steel-chest --slot 5
       carry processing-unit 100 in @69,37 --name steel-chest --slot 6
       when made rocket-silo >= 1
+      at +30s
       recipe @66,37 assembling-machine-2 asteroid-collector      # or it hoards the concrete of a second silo
       sv_m4s: save m4s
     ]
@@ -1129,6 +1130,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry pipe 100 in @289,187 --name steel-chest --slot 3
       carry pipe 60 in @289,187 --name steel-chest --slot 4
       when made steam-turbine >= 12
+      at +30s
       recipe @286,186 assembling-machine-2 heat-exchanger
       when have copper-plate >= 300
       carry copper-plate 100 in @289,185 --name steel-chest --slot 9
@@ -1139,6 +1141,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have pipe >= 30
       carry pipe 30 in @289,187 --name steel-chest --slot 5
       when made heat-exchanger >= 3
+      at +30s
       recipe @286,186 assembling-machine-2 heat-pipe
       when have copper-plate >= 120
       carry copper-plate 100 in @289,185 --name steel-chest --slot 12
@@ -2092,6 +2095,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry low-density-structure 50 in @289,195 --name steel-chest --slot 0
       carry low-density-structure 10 in @289,195 --name steel-chest --slot 1
       when made crusher >= 3
+      at +30s
       recipe @286,194 assembling-machine-2 electric-furnace
       when have steel-plate >= 10
       carry steel-plate 10 in @289,193 --name steel-chest --slot 1
@@ -2154,6 +2158,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry low-density-structure 50 in @69,38 --name steel-chest --slot 9
       carry low-density-structure 50 in @69,38 --name steel-chest --slot 10
       when made cargo-bay >= 5
+      at +30s
       recipe @66,37 assembling-machine-2 asteroid-collector
       when have processing-unit >= 15
       carry processing-unit 15 in @69,36 --name steel-chest --slot 10
@@ -2173,6 +2178,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry electronic-circuit 200 in @289,191 --name steel-chest --slot 1
       carry electronic-circuit 70 in @289,191 --name steel-chest --slot 2
       when made solar-panel >= 28
+      at +30s
       recipe @286,190 assembling-machine-2 electric-furnace
       when have steel-plate >= 20
       carry steel-plate 20 in @289,189 --name steel-chest --slot 2
@@ -2191,6 +2197,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry low-density-structure 50 in @289,195 --name steel-chest --slot 3
       carry low-density-structure 10 in @289,195 --name steel-chest --slot 4
       when made crusher >= 6
+      at +30s
       recipe @286,194 assembling-machine-2 substation
       when have steel-plate >= 10
       carry steel-plate 10 in @289,193 --name steel-chest --slot 3
@@ -2368,6 +2375,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry electronic-circuit 200 in @289,191 --name steel-chest --slot 5
       carry electronic-circuit 95 in @289,191 --name steel-chest --slot 6
       when made solar-panel >= 61
+      at +30s
       recipe @286,190 assembling-machine-2 requester-chest
       when have steel-chest >= 8
       carry steel-chest 8 in @289,189 --name steel-chest --slot 5
@@ -2376,6 +2384,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have advanced-circuit >= 8
       carry advanced-circuit 8 in @289,191 --name steel-chest --slot 7
       when made requester-chest >= 8
+      at +30s
       recipe @286,190 assembling-machine-2 requester-chest
       when have steel-chest >= 8
       carry steel-chest 8 in @289,189 --name steel-chest --slot 6
@@ -2384,6 +2393,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have advanced-circuit >= 8
       carry advanced-circuit 8 in @289,191 --name steel-chest --slot 8
       when made requester-chest >= 16
+      at +30s
       recipe @286,190 assembling-machine-2 requester-chest
       when have steel-chest >= 8
       carry steel-chest 8 in @289,189 --name steel-chest --slot 7
@@ -2392,6 +2402,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have advanced-circuit >= 8
       carry advanced-circuit 8 in @289,191 --name steel-chest --slot 9
       when made requester-chest >= 24
+      at +30s
       recipe @286,190 assembling-machine-2 requester-chest
       when have steel-chest >= 10
       carry steel-chest 10 in @289,189 --name steel-chest --slot 8
@@ -2400,6 +2411,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have advanced-circuit >= 10
       carry advanced-circuit 10 in @289,191 --name steel-chest --slot 10
       when made requester-chest >= 34
+      at +30s
       recipe @286,190 assembling-machine-2 requester-chest
       when have steel-chest >= 9
       carry steel-chest 9 in @289,189 --name steel-chest --slot 9
@@ -2408,6 +2420,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have advanced-circuit >= 9
       carry advanced-circuit 9 in @289,191 --name steel-chest --slot 11
       when made requester-chest >= 43
+      at +30s
       recipe @286,190 assembling-machine-2 requester-chest
       when have steel-chest >= 6
       carry steel-chest 6 in @289,189 --name steel-chest --slot 10
@@ -2416,6 +2429,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have advanced-circuit >= 6
       carry advanced-circuit 6 in @289,191 --name steel-chest --slot 12
       when made requester-chest >= 49
+      at +30s
       recipe @286,190 assembling-machine-2 buffer-chest
       when have steel-chest >= 24
       carry steel-chest 24 in @289,189 --name steel-chest --slot 11
@@ -2424,6 +2438,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have advanced-circuit >= 24
       carry advanced-circuit 24 in @289,191 --name steel-chest --slot 13
       when made buffer-chest >= 24
+      at +30s
       recipe @286,190 assembling-machine-2 storage-chest
       when have steel-chest >= 6
       carry steel-chest 6 in @289,189 --name steel-chest --slot 12
@@ -2432,6 +2447,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have advanced-circuit >= 6
       carry advanced-circuit 6 in @289,191 --name steel-chest --slot 14
       when made storage-chest >= 6
+      at +30s
       recipe @286,190 assembling-machine-2 steam-turbine
       when have copper-plate >= 250
       carry copper-plate 100 in @289,189 --name steel-chest --slot 13
@@ -2444,6 +2460,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have pipe >= 100
       carry pipe 100 in @289,191 --name steel-chest --slot 15
       when made steam-turbine >= 17
+      at +30s
       recipe @286,190 assembling-machine-2 repair-pack
       when have iron-gear-wheel >= 500
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 16
@@ -2478,6 +2495,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry concrete 100 in @289,195 --name steel-chest --slot 7
       carry concrete 100 in @289,195 --name steel-chest --slot 8
       when made cargo-landing-pad >= 2
+      at +30s
       recipe @286,194 assembling-machine-2 radar
       when have iron-plate >= 40
       carry iron-plate 40 in @289,193 --name steel-chest --slot 10
@@ -3906,6 +3924,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry transport-belt 100 in @289,190 --name steel-chest --slot 20
       carry transport-belt 70 in @289,190 --name steel-chest --slot 21
       when made fast-transport-belt >= 170
+      at +30s
       recipe @286,190 assembling-machine-2 fast-transport-belt
       when have iron-gear-wheel >= 850
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 31
@@ -3921,12 +3940,14 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry transport-belt 100 in @289,190 --name steel-chest --slot 22
       carry transport-belt 70 in @289,190 --name steel-chest --slot 23
       when made fast-transport-belt >= 340
+      at +30s
       recipe @286,190 assembling-machine-2 offshore-pump
       when have iron-gear-wheel >= 8
       carry iron-gear-wheel 8 in @289,189 --name steel-chest --slot 40
       when have pipe >= 12
       carry pipe 12 in @289,190 --name steel-chest --slot 24
       when made offshore-pump >= 4
+      at +30s
       recipe @286,190 assembling-machine-2 steam-engine
       when have iron-plate >= 80
       carry iron-plate 80 in @289,189 --name steel-chest --slot 41
@@ -3935,6 +3956,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have pipe >= 40
       carry pipe 40 in @289,191 --name steel-chest --slot 17
       when made steam-engine >= 8
+      at +30s
       recipe @286,190 assembling-machine-2 fast-splitter
       when have iron-gear-wheel >= 10
       carry iron-gear-wheel 10 in @289,189 --name steel-chest --slot 42
@@ -3953,6 +3975,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry concrete 100 in @289,195 --name steel-chest --slot 10
       carry concrete 100 in @289,195 --name steel-chest --slot 11
       when made cargo-landing-pad >= 3
+      at +30s
       recipe @286,194 assembling-machine-2 copper-cable
       when have copper-plate >= 170
       carry copper-plate 100 in @289,193 --name steel-chest --slot 12
@@ -3969,12 +3992,14 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have stone-brick >= 88
       carry stone-brick 88 in @289,195 --name steel-chest --slot 12
       when made lightning-rod >= 22
+      at +30s
       recipe @286,194 assembling-machine-2 boiler
       when have pipe >= 16
       carry pipe 16 in @289,193 --name steel-chest --slot 16
       when have stone-furnace >= 4
       carry stone-furnace 4 in @289,194 --name steel-chest --slot 11
       when made boiler >= 4
+      at +30s
       recipe @286,194 assembling-machine-2 substation
       when have steel-plate >= 30
       carry steel-plate 30 in @289,193 --name steel-chest --slot 17
@@ -3983,6 +4008,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have advanced-circuit >= 15
       carry advanced-circuit 15 in @289,195 --name steel-chest --slot 13
       when made substation >= 4
+      at +30s
       recipe @286,194 assembling-machine-2 requester-chest
       when have steel-chest >= 6
       carry steel-chest 6 in @289,193 --name steel-chest --slot 18
@@ -3991,6 +4017,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have advanced-circuit >= 6
       carry advanced-circuit 6 in @289,195 --name steel-chest --slot 14
       when made requester-chest >= 55
+      at +30s
       recipe @286,194 assembling-machine-2 storage-chest
       when have steel-chest >= 4
       carry steel-chest 4 in @289,193 --name steel-chest --slot 19
@@ -4012,6 +4039,7 @@ paste out/opening_frame.fkp @0,0 ghosts
     ]
     [ # and the bulk hands, with the last of the gears
       when made accumulator >= 120
+      at +30s
       recipe @66,37 assembling-machine-2 bulk-inserter
       when have iron-gear-wheel >= 450
       carry iron-gear-wheel 100 in @69,36 --name steel-chest --slot 14
@@ -4172,6 +4200,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry stone 50 in @69,36 --name steel-chest --slot 7
       carry stone 50 in @69,36 --name steel-chest --slot 8
       when made landfill >= 38
+      at +30s
       recipe @66,37 assembling-machine-2 landfill
       when have stone >= 1900
       carry stone 50 in @69,36 --name steel-chest --slot 9
@@ -4213,6 +4242,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry stone 50 in @69,36 --name steel-chest --slot 45
       carry stone 50 in @69,36 --name steel-chest --slot 46
       when made landfill >= 76
+      at +30s
       recipe @66,37 assembling-machine-2 landfill
       when have stone >= 1900
       carry stone 50 in @69,36 --name steel-chest --slot 47
@@ -4254,6 +4284,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry stone 50 in @69,36 --name steel-chest --slot 35
       carry stone 50 in @69,36 --name steel-chest --slot 36
       when made landfill >= 114
+      at +30s
       recipe @66,37 assembling-machine-2 landfill
       when have stone >= 1900
       carry stone 50 in @69,36 --name steel-chest --slot 37
@@ -4295,6 +4326,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry stone 50 in @69,36 --name steel-chest --slot 25
       carry stone 50 in @69,36 --name steel-chest --slot 26
       when made landfill >= 152
+      at +30s
       recipe @66,37 assembling-machine-2 landfill
       when have stone >= 1900
       carry stone 50 in @69,36 --name steel-chest --slot 27
@@ -4346,12 +4378,14 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry concrete 100 in @289,195 --name steel-chest --slot 16
       carry concrete 100 in @289,195 --name steel-chest --slot 17
       when made cargo-landing-pad >= 4
+      at +30s
       recipe @286,194 assembling-machine-2 boiler
       when have pipe >= 32
       carry pipe 32 in @289,193 --name steel-chest --slot 21
       when have stone-furnace >= 8
       carry stone-furnace 8 in @289,194 --name steel-chest --slot 16
       when made boiler >= 12
+      at +30s
       recipe @286,194 assembling-machine-2 heat-pipe
       when have copper-plate >= 360
       carry copper-plate 100 in @289,193 --name steel-chest --slot 22
@@ -4362,6 +4396,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry steel-plate 100 in @289,194 --name steel-chest --slot 17
       carry steel-plate 80 in @289,194 --name steel-chest --slot 18
       when made heat-pipe >= 24
+      at +30s
       recipe @286,194 assembling-machine-2 burner-inserter
       when have iron-plate >= 1
       carry iron-plate 1 in @289,193 --name steel-chest --slot 26
@@ -4386,6 +4421,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have advanced-circuit >= 7
       carry advanced-circuit 7 in @289,191 --name steel-chest --slot 19
       when made requester-chest >= 62
+      at +30s
       recipe @286,190 assembling-machine-2 requester-chest
       when have steel-chest >= 12
       carry steel-chest 12 in @289,189 --name steel-chest --slot 44
@@ -4394,6 +4430,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have advanced-circuit >= 12
       carry advanced-circuit 12 in @289,191 --name steel-chest --slot 20
       when made requester-chest >= 74
+      at +30s
       recipe @286,190 assembling-machine-2 storage-chest
       when have steel-chest >= 4
       carry steel-chest 4 in @289,189 --name steel-chest --slot 45
@@ -4402,6 +4439,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have advanced-circuit >= 4
       carry advanced-circuit 4 in @289,191 --name steel-chest --slot 21
       when made storage-chest >= 14
+      at +30s
       recipe @286,190 assembling-machine-2 solar-panel
       when have copper-plate >= 55
       carry copper-plate 55 in @289,189 --name steel-chest --slot 46
@@ -4410,6 +4448,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have electronic-circuit >= 165
       carry electronic-circuit 165 in @289,191 --name steel-chest --slot 22
       when made solar-panel >= 72
+      at +30s
       recipe @286,190 assembling-machine-2 heat-exchanger
       when have copper-plate >= 200
       carry copper-plate 100 in @289,189 --name steel-chest --slot 47
@@ -4419,6 +4458,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have pipe >= 20
       carry pipe 20 in @289,191 --name steel-chest --slot 23
       when made heat-exchanger >= 5
+      at +30s
       recipe @286,190 assembling-machine-2 steam-turbine
       when have copper-plate >= 200
       carry copper-plate 100 in @289,189 --name steel-chest --slot 1
@@ -4436,6 +4476,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have electronic-circuit >= 40
       carry electronic-circuit 40 in @289,190 --name steel-chest --slot 34
       when made productivity-module >= 8
+      at +30s
       recipe @286,190 assembling-machine-2 repair-pack
       when have iron-gear-wheel >= 400
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 4
@@ -4681,28 +4722,33 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have stone-brick >= 60
       carry stone-brick 60 in @289,191 --name steel-chest --slot 26
       when made oil-refinery >= 6
+      at +30s
       recipe @286,190 assembling-machine-2 storage-tank
       when have iron-plate >= 40
       carry iron-plate 40 in @289,189 --name steel-chest --slot 9
       when have steel-plate >= 10
       carry steel-plate 10 in @289,190 --name steel-chest --slot 39
       when made storage-tank >= 2
+      at +30s
       recipe @286,190 assembling-machine-2 offshore-pump
       when have iron-gear-wheel >= 2
       carry iron-gear-wheel 2 in @289,189 --name steel-chest --slot 10
       when have pipe >= 3
       carry pipe 3 in @289,190 --name steel-chest --slot 40
       when made offshore-pump >= 5
+      at +30s
       recipe @286,190 assembling-machine-2 boiler
       when have pipe >= 8
       carry pipe 8 in @289,189 --name steel-chest --slot 11
       when have stone-furnace >= 2
       carry stone-furnace 2 in @289,190 --name steel-chest --slot 41
       when made boiler >= 14
+      at +30s
       recipe @286,190 assembling-machine-2 barrel
       when have steel-plate >= 24
       carry steel-plate 24 in @289,189 --name steel-chest --slot 12
       when made barrel >= 54
+      at +30s
       recipe @286,190 assembling-machine-2 cargo-bay
       when have steel-plate >= 40
       carry steel-plate 40 in @289,189 --name steel-chest --slot 13
@@ -4711,6 +4757,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have low-density-structure >= 40
       carry low-density-structure 40 in @289,191 --name steel-chest --slot 27
       when made cargo-bay >= 9
+      at +30s
       recipe @286,190 assembling-machine-2 fast-transport-belt
       when have iron-gear-wheel >= 600
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 14
@@ -4731,6 +4778,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry transport-belt 100 in @289,190 --name steel-chest --slot 44
       carry transport-belt 40 in @289,190 --name steel-chest --slot 45
       when made fast-transport-belt >= 580
+      at +30s
       recipe @286,190 assembling-machine-2 fast-underground-belt
       when have iron-gear-wheel >= 120
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 26
@@ -4738,6 +4786,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have underground-belt >= 6
       carry underground-belt 6 in @289,190 --name steel-chest --slot 46
       when made fast-underground-belt >= 6
+      at +30s
       recipe @286,190 assembling-machine-2 fast-splitter
       when have iron-gear-wheel >= 30
       carry iron-gear-wheel 30 in @289,189 --name steel-chest --slot 28
@@ -5212,6 +5261,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have advanced-circuit >= 200
       carry advanced-circuit 200 in @289,190 --name steel-chest --slot 2
       when made productivity-module >= 40
+      at +30s
       recipe @286,190 assembling-machine-2 requester-chest
     ]
     [ # sixteen labs on Gleba, whose packs do not keep (make_glabs.py), when purple works
