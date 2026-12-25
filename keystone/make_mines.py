@@ -22,7 +22,6 @@ MORE = {"out_w": ((196, 266), "s medium-electric-pole 190,237|a big-electric-pol
         "out_e": ((541, -3), "s medium-electric-pole 527,-46|a big-electric-pole 529,-39|b big-electric-pole 536,-12|c big-electric-pole 538,-3"), "out_f": ((612, -114), "s big-electric-pole 569,-112|a big-electric-pole 596,-113|b big-electric-pole 609,-114"),
         "out_n": ((162, -190), "s medium-electric-pole 201,-184|a big-electric-pole 195,-185|b big-electric-pole 167,-190|c big-electric-pole 165,-190"),
         "out_y": ((350, 212), "s big-electric-pole 353,168|a big-electric-pole 353,195|b big-electric-pole 353,212"), "out_g": ((488, -174), "s big-electric-pole 496,-127|a big-electric-pole 493,-154|b big-electric-pole 491,-174")}
-LATE = ("out_y", "out_g")      # seen only in the play that had the others: a block of their own, last in the stage
 def more():
     for n, ((x, y), poles) in MORE.items():
         P = poles.split("|"); T = [q.split()[0] for q in P]
@@ -31,7 +30,8 @@ def more():
 def region(p):
     x, y = p
     return "south" if y > 85 and x < 130 else "wells" if y > 85 else "east" if x > 430 else "north" if y < -55 else "home"
-def sown(near=12, step=4, reach=52, name="sown", but=()):
+# The field ends twenty cells short of what the robots reach (REACH 55). Sown to the very limit, as at first, nests sat down 8 to 18 cells beyond the last mine where no builder could get at them, and their idlers ate 3,600 mines and two hundred builders an hour from hour 20 on; in the free strip a new nest costs four mines at the next hour's look.
+def sown(near=12, step=4, reach=36, name="sown", but=()):
     """Points out in the open, NEAR cells from anything that ever stands there (three plays' late bases, ents/late_base.txt), 3 from poles, ports and guns, within reach of a port; what lies shut in between the works is left alone."""
     L = {tuple(map(int, q[1:].split(","))): q[0] for q in read("late_base.txt")}; ports = [tuple(map(int, q.split(","))) for q in read("ports_h15.txt")] + SOUTH + [q for n, (q, _) in MORE.items() if n not in but]
     for x, y in SOUTH + [(64, 170), (46, 192), (17, 193)] + [q for n, (q, _) in MORE.items() if n not in but] + [tuple(map(int, l.split()[2].split(","))) for n, (_, w) in MORE.items() if n not in but for l in w.split("|")]: L[x // 2, y // 2] = "r"
@@ -61,11 +61,9 @@ HOMES, WELLS, EAST = [(62, 165), (88, 165)], [(194, 224), (258, 176), (302, 172)
 all_ = lambda P, t: [l for p in P for l in clear(p, t)]
 at = lambda n: MORE[n][0]
 # in order of what each has cost: home's south, the wells, the far mines, the north
-TAKE = clear(HOMES[0]) + out("south_out") + all_(SOUTH, 3) + clear(HOMES[1], 1) + sow("south", 400) + all_(WELLS, 2) + out("out_w", "out_x") + clear(at("out_w")) + clear(at("out_x")) + sow("wells", 500) \
-     + all_(EAST, 2) + out("out_e", "out_f") + clear(at("out_e")) + clear(at("out_f")) + sow("east", 600) + clear((205, -176), 2) + out("out_n") + clear(at("out_n")) + sow("north", 400) + sow("home", 300)
-# and again at set hours: what has settled in reach since, and what was skipped beside a living nest
-ROUND = all_(HOMES + SOUTH + WELLS + [at("out_w"), at("out_x")] + EAST + [at("out_e"), at("out_f"), at("out_n"), (205, -176), (300, -179)], 1) + [l for r in ("south", "wells", "east", "north", "home") for l in sow(r, 100)]
-AGAIN = ["[ when built sv_struck      # the rounds over the held ground (make_mines.py)"] + [l for k in range(8) for l in ["  at +3h"] + ROUND] + ["]"] \
-      + ["[ when built sv_struck      # two more ports, where nests leant on the edge at hour 17 (make_mines.py)"] + out("out_y", "out_g") + clear(at("out_y")) + clear(at("out_g")) + sow("wells", 300, "sown_late") + sow("east", 300, "sown_late") + ["]"]
+TAKE = clear(HOMES[0]) + out("south_out") + all_(SOUTH, 3) + clear(HOMES[1], 1) + sow("south", 400) + all_(WELLS, 2) + out("out_w", "out_x", "out_y") + clear(at("out_w")) + clear(at("out_x")) + clear(at("out_y")) + sow("wells", 500) \
+     + all_(EAST, 2) + out("out_e", "out_f", "out_g") + clear(at("out_e")) + clear(at("out_f")) + clear(at("out_g")) + sow("east", 600) + clear((205, -176), 2) + out("out_n") + clear(at("out_n")) + sow("north", 400) + sow("home", 300)
+# and again at set hours, to the run's end: what has settled in reach since, and every third time the field itself
+AGAIN = ["[ when built sv_struck      # the hourly look over the held ground (make_mines.py)"] + [l for k in range(120) for l in ["  at +1h", "  game --file lua/sow.lua all"] + (["  game --file out/sown.lua sown all"] if k % 3 == 2 else [])] + ["]"]
 if __name__ == "__main__":
-    works(); south(); more(); print(sown(but=LATE)); print(sown(name="sown_late"))
+    works(); south(); more(); print(sown())

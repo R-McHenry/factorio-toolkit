@@ -1,14 +1,63 @@
-# bench: waves on Gleba (lab)
+# bench: Gleba's guard by its own orders (make_gguard.py), goods lent, twelve hours of whatever comes
 from gleb0
 [
-  game --file lua/benchstore.lua -74,-270 gleba land-mine=3600
-  game --file lua/standin2.lua gleba rocket-turret -84,-296 -100,-300 -66,-300 -110,-285 -56,-288 -120,-300 -84,-262 -100,-262 -66,-262 -45,-270 -130,-320 -150,-335 -90,-303 -76,-303 -104,-306 -60,-306 -48,-292 -40,-282 -34,-268 -30,-256 -118,-310 -116,-280 -92,-296 -72,-294 rocket=40
-  game --file lua/sow.lua ring -200,-420,60,-160 in=4 out=26 step=3 surface=gleba
-  at +10m
-  game --file lua/pentwave.lua -84,-400 -84,-290 small-stomper-pentapod=3 small-strafer-pentapod=6 small-wriggler-pentapod=20
-  at +6m
-  game --file lua/pentwave.lua 40,-285 -60,-285 small-stomper-pentapod=3 small-strafer-pentapod=6 small-wriggler-pentapod=20
-  at +6m
-  game --file lua/pentwave.lua -84,-400 -84,-290 medium-stomper-pentapod=3 medium-strafer-pentapod=8 medium-wriggler-pentapod=30
+  game --file lua/benchstore.lua -74,-270 gleba land-mine=4000 cargo-bay=3 storage-chest=10 landfill=200 rocket-turret=34 rocket=2500
+  game --file lua/baygleba.lua
+  gbay: paste out/gguard_bays.fkp @0,0 ghosts force on gleba
+  gtur: paste out/gguard_turrets.fkp @0,0 ghosts force on gleba
+  game --file lua/rocketarm.lua surface=gleba rocket=20
+  game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+  at +20m
+  game --file lua/rocketarm.lua surface=gleba rocket=20
+  game --file lua/sow.lua all surface=gleba
+  game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+  at +1h
+  game --file lua/rocketarm.lua surface=gleba rocket=20
+  game --file lua/sow.lua all surface=gleba
+  game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+  at +1h
+  game --file lua/rocketarm.lua surface=gleba rocket=20
+  game --file lua/sow.lua all surface=gleba
+  game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+  at +1h
+  game --file lua/rocketarm.lua surface=gleba rocket=20
+  game --file lua/sow.lua all surface=gleba
+  game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+  at +1h
+  game --file lua/rocketarm.lua surface=gleba rocket=20
+  game --file lua/sow.lua all surface=gleba
+  game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+  at +1h
+  game --file lua/rocketarm.lua surface=gleba rocket=20
+  game --file lua/sow.lua all surface=gleba
+  game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+  at +1h
+  game --file lua/rocketarm.lua surface=gleba rocket=20
+  game --file lua/sow.lua all surface=gleba
+  game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+  at +1h
+  game --file lua/rocketarm.lua surface=gleba rocket=20
+  game --file lua/sow.lua all surface=gleba
+  game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+  at +1h
+  game --file lua/rocketarm.lua surface=gleba rocket=20
+  game --file lua/sow.lua all surface=gleba
+  game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+  at +1h
+  game --file lua/rocketarm.lua surface=gleba rocket=20
+  game --file lua/sow.lua all surface=gleba
+  game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+  at +1h
+  game --file lua/rocketarm.lua surface=gleba rocket=20
+  game --file lua/sow.lua all surface=gleba
+  game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+  at +1h
+  game --file lua/rocketarm.lua surface=gleba rocket=20
+  game --file lua/sow.lua all surface=gleba
+  game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+  at +1h
+  game --file lua/rocketarm.lua surface=gleba rocket=20
+  game --file lua/sow.lua all surface=gleba
+  game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
 ]
-end +29m
+end +13h

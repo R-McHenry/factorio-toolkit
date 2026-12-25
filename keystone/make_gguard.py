@@ -3,9 +3,9 @@ And its pad: 80 slots, full of building goods and packs, so that 28,000 things o
 Writes out/gguard_bays.fkp, out/gguard_turrets.fkp, out/rocketworks.fkp, out/cargo_guard.lua."""
 import os
 from make_mines import HERE, OUT, ask
-AT = [(-84, -300), (-100, -300), (-69, -302), (-111, -289), (-51, -286), (-120, -300), (-84, -262), (-100, -262), (-66, -262), (-43, -270), (-131, -320), (-150, -335), (-90, -303), (-76, -304), (-104, -306), (-62, -306), (-48, -292), (-40, -282), (-34, -268), (-118, -310), (-116, -275), (-165, -380)]
+AT = [(-84, -300), (-100, -300), (-69, -302), (-111, -289), (-51, -286), (-120, -300), (-84, -262), (-100, -262), (-66, -262), (-43, -270), (-131, -320), (-150, -335), (-90, -303), (-76, -304), (-104, -306), (-62, -306), (-48, -292), (-40, -282), (-34, -268), (-118, -310), (-116, -275), (-165, -380), (-127, -289), (-128, -279), (-110, -268), (-122, -272), (-130, -302), (-110, -314), (-96, -312), (-129, -312)]
 CHESTS = [-75, -74, -73, -71, -70, -69, -68, -67, -66, -65]
-TRIPS = {"first": {"land-mine": 1000, "cargo-bay": 3, "storage-chest": 10, "landfill": 40}, "guns": {"rocket-turret": len(AT), "rocket": 500, "land-mine": 300}, "keep": {"rocket-turret": 3, "rocket": 200, "land-mine": 300}}
+TRIPS = {"first": {"land-mine": 1000, "cargo-bay": 3, "storage-chest": 10, "landfill": 30}, "guns": {"landfill": 45, "rocket-turret": len(AT), "rocket": 500, "land-mine": 300}, "keep": {"rocket-turret": 3, "rocket": 200, "land-mine": 300}}
 lua = lambda d: "{" + ", ".join(f'["{k}"] = {v}' for k, v in d.items()) + "}"
 def files():
     put = lambda n, t: open(os.path.join(OUT, n), "w").write(t)
@@ -17,9 +17,12 @@ def files():
     put("cargo_guard.lua", src[:i] + "local TRIPS = {" + ", ".join(f'["{k}"] = {lua(v)}' for k, v in TRIPS.items()) + "}\n" + src[j:])
 G = "  game --file out/cargo_guard.lua "
 def lists(trip): return [G + f"hub=swallow trip={trip} as=guard", G + f"pad=-84,-278 trip={trip} as=guard"]
-RING = "  game --file lua/sowring.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba"
+RING = "  game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba"
+# only once the turrets stand: cleared before that, the first builders woke a nest at 37 cells, it followed them home, and in five minutes nothing stood
+# nine nests had settled within eighty cells of the works at hour 68, hardly one of them in the spores: neighbours, not raiders, and five hundred hit points each
+CLEAR = ["  game --file lua/sow.lua all surface=gleba"]
 PLAN = ["[ # Gleba's pad and its mines (make_gguard.py)", "  when have cargo-bay >= 3 and have land-mine >= 1000 and have storage-chest >= 5"] + lists("first") + [
         "  game --file out/cargo_gleba.lua pad=-84,-278 trip=keep only=yes      # the works stand: what the trips brought is asked for no more", "  game --file lua/baygleba.lua", "  gbay: paste out/gguard_bays.fkp @0,0 ghosts force on gleba", RING, "  when built gbay", "  at +30m", RING,
         "  when research rocket-turret and built j      # its explosives are the north's (M11e)", "  rw: paste out/rocketworks.fkp @0,0 ghosts", "  when built rw"] + lists("guns") + ["  gtur: paste out/gguard_turrets.fkp @0,0 ghosts force on gleba", "  game --file lua/rocketarm.lua surface=gleba rocket=20", "  when built gtur"] + lists("keep") + [
-        q for k in range(60) for q in ("  game --file lua/rocketarm.lua surface=gleba rocket=20", RING, "  at +1h")][:-1] + ["]"]
+        q for k in range(60) for q in ("  game --file lua/rocketarm.lua surface=gleba rocket=20", *CLEAR, RING, "  at +1h")][:-1] + ["]"]
 if __name__ == "__main__": files(); print(len(PLAN), "lines")

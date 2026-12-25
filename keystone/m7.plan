@@ -404,6 +404,9 @@ paste out/stone_pit.fkp @0,0 ghosts
   when have roboport >= 1 and have big-electric-pole >= 3
   out_x: paste out/out_x.fkp @0,0 ghosts force
   when built out_x
+  when have roboport >= 1 and have big-electric-pole >= 3
+  out_y: paste out/out_y.fkp @0,0 ghosts force
+  when built out_y
   when have land-mine >= 100
   game --file lua/sow.lua nest port=196,266 reach=55 each=4 most=200
   at +3m
@@ -416,6 +419,12 @@ paste out/stone_pit.fkp @0,0 ghosts
   game --file lua/sow.lua nest port=300,214 reach=55 each=4 most=200
   at +3m
   game --file lua/sow.lua nest port=300,214 reach=55 each=4 most=200
+  when have land-mine >= 100
+  game --file lua/sow.lua nest port=350,212 reach=55 each=4 most=200
+  at +3m
+  game --file lua/sow.lua nest port=350,212 reach=55 each=4 most=200
+  at +3m
+  game --file lua/sow.lua nest port=350,212 reach=55 each=4 most=200
   at +5m
   when have land-mine >= 500
   game --file out/sown.lua sown wells
@@ -437,6 +446,9 @@ paste out/stone_pit.fkp @0,0 ghosts
   when have roboport >= 1 and have big-electric-pole >= 3
   out_f: paste out/out_f.fkp @0,0 ghosts force
   when built out_f
+  when have roboport >= 1 and have big-electric-pole >= 3
+  out_g: paste out/out_g.fkp @0,0 ghosts force
+  when built out_g
   when have land-mine >= 100
   game --file lua/sow.lua nest port=541,-3 reach=55 each=4 most=200
   at +3m
@@ -449,6 +461,12 @@ paste out/stone_pit.fkp @0,0 ghosts
   game --file lua/sow.lua nest port=612,-114 reach=55 each=4 most=200
   at +3m
   game --file lua/sow.lua nest port=612,-114 reach=55 each=4 most=200
+  when have land-mine >= 100
+  game --file lua/sow.lua nest port=488,-174 reach=55 each=4 most=200
+  at +3m
+  game --file lua/sow.lua nest port=488,-174 reach=55 each=4 most=200
+  at +3m
+  game --file lua/sow.lua nest port=488,-174 reach=55 each=4 most=200
   at +5m
   when have land-mine >= 600
   game --file out/sown.lua sown east
@@ -488,433 +506,287 @@ paste out/stone_pit.fkp @0,0 ghosts
   game --file out/cargo_vulcanus.lua pad=-10,-42 trip=4
   game --file out/cargo_vulcanus.lua hub=swallow trip=4
 ]
-[ when built sv_struck      # the rounds over the held ground (make_mines.py)
-  at +3h
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=62,165 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=88,165 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=43,193 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=14,194 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=194,224 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=258,176 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=302,172 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=196,266 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=300,214 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=528,-48 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=493,-128 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=572,-112 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=541,-3 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=612,-114 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=162,-190 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=205,-176 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=300,-179 reach=55 each=4 most=200
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown south
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown wells
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown east
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown north
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown home
-  at +3h
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=62,165 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=88,165 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=43,193 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=14,194 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=194,224 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=258,176 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=302,172 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=196,266 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=300,214 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=528,-48 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=493,-128 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=572,-112 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=541,-3 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=612,-114 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=162,-190 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=205,-176 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=300,-179 reach=55 each=4 most=200
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown south
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown wells
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown east
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown north
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown home
-  at +3h
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=62,165 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=88,165 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=43,193 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=14,194 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=194,224 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=258,176 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=302,172 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=196,266 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=300,214 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=528,-48 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=493,-128 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=572,-112 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=541,-3 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=612,-114 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=162,-190 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=205,-176 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=300,-179 reach=55 each=4 most=200
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown south
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown wells
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown east
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown north
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown home
-  at +3h
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=62,165 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=88,165 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=43,193 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=14,194 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=194,224 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=258,176 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=302,172 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=196,266 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=300,214 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=528,-48 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=493,-128 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=572,-112 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=541,-3 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=612,-114 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=162,-190 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=205,-176 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=300,-179 reach=55 each=4 most=200
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown south
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown wells
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown east
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown north
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown home
-  at +3h
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=62,165 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=88,165 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=43,193 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=14,194 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=194,224 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=258,176 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=302,172 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=196,266 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=300,214 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=528,-48 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=493,-128 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=572,-112 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=541,-3 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=612,-114 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=162,-190 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=205,-176 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=300,-179 reach=55 each=4 most=200
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown south
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown wells
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown east
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown north
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown home
-  at +3h
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=62,165 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=88,165 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=43,193 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=14,194 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=194,224 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=258,176 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=302,172 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=196,266 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=300,214 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=528,-48 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=493,-128 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=572,-112 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=541,-3 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=612,-114 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=162,-190 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=205,-176 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=300,-179 reach=55 each=4 most=200
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown south
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown wells
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown east
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown north
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown home
-  at +3h
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=62,165 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=88,165 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=43,193 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=14,194 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=194,224 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=258,176 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=302,172 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=196,266 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=300,214 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=528,-48 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=493,-128 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=572,-112 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=541,-3 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=612,-114 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=162,-190 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=205,-176 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=300,-179 reach=55 each=4 most=200
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown south
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown wells
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown east
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown north
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown home
-  at +3h
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=62,165 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=88,165 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=43,193 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=14,194 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=194,224 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=258,176 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=302,172 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=196,266 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=300,214 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=528,-48 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=493,-128 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=572,-112 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=541,-3 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=612,-114 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=162,-190 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=205,-176 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=300,-179 reach=55 each=4 most=200
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown south
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown wells
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown east
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown north
-  at +5m
-  when have land-mine >= 100
-  game --file out/sown.lua sown home
-]
-[ when built sv_struck      # two more ports, where nests leant on the edge at hour 17 (make_mines.py)
-  when have roboport >= 1 and have big-electric-pole >= 3
-  out_y: paste out/out_y.fkp @0,0 ghosts force
-  when built out_y
-  when have roboport >= 1 and have big-electric-pole >= 3
-  out_g: paste out/out_g.fkp @0,0 ghosts force
-  when built out_g
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=350,212 reach=55 each=4 most=200
-  at +3m
-  game --file lua/sow.lua nest port=350,212 reach=55 each=4 most=200
-  at +3m
-  game --file lua/sow.lua nest port=350,212 reach=55 each=4 most=200
-  when have land-mine >= 100
-  game --file lua/sow.lua nest port=488,-174 reach=55 each=4 most=200
-  at +3m
-  game --file lua/sow.lua nest port=488,-174 reach=55 each=4 most=200
-  at +3m
-  game --file lua/sow.lua nest port=488,-174 reach=55 each=4 most=200
-  at +5m
-  when have land-mine >= 300
-  game --file out/sown_late.lua sown wells
-  at +5m
-  when have land-mine >= 300
-  game --file out/sown_late.lua sown east
+[ when built sv_struck      # the hourly look over the held ground (make_mines.py)
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  at +1h
+  game --file lua/sow.lua all
+  game --file out/sown.lua sown all
 ]
 on tails repeat 15m when done sent do game --file lua/tails.lua      # the last few of a list
 on clean repeat 10m when research efficiency-module and made efficiency-module >= 12 do game --file lua/clean.lua efficiency-module electric-mining-drill pumpjack big-mining-drill assembling-machine-2 assembling-machine-1 chemical-plant oil-refinery      # what holds no module yet, drills first, as far as the stock goes
