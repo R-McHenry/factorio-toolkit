@@ -5315,6 +5315,15 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_yard.lua hub=swallow trip=0 as=yardd
       sv_northcopper: save northcopper
     ]
+    [ # carbon for Gleba's fibre (make_gguard.py)
+      when built m11_ga
+      game --file out/cargo_guard.lua hub=swallow trip=chest as=chest
+      game --file out/cargo_guard.lua pad=-10,-42 on=vulcanus trip=chest as=chest      # Vulcanus has none left
+      paste out/vulcan_carbon.fkp @0,0 ghosts on vulcanus
+      game --file ../spine/lua/limit.lua -77,-295 2000 surface=gleba
+      game --file out/cargo_guard.lua hub=swallow trip=fibre as=fibre
+      game --file out/cargo_guard.lua pad=-84,-278 trip=fibre as=fibre
+    ]
     [ # Gleba's pad and its mines (make_gguard.py)
       when have cargo-bay >= 3 and have land-mine >= 1000 and have storage-chest >= 5
       game --file out/cargo_guard.lua hub=swallow trip=first as=guard
@@ -5692,9 +5701,11 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_aquilo.lua hub=albatross trip=cryo as=home4
       game --file lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>6400,firearm-magazine>1500,carbon>200 fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000 gleba:loaded,quiet>60
       game --file lua/bayaquilo.lua
-      paste out/aquilo_bays.fkp @0,0 ghosts on aquilo
       aquilo_silo1a: paste ../spine/out/aquilo_silo.fkp @0,0 ghosts on aquilo
       when built aquilo_silo1a
+      game --file lua/bayaquilo.lua      # the ice lies: concrete on it
+      at +5m
+      paste out/aquilo_bays.fkp @0,0 ghosts on aquilo      # only now: the game refuses them on bare ice
       game --file ../spine/lua/limit.lua -57,-92 2500 surface=fulgora
       game --file ../spine/lua/limit.lua -39,-85 1200 surface=fulgora
       game --file ../spine/lua/limit.lua -77,-295 2000 surface=gleba

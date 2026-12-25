@@ -69,9 +69,9 @@ if __name__ == "__main__":
     out[k:k] = ["  " + l + "      # and again: a belt's one tile was refused before its floor lay; ice stood, ammonia with it, and the towers went cold" for l in again]
     FUEL = "  paste out/aquilo_fuel.fkp @0,0 ghosts on aquilo"
     k = next(i for i, l in enumerate(out) if "when built silo1a" in l); out[k + 1:k + 1] = [FUEL]
-    k = next(i for i, l in enumerate(out) if "silo1a: paste" in l); out[k:k] = ["  game --file lua/bayaquilo.lua", "  paste out/aquilo_bays.fkp @0,0 ghosts on aquilo"]
+    k = next(i for i, l in enumerate(out) if "silo1a: paste" in l); out[k:k] = ["  game --file lua/bayaquilo.lua"]
     # what the far stores keep ready for the ship: at four to six hundred nothing gathered while she was away
-    k = next(i for i, l in enumerate(out) if "when built silo1a" in l); out[k + 1:k + 1] = [f"  game --file {S}/lua/limit.lua {x},{y} {n} surface={p}" for x, y, n, p in ((-57, -92, 2500, "fulgora"), (-39, -85, 1200, "fulgora"), (-77, -295, 2000, "gleba"), (-16, -75, 2000, "vulcanus"), (-2, -86, 1200, "vulcanus"))]
+    k = next(i for i, l in enumerate(out) if "when built silo1a" in l); out[k + 1:k + 1] = ["  game --file lua/bayaquilo.lua      # the ice lies: concrete on it", "  at +5m", "  paste out/aquilo_bays.fkp @0,0 ghosts on aquilo      # only now: the game refuses them on bare ice"] + [f"  game --file {S}/lua/limit.lua {x},{y} {n} surface={p}" for x, y, n, p in ((-57, -92, 2500, "fulgora"), (-39, -85, 1200, "fulgora"), (-77, -295, 2000, "gleba"), (-16, -75, 2000, "vulcanus"), (-2, -86, 1200, "vulcanus"))]
     k = next(i for i, l in enumerate(out) if "pad=-28,10 trip=keep" in l); out[k] += " only=yes      # not what the trips brought any more"
     # the first way out: Gleba, where the spider boards, before Fulgora. From Vulcanus to Fulgora the way leads back past Nauvis: five legs of six hundred rockets, and she stood over Gleba with 2,300, turned home before the spider was up, and would have for ever
     k = next(i for i, l in enumerate(out) if "route.lua" in l); a, b = " fulgora:loaded,keeps gleba:spidertron>0,keeps", " gleba:loaded,keeps fulgora:loaded,keeps"; assert a in out[k], out[k]; out[k] = out[k].replace(a, b)

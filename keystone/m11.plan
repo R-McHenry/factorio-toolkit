@@ -308,6 +308,15 @@ from m10
   game --file out/cargo_yard.lua hub=swallow trip=0 as=yardd
   save northcopper
 ]
+[ # carbon for Gleba's fibre (make_gguard.py)
+  when built ga
+  game --file out/cargo_guard.lua hub=swallow trip=chest as=chest
+  game --file out/cargo_guard.lua pad=-10,-42 on=vulcanus trip=chest as=chest      # Vulcanus has none left
+  paste out/vulcan_carbon.fkp @0,0 ghosts on vulcanus
+  game --file ../spine/lua/limit.lua -77,-295 2000 surface=gleba
+  game --file out/cargo_guard.lua hub=swallow trip=fibre as=fibre
+  game --file out/cargo_guard.lua pad=-84,-278 trip=fibre as=fibre
+]
 [ # Gleba's pad and its mines (make_gguard.py)
   when have cargo-bay >= 3 and have land-mine >= 1000 and have storage-chest >= 5
   game --file out/cargo_guard.lua hub=swallow trip=first as=guard

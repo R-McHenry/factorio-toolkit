@@ -91,9 +91,11 @@ from albatross
   game --file out/cargo_aquilo.lua hub=albatross trip=cryo as=home4
   game --file ../spine/lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>6400,firearm-magazine>1500,carbon>200 fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000 gleba:loaded,quiet>60
   game --file lua/bayaquilo.lua
-  paste out/aquilo_bays.fkp @0,0 ghosts on aquilo
   silo1a: paste ../spine/out/aquilo_silo.fkp @0,0 ghosts on aquilo
   when built silo1a
+  game --file lua/bayaquilo.lua      # the ice lies: concrete on it
+  at +5m
+  paste out/aquilo_bays.fkp @0,0 ghosts on aquilo      # only now: the game refuses them on bare ice
   game --file ../spine/lua/limit.lua -57,-92 2500 surface=fulgora
   game --file ../spine/lua/limit.lua -39,-85 1200 surface=fulgora
   game --file ../spine/lua/limit.lua -77,-295 2000 surface=gleba
