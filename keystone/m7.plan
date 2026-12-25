@@ -890,6 +890,32 @@ paste out/stone_pit.fkp @0,0 ghosts
   when have land-mine >= 100
   game --file out/sown.lua sown home
 ]
+[ when built sv_struck      # two more ports, where nests leant on the edge at hour 17 (make_mines.py)
+  when have roboport >= 1 and have big-electric-pole >= 3
+  out_y: paste out/out_y.fkp @0,0 ghosts force
+  when built out_y
+  when have roboport >= 1 and have big-electric-pole >= 3
+  out_g: paste out/out_g.fkp @0,0 ghosts force
+  when built out_g
+  when have land-mine >= 100
+  game --file lua/sow.lua nest port=350,212 reach=55 each=4 most=200
+  at +3m
+  game --file lua/sow.lua nest port=350,212 reach=55 each=4 most=200
+  at +3m
+  game --file lua/sow.lua nest port=350,212 reach=55 each=4 most=200
+  when have land-mine >= 100
+  game --file lua/sow.lua nest port=488,-174 reach=55 each=4 most=200
+  at +3m
+  game --file lua/sow.lua nest port=488,-174 reach=55 each=4 most=200
+  at +3m
+  game --file lua/sow.lua nest port=488,-174 reach=55 each=4 most=200
+  at +5m
+  when have land-mine >= 300
+  game --file out/sown_late.lua sown wells
+  at +5m
+  when have land-mine >= 300
+  game --file out/sown_late.lua sown east
+]
 on tails repeat 15m when done sent do game --file lua/tails.lua      # the last few of a list
 on clean repeat 10m when research efficiency-module and made efficiency-module >= 12 do game --file lua/clean.lua efficiency-module electric-mining-drill pumpjack big-mining-drill assembling-machine-2 assembling-machine-1 chemical-plant oil-refinery      # what holds no module yet, drills first, as far as the stock goes
 on keep repeat 1m when alert no-research do research radar repair-pack space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba circuit-network efficiency-module speed-module-2      # none that wants military packs: nobody makes those now, and what stands at the head of the queue without its packs stops all twenty labs

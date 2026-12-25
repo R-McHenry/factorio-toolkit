@@ -1,0 +1,7 @@
+fkp 3 out_y
+e s big-electric-pole 353,168
+e a big-electric-pole 353,195
+e b big-electric-pole 353,212
+e p roboport 350,212
+w 0 copper s a
+w 0 copper a b

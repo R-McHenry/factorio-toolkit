@@ -1,0 +1,14 @@
+fkp 3 gguard_bays
+e a cargo-bay -82,-284
+e b cargo-bay -83,-272
+e c cargo-bay -79,-272
+e s0 storage-chest -75,-274
+e s1 storage-chest -74,-274
+e s2 storage-chest -73,-274
+e s3 storage-chest -71,-274
+e s4 storage-chest -70,-274
+e s5 storage-chest -69,-274
+e s6 storage-chest -68,-274
+e s7 storage-chest -67,-274
+e s8 storage-chest -66,-274
+e s9 storage-chest -65,-274

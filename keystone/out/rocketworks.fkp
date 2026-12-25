@@ -1,0 +1,9 @@
+fkp 3 rocketworks
+e m assembling-machine-2 86,45 recipe=rocket
+e i fast-inserter 84,45 W
+e c requester-chest 83,45 request_filters='{"sections":[{"filters":[{"comparator":"=","count":80,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"explosives","quality":"normal"}],"index":1}]}'
+e o inserter 88,45 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"rocket","type":"item"}}'
+e p passive-provider-chest 89,45
+e u medium-electric-pole 87,39
+e v medium-electric-pole 86,43
+w 0 copper u v
