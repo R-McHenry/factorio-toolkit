@@ -1,0 +1,9 @@
+fkp 3 arms_req
+e m assembling-machine-2 200,173 recipe=requester-chest
+e a fast-inserter 199,171 N
+e o inserter 201,171 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":15,"first_signal":{"name":"requester-chest","type":"item"}}'
+e r buffer-chest 199,170 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"steel-chest","quality":"normal"},{"comparator":"=","count":15,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":5,"index":3,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
+e p passive-provider-chest 201,170
+e q medium-electric-pole 200,171
+e s medium-electric-pole 194,171
+w 0 copper s q
