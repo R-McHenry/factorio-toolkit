@@ -137,3 +137,9 @@
 - **The third iron field** (`make_farore.py`) and copper of their own for the robot works (`make_robotcopper.py`) come before home's fields end, not after.
 - **A far ship ordered too early holds every silo**: Albatross waits for purple's first bench.
 - **A stage put into the middle of the plan sends a resume to minute 0.** New content goes to the end of a stage not yet begun, on a condition, without a new `on` line.
+- **Gleba's packs are studied on Gleba** (`make_glabs.py`). They live an hour and count for what is left of it: on Nauvis they came three quarters gone, 800 made half a study of 500 units, and the way to the edge asks 12,000. Sixteen labs beside Gleba's pad, eight chests, every other pack flown in (none of them spoils), 1,800 of a kind a round: 900 units in a quarter of an hour, then 33 a minute, what Gleba makes.
+- **Count the packs of the whole way out before the last stages** (`lua/need.lua solar-system-edge's studies`): 12,700 red to blue, 12,500 white, 12,000 of Gleba's, 10,500 yellow, 8,500 purple. The white station stood still from hour 20 on with the pad full at 6,000 (`out/white_store.fkp`).
+- **A list of five and a list of one of the same goods**: the larger list's least load holds for both. The sixth foundry lay in store beside a ready rocket and was never sent.
+- **What nobody asks for stays in the hold for good**: a thousand spoilage and 360 motors were fourteen slots, and with nine free no rocket of a thousand plates goes in. The home pad asks for them.
+- **The round of packs costs more rounds than the round of trips**: home with four magazines left. Five thousand plates aboard, and she does not leave with fewer than 3,800.
+- **The run from the kit is far ahead of the chain from old saves**: Vulcanus' works 16:32, Fulgora whole 24:16, the launch yard's first works 25:06 (chain: 18:51, 33:18, 44:42).
