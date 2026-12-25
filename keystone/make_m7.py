@@ -101,7 +101,9 @@ trip = ["[ when research physical-projectile-damage-5 and research weapon-shooti
 # back to concrete when the refined is done: the landing pad's two hundred and the refined's seven hundred left the ship a hundred and seventy-seven short of her thousand, with bricks for four hundred and sixty lying in this bench's chest
 BACK = ["[ when made refined-concrete >= 360      # the bench uses up its bricks (make_m7.py)", "  at +1m", "  recipe @62,37 assembling-machine-2 concrete", "]"]
 # military packs by robot as soon as there are chests for it, not only from the shop on: the hand-carried ones were counted to the last, the mines' study took a hundred, and Gleba's rockets waited at 0.77 of theirs
-PACKS_AUTO = ["[ when built sv_struck and have requester-chest >= 12      # (make_m7.py)", "  paste out/arms_auto.fkp @0,0 ghosts force", "  paste out/arms_cap.fkp @0,0 ghosts force", "]"]
+PACKS_AUTO = ["[ when built sv_struck and have requester-chest >= 12      # (make_m7.py)", "  paste out/arms_auto.fkp @0,0 ghosts force", "  paste out/arms_cap.fkp @0,0 ghosts force", "  paste out/arms_on.fkp @0,0 ghosts force      # and their grenades and walls: the hands were taken away when the counted ones were made", "]"]
+STOP = lambda item, n: "connect_to_logistic_network=true logistic_condition='{\"comparator\":\"<\",\"constant\":%d,\"first_signal\":{\"name\":\"%s\",\"type\":\"item\"}}'" % (n, item)
+open(os.path.join(OUT, "arms_on.fkp"), "w").write("fkp 3 arms_on\n" + "".join(f"e {l}\n" for l in ["h0 fast-inserter -23,86 N", "h1 fast-inserter -17,86 N", "o0 inserter -23,90 N " + STOP("grenade", 200), "o1 inserter -17,90 N " + STOP("grenade", 200), "h fast-inserter 81,-9 S", "o inserter 81,-13 S " + STOP("stone-wall", 400)]))
 if __name__ == "__main__":
     fly[-2] = "  sent: " + fly[-2].strip()
     from make_clean import CLEAN

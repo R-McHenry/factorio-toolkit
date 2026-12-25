@@ -1518,6 +1518,7 @@ paste out/stone_pit.fkp @0,0 ghosts
 [ when built sv_struck and have requester-chest >= 12      # (make_m7.py)
   paste out/arms_auto.fkp @0,0 ghosts force
   paste out/arms_cap.fkp @0,0 ghosts force
+  paste out/arms_on.fkp @0,0 ghosts force      # and their grenades and walls: the hands were taken away when the counted ones were made
 ]
 on tails repeat 15m when done sent do game --file lua/tails.lua      # the last few of a list
 on clean repeat 10m when research efficiency-module and made efficiency-module >= 12 do game --file lua/clean.lua efficiency-module electric-mining-drill pumpjack big-mining-drill assembling-machine-2 assembling-machine-1 chemical-plant oil-refinery      # what holds no module yet, drills first, as far as the stock goes
