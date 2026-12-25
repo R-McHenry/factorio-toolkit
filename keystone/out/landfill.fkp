@@ -1,0 +1,9 @@
+fkp 3 landfill
+e m assembling-machine-2 206,173 recipe=landfill
+e a fast-inserter 205,171 N
+e o inserter 207,171 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"landfill","type":"item"}}'
+e r buffer-chest 205,170 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e p passive-provider-chest 207,170
+e q medium-electric-pole 206,171
+e s medium-electric-pole 200,171
+w 0 copper s q

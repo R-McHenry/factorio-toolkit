@@ -3888,6 +3888,9 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ when built sv_struck      # (make_m7.py)
       paste out/arms_req.fkp @0,0 ghosts
     ]
+    [ when built sv_struck and have assembling-machine-2 >= 1
+      paste out/landfill.fkp @0,0 ghosts      # Gleba's guard and its pad want some, and the benches made only what the works took
+    ]
   )
 ]
 # ---- fulgora
