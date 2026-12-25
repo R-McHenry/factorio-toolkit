@@ -5,7 +5,7 @@ from albatross
   game --file out/cargo_aquilo.lua hub=albatross trip=2
   game --file out/cargo_aquilo.lua hub=albatross trip=3 as=lines
   when research planet-discovery-aquilo
-  game --file ../spine/lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps gleba:loaded,spidertron>0,keeps fulgora:loaded,keeps aquilo:quiet>36000      # it waits for the spider; over Aquilo it shoots 1100 rockets an hour, and the way home wants 1500
+  game --file ../spine/lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>6400,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps gleba:loaded,spidertron>0,keeps fulgora:loaded,keeps aquilo:quiet>36000      # it waits for the spider; over Aquilo it shoots 1100 rockets an hour, and the way home wants 1500
   at +1h
   game --file spider.lua go -90,-290 -76,-284 unit=spider-g      # back beside the silo (make_glabs.py sent it west)
   at +3m
