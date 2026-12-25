@@ -2,19 +2,22 @@
 And its pad: 80 slots, full of building goods and packs, so that 28,000 things of every load lay round it on the ground, ten thousand cryogenic packs among them, the storage chests full, and all fifty-five builders in the air with something nobody could take. Three bays, and ten chests more.
 Writes out/gguard_bays.fkp, out/gguard_turrets.fkp, out/rocketworks.fkp, out/cargo_guard.lua."""
 import os
+from base import threeround
 from make_mines import HERE, OUT, ask
 AT = [(-84, -300), (-100, -300), (-69, -302), (-111, -289), (-51, -286), (-120, -300), (-84, -262), (-100, -262), (-66, -262), (-43, -270), (-131, -320), (-150, -335), (-90, -303), (-76, -304), (-104, -306), (-62, -306), (-48, -292), (-40, -282), (-34, -268), (-118, -310), (-116, -275), (-165, -380), (-127, -289), (-128, -279), (-110, -268), (-122, -272), (-130, -302), (-110, -314), (-96, -312), (-129, -312)]
 CHESTS = [-75, -74, -73, -71, -70, -69, -68, -67, -66, -65]
 GUNS = AT[:16]      # guns stand on these, from the first flight on
 # and beside each a rocket turret. Drawn onto the guns' own places, the order took all sixteen guns away an hour before a turret had landed, and Gleba was gone again (hour 46)
 TURRETS = [(-87, -300), (-103, -300), (-69, -305), (-114, -289), (-51, -283), (-123, -300), (-87, -262), (-103, -262), (-69, -262), (-43, -273), (-134, -320), (-153, -335), (-93, -303), (-79, -304), (-107, -306), (-65, -306)] + AT[16:]
+FIRST = 18      # her first four hundred fibre are twenty
 TRIPS = {"early": {"land-mine": 700, "gun-turret": 16, "piercing-rounds-magazine": 160, "landfill": 30}, "first": {"land-mine": 500, "cargo-bay": 3, "storage-chest": 10, "landfill": 30}, "guns": {"landfill": 45, "rocket-turret": len(TURRETS), "rocket": 500, "land-mine": 300}, "chest": {"passive-provider-chest": 1}, "fibre": {"carbon": 1200}, "tungsten": {"tungsten-carbide": 1000, "tungsten-plate": 450},      # home's, for Albatross to take on to Aquilo (make_aquilo.py)
          "keep": {"rocket-turret": 3, "rocket": 200, "land-mine": 300}}
 lua = lambda d: "{" + ", ".join(f'["{k}"] = {v}' for k, v in d.items()) + "}"
+REST = {"rest": {"rocket-turret": len(TURRETS) - FIRST + 3, "rocket": 200, "land-mine": 300}}      # in a file of its own: the other is of an early hour, and a change to it sends every play back there
 def files():
     put = lambda n, t: open(os.path.join(OUT, n), "w").write(t)
     put("gguard_bays.fkp", "fkp 3 gguard_bays\ne a cargo-bay -82,-284\ne b cargo-bay -83,-272\ne c cargo-bay -79,-272\n" + "".join(f"e s{k} storage-chest {x},-274\n" for k, x in enumerate(CHESTS)))
-    put("gguard_turrets.fkp", "fkp 3 gguard_turrets\n" + "".join(f"e t{k} rocket-turret {x},{y}\n" for k, (x, y) in enumerate(TURRETS)))
+    for n, k0, T in (("gguard_turrets", 0, TURRETS[:FIRST]), ("gguard_turrets2", FIRST, TURRETS[FIRST:])): put(n + ".fkp", f"fkp 3 {n}\n" + "".join(f"e t{k0 + k} rocket-turret {x},{y}\n" for k, (x, y) in enumerate(T)))
     lim = "connect_to_logistic_network=true logistic_condition='{\"comparator\":\"<\",\"constant\":600,\"first_signal\":{\"name\":\"rocket\",\"type\":\"item\"}}'"
     put("gguard_guns.fkp", "fkp 3 gguard_guns\n" + "".join(f"e n{k} gun-turret {x},{y}\n" for k, (x, y) in enumerate(GUNS)))
     # explosives for the rockets from the mine works' own plant
@@ -25,6 +28,7 @@ def files():
     put("vulcan_carbon.fkp", "fkp 3 vulcan_carbon\ne i inserter -12,-67 W connect_to_logistic_network=true logistic_condition='{\"comparator\":\"<\",\"constant\":2000,\"first_signal\":{\"name\":\"carbon\",\"type\":\"item\"}}'\ne c passive-provider-chest -11,-67\n")
     assert '["carbon"] = "aboard"' in src; assert "game.surfaces[PLANET]" in src; src = src.replace('["carbon"] = "aboard"', '["carbon"] = "vulcanus"').replace("game.surfaces[PLANET]", "game.surfaces[kv.on or PLANET]"); j = src.index("local FROM = ")
     put("cargo_guard.lua", src[:i] + "local TRIPS = {" + ", ".join(f'["{k}"] = {lua(v)}' for k, v in TRIPS.items()) + "}\n" + src[j:])
+    put("cargo_guard2.lua", src[:i] + "local TRIPS = {" + ", ".join(f'["{k}"] = {lua(v)}' for k, v in REST.items()) + "}\n" + src[j:])
 G = "  game --file out/cargo_guard.lua "
 def lists(trip): return [G + f"hub=swallow trip={trip} as=guard", G + f"pad=-84,-278 trip={trip} as=guard"]
 RING = "  game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba"
@@ -35,6 +39,9 @@ FIBRE = ["[ # carbon for Gleba's fibre (make_gguard.py)", "  when built ga", G +
 L = "  game --file out/cargo_glabs.lua "
 def lab(trip, name, pad=True): return [L + f"hub=swallow trip={trip} as={name}"] + ([L + f"pad=-84,-278 trip={trip} as={name}"] if pad else [])
 STRAIGHT = "  game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100,land-mine>500,gun-turret>10,lab>12,chemical-science-pack>1000,space-science-pack>1000 gleba:quiet>60"
+# As soon as they are studied she goes there and back with nothing else but them, and only when eighteen stand on her round again. On the round of three planets she waited over Nauvis for two hundred structures from hour 45 on; at 52 the guns that stand from hour 40 had fallen
+TO = "  game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100,rocket-turret>17,rocket>300,land-mine>250 gleba:quiet>60"
+AFTER = "  game --file " + threeround([("low-density-structure", 200), ("processing-unit", 200), ("rocket-fuel", 200)], "calcite>1900,")
 def stage(route):
     """The end of Gleba's own stage. Its guard and its labs used to wait for the parts shop and for purple packs: in the play from the kit pentapods had the whole of it seven hours after it was founded, while the ship stood at home for structures. Now her first flight goes straight there with mines, guns and sixteen labs, the two studies to the rocket turret are done on the spot, and ROUTE (the round of three planets) begins after."""
     return ["[ when built sv_gleba      # the guard and the labs at once (make_gguard.py)", "  game --file ../spine/lua/first.lua stronger-explosives-2 carbon-fiber rocket-turret",
@@ -43,6 +50,6 @@ def stage(route):
             "  when built gguns and built ga and built gb", "  " + route] + lab("mods", "glabs") + ["  save glabs", RING, "  at +2h", RING, "]",
             "[ when built sv_gleba and research rocketry and have requester-chest >= 1      # rockets out of the mine works' explosives", "  paste out/expl_tap.fkp @0,0 ghosts", "  rw: paste out/rocketworks.fkp @0,0 ghosts", "]"] + FIBRE + [
             "[ # Gleba's pad: three bays, ten chests", "  when built sv_glabs and have cargo-bay >= 3 and have storage-chest >= 5"] + [G + "hub=swallow trip=first as=bays", G + "pad=-84,-278 trip=first as=bays", "  game --file lua/baygleba.lua", "  gbay: paste out/gguard_bays.fkp @0,0 ghosts force on gleba", "  when built gbay", G + "hub=swallow trip=0 as=bays", "]",
-            "[ # and its rocket turrets", "  when built rw and built sv_glabs and research rocket-turret"] + lists("guns") + ["  gtur: paste out/gguard_turrets.fkp @0,0 ghosts force on gleba", "  game --file lua/rocketarm.lua surface=gleba rocket=20", "  when built gtur"] + lists("keep") + [
-            q for k in range(60) for q in ("  game --file lua/rocketarm.lua surface=gleba rocket=20", *CLEAR, RING, "  at +1h")][:-1] + ["]"]
+            "[ # and its rocket turrets", "  when built rw and built sv_glabs and research rocket-turret"] + lists("guns") + [TO, "  gtur: paste out/gguard_turrets.fkp @0,0 ghosts force on gleba", "  game --file lua/rocketarm.lua surface=gleba rocket=20", "  when built gtur", AFTER, "  gtur2: paste out/gguard_turrets2.fkp @0,0 ghosts force on gleba"] + [l.replace("guard.lua", "guard2.lua") for l in lists("rest")] + [
+            q for k in range(60) for q in ("  game --file lua/rocketarm.lua surface=gleba rocket=20", *CLEAR, RING, "  at +1h")][:-1] + ["]"] + ["[ when built gtur2", *lists("keep"), "]"]
 if __name__ == "__main__": files(); print(len(stage("")), "lines")

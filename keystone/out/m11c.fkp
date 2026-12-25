@@ -3,12 +3,12 @@ area box 20,-270,470,230
 inst w literal origin 0,0 rot 0
 cover power
 cover stands
-e w/a0 fast-inserter 170,-50 S
-e w/a1 fast-inserter 173,-50 S
-e w/a2 fast-inserter 176,-50 S
-e w/a3 fast-inserter 179,-50 S
-e w/a4 fast-inserter 182,-50 S
-e w/a5 fast-inserter 185,-50 S
+e w/a0 fast-inserter 170,-50 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":50,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w/a1 fast-inserter 173,-50 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":50,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w/a2 fast-inserter 176,-50 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":50,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w/a3 fast-inserter 179,-50 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":50,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w/a4 fast-inserter 182,-50 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":50,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e w/a5 fast-inserter 185,-50 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":50,"first_signal":{"name":"low-density-structure","type":"item"}}'
 e w/m0 assembling-machine-2 171,-52 recipe=utility-science-pack
 e w/m1 assembling-machine-2 174,-52 recipe=utility-science-pack
 e w/m2 assembling-machine-2 177,-52 recipe=utility-science-pack

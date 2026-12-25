@@ -14,7 +14,7 @@ assert '["calcite"] = "vulcanus"' in src; put("cargo_yard.lua", least(src))
 # M11's foundries eat 1,600 calcite an hour (purple 0.27 a pack, structures 0.3 each, floor 0.6 a tile): four rockets of it a round, whose parts fly over from home
 v = open(os.path.join(OUT, "cargo_vulcanus.lua")).read(); put("cargo_lime.lua", v[:v.index("local TRIPS = {")] + 'local TRIPS = {["parts"] = {["low-density-structure"] = 200, ["processing-unit"] = 200, ["rocket-fuel"] = 200, ["refined-concrete"] = 200}}\n' + v[v.index("local FROM = "):])
 LIME = ["  game --file ../spine/lua/limit.lua 7,-76 2400 surface=vulcanus", "  game --file out/cargo_lime.lua pad=-10,-42 trip=parts as=lime", "  game --file out/cargo_lime.lua hub=swallow trip=parts as=lime", "  game --file out/cargo_yard.lua hub=swallow trip=lime as=yardv",
-    "  " + PLATES, "  game --file " + threeround([("low-density-structure", 200), ("processing-unit", 200), ("rocket-fuel", 200)], "calcite>1900,")]
+    "  " + PLATES]      # her route: once Gleba's rocket turrets stand (make_gguard.py)
 fkp("calcite_tap", [f"h inserter 7,-76 W {m7.LIM('calcite', 1500)}", "c passive-provider-chest 8,-76"])
 fkp("heavybarrel", ["m assembling-machine-2 279,114 recipe=heavy-oil-barrel", "h inserter 278,116 S", "c steel-chest 278,117", "o inserter 281,114 W", "oc passive-provider-chest 282,114"      # one cell further west no port reaches: ten full barrels lay there for ten hours
     ])

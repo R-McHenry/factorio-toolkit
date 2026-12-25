@@ -1,4 +1,5 @@
 """M11: plastic from coal, purple and yellow science: m11.plan, from the save m10. Drawn by make_m11a/b/c.py, benched together (lab/m11bench.py): purple 25 a minute, yellow till the processing units ran out, structures 37 a minute."""
+import re
 from base import *
 import make_glabs, make_northcopper, make_reds, make_stone
 # The coal works wants heavy oil to start on, and ten barrels were not enough: the five crackers beside it took all five hundred into their own buffers, and six refineries stood dry (hour 45 to 48). The same ten go round until fifty have been emptied there
@@ -7,6 +8,8 @@ from make_m10 import GUARD, goods
 from make_gasfuel import GAS
 MORE = [(316, -242), (262, -234), (206, -222), (174, -196), (418, -174), (148, -118), (100, -130), (60, -130), (22, -120), (22, -78)]
 if __name__ == "__main__":
+    # yellow takes structures only out of a surplus: its six benches ate 390 an hour of the 530 made, and the freighter hung over Nauvis for two hundred from hour 45 to 52, when Gleba, waiting for its rocket turrets, was gone
+    y = os.path.join(OUT, "m11c.fkp"); s = open(y).read(); s = re.sub(r"(e w/a\d fast-inserter \d+,-50 S)$", r"""\1 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":50,"first_signal":{"name":"low-density-structure","type":"item"}}'""", s, flags=re.M); open(y, "w").write(s)
     F = [read_layout(os.path.join(OUT, n + ".fkp")) for n in "m11a m11a_gp m11a_mine m11a_frame m11a_ports m11a_water m11b m11b_frame m11b_ports m11c m11c_frame m11d m11d_frame m11e m11e_frame shop shop_frame m10a m10a_frame m10a_ports m10b m10b_frame".split()]; busy = set().union(*(cells(l) for l in F)) | Stands("h17.json").cells | HARD
     def free(x, y):      # the nearest ground with room for twelve and an aisle round them
         for d in sorted(((a, b) for a in range(-24, 25) for b in range(-24, 25)), key=lambda d: d[0] ** 2 + d[1] ** 2):
