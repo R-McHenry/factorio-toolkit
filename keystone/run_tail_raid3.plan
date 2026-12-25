@@ -1,0 +1,32 @@
+# The rest of the run from tail_raid3 (written by lab/tail.py)
+from tail_raid3
+[
+  hull: game --file out/cargo_ram.lua hub=ram trip=own as=own
+      when research quantum-processor      # Albatross' first round comes before: in the chain Ram's raw goods took every rocket for three hours, and the last studies waited for plates
+      game --file out/cargo_ram.lua hub=ram trip=raw as=raw      # what her presses eat, kept at a level while they press
+      when done hull
+      sv_ramhull: save ramhull
+      at +1h      # fifty rockets of spare floor would stand before the presses' first steel
+      game --file out/cargo_ram.lua hub=ram trip=spares as=spares
+      at +2h
+      game --file out/cargo_ram.lua hub=ram trip=rest as=raw      # what the presses still need, and room for it
+    ]
+    [ # Aquilo's railguns and ice, home with the packs
+      when research railgun
+      game --file out/cargo_guns.lua hub=albatross trip=guns as=guns
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=4000 electric-engine-unit=400 carbon-fiber=400 calcite=3000 tungsten-plate=1200 tungsten-carbide=500 electromagnetic-plant=6 foundry=4 big-mining-drill=5 railgun-turret=30 ice=3500 carbon=300
+    ]
+    [ # the presses have filled her hold: 2,900 railgun rounds, 12,500 rockets and 7,500 magazines beside what lies on the belts, and not a study missing
+      when done hull and research stellar-discovery-solar-system-edge
+      sv_ramready: save ramready      # no fixed hour: her presses stop at their own counts, and the route below lets her go when what the voyage takes is aboard, by name: `loaded` would wait for the last raw steel, which has no room; what raw goods are left she presses on the way
+      ram_sail: game --file lua/route.lua name=ram nauvis:railgun-ammo>2800,rocket>12300,piercing-rounds-magazine>7300,ice>2300,space-platform-foundation>2400,rocket-turret>25,gun-turret>45,railgun-turret>8,repair-pack>350,uranium-fuel-cell>30,carbon>200,calcite>200 fulgora:quiet>120,keeps aquilo:quiet>120,keeps solar-system-edge:quiet>600
+      sv_sail: save sail
+    ]
+on r1_tour repeat 10m when time > 1m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4 better=piercing-rounds-magazine      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)
+on north_nortour repeat 10m when made construction-robot >= 60 do game --file lua/arm.lua -100,-300,620,-220 firearm-magazine=12 below=4 better=piercing-rounds-magazine
+on m7_tails repeat 15m when time > 1m do game --file lua/tails.lua      # the last few of a list
+on m7_clean repeat 10m when research efficiency-module and made efficiency-module >= 12 do game --file lua/clean.lua efficiency-module electric-mining-drill pumpjack big-mining-drill assembling-machine-2 assembling-machine-1 chemical-plant oil-refinery      # what holds no module yet, drills first, as far as the stock goes
+on albatross_study repeat 1m when alert no-research do research circuit-network automation-3 production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 stronger-explosives-3 stronger-explosives-4 carbon-fiber rocket-turret asteroid-reprocessing advanced-asteroid-processing planet-discovery-aquilo physical-projectile-damage-6 weapon-shooting-speed-6 stronger-explosives-6 speed-module-2 speed-module
+on aquilo_study2 repeat 1m when alert no-research do research quantum-processor railgun fusion-reactor stellar-discovery-solar-system-edge
+on ram_edge repeat 1m when done ram_sail do game --file lua/edge_tell.lua
+end +6000m
