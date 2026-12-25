@@ -1,9 +1,10 @@
 # M12: Aquilo (written by make_aquilo.py)
 from albatross
-[ when research planet-discovery-aquilo
+[ # she loads while the study still runs
   game --file out/cargo_aquilo.lua hub=albatross trip=1 as=west
   game --file out/cargo_aquilo.lua hub=albatross trip=2
   game --file out/cargo_aquilo.lua hub=albatross trip=3 as=lines
+  when research planet-discovery-aquilo
   game --file ../spine/lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps fulgora:loaded,keeps gleba:spidertron>0,keeps aquilo:quiet>36000      # it waits for the spider; over Aquilo it shoots 1100 rockets an hour, and the way home wants 1500
   at +1h
   game --file ../spine/lua/launchers.lua off                      # it boards empty: launchers, trunk and trash
