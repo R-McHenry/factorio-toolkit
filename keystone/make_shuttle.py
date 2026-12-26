@@ -32,6 +32,8 @@ PLAN = ["[ # nothing left to study: Fulgora keeps what it took apart, and Albatr
   ROUTE + "name=albatross home=rocket<700 nauvis:rocket>4500,firearm-magazine>1500,carbon>200 fulgora:processing-unit>1600,ice>110,carbon>200,thruster-fuel>10000 aquilo:processing-unit<50,quiet>60,ice>110,thruster-fuel>15000,or,rocket<700 gleba:quiet>60",
   ROUTE + "name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,assembling-machine-3>1,speed-module-2>7 fulgora:low-density-structure>1100,processing-unit>1100",
   "  at +30m", "  game --file out/cargo_ram.lua hub=ram trip=raw as=raw", "  at +20m", "  game --file out/cargo_ram.lua hub=ram trip=spares as=spares",
+  "  game --file out/cargo_shuttle2.lua hub=swallow trip=even as=trip      # structures are the scarce half: 780 an hour to 1,550 units, and a launch takes as many of the one as of the other",
+  ROUTE + "name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1200 fulgora:low-density-structure>900,processing-unit>700",
   "]"]
 if __name__ == "__main__":
     open(os.path.join(OUT, "fulgora_store.fkp"), "w").write("\n".join(["fkp 3 fulgora_store",
@@ -48,4 +50,5 @@ if __name__ == "__main__":
         s = y.replace('local PLANET = "nauvis"', f'local PLANET = "{planet}"', 1); a = s.index(T); b = s.index("\n", a)
         return (s[:a] + T + trips + "}" + s[b:]).replace(F, F + frm, 1)
     open(os.path.join(OUT, "cargo_shuttle.lua"), "w").write(cut("nauvis", '["parts"] = {["low-density-structure"] = 2400, ["processing-unit"] = 2400}, ["aquilo"] = {["processing-unit"] = 1700}', '["low-density-structure"] = "fulgora", ["processing-unit"] = "fulgora", '))
+    open(os.path.join(OUT, "cargo_shuttle2.lua"), "w").write(cut("nauvis", '["even"] = {["low-density-structure"] = 2400, ["processing-unit"] = 1200}', '["low-density-structure"] = "fulgora", ["processing-unit"] = "fulgora", '))
     open(os.path.join(OUT, "cargo_shuttlef.lua"), "w").write(cut("fulgora", '["fuel"] = {["rocket-fuel"] = 400, ["assembling-machine-3"] = 1, ["speed-module-2"] = 4}, ["tools"] = {["rocket-fuel"] = 900, ["assembling-machine-3"] = 2, ["speed-module-2"] = 8, ["fast-inserter"] = 3, ["medium-electric-pole"] = 1, ["passive-provider-chest"] = 1}, ["carry"] = {["assembling-machine-3"] = 2, ["speed-module-2"] = 8, ["fast-inserter"] = 3}'))
