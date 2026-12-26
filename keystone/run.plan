@@ -5931,6 +5931,16 @@ paste out/opening_frame.fkp @0,0 ghosts
       paste out/aquilo_fuel.fkp @0,0 ghosts on aquilo      # last: the works laid again ask for rocket fuel again
       paste out/aquilo_ketone.fkp @0,0 ghosts on aquilo
     ]
+    [ when done aquilo_silo1a
+      game --file lua/icegap.lua -49,61 -48,61
+      at +15m
+      game --file lua/icegap.lua -49,61 -48,61
+      at +15m
+      paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
+      at +1h
+      game --file lua/icegap.lua -49,61 -48,61
+      paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
+    ]
   )
 ]
 # ---- ram
