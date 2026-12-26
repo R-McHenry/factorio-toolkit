@@ -19,6 +19,8 @@ from aquilo
   when have calcite >= 1500      # and home's structures: they hang on Vulcanus' calcite, and with three ships loading none was left to fetch it (hour 97 to 102)
   game --file out/cargo_ram.lua hub=ram trip=raw as=raw      # what her presses eat, kept at a level while they press
   at +1h      # fifty rockets of spare floor would stand before the presses' first steel
+  when have calcite < 1000 or research fusion-reactor
+  when have calcite >= 2000 or research fusion-reactor      # the second load of calcite is home; before that every launch is Albatross' and the freighter's
   game --file out/cargo_ram.lua hub=ram trip=spares as=spares
   at +2h
   game --file out/cargo_ram.lua hub=ram trip=rest as=raw      # what the presses still need, and room for it
