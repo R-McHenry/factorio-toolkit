@@ -1,0 +1,5 @@
+fkp 3 fulgora_copper
+e i36 fast-inserter -36,-80 N use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4500,"first_signal":{"name":"copper-plate","type":"item"}}'
+e c36 passive-provider-chest -36,-79
+e i35 fast-inserter -35,-80 N use_filters=true filters='[{"index":1,"name":"copper-cable","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":9000,"first_signal":{"name":"copper-cable","type":"item"}}'
+e c35 passive-provider-chest -35,-79

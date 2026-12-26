@@ -47,7 +47,13 @@ PLAN = ["[ # nothing left to study: Fulgora keeps what it took apart, and Albatr
   # home had no structure left to lift the freighter's iron with, and she would not go for structures without magazines: a round takes four hundred. And Albatross, done with Aquilo, flies the same round
   "  at +90m", *BOTH,
   "]",
-  "[ when research stellar-discovery-solar-system-edge and have calcite >= 700", *BOTH, "]"]
+  "[ when research stellar-discovery-solar-system-edge and have calcite >= 700", *BOTH, "]",
+  # both took 1,200 units first, and the structures of an hour went into those eight launches; home has two thousand units over. So structures alone, in smaller loads, and what home has no copper for: 5,600 plates and 12,000 cable for the last magazines and railgun rounds
+  "[ when research stellar-discovery-solar-system-edge and have calcite >= 700", "  paste out/fulgora_copper.fkp @0,0 ghosts on fulgora",
+  *[f"  game --file out/cargo_shuttle3.lua hub={p} trip=late as=trip" for p in ("albatross", "swallow")],
+  "  request @38,157 cargo-landing-pad calcite=1500 carbon=300 low-density-structure=3000 processing-unit=3000 copper-plate=6000 copper-cable=12000",
+  *[ROUTE + f"name={p} home=firearm-magazine<200 nauvis:firearm-magazine>450 fulgora:low-density-structure>500" for p in ("albatross", "swallow")],
+  "]"]
 if __name__ == "__main__":
     open(os.path.join(OUT, "fulgora_store.fkp"), "w").write("\n".join(["fkp 3 fulgora_store",
       "e lds fast-inserter -66,-89 W use_filters=true filters='[{\"index\":1,\"name\":\"low-density-structure\",\"quality\":\"normal\",\"comparator\":\"=\"}]' " + lim("low-density-structure", 2300),
@@ -64,4 +70,7 @@ if __name__ == "__main__":
         return (s[:a] + T + trips + "}" + s[b:]).replace(F, F + frm, 1)
     open(os.path.join(OUT, "cargo_shuttle.lua"), "w").write(cut("nauvis", '["parts"] = {["low-density-structure"] = 2400, ["processing-unit"] = 2400}, ["aquilo"] = {["processing-unit"] = 1700}', '["low-density-structure"] = "fulgora", ["processing-unit"] = "fulgora", '))
     open(os.path.join(OUT, "cargo_shuttle2.lua"), "w").write(cut("nauvis", '["even"] = {["low-density-structure"] = 2400, ["processing-unit"] = 1200}', '["low-density-structure"] = "fulgora", ["processing-unit"] = "fulgora", '))
+    open(os.path.join(OUT, "cargo_shuttle3.lua"), "w").write(cut("nauvis", '["late"] = {["low-density-structure"] = 2400, ["copper-plate"] = 3000, ["copper-cable"] = 6000}', '["low-density-structure"] = "fulgora", ["copper-plate"] = "fulgora", ["copper-cable"] = "fulgora", '))
+    open(os.path.join(OUT, "fulgora_copper.fkp"), "w").write("\n".join(["fkp 3 fulgora_copper"] + [q for x, item, n in ((-36, "copper-plate", 4500), (-35, "copper-cable", 9000)) for q in (
+      f"e i{-x} fast-inserter {x},-80 N use_filters=true filters='[{{\"index\":1,\"name\":\"{item}\",\"quality\":\"normal\",\"comparator\":\"=\"}}]' " + lim(item, n), f"e c{-x} passive-provider-chest {x},-79")]) + "\n")
     open(os.path.join(OUT, "cargo_shuttlef.lua"), "w").write(cut("fulgora", '["fuel"] = {["rocket-fuel"] = 400, ["assembling-machine-3"] = 1, ["speed-module-2"] = 4}, ["tools"] = {["rocket-fuel"] = 900, ["assembling-machine-3"] = 2, ["speed-module-2"] = 8, ["fast-inserter"] = 3, ["medium-electric-pole"] = 1, ["passive-provider-chest"] = 1}, ["carry"] = {["assembling-machine-3"] = 2, ["speed-module-2"] = 8, ["fast-inserter"] = 3}'))
