@@ -6,6 +6,10 @@ lim = lambda item, n: "connect_to_logistic_network=true logistic_condition='" + 
 MODS = "items='" + json.dumps([{"id": {"name": "speed-module-2"}, "items": {"in_inventory": [{"inventory": 4, "stack": k} for k in range(4)]}}], separators=(",", ":")) + "'"
 ROUTE = "  game --file lua/route5.lua "
 CLEAR = "vulcanus fulgora gleba guard glabs store chest round home2 home3 packs yardv".split()
+BOTH = [*[f"  game --file out/cargo_yard2.lua hub=albatross trip=0 as={a}" for a in "own west lines".split()],
+  "  game --file out/cargo_shuttle2.lua hub=albatross trip=even as=trip",
+  ROUTE + "name=swallow home=firearm-magazine<200 nauvis:firearm-magazine>450 fulgora:low-density-structure>900,processing-unit>700",
+  ROUTE + "name=albatross home=firearm-magazine<200 nauvis:firearm-magazine>450 fulgora:low-density-structure>900,processing-unit>700"]
 PLAN = ["[ # nothing left to study: Fulgora keeps what it took apart, and Albatross takes Aquilo the units for its silo, thirty-four railguns are thirty-four launches (make_shuttle.py)",
   "  when research stellar-discovery-solar-system-edge",
   "  game --file out/cargo_fulgora.lua pad=-4,-10 trip=0",
@@ -41,11 +45,9 @@ PLAN = ["[ # nothing left to study: Fulgora keeps what it took apart, and Albatr
   *[f"  game --file out/cargo_yard2.lua hub=swallow trip=0 as={a}" for a in "lime spares aquilo fuel".split()],
   ROUTE + "name=swallow home=firearm-magazine<300 nauvis:firearm-magazine>900 fulgora:low-density-structure>900,processing-unit>700",
   # home had no structure left to lift the freighter's iron with, and she would not go for structures without magazines: a round takes four hundred. And Albatross, done with Aquilo, flies the same round
-  "  at +90m", *[f"  game --file out/cargo_yard2.lua hub=albatross trip=0 as={a}" for a in "own west lines".split()],
-  "  game --file out/cargo_shuttle2.lua hub=albatross trip=even as=trip",
-  ROUTE + "name=swallow home=firearm-magazine<200 nauvis:firearm-magazine>450 fulgora:low-density-structure>900,processing-unit>700",
-  ROUTE + "name=albatross home=firearm-magazine<200 nauvis:firearm-magazine>450 fulgora:low-density-structure>900,processing-unit>700",
-  "]"]
+  "  at +90m", *BOTH,
+  "]",
+  "[ when research stellar-discovery-solar-system-edge and have calcite >= 700", *BOTH, "]"]
 if __name__ == "__main__":
     open(os.path.join(OUT, "fulgora_store.fkp"), "w").write("\n".join(["fkp 3 fulgora_store",
       "e lds fast-inserter -66,-89 W use_filters=true filters='[{\"index\":1,\"name\":\"low-density-structure\",\"quality\":\"normal\",\"comparator\":\"=\"}]' " + lim("low-density-structure", 2300),
