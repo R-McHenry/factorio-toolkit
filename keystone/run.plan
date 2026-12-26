@@ -6128,6 +6128,11 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file lua/route5.lua name=albatross fulgora:low-density-structure>950 nauvis:low-density-structure<50,quiet>60
       game --file lua/route.lua name=ram nauvis:railgun-ammo>2800,rocket>11600,piercing-rounds-magazine>6000,ice>2300,space-platform-foundation>2400,rocket-turret>25,gun-turret>45,repair-pack>350,uranium-fuel-cell>30,carbon>200,calcite>200 fulgora:quiet>120,keeps aquilo:railgun-turret>13,quiet>120,keeps solar-system-edge:quiet>600
     ]
+    [ when research stellar-discovery-solar-system-edge and have calcite >= 700
+      paste out/fulgora_iron.fkp @0,0 ghosts on fulgora
+      game --file out/cargo_shuttle9.lua hub=albatross trip=iron as=own
+      game --file lua/route5.lua name=albatross at=1 fulgora:low-density-structure>950,firearm-magazine>400 nauvis:low-density-structure<50,quiet>60
+    ]
   )
 ]
 # ---- ram
