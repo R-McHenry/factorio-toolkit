@@ -602,6 +602,7 @@ def cmd_sim(args) -> int:
     that has not ended (K37).
     ``checkpoints`` lists the folder's checkpoints by age; ``--keep`` has one kept longer than the
     others and ``--clear`` removes the old ones (K38). It needs no game either."""
+    from . import hindsight
     from .planner import (background as pback, game as pgame, plan as pplan, play as pplay,
                           record as prec)
     try:                                    # a line as it is made, also into a pipe
@@ -761,6 +762,9 @@ def cmd_sim(args) -> int:
                 if os.path.lexists(output):
                     raise _misuse(f"{output} already exists, choose another --record NAME")
         os.makedirs(os.path.dirname(record), exist_ok=True)
+        if not o.child:                         # K39: the thoughts about the plan itself
+            if o.word == "play":
+                hindsight.starting(source, text)
         if o.background:                        # K36: in a process of its own
             words = [o.word, source if o.word == "play" else o.names[0], "--folder", folder,
                      "--record", record]
@@ -775,12 +779,14 @@ def cmd_sim(args) -> int:
                   f"`fk sim stop` speak to it (with the same --folder {folder})")
             return OK
         mine = pback.claim(folder, plan=source, record=record, child=o.child)
+        seen = hindsight.Watch(folder, source, text)        # K39
         # a play's lines are kept beside its record (K36): a background play prints into that
         # file, a play in the foreground prints and writes it
         log = None if o.child else open(mine.st["log"], "w", encoding="utf-8", newline="\n")
 
         def say(line):
             echo(line)
+            seen.heard(line)
             if log is not None:
                 log.write(line + "\n")
                 log.flush()
@@ -823,6 +829,7 @@ def cmd_sim(args) -> int:
                 pass
             raise
         finally:
+            seen.ended()
             mine.finish(code, how or pback.how_ended(plan, rec, taken=mine.taken), rec)
             if log is not None:
                 log.close()
@@ -1261,6 +1268,40 @@ def _print_page_of_notes(topic: str) -> bool:
     return True
 
 
+def cmd_hindsight(args) -> int:
+    """fk hindsight [--folder DIR]: the player's own thoughts, the condition of each and where it
+    stands now (K39). They come of themselves; this is for writing and checking them."""
+    from . import hindsight
+    p = _parser("hindsight", "Your own thoughts from hindsight.md, the condition that brings each "
+                "back, and where its facts stand now (K39). `fk help hindsight` says how one is "
+                "written.")
+    p.add_argument("--folder", help="the game folder they are about (default: the one last "
+                   "played)")
+    o = p.parse_args(args)
+    for line in hindsight.report(o.folder):
+        print(line)
+    return OK
+
+
+COMMANDS["hindsight"] = cmd_hindsight
+_WHAT["hindsight"] = ("fk hindsight [--folder DIR]",
+                      "your own thoughts, and how near each is to coming back")
+
+
+def _afterthought(argv):
+    """K39: after a command that spoke to a planner, the thoughts that are due."""
+    if "--child" in argv or not (argv[0] == "sim" or "--sim" in argv):
+        return
+    folder = "."
+    for k, w in enumerate(argv):
+        if w == "--folder" and k + 1 < len(argv):
+            folder = argv[k + 1]
+        elif w.startswith("--folder="):
+            folder = w.split("=", 1)[1]
+    from . import hindsight
+    hindsight.speak(folder)
+
+
 def main(argv) -> int:
     if not argv or argv[0] in ("-h", "--help", "help"):
         return cmd_help(argv[1:])
@@ -1290,7 +1331,9 @@ def main(argv) -> int:
     from .lang.tokens import FkSyntaxError
     from .game.link import LinkError
     try:
-        return cmd(argv[1:])
+        code = cmd(argv[1:])
+        _afterthought(argv)
+        return code
     except SystemExit as e:                      # argparse: --help, or a word it did not read
         if e.code in (0, None) and {"-h", "--help"} & set(argv[1:]):
             _print_notes(argv[0])                # B24: the player's page on the command

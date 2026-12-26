@@ -1004,6 +1004,18 @@ commands on the live game (K17).
   under a name the player gave is never cleared. `fk sim checkpoints` says how many there are by
   age, their size, which were asked for and what `--clear` would remove; `--clear` removes it;
   `--older TIME` names the age for either, and one asked for longer stays.
+- **K39.** A player's own thoughts come back when they would help. A file `hindsight.md`, in the
+  folder of the plan or above it, holds each thought in the player's words with its condition over
+  facts the toolkit counts from outside a play: how often a save tree was resumed and how long it
+  has played since the player's own plan files changed, its share of the last hours' play, the
+  items the plan's changes name again and again, the blocks that make one item, the hours the ore
+  under the drills lasts, and whether a plan being started says what it is to find out. When a
+  condition comes to hold, the thought is printed with its numbers after the output of the command
+  just given, on the error stream. It is said once, again when its number is twice as bad, and anew
+  when the condition has stopped holding in between. It stops nothing, asks for no answer, changes
+  no play, record or exit code, and a fault in it is never the command's. `fk hindsight` lists the
+  thoughts and where their facts stand, and names what in the file does not read. `FK_HINDSIGHT`
+  names the file, or is `off` for a helper's process: the account is kept and nothing said.
 
 **Sizing**
 

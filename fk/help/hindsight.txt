@@ -1,0 +1,33 @@
+fk help hindsight: your own thoughts, met again when they would help
+
+A file `hindsight.md`, in the folder of your plans or above it, holds thoughts in your own words,
+each with what brings it back. When that comes to hold, the thought is printed under the output of
+the command you just gave, with its numbers. It stops nothing and wants no answer.
+
+    plan: sketch.py                     files whose change means you thought about the plan
+    blocks: modules/*.fk                the sources `makers` counts over
+
+    ## Keeping a run alive
+    when: resumes >= 3 and hours >= 2
+    > I've resumed this save {resumes} times and haven't touched the plan. What did it teach me?
+
+The facts, compared by >= > <= < or = with a number:
+
+    asked      1 where the plan being started says `# question: ...`, else 0; once for each plan
+    resumes    times this save tree was taken up again since the files of `plan:` last changed
+    hours      hours of your time it has played since they changed
+    branch     percent of all play in the last six hours that went into this save tree
+    fixes      for an item: resumes whose plan came back with changed lines that name it
+    makers     for an item: blocks that make it, or take a module from one that does
+    left       for an ore: hours the ground under the drills lasts at the rate it is mined
+
+The last three are counted for each item; `left copper-ore iron-ore < 30` looks at those two, and
+{item} is the one that is worst. A thought comes once, again when its number is twice as bad, and
+anew after its condition has stopped holding. A save tree is one play and all that went on from its
+checkpoints; a play begun afresh is another.
+
+    fk hindsight [--folder DIR]         every thought, its condition and where it stands now
+
+The account is kept in `.hindsight/` beside the file. FK_HINDSIGHT names the file, or is `off` for
+a helper who plays on somebody else's behalf: the account goes on and nothing is said, and what is
+due comes to the player's next command.

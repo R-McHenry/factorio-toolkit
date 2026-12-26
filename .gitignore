@@ -13,3 +13,6 @@ native/fkroute/target/
 
 # step stores of compiles (saved step results)
 **/out/store/
+
+# the account a player's hindsight.md is met by (K39)
+.hindsight/

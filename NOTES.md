@@ -5764,3 +5764,10 @@ Written on a copy of `15e7b46`, not committed. No game was needed but for the me
   mark as a tag of its own, so in the game the hand took anything. Found in Bob's and Angel's mods, where a crusher gives crushed ore and stone and the ore went
   out with the stone. The plain game had the same fault.
 - **Now** the codec writes it as the game's whitelist and reads it back in the same form.
+
+## Hindsight (K39)
+
+- **Asked for** by Rory: the toolkit gives a player its own thoughts back at the moments it drifts. Reminders as the player's own voice, no gates.
+- **Outside the play.** `fk/hindsight.py` watches the lines a play prints and the commands given; `play.py` does not know of it, so no play, record or checkpoint key changes.
+- **On stderr**, because scripts read stdout. A script that throws stderr away throws the thought away too: it counts as said. `fk hindsight` shows it still.
+- **"Twice as bad"** and the six hours of `branch` are guesses, not measured.
