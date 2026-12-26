@@ -55,9 +55,10 @@ def plan():
     gun = lambda x, y: ["  when have gun-turret >= 12", f"  paste out/guns12.fkp @{x},{y} ghosts force", "  at +2m", f"  game --file lua/arm.lua {x - 1},{y - 1},{x + 7},{y + 5} firearm-magazine=15 better=piercing-rounds-magazine", "  at +1m"]
     for k, q in enumerate(PORTS):
         L += ["  when have roboport >= 1 and have big-electric-pole >= 3", f"  ecp{k}: paste out/ec_p{k}.fkp @0,0 ghosts force", f"  when built ecp{k}"] + gun(q[0] + 4, q[1] - 2) + ["  when have land-mine >= 300"]
-        L += [l for i in range(4) for l in ("  game --file lua/mineround.lua most=400", "  at +4m")][:-1]
+        L += [l for i in range(4) for l in ("  game --file lua/mineround2.lua most=400", "  at +4m")][:-1]
         L += ["  when have transport-belt >= 100", f"  ecw{k}: paste out/ec_w{k}.fkp @0,0 ghosts force"]
     return L + ["  when have big-mining-drill >= 4 and have transport-belt >= 20", "  ecm: paste out/ec_mine.fkp @0,0 ghosts force"] + gun(953, -214) + gun(912, -222) + [
         "  when built ecm and have big-mining-drill >= 4", "  ecn: paste out/ec_mine2.fkp @0,0 ghosts force", "  when built ecn", "  at +10m", "  when have land-mine >= 400", "  game --file lua/sow.lua field 905,-265,985,-190 step=6", "]"]
-SPLIT = ["[ when built ecm and have splitter >= 1      # (make_eastcopper.py)", "  paste out/ec_split.fkp @0,0 ghosts force", "]"]
+SPLIT = ["[ when built ecm and have splitter >= 1      # (make_eastcopper.py)", "  paste out/ec_split.fkp @0,0 ghosts force", "]",
+         "[ when built ecn      # and all of the way once more: a piece laid on a nest is refused and leaves no ghost; in the replay one belt at 752 was missing"] + [l for i in range(2) for l in ("  at +20m", *(f"  paste out/ec_w{k}.fkp @0,0 ghosts" for k in range(7)))] + ["]"]
 if __name__ == "__main__": draw()
