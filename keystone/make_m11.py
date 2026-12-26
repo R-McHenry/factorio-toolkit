@@ -4,6 +4,8 @@ from base import *
 import make_gguard, make_glabs, make_mines, make_northcopper, make_reds, make_stone
 # The coal works wants heavy oil to start on, and ten barrels were not enough: the five crackers beside it took all five hundred into their own buffers, and six refineries stood dry (hour 45 to 48). The same ten go round until fifty have been emptied there
 # It stood at the end of the kit's bench list, behind forty structures no silo would leave it: from hour 48 on eleven refineries wanted the first barrel, and every structure hung on their plastic
+# The surplus never came: with four silos to fill no fifty structures lay in store from hour 65 to 73, and no yellow pack was made. Once the coal's plastic flows there are two thousand an hour, and yellow takes its share
+YELLOW = ["[ when finished @205,-205 >= 200 and built m11_z      # (make_m11.py)".replace("m11_z", "z"), "  paste out/yellow_free.fkp @0,0 ghosts", "]"]
 OIL = ["[ # the first heavy oil goes to the coal in barrels (make_m11.py)", "  when built sv_m10 and have barrel >= 10", "  oil: paste out/heavybarrel.fkp @0,0 ghosts", "  when built oil", "  carry barrel 10 in @278,117 --name steel-chest", "]"]
 # and ten more: the first ten went six to the yard and four to the plastic, and neither had enough to start on
 OIL += ["[ when built oil", "  at +2m", "  when have barrel >= 10", "  carry barrel 10 in @278,117 --name steel-chest", "]"]
@@ -14,6 +16,7 @@ MORE = [(316, -242), (262, -234), (206, -222), (174, -196), (418, -174), (148, -
 if __name__ == "__main__":
     # yellow takes structures only out of a surplus: its six benches ate 390 an hour of the 530 made, and the freighter hung over Nauvis for two hundred from hour 45 to 52, when Gleba, waiting for its rocket turrets, was gone
     y = os.path.join(OUT, "m11c.fkp"); s = open(y).read(); s = re.sub(r"(e w/a\d fast-inserter \d+,-50 S)$", r"""\1 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":50,"first_signal":{"name":"low-density-structure","type":"item"}}'""", s, flags=re.M); open(y, "w").write(s)
+    open(os.path.join(OUT, "yellow_free.fkp"), "w").write("fkp 3 yellow_free\n" + "".join(f"e a{k} fast-inserter {x},-50 S\n" for k, x in enumerate(range(170, 186, 3))))
     F = [read_layout(os.path.join(OUT, n + ".fkp")) for n in "m11a m11a_gp m11a_mine m11a_frame m11a_ports m11a_water m11b m11b_frame m11b_ports m11c m11c_frame m11d m11d_frame m11e m11e_frame shop shop_frame m10a m10a_frame m10a_ports m10b m10b_frame".split()]; busy = set().union(*(cells(l) for l in F)) | Stands("h17.json").cells | HARD
     def free(x, y):      # the nearest ground with room for twelve and an aisle round them
         for d in sorted(((a, b) for a in range(-24, 25) for b in range(-24, 25)), key=lambda d: d[0] ** 2 + d[1] ** 2):
@@ -37,6 +40,6 @@ if __name__ == "__main__":
     P += ["[ # purple", "  when built q and built r and have foundry >= 9 and have electromagnetic-plant >= 8 and have bulk-inserter >= 10", paste("b", "m11b_q"), "  paste out/quarry_big.fkp @0,0 ghosts force      # purple's stone (make_stone.py)", "  when built b", paste("o", "m11b_ore", " force"), "  save m11b", "  when have foundry >= 9", paste("t", "m11d_frame"), paste("u", "m11d"), "  when built t and built u", paste("v", "m11d_ore", " force"), "  paste out/loops.fkp @0,0 ghosts      # and the new ground's poles into a mesh",
           "  when have chemical-plant >= 6", paste("x", "m11e_frame", " force"), paste("i", "m11e", " force"), "  when built x and built i", paste("j", "m11e_coal", " force"), "  save m11", "]"]
     # no artillery (make_artillery.py): each time its guns got shells every nest in reach came at once, 300 turrets and 25 labs the first time, the far copper the second; with them silent the ring lost twenty turrets an hour
-    P += make_glabs.plan() + make_stone.PLAN + make_reds.FIRST + make_reds.MALL + make_glabs.swap() + make_glabs.spares() + make_glabs.copper() + make_northcopper.plan() + SEED + make_stone.TWO + make_northcopper.GAP + OIL + make_mines.COAL + make_mines.COAL2 + make_stone.TWO_ + make_gguard.LATE
+    P += make_glabs.plan() + make_stone.PLAN + make_reds.FIRST + make_reds.MALL + make_glabs.swap() + make_glabs.spares() + make_glabs.copper() + make_northcopper.plan() + SEED + make_stone.TWO + make_northcopper.GAP + OIL + make_mines.COAL + make_mines.COAL2 + make_stone.TWO_ + make_gguard.LATE + YELLOW
     P += ["on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack stronger-explosives-2 stronger-explosives-3 asteroid-reprocessing mining-productivity-2", "end +900m", ""]
     open(os.path.join(HERE, "m11.plan"), "w").write("\n".join(P)); print(len(P), "lines")

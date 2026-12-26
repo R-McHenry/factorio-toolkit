@@ -347,5 +347,8 @@ from m10
   game --file out/cargo_guard3.lua hub=swallow trip=more as=guard
   game --file out/cargo_guard3.lua pad=-84,-278 trip=more as=guard
 ]
+[ when finished @205,-205 >= 200 and built z      # (make_m11.py)
+  paste out/yellow_free.fkp @0,0 ghosts
+]
 on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack stronger-explosives-2 stronger-explosives-3 asteroid-reprocessing mining-productivity-2
 end +900m

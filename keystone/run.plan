@@ -5751,6 +5751,9 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_guard3.lua hub=swallow trip=more as=guard
       game --file out/cargo_guard3.lua pad=-84,-278 trip=more as=guard
     ]
+    [ when finished @205,-205 >= 200 and built m11_z      # (make_m11.py)
+      paste out/yellow_free.fkp @0,0 ghosts
+    ]
   )
 ]
 # ---- albatross
