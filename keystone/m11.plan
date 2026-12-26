@@ -362,5 +362,13 @@ from m10
 [ when built gleba_gtur2 and have requester-chest >= 1      # (make_gguard.py)
   paste out/gleba_seeds.fkp @0,0 ghosts on gleba
 ]
+[ when have utility-science-pack >= 4000 and research quantum-processor      # yellow stops (make_m11.py)
+  decon 170,-50,170,-50
+  decon 173,-50,173,-50
+  decon 176,-50,176,-50
+  decon 179,-50,179,-50
+  decon 182,-50,182,-50
+  decon 185,-50,185,-50
+]
 on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack stronger-explosives-2 stronger-explosives-3 asteroid-reprocessing mining-productivity-2
 end +900m
