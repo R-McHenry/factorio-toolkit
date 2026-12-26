@@ -1,5 +1,7 @@
 # The modules
 
+**How we work (26 December):** blocks first, each measured alone in the game on free items and made to be sized or repeated, because the needs will change; blocks joined on fresh ground next; now and then a whole base pasted down to try the plan; the full run last. No single save is nursed along.
+
 One line each. The state says what was measured; **finished** is short for: stands anywhere, ports and rates written, measured on a bench at the sizes named.
 
 | module | file | what it is for | state |
@@ -39,6 +41,7 @@ One line each. The state says what was measured; **finished** is short for: stan
 | Reader, Board, Inside, Outside | `modules/loop.fk` | the pieces a mall is written from | parts of FirstMall, not used alone |
 | Bench, PitPair | `opening.fk` | the opening's robot-fed makers and burner pits | scaffolding of F1; shown only there |
 | Mine<ore, n> | `modules/mine.fk` | n cells of drills either side of one belt, running west | compiles alone at n = 1 and 4 (`modules/tests/mine.fk`); only run inside the M1 trial (`m1.plan`), no bench |
+| **PortLine**<makes, limit, m> | `modules/portline.fk` | roboports from plates, steel and plastic, its red circuits its own (RedCircuits and PortWorks joined); more lines side by side for more | **finished** at 45 red circuits a minute: 30 ports in the first 32 minutes from empty, then one a minute (60 an hour), 348 pieces, at -120,-140. Test: `modules/tests/portline.fk`, `lab/bench.sh portline-n50`, `lua/benchnet.lua` (its hand reads the robots' stock and waits without a network). Its stop at `limit` not seen on the bench |
 | PortWorks | `modules/portworks.fk` | roboports from red circuits, steel and gears | works on the base: F6's play. No bench of its own |
 
 F2 to F6 are drawn from modules joined by nets.

@@ -1,0 +1,24 @@
+# PortLine: roboports from plates, steel and plastic, sixty an hour, into the robots' stock up to `limit`. Its red circuits are its own: no science takes them.
+#   copper   in,  west side, row 6     3.75 a second
+#   iron     in,  west side, row 12    1.5 a second      for the circuits
+#   plastic  in,  west side, row 19    1.5 a second
+#   iron2    in,  west side, row 25    1.5 a second      for the gears
+#   steel    in,  west side, row 30    0.75 a second
+# More land wanted: another line beside it, 34 rows further on. Less: the limit stops it.
+import RedCircuits from "redcircuits.fk"
+import PortWorks from "portworks.fk"
+module PortLine<makes = roboport, limit = 50, m = assembling-machine-2> box (0, 0) (64, 31) {
+  red = RedCircuits<m=$m, n=6> @(0, 0)
+  bench = PortWorks<makes=$makes, limit=$limit, m=$m> @(52, 20)
+  port copper: in copper-plate @(0, 6, w)
+  port iron: in iron-plate @(0, 12, w)
+  port plastic: in plastic-bar @(0, 19, w)
+  port iron2: in iron-plate @(0, 25, w)
+  port steel: in steel-plate @(0, 30, w)
+  net a: copper -> red.copper
+  net b: iron -> red.iron
+  net c: plastic -> red.plastic
+  net r: red.out -> bench.red
+  net i: iron2 -> bench.iron
+  net s: steel -> bench.steel
+}
