@@ -1,0 +1,11 @@
+# bench: how fast is land taken, and for what? From the play of the kit at hour 14.47, whose mine works stand; ports and poles lent, nothing else, nothing built on the new ground (lua/landpush.lua, lua/landtell.lua)
+from struck
+[ # look, then push
+  game --file lua/lend.lua 85,35 roboport=200 big-electric-pole=400
+  game --file lua/landtell.lua
+  game --file lua/landpush.lua most=300
+]
+on push repeat 3m when time > 0 do game --file lua/landpush.lua most=300
+on tell repeat 15m when time > 0 do game --file lua/landtell.lua
+on tour repeat 10m when time > 0 do game --file lua/arm.lua -100,-300,620,300 firearm-magazine=12 below=4 better=piercing-rounds-magazine
+end +360m

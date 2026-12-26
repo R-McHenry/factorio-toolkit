@@ -41,3 +41,11 @@ Four benches from one save (the play from the kit at hour 16.9, evolution 0.57: 
 
 - Nobody sent such waves by himself: with 30 rocket turrets, the ring and an hourly look all stood seven and a half hours on, from the save after which the play lost everything.
 - Nine nests stood within 80 cells, nearly all outside the spores. Clearing them *before* the turrets stood woke one at 37 cells, and in five minutes there was no base.
+
+## How early (26 December)
+- `land-mine` hangs on red and green packs and a hundred military ones: 845 red, 690 green, 100 military over the whole way down to it. No blue pack. It wants steel, coal, sulfur and water: 1 steel and 2 explosives for four mines.
+- The kit has a hundred construction robots. So mines can follow the first oil (hour 3 of the play from the kit); in it they came after hour 12 because their study stood behind `logistic-system`.
+- What is dear is the roboport, 45 steel, 45 gears and 45 red circuits: a hundred and more mines' worth of work each.
+
+## How fast land is taken (`land_bench.plan`, `land2_bench.plan`, `lua/landpush.lua`), from hour 14.47 of the play from the kit
+Land held there: 255 thousand cells, 1.0 times what is built on.

@@ -26,14 +26,16 @@ for _, q in ipairs(L) do local f = q[2] local r = f.prototype.resistances and f.
   if left < each then break end local k, b = 0, f.bounding_box
   for r = 1, 3 do for a = 0, 15 do if k < each and mine(math.floor(f.position.x + ((b.right_bottom.x - b.left_top.x) / 2 + r * .7) * math.cos(a * math.pi / 8 * 5)) + .5, math.floor(f.position.y + ((b.right_bottom.y - b.left_top.y) / 2 + r * .7) * math.sin(a * math.pi / 8 * 5)) + .5) then k = k + 1 end end end
   left, struck = left - k, struck + 1 end
--- 2. a port further out where nothing lives within NEAR cells of it
+-- 2. a port further out where nothing lives within NEAR cells of it, the one that brings most new ground first (a cell of 8 x 8 for ten cells of way)
 local net = s.find_logistic_network_by_position({P[1].x, P[1].y}, F) local have, poles = net and net.get_item_count("roboport") or 0, net and net.get_item_count("big-electric-pole") or 0
+local G, gone = {}, {} for _, q in pairs(P) do for a = math.ceil((q.x - 54) / 8), math.floor((q.x + 54) / 8) do for b = math.ceil((q.y - 54) / 8), math.floor((q.y + 54) / 8) do G[a * 10000 + b] = true end end end
+local function gain(x, y) local n = 0 for a = math.ceil((x - 54) / 8), math.floor((x + 54) / 8) do for b = math.ceil((y - 54) / 8), math.floor((y + 54) / 8) do if not G[a * 10000 + b] and not s.get_tile(a * 8, b * 8).collides_with("player") then n = n + 1 end end end return n end
 local C, sites, why = {}, 0, {water = 0, foe = 0, dark = 0}
 if wait < open and have > wait then
   for _, q in pairs(P) do if q.built then for _, d in pairs{{1, 0}, {-1, 0}, {0, 1}, {0, -1}} do for _, r in ipairs{48, 36, 24} do
     local x, y = math.floor(q.x + d[1] * r), math.floor(q.y + d[2] * r) local ok = true
     for _, o in pairs(P) do if math.max(math.abs(o.x - x), math.abs(o.y - y)) < r - 8 then ok = false break end end
-    if ok then if not F.is_chunk_charted(s, {math.floor((x + d[1] * 45) / 32), math.floor((y + d[2] * 45) / 32)}) then why.dark = why.dark + 1 elseif foe(x, y, near) then why.foe = why.foe + 1 else C[#C + 1] = {(x - cx) ^ 2 + (y - cy) ^ 2, x, y, q} break end end end end end end
+    if ok then if not F.is_chunk_charted(s, {math.floor((x + d[1] * 45) / 32), math.floor((y + d[2] * 45) / 32)}) then why.dark = why.dark + 1 elseif foe(x, y, near) then why.foe = why.foe + 1 else local g = gain(x, y) if g >= 30 then C[#C + 1] = {((x - cx) ^ 2 + (y - cy) ^ 2) ^ .5 / 10 - g, x, y, q} end break end end end end end end
   table.sort(C, function(a, b) return a[1] < b[1] end)
 end
 local function spot(name, x, y, r, ok) local b, bd for a = -r, r do for c = -r, r do local d = a * a + c * c if (not bd or d < bd) and (not ok or ok(x + a, y + c)) and s.can_place_entity{name = name, position = {x + a, y + c}, force = F, build_check_type = manual, forced = true} and s.count_entities_filtered{force = F, area = {{x + a - 2, y + c - 2}, {x + a + 2, y + c + 2}}, name = "land-mine", invert = true, limit = 1} == 0 then b, bd = {x + a, y + c}, d end end end return b end
