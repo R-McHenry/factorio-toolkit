@@ -6109,6 +6109,9 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_shuttle4.lua hub=swallow trip=iron as=own
       game --file lua/route.lua name=ram nauvis:railgun-ammo>2800,rocket>12300,piercing-rounds-magazine>6000,ice>2300,space-platform-foundation>2400,rocket-turret>25,gun-turret>45,repair-pack>350,uranium-fuel-cell>30,carbon>200,calcite>200 fulgora:quiet>120,keeps aquilo:railgun-turret>13,quiet>120,keeps solar-system-edge:quiet>600
     ]
+    [ when research stellar-discovery-solar-system-edge and have calcite >= 700
+      game --file lua/route5.lua name=swallow home=firearm-magazine<30 nauvis:firearm-magazine>500 fulgora:low-density-structure>750
+    ]
   )
 ]
 # ---- ram

@@ -62,7 +62,9 @@ PLAN = ["[ # nothing left to study: Fulgora keeps what it took apart, and Albatr
   ROUTE + "name=swallow home=firearm-magazine<30 nauvis:firearm-magazine>800 fulgora:low-density-structure>750",      # a round takes four hundred, and she set out with that and had none left at a third of the way
   "  game --file out/cargo_shuttle4.lua hub=swallow trip=iron as=own",
   "  game --file lua/route.lua name=ram " + SAIL,
-  "]"]
+  "]",
+  # and eight hundred was a lock: 730 aboard, two and a half thousand plates asked for, and no structure at home to lift them with
+  "[ when research stellar-discovery-solar-system-edge and have calcite >= 700", ROUTE + "name=swallow home=firearm-magazine<30 nauvis:firearm-magazine>500 fulgora:low-density-structure>750", "]"]
 if __name__ == "__main__":
     open(os.path.join(OUT, "fulgora_store.fkp"), "w").write("\n".join(["fkp 3 fulgora_store",
       "e lds fast-inserter -66,-89 W use_filters=true filters='[{\"index\":1,\"name\":\"low-density-structure\",\"quality\":\"normal\",\"comparator\":\"=\"}]' " + lim("low-density-structure", 2300),
