@@ -5765,13 +5765,15 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file lua/arm.lua 659,-139,667,-133 firearm-magazine=15 better=piercing-rounds-magazine
       at +1m
       when have land-mine >= 300
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=704,-138
       at +4m
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=704,-138
       at +4m
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=704,-138
       at +4m
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=704,-138
+      at +4m
+      game --file lua/mineround2.lua most=400 ahead=704,-138
       when have transport-belt >= 100
       m11_ecw0: paste out/ec_w0.fkp @0,0 ghosts force
       when have roboport >= 1 and have big-electric-pole >= 3
@@ -5783,13 +5785,15 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file lua/arm.lua 707,-141,715,-135 firearm-magazine=15 better=piercing-rounds-magazine
       at +1m
       when have land-mine >= 300
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=752,-138
       at +4m
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=752,-138
       at +4m
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=752,-138
       at +4m
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=752,-138
+      at +4m
+      game --file lua/mineround2.lua most=400 ahead=752,-138
       when have transport-belt >= 100
       m11_ecw1: paste out/ec_w1.fkp @0,0 ghosts force
       when have roboport >= 1 and have big-electric-pole >= 3
@@ -5801,13 +5805,15 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file lua/arm.lua 755,-141,763,-135 firearm-magazine=15 better=piercing-rounds-magazine
       at +1m
       when have land-mine >= 300
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=800,-138
       at +4m
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=800,-138
       at +4m
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=800,-138
       at +4m
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=800,-138
+      at +4m
+      game --file lua/mineround2.lua most=400 ahead=800,-138
       when have transport-belt >= 100
       m11_ecw2: paste out/ec_w2.fkp @0,0 ghosts force
       when have roboport >= 1 and have big-electric-pole >= 3
@@ -5819,13 +5825,15 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file lua/arm.lua 803,-141,811,-135 firearm-magazine=15 better=piercing-rounds-magazine
       at +1m
       when have land-mine >= 300
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=848,-142
       at +4m
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=848,-142
       at +4m
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=848,-142
       at +4m
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=848,-142
+      at +4m
+      game --file lua/mineround2.lua most=400 ahead=848,-142
       when have transport-belt >= 100
       m11_ecw3: paste out/ec_w3.fkp @0,0 ghosts force
       when have roboport >= 1 and have big-electric-pole >= 3
@@ -5837,13 +5845,15 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file lua/arm.lua 851,-145,859,-139 firearm-magazine=15 better=piercing-rounds-magazine
       at +1m
       when have land-mine >= 300
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=886,-172
       at +4m
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=886,-172
       at +4m
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=886,-172
       at +4m
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=886,-172
+      at +4m
+      game --file lua/mineround2.lua most=400 ahead=886,-172
       when have transport-belt >= 100
       m11_ecw4: paste out/ec_w4.fkp @0,0 ghosts force
       when have roboport >= 1 and have big-electric-pole >= 3
@@ -5855,13 +5865,15 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file lua/arm.lua 889,-175,897,-169 firearm-magazine=15 better=piercing-rounds-magazine
       at +1m
       when have land-mine >= 300
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=926,-206
       at +4m
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=926,-206
       at +4m
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=926,-206
       at +4m
-      game --file lua/mineround2.lua most=400
+      game --file lua/mineround2.lua most=400 ahead=926,-206
+      at +4m
+      game --file lua/mineround2.lua most=400 ahead=926,-206
       when have transport-belt >= 100
       m11_ecw5: paste out/ec_w5.fkp @0,0 ghosts force
       when have roboport >= 1 and have big-electric-pole >= 3
@@ -5873,6 +5885,8 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file lua/arm.lua 929,-209,937,-203 firearm-magazine=15 better=piercing-rounds-magazine
       at +1m
       when have land-mine >= 300
+      game --file lua/mineround2.lua most=400
+      at +4m
       game --file lua/mineround2.lua most=400
       at +4m
       game --file lua/mineround2.lua most=400

@@ -4,6 +4,7 @@
 -- So: the nearest to a port first, as many as the builders at home carry in one flight; and round those that must wait no mine is ordered, and what lies ordered there is called off.
 -- ARGS [surface=PLANET] [most=300] [field=38]
 local kv, F = ARGS and ARGS.kv or {}, game.forces.player local s = game.surfaces[kv.surface or "nauvis"] local most, field = tonumber(kv.most or 300), tonumber(kv.field or 38)
+local AX, AY = (kv.ahead or ""):match("(-?%d+),(-?%d+)") AX, AY = tonumber(AX), tonumber(AY)      -- ahead=X,Y: and what sits where the next port is to stand
 local P, seen, foes, n, up = {}, {}, {}, 0, 0
 for _, p in pairs(s.find_entities_filtered{name = "roboport", force = F}) do P[#P + 1] = p.position end
 local function put(x, y)
@@ -11,7 +12,7 @@ local function put(x, y)
     s.create_entity{name = "entity-ghost", inner_name = "land-mine", position = {x, y}, force = F, expires = false} n = n + 1 return true end
 end
 for _, q in pairs(P) do for _, f in pairs(s.find_entities_filtered{type = {"turret", "unit-spawner"}, force = "enemy", area = {{q.x - 58, q.y - 58}, {q.x + 58, q.y + 58}}}) do
-  local dx, dy = math.abs(f.position.x - q.x), math.abs(f.position.y - q.y) local R = q.x > 620 and 42 or 57 if not seen[f.unit_number] and dx <= R and dy <= R then seen[f.unit_number] = true foes[#foes + 1] = f end end end
+  local dx, dy = math.abs(f.position.x - q.x), math.abs(f.position.y - q.y) local R = q.x > 620 and not (AX and math.abs(f.position.x - AX) <= 42 and math.abs(f.position.y - AY) <= 42) and 42 or 57 if not seen[f.unit_number] and dx <= R and dy <= R then seen[f.unit_number] = true foes[#foes + 1] = f end end end
 local function by(p, r) for _, f in pairs(foes) do if (f.position.x - p.x) ^ 2 + (f.position.y - p.y) ^ 2 < r * r then return true end end end
 local function inside(p) for _, q in pairs(P) do if math.abs(p.x - q.x) <= field and math.abs(p.y - q.y) <= field then return true end end end
 if not kv.surface then
