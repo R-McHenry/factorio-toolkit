@@ -9,6 +9,8 @@ FAST = "items='[{\"id\":{\"name\":\"speed-module\"},\"items\":{\"in_inventory\":
 ASK = "request_filters='{\"sections\":[{\"filters\":[{\"comparator\":\"=\",\"count\":100,\"index\":1,\"name\":\"stone\",\"quality\":\"normal\"}],\"index\":1}]}'"
 PLAN = ["[ # raw stone out of the store into bricks (make_stone.py)", "  when have electric-furnace >= 3 and have requester-chest >= 3", "  paste out/bricks.fkp @0,0 ghosts", "]"]
 TWO = ["[ # purple's second quarry (make_stone.py)", "  when built nc_m and have big-mining-drill >= 1 and have speed-module >= 4", "  paste out/quarry_two.fkp @0,0 ghosts force", "]"]
+# and it waited for the north copper's four drills, which waited for the freighter, which waited for purple, which waited for stone: so with the first drill there is
+TWO_ = ["[ when built b and have big-mining-drill >= 1 and have speed-module >= 4", "  at +1h", "  when have big-mining-drill >= 1", "  paste out/quarry_two.fkp @0,0 ghosts force", "]"]
 if __name__ == "__main__":
     s = open(os.path.join(OUT, "m11b.fkp")).read().split("\n"); t = [l for l in s if not re.match(r"e q\d/m/m electric-mining-drill", l)]; assert len(s) - len(t) == 8
     # two thousand purple in store and no more: uncounted they came to ten thousand by hour 84, three times what is studied with them, and with them went all of home's stone

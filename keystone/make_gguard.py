@@ -14,6 +14,7 @@ TRIPS = {"early": {"land-mine": 700, "gun-turret": 16, "piercing-rounds-magazine
          "keep": {"rocket-turret": 3, "rocket": 200, "land-mine": 300}}
 lua = lambda d: "{" + ", ".join(f'["{k}"] = {v}' for k, v in d.items()) + "}"
 REST = {"rest": {"rocket-turret": len(TURRETS) - FIRST + 3, "rocket": 200, "land-mine": 300}}      # in a file of its own: the other is of an early hour, and a change to it sends every play back there
+MORE = {"more": {"rocket-turret": 4, "rocket": 600, "land-mine": 400, "firearm-magazine": 200, "lab": 6, "inserter": 16, "fast-inserter": 8, "solar-panel": 8}}
 def files():
     put = lambda n, t: open(os.path.join(OUT, n), "w").write(t)
     put("gguard_bays.fkp", "fkp 3 gguard_bays\ne a cargo-bay -82,-284\ne b cargo-bay -83,-272\ne c cargo-bay -79,-272\n" + "".join(f"e s{k} storage-chest {x},-274\n" for k, x in enumerate(CHESTS)))
@@ -33,6 +34,7 @@ def files():
     assert '["carbon"] = "aboard"' in src; assert "game.surfaces[PLANET]" in src; src = src.replace('["carbon"] = "aboard"', '["carbon"] = "vulcanus"').replace("game.surfaces[PLANET]", "game.surfaces[kv.on or PLANET]"); j = src.index("local FROM = ")
     put("cargo_guard.lua", src[:i] + "local TRIPS = {" + ", ".join(f'["{k}"] = {lua(v)}' for k, v in TRIPS.items()) + "}\n" + src[j:])
     put("cargo_guard2.lua", src[:i] + "local TRIPS = {" + ", ".join(f'["{k}"] = {lua(v)}' for k, v in REST.items()) + "}\n" + src[j:])
+    put("cargo_guard3.lua", src[:i] + "local TRIPS = {" + ", ".join(f'["{k}"] = {lua(v)}' for k, v in MORE.items()) + "}\n" + src[j:])
 G = "  game --file out/cargo_guard.lua "
 def lists(trip): return [G + f"hub=swallow trip={trip} as=guard", G + f"pad=-84,-278 trip={trip} as=guard"]
 RING = "  game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba"
@@ -58,4 +60,7 @@ def stage(route):
             "[ # Gleba's pad: three bays, ten chests", "  when built sv_glabs and have cargo-bay >= 3 and have storage-chest >= 5", "  when built gtur      # five rockets of mines: not before the turrets"] + [G + "hub=swallow trip=first as=bays", G + "pad=-84,-278 trip=first as=bays", "  game --file lua/baygleba.lua", "  gbay: paste out/gguard_bays.fkp @0,0 ghosts force on gleba", "  when built gbay", G + "hub=swallow trip=0 as=bays", "]",
             "[ # and its rocket turrets", "  when built rw and built sv_glabs and research rocket-turret", "  tw: paste out/turretworks.fkp @0,0 ghosts", "  when built tw and have carbon-fiber >= 60      # she is home, by way of Fulgora: the shop wants its plants"] + lists("guns") + [L + "hub=swallow trip=0 as=packs      # seven rockets of packs nobody needs before purple", TO, "  gtur: paste out/gguard_turrets.fkp @0,0 ghosts force on gleba", "  game --file lua/rocketarm.lua surface=gleba rocket=20", "  when built gtur", AFTER, L + "hub=swallow trip=load1 as=packs", "  gtur2: paste out/gguard_turrets2.fkp @0,0 ghosts force on gleba"] + [l.replace("guard.lua", "guard2.lua") for l in lists("rest")] + [
             q for k in range(60) for q in ("  game --file lua/rocketarm.lua surface=gleba rocket=20", *CLEAR, RING if k < 17 else RING.replace("sow.lua", "sow2.lua"), "  at +1h")][:-1] + ["]"] + ["[ when built gtur2", *lists("keep"), "]"]
+# At hour 68 she hung over Nauvis for a thousand purple that no stone was left to make; Gleba's turrets shot their last rocket and twelve labs were gone. From the last great study on she waits for no pack, and there lie three times the rockets, and labs
+G3 = G.replace("guard.lua", "guard3.lua")
+LATE = ["[ when research advanced-asteroid-processing and built sv_m11b      # (make_gguard.py)", "  game --file " + threeround([("low-density-structure", 200), ("processing-unit", 200), ("rocket-fuel", 200)], "calcite>1900,", full=True).replace("iron-plate>2400", "iron-plate>4200"), G3 + "hub=swallow trip=more as=guard", G3 + "pad=-84,-278 trip=more as=guard", "]"]
 if __name__ == "__main__": files(); print(len(stage("")), "lines")

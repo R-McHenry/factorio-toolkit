@@ -1,0 +1,6 @@
+fkp 3 coaltap2
+e o medium-electric-pole 110,40
+e a medium-electric-pole 104,40
+e i inserter 105,38 E filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"coal","type":"item"}}'
+e c passive-provider-chest 104,38
+w 0 copper o a
