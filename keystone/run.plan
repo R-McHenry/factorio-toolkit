@@ -5754,6 +5754,93 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ when finished @205,-205 >= 200 and built m11_z      # (make_m11.py)
       paste out/yellow_free.fkp @0,0 ghosts
     ]
+    [ # the last copper (make_eastcopper.py)
+      when built m11_b and have land-mine >= 400
+      when have roboport >= 1 and have big-electric-pole >= 3
+      m11_ecp0: paste out/ec_p0.fkp @0,0 ghosts force
+      when built m11_ecp0
+      at +2m      # the port shows the ground two chunks on
+      when have land-mine >= 100
+      game --file lua/sow.lua nest port=656,-136 reach=55 each=4 most=200
+      at +3m
+      game --file lua/sow.lua nest port=656,-136 reach=55 each=4 most=200
+      when have transport-belt >= 100
+      m11_ecw0: paste out/ec_w0.fkp @0,0 ghosts force
+      when have roboport >= 1 and have big-electric-pole >= 3
+      m11_ecp1: paste out/ec_p1.fkp @0,0 ghosts force
+      when built m11_ecp1
+      at +2m      # the port shows the ground two chunks on
+      when have land-mine >= 100
+      game --file lua/sow.lua nest port=704,-150 reach=55 each=4 most=200
+      at +3m
+      game --file lua/sow.lua nest port=704,-150 reach=55 each=4 most=200
+      when have transport-belt >= 100
+      m11_ecw1: paste out/ec_w1.fkp @0,0 ghosts force
+      when have roboport >= 1 and have big-electric-pole >= 3
+      m11_ecp2: paste out/ec_p2.fkp @0,0 ghosts force
+      when built m11_ecp2
+      at +2m      # the port shows the ground two chunks on
+      when have land-mine >= 100
+      game --file lua/sow.lua nest port=752,-162 reach=55 each=4 most=200
+      at +3m
+      game --file lua/sow.lua nest port=752,-162 reach=55 each=4 most=200
+      when have transport-belt >= 100
+      m11_ecw2: paste out/ec_w2.fkp @0,0 ghosts force
+      when have roboport >= 1 and have big-electric-pole >= 3
+      m11_ecp3: paste out/ec_p3.fkp @0,0 ghosts force
+      when built m11_ecp3
+      at +2m      # the port shows the ground two chunks on
+      when have land-mine >= 100
+      game --file lua/sow.lua nest port=800,-174 reach=55 each=4 most=200
+      at +3m
+      game --file lua/sow.lua nest port=800,-174 reach=55 each=4 most=200
+      when have transport-belt >= 100
+      m11_ecw3: paste out/ec_w3.fkp @0,0 ghosts force
+      when have roboport >= 1 and have big-electric-pole >= 3
+      m11_ecp4: paste out/ec_p4.fkp @0,0 ghosts force
+      when built m11_ecp4
+      at +2m      # the port shows the ground two chunks on
+      when have land-mine >= 100
+      game --file lua/sow.lua nest port=848,-186 reach=55 each=4 most=200
+      at +3m
+      game --file lua/sow.lua nest port=848,-186 reach=55 each=4 most=200
+      when have transport-belt >= 100
+      m11_ecw4: paste out/ec_w4.fkp @0,0 ghosts force
+      when have roboport >= 1 and have big-electric-pole >= 3
+      m11_ecp5: paste out/ec_p5.fkp @0,0 ghosts force
+      when built m11_ecp5
+      at +2m      # the port shows the ground two chunks on
+      when have land-mine >= 100
+      game --file lua/sow.lua nest port=896,-200 reach=55 each=4 most=200
+      at +3m
+      game --file lua/sow.lua nest port=896,-200 reach=55 each=4 most=200
+      when have transport-belt >= 100
+      m11_ecw5: paste out/ec_w5.fkp @0,0 ghosts force
+      when have roboport >= 1 and have big-electric-pole >= 3
+      m11_ecp6: paste out/ec_p6.fkp @0,0 ghosts force
+      when built m11_ecp6
+      at +2m      # the port shows the ground two chunks on
+      when have land-mine >= 100
+      game --file lua/sow.lua nest port=938,-204 reach=55 each=4 most=200
+      at +3m
+      game --file lua/sow.lua nest port=938,-204 reach=55 each=4 most=200
+      when have big-mining-drill >= 4 and have transport-belt >= 20
+      m11_ecm: paste out/ec_mine.fkp @0,0 ghosts force
+      when have gun-turret >= 12
+      paste out/guns12.fkp @953,-214 ghosts force
+      at +3m
+      game --file lua/arm.lua 952,-215,960,-209 firearm-magazine=15 better=piercing-rounds-magazine
+      when have gun-turret >= 12
+      paste out/guns12.fkp @928,-214 ghosts force
+      at +3m
+      game --file lua/arm.lua 927,-215,935,-209 firearm-magazine=15 better=piercing-rounds-magazine
+      when built m11_ecm and have big-mining-drill >= 4
+      m11_ecn: paste out/ec_mine2.fkp @0,0 ghosts force
+      when built m11_ecn
+      at +10m
+      when have land-mine >= 400
+      game --file lua/sow.lua field 905,-265,985,-190 step=6
+    ]
   )
 ]
 # ---- albatross

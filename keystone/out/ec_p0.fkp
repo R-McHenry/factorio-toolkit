@@ -1,0 +1,7 @@
+fkp 3 ec_p0
+e o big-electric-pole 609,-114
+e m0 big-electric-pole 634,-126
+e e big-electric-pole 653,-136
+e p roboport 656,-136
+w 0 copper o m0
+w 0 copper m0 e

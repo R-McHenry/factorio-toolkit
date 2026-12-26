@@ -1,0 +1,26 @@
+fkp 3 ec_mine
+e w-227 big-mining-drill 942,-227 E
+e e-227 big-mining-drill 948,-227 W
+e p-227 medium-electric-pole 944,-224
+e w-221 big-mining-drill 942,-221 E
+e e-221 big-mining-drill 948,-221 W
+e p-221 medium-electric-pole 944,-218
+e b-229 transport-belt 945,-229 S
+e b-228 transport-belt 945,-228 S
+e b-227 transport-belt 945,-227 S
+e b-226 transport-belt 945,-226 S
+e b-225 transport-belt 945,-225 S
+e b-224 transport-belt 945,-224 S
+e b-223 transport-belt 945,-223 S
+e b-222 transport-belt 945,-222 S
+e b-221 transport-belt 945,-221 S
+e b-220 transport-belt 945,-220 S
+e b-219 transport-belt 945,-219 S
+e b-218 transport-belt 945,-218 S
+e m0 medium-electric-pole 939,-212
+e m1 medium-electric-pole 935,-206
+e far big-electric-pole 935,-204
+w 0 copper p-227 p-221
+w 0 copper p-221 m0
+w 0 copper m0 m1
+w 0 copper m1 far
