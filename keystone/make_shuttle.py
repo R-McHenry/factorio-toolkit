@@ -40,6 +40,11 @@ PLAN = ["[ # nothing left to study: Fulgora keeps what it took apart, and Albatr
   "  request @38,157 cargo-landing-pad calcite=1500 carbon=300 low-density-structure=3000 processing-unit=3000",
   *[f"  game --file out/cargo_yard2.lua hub=swallow trip=0 as={a}" for a in "lime spares aquilo fuel".split()],
   ROUTE + "name=swallow home=firearm-magazine<300 nauvis:firearm-magazine>900 fulgora:low-density-structure>900,processing-unit>700",
+  # home had no structure left to lift the freighter's iron with, and she would not go for structures without magazines: a round takes four hundred. And Albatross, done with Aquilo, flies the same round
+  "  at +90m", *[f"  game --file out/cargo_yard2.lua hub=albatross trip=0 as={a}" for a in "own west lines".split()],
+  "  game --file out/cargo_shuttle2.lua hub=albatross trip=even as=trip",
+  ROUTE + "name=swallow home=firearm-magazine<200 nauvis:firearm-magazine>450 fulgora:low-density-structure>900,processing-unit>700",
+  ROUTE + "name=albatross home=firearm-magazine<200 nauvis:firearm-magazine>450 fulgora:low-density-structure>900,processing-unit>700",
   "]"]
 if __name__ == "__main__":
     open(os.path.join(OUT, "fulgora_store.fkp"), "w").write("\n".join(["fkp 3 fulgora_store",

@@ -278,6 +278,13 @@ from albatross
   game --file out/cargo_yard2.lua hub=swallow trip=0 as=aquilo
   game --file out/cargo_yard2.lua hub=swallow trip=0 as=fuel
   game --file lua/route5.lua name=swallow home=firearm-magazine<300 nauvis:firearm-magazine>900 fulgora:low-density-structure>900,processing-unit>700
+  at +90m
+  game --file out/cargo_yard2.lua hub=albatross trip=0 as=own
+  game --file out/cargo_yard2.lua hub=albatross trip=0 as=west
+  game --file out/cargo_yard2.lua hub=albatross trip=0 as=lines
+  game --file out/cargo_shuttle2.lua hub=albatross trip=even as=trip
+  game --file lua/route5.lua name=swallow home=firearm-magazine<200 nauvis:firearm-magazine>450 fulgora:low-density-structure>900,processing-unit>700
+  game --file lua/route5.lua name=albatross home=firearm-magazine<200 nauvis:firearm-magazine>450 fulgora:low-density-structure>900,processing-unit>700
 ]
 on study2 repeat 1m when alert no-research do research quantum-processor railgun fusion-reactor stellar-discovery-solar-system-edge
 on boarda repeat 5m when done folda and stands radar < 4 do game --file lua/spider.lua board x=-65 y=-279 unit=spider-g surface=gleba ship=albatross aboard=cargo-landing-pad:1,roboport:1,concrete:200,heat-pipe:253,rocket-fuel:600,heating-tower:3,chemical-plant:3,medium-electric-pole:30,solar-panel:11,requester-chest:6,storage-chest:3,steam-turbine:2,heat-exchanger:2,offshore-pump:1,pumpjack:1,ice:50,construction-robot:50,logistic-robot:10

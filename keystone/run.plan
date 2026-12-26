@@ -6077,6 +6077,13 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_yard2.lua hub=swallow trip=0 as=aquilo
       game --file out/cargo_yard2.lua hub=swallow trip=0 as=fuel
       game --file lua/route5.lua name=swallow home=firearm-magazine<300 nauvis:firearm-magazine>900 fulgora:low-density-structure>900,processing-unit>700
+      at +90m
+      game --file out/cargo_yard2.lua hub=albatross trip=0 as=own
+      game --file out/cargo_yard2.lua hub=albatross trip=0 as=west
+      game --file out/cargo_yard2.lua hub=albatross trip=0 as=lines
+      game --file out/cargo_shuttle2.lua hub=albatross trip=even as=trip
+      game --file lua/route5.lua name=swallow home=firearm-magazine<200 nauvis:firearm-magazine>450 fulgora:low-density-structure>900,processing-unit>700
+      game --file lua/route5.lua name=albatross home=firearm-magazine<200 nauvis:firearm-magazine>450 fulgora:low-density-structure>900,processing-unit>700
     ]
   )
 ]
