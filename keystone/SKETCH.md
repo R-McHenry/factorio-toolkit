@@ -14,7 +14,7 @@ Written by `sketch.py`, which holds the data and checks it. Rates are items a se
 | **M1** | Far iron; ports; a real smelter; robots | 3.3 to 4.3 | iron 27, steel 1 | iron 5, power 3, coal 0.7 | reach-east robots-many |  | 100 | 275,-67; smelters at the bus head |  |
 | **L1** | Science at full work: 18 more labs, M1's iron onto the old bus, a third copper shelf | 4.3 to 4.5 | lab 0.3, copper 1.5 | power 1 | labs-30 |  |  | labs beside the twelve, at 84..114,150; M1's iron onto the old bus | LabRow, Shelf. Played from ghosts in 6 minutes: red, green and blue 30 a minute; the blue only while red circuits lasted, until R1's refinery |
 | **R1** | A robot works, and home's oil through its one advanced refinery | 4.5 to 5.1 | - | iron 2, copper 1.3, steel 0.25, power 1.5 | robots-100 |  |  | 110,-52; iron off L1's line, copper off the near trunk | SwarmWorks. Played from ghosts: 98 robots 33 minutes after L1's save |
-| P1 | Ports before science: a bench for them on all red circuits; blue stands | 4.3 to 4.7 | port 0.0111, copper 4.5 | iron 5.1, copper 2.5, blue 0.5, power 2 | ports-made |  |  | at F6's red circuits | modules/portline.fk: 60 an hour benched; three more copper shelves at the near field. First an arm east to the seven wells and the far copper, then to the great field at 922,-247, then the ground between |
+| P1 | Ports before science: a bench for them on all red circuits; blue stands | 4.3 to 4.7 | port 0.0167, copper 4.5 | iron 7.6, copper 3.75, blue 0.5, power 2 | ports-made |  |  | at F6's red circuits | modules/portline.fk: 60 an hour benched; three more copper shelves at the near field. First an arm east to the seven wells and the far copper, then to the great field at 922,-247, then the ground between |
 | M2 | Mines: explosives, land-mine, their works; a hundred military packs | 4.7 to 5.2 | mine 0.28 | iron 0.4, coal 0.1, power 0.5 | mines land-cleared |  | 270 | beside the oil | make_mines.py works() makes 3,600 an hour. 270 red and green packs, 100 military, no blue. The ring of guns is out |
 | **M3** | Far copper and its smelters; stone | 5.2 to 6.1 | copper 30, coal 15, stone 8 | power 4 | lubricant all-oil |  | 900 | 521,-164; smelters 165..188,-19..14. Stone at 377,315 not drawn | Mine, SmeltRow. Played from ghosts: 2 h 2 min with 40 robots, 40 min with 174 and the mall stocked ahead; 31 copper a second |
 | O1 | The seven wells, first of all the ground the ports reach | 5.2 to 5.6 | - | power 1 | wells |  |  | 375,-165 | Spine's pumpjacks; its refinery is M4's, brought forward |
@@ -39,12 +39,10 @@ Written by `sketch.py`, which holds the data and checks it. Rates are items a se
 
 **It ends at hour 27** with 613 launches and 39,405 units of research.
 
-## Holes the check finds: 4
+## Holes the check finds: 2
 
-- M6 (First silo, white science, the first freighter): iron is short by 4.9 a second while it runs
+- M6 (First silo, white science, the first freighter): iron is short by 7.4 a second while it runs
 - crude: from hour 5.4 to 5.6 the wells fall short of the 22 a second asked for, by 1 at worst
-- land: 303 thousand cells held at hour 6.1 (M3), 4.0 times the 75 built on; 5 is the least
-- land: 303 thousand cells held at hour 6.1 (P2), 4.0 times the 75 built on; 5 is the least
 
 ## Land and copper
 
@@ -55,17 +53,17 @@ Land is a stock like power, and a larger one: aimed at ten times what is built o
 | 4.3 | M1 | 57 | 35 | 1.6 | 147 | 400 |
 | 4.5 | L1 | 57 | 39 | 1.5 | 152 | 400 |
 | 4.7 | P1 | 57 | 40 | 1.4 | 159 | 400 |
-| 5.1 | R1 | 119 | 43 | 2.8 | 170 | 400 |
-| 5.2 | M2 | 145 | 44 | 3.3 | 178 | 400 |
-| 5.6 | O1 | 215 | 50 | 4.3 | 190 | 400 |
-| 6.1 | M3 | 303 | 75 | 4.0 | 216 | 1,700 |
-| 6.1 | P2 | 303 | 75 | 4.0 | 216 | 1,700 |
-| 6.5 | M8b | 514 | 95 | 5.4 | 228 | 1,700 |
-| 6.9 | W1 | 725 | 95 | 7.6 | 240 | 1,700 |
-| 7.0 | PI | 778 | 95 | 8.2 | 243 | 1,700 |
-| 7.6 | C1 | 1,094 | 109 | 10.0 | 262 | 9,300 |
-| 7.9 | M4 | 1,253 | 129 | 9.7 | 283 | 9,300 |
-| 8.7 | M5a | 1,675 | 134 | 12.5 | 309 | 9,300 |
+| 5.1 | R1 | 150 | 43 | 3.5 | 170 | 400 |
+| 5.2 | M2 | 189 | 44 | 4.3 | 178 | 400 |
+| 5.6 | O1 | 295 | 50 | 5.9 | 190 | 400 |
+| 6.1 | M3 | 427 | 75 | 5.7 | 216 | 1,700 |
+| 6.1 | P2 | 427 | 75 | 5.7 | 216 | 1,700 |
+| 6.5 | M8b | 674 | 95 | 7.1 | 228 | 1,700 |
+| 6.9 | W1 | 920 | 95 | 9.7 | 240 | 1,700 |
+| 7.0 | PI | 982 | 95 | 10.3 | 243 | 1,700 |
+| 7.6 | C1 | 1,352 | 109 | 12.4 | 262 | 9,300 |
+| 7.9 | M4 | 1,536 | 129 | 11.9 | 283 | 9,300 |
+| 8.7 | M5a | 1,840 | 134 | 13.7 | 309 | 9,300 |
 | 9.9 | M6 | 1,840 | 138 | 13.3 | 480 | 9,300 |
 | 12.7 | M5 | 1,840 | 150 | 12.3 | 575 | 9,300 |
 | 13.9 | M7 | 1,840 | 150 | 12.3 | 816 | 9,300 |
