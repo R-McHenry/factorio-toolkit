@@ -26,12 +26,17 @@ for _, q in ipairs(L) do local f = q[2] local r = f.prototype.resistances and f.
   if left < each then break end local k, b = 0, f.bounding_box
   for r = 1, 3 do for a = 0, 15 do if k < each and mine(math.floor(f.position.x + ((b.right_bottom.x - b.left_top.x) / 2 + r * .7) * math.cos(a * math.pi / 8 * 5)) + .5, math.floor(f.position.y + ((b.right_bottom.y - b.left_top.y) / 2 + r * .7) * math.sin(a * math.pi / 8 * 5)) + .5) then k = k + 1 end end end
   left, struck = left - k, struck + 1 end
+-- the rest wait for the next look, and no builder flies to a mine in their shadow: one by one they die there (land_bench, 26 December: three hundred builders to none in half an hour with two thousand mines in store)
+local hit, called, wait2 = {}, 0, 0 for k = 1, struck do hit[L[k][2].unit_number] = true end
+for _, f in pairs(foes) do if not hit[f.unit_number] then local near = 0 for _, g in pairs(s.find_entities_filtered{name = "entity-ghost", ghost_name = "land-mine", position = f.position, radius = 34}) do local mineof = false
+  for k = 1, struck do local p = L[k][2].position if (p.x - g.position.x) ^ 2 + (p.y - g.position.y) ^ 2 < 36 then mineof = true break end end if not mineof then g.destroy() called = called + 1 end end end end
+local calm = struck == #L and #L == 0 and free >= 120 and store >= 300
 -- 2. a port further out where nothing lives within NEAR cells of it, the one that brings most new ground first (a cell of 8 x 8 for ten cells of way)
 local net = s.find_logistic_network_by_position({P[1].x, P[1].y}, F) local have, poles = net and net.get_item_count("roboport") or 0, net and net.get_item_count("big-electric-pole") or 0
 local G, gone = {}, {} for _, q in pairs(P) do for a = math.ceil((q.x - 54) / 8), math.floor((q.x + 54) / 8) do for b = math.ceil((q.y - 54) / 8), math.floor((q.y + 54) / 8) do G[a * 10000 + b] = true end end end
 local function gain(x, y) local n = 0 for a = math.ceil((x - 54) / 8), math.floor((x + 54) / 8) do for b = math.ceil((y - 54) / 8), math.floor((y + 54) / 8) do if not G[a * 10000 + b] and not s.get_tile(a * 8, b * 8).collides_with("player") then n = n + 1 end end end return n end
 local C, sites, why = {}, 0, {water = 0, foe = 0, dark = 0}
-if wait < open and have > wait then
+if calm and wait < open and have > wait then
   for _, q in pairs(P) do if q.built then for _, d in pairs{{1, 0}, {-1, 0}, {0, 1}, {0, -1}} do for _, r in ipairs{48, 36, 24} do
     local x, y = math.floor(q.x + d[1] * r), math.floor(q.y + d[2] * r) local ok = true
     for _, o in pairs(P) do if math.max(math.abs(o.x - x), math.abs(o.y - y)) < r - 8 then ok = false break end end
@@ -54,8 +59,8 @@ for _, c in ipairs(C) do if wait >= open or have <= wait then break end local x,
         s.create_entity{name = "entity-ghost", inner_name = "roboport", position = p, force = F, expires = false} P[#P + 1] = {x = p[1], y = p[2]} wait, sites = wait + 1, sites + 1 else why.water = why.water + 1 end else why.water = why.water + 1 end end end
 -- 3. new ground is sown where no nest is near; the ground of the ports that stood at the start is sown already
 local fields = 0
-for _, q in pairs(P) do if q.built and q.e.energy > 0 and store - mines > 300 and fields < 3 and not foe(q.x, q.y, 60) then local n0 = mines
+for _, q in pairs(P) do if calm and q.built and q.e.energy > 0 and store - mines > 300 and fields < 3 and not foe(q.x, q.y, 60) then local n0 = mines
   if s.count_entities_filtered{name = {"land-mine"}, position = {q.x, q.y}, radius = 36} + s.count_entities_filtered{name = "entity-ghost", ghost_name = "land-mine", position = {q.x, q.y}, radius = 36} < 20 then
     for a = -36, 36, step do for b = -36, 36, step do local x, y = math.floor((q.x + a) / step) * step + .5, math.floor((q.y + b) / step) * step + .5 if s.count_entities_filtered{force = F, position = {x, y}, radius = 3, type = {"land-mine", "entity-ghost", "logistic-robot", "construction-robot"}, invert = true, limit = 1} == 0 then mine(x, y) end end end
     if mines > n0 then fields = fields + 1 end end end end
-rcon.print(string.format("%d in reach, %d struck, %d mines ordered (%d in store), %d builders free, %d sites opened of %d (%d waiting, %d ports in store), %d fields; no site: water %d foe %d dark %d", #L, struck, mines, store, free, sites, #C, wait, have, fields, why.water, why.foe, why.dark))
+rcon.print(string.format("%d in reach, %d struck, %d mines ordered (%d in store), %d builders free, %d sites opened of %d (%d waiting, %d ports in store), %d fields, %d called off; no site: water %d foe %d dark %d", #L, struck, mines, store, free, sites, #C, wait, have, fields, called, why.water, why.foe, why.dark))

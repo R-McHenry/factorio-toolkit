@@ -49,3 +49,11 @@ Four benches from one save (the play from the kit at hour 16.9, evolution 0.57: 
 
 ## How fast land is taken (`land_bench.plan`, `land2_bench.plan`, `lua/landpush.lua`), from hour 14.47 of the play from the kit
 Land held there: 255 thousand cells, 1.0 times what is built on.
+
+| first order given (ports whenever one lay in store, fields before strikes) | land held, best | nests and worms killed | builders | mines unused at hour 17.2 |
+|---|---|---|---|---|
+| nothing lent | 1.2 times | 40 | 301, to none at the lowest | 2,000 |
+| ports lent | 1.3 times | 42 | 301, to 2 | 2,000 |
+
+- It stood still after an hour: fields ate the mines, ports were opened beside nests nobody could strike, and the builders died one by one renewing mines in their shadow. With 150 builders free and mines in store one look cleared 7 to 18 for 20 to 70 mines.
+- So: strike all in reach at once, call off mines beside what is not struck, step out only when nothing in reach lives (second order, running).
