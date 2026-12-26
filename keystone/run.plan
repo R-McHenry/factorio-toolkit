@@ -4839,175 +4839,175 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
       game --file lua/mineround.lua surface=gleba
-      game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
+      game --file lua/sow2.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
     ]
     [ when built gleba_gtur2
       game --file out/cargo_guard.lua hub=swallow trip=keep as=guard
@@ -5732,6 +5732,9 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +2m
       when have barrel >= 10
       carry barrel 10 in @278,117 --name steel-chest --slot 6
+    ]
+    [ when built gleba_rw and have passive-provider-chest >= 1      # coal for the mines (make_mines.py)
+      paste out/coaltap.fkp @0,0 ghosts
     ]
   )
 ]

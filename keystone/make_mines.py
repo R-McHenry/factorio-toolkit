@@ -14,6 +14,11 @@ def works():
     E += ["old medium-electric-pole 65,35", "p medium-electric-pole 73,34", "q medium-electric-pole 82,34", "r medium-electric-pole 88,34", "s medium-electric-pole 92,34", "u medium-electric-pole 87,39", "port roboport 90,40", "t inserter 59,31 W " + TAP, "tc passive-provider-chest 60,31"]
     W = [("old", "p"), ("p", "q"), ("q", "r"), ("r", "s"), ("r", "u")]
     open(os.path.join(OUT, "mineworks.fkp"), "w").write("fkp 3 mineworks\n" + "".join(f"e {l}\n" for l in E) + "".join(f"w 0 copper {a} {b}\n" for a, b in W))
+def coaltap():
+    """The works' coal came out of what decon had left in store and a mall belt that ran dry: from hour 50 no mine was made. A hand of its own at the coal belt beside them."""
+    lim = "connect_to_logistic_network=true logistic_condition='{\"comparator\":\"<\",\"constant\":400,\"first_signal\":{\"name\":\"coal\",\"type\":\"item\"}}'"
+    open(os.path.join(OUT, "coaltap.fkp"), "w").write(f"fkp 3 coaltap\ne o medium-electric-pole 86,43\ne a medium-electric-pole 88,47\ne b medium-electric-pole 88,53\ne i inserter 88,56 S {lim}\ne c passive-provider-chest 88,55\nw 0 copper o a\nw 0 copper a b\n")
+COAL = ["[ when built gleba_rw and have passive-provider-chest >= 1      # coal for the mines (make_mines.py)", "  paste out/coaltap.fkp @0,0 ghosts", "]"]
 def concrete():
     """Concrete kept in store. Every load for a planet counted on what one bench had been given bricks for, less what others took meanwhile: Vulcanus' ship stood for 177, Fulgora's for 31. Its water comes from the mine works'."""
     lim = "connect_to_logistic_network=true logistic_condition='{\"comparator\":\"<\",\"constant\":1500,\"first_signal\":{\"name\":\"concrete\",\"type\":\"item\"}}'"
@@ -76,4 +81,4 @@ def corner(): open(os.path.join(OUT, "out_h.fkp"), "w").write("fkp 3 out_h\ne s 
 CORNER_ = ["[ when built sv_struck and built north_n4 and have roboport >= 2 and have big-electric-pole >= 2      # (make_mines.py)", "  oh: paste out/out_h.fkp @0,0 ghosts force", "  at +2m"] + clear(CORNER) + ["  at +5m", "  when have land-mine >= 400", "  game --file lua/sow.lua field 218,-262,288,-238 step=4", "  game --file lua/sow.lua field 274,-236,288,-222 step=4", "  game --file lua/sow.lua field 204,-262,216,-228 step=4", "]"]
 CONCRETE = ["[ when built mw and built sv_struck and have requester-chest >= 1      # (make_mines.py)", "  paste out/concreteworks.fkp @0,0 ghosts", "]"]
 if __name__ == "__main__":
-    works(); concrete(); south(); more(); corner(); print(sown())
+    works(); concrete(); coaltap(); south(); more(); corner(); print(sown())

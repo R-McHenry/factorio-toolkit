@@ -1,0 +1,8 @@
+fkp 3 coaltap
+e o medium-electric-pole 86,43
+e a medium-electric-pole 88,47
+e b medium-electric-pole 88,53
+e i inserter 88,56 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"coal","type":"item"}}'
+e c passive-provider-chest 88,55
+w 0 copper o a
+w 0 copper a b
