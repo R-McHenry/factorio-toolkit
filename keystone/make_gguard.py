@@ -62,5 +62,6 @@ def stage(route):
             q for k in range(60) for q in ("  game --file lua/rocketarm.lua surface=gleba rocket=20", *CLEAR, RING if k < 17 else RING.replace("sow.lua", "sow2.lua"), "  at +1h")][:-1] + ["]"] + ["[ when built gtur2", *lists("keep"), "]"]
 # At hour 68 she hung over Nauvis for a thousand purple that no stone was left to make; Gleba's turrets shot their last rocket and twelve labs were gone. From the last great study on she waits for no pack, and there lie three times the rockets, and labs
 G3 = G.replace("guard.lua", "guard3.lua")
-LATE = ["[ when research advanced-asteroid-processing and built sv_m11b      # (make_gguard.py)", "  game --file " + threeround([("low-density-structure", 200), ("processing-unit", 200), ("rocket-fuel", 200)], "calcite>1900,", full=True).replace("iron-plate>2400", "iron-plate>4200"), G3 + "hub=swallow trip=more as=guard", G3 + "pad=-84,-278 trip=more as=guard", "]"]
+LATE = ["[ when research advanced-asteroid-processing and built sv_m11b      # (make_gguard.py)", "  game --file " + threeround([("low-density-structure", 200), ("processing-unit", 200), ("rocket-fuel", 200)], "calcite>1900,", full=True).replace("iron-plate>2400", "iron-plate>4200"), "]",
+        "[ when built gleba_gtur2      # and the rockets as soon as all its turrets stand", G3 + "hub=swallow trip=more as=guard", G3 + "pad=-84,-278 trip=more as=guard", "]"]
 if __name__ == "__main__": files(); print(len(stage("")), "lines")
