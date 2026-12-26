@@ -6112,6 +6112,15 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ when research stellar-discovery-solar-system-edge and have calcite >= 700
       game --file lua/route5.lua name=swallow home=firearm-magazine<30 nauvis:firearm-magazine>500 fulgora:low-density-structure>750
     ]
+    [ when research stellar-discovery-solar-system-edge and have calcite >= 700
+      request @38,157 cargo-landing-pad calcite=1500 carbon=300 low-density-structure=3000 copper-plate=6000 copper-cable=12000      # no units for forty minutes: the pad would take Albatross' back
+      game --file out/cargo_shuttle6.lua pad=-84,-278 trip=units as=trip
+      game --file out/cargo_shuttle5.lua hub=albatross trip=gleba as=trip
+      game --file lua/route5.lua name=albatross home=firearm-magazine<30 nauvis:processing-unit>250 gleba:low-density-structure>750
+      game --file out/cargo_shuttle7.lua hub=swallow trip=units as=home
+      at +40m
+      request @38,157 cargo-landing-pad calcite=1500 carbon=300 low-density-structure=3000 copper-plate=6000 copper-cable=12000 processing-unit=3000
+    ]
   )
 ]
 # ---- ram

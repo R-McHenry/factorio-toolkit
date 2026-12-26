@@ -64,7 +64,14 @@ PLAN = ["[ # nothing left to study: Fulgora keeps what it took apart, and Albatr
   "  game --file lua/route.lua name=ram " + SAIL,
   "]",
   # and eight hundred was a lock: 730 aboard, two and a half thousand plates asked for, and no structure at home to lift them with
-  "[ when research stellar-discovery-solar-system-edge and have calcite >= 700", ROUTE + "name=swallow home=firearm-magazine<30 nauvis:firearm-magazine>500 fulgora:low-density-structure>750", "]"]
+  "[ when research stellar-discovery-solar-system-edge and have calcite >= 700", ROUTE + "name=swallow home=firearm-magazine<30 nauvis:firearm-magazine>500 fulgora:low-density-structure>750", "]",
+  # fifty launches to go at hour 121 and sixteen hundred units at home: nine hundred more by the freighter. And Gleba's store holds a thousand structures its silo never needs again: Albatross, idle with sixteen hundred magazines, fetches eight hundred for one rocket of units
+  "[ when research stellar-discovery-solar-system-edge and have calcite >= 700", "  request @38,157 cargo-landing-pad calcite=1500 carbon=300 low-density-structure=3000 copper-plate=6000 copper-cable=12000      # no units for forty minutes: the pad would take Albatross' back",
+  "  game --file out/cargo_shuttle6.lua pad=-84,-278 trip=units as=trip", "  game --file out/cargo_shuttle5.lua hub=albatross trip=gleba as=trip",
+  ROUTE + "name=albatross home=firearm-magazine<30 nauvis:processing-unit>250 gleba:low-density-structure>750",
+  "  game --file out/cargo_shuttle7.lua hub=swallow trip=units as=home",
+  "  at +40m", "  request @38,157 cargo-landing-pad calcite=1500 carbon=300 low-density-structure=3000 copper-plate=6000 copper-cable=12000 processing-unit=3000",
+  "]"]
 if __name__ == "__main__":
     open(os.path.join(OUT, "fulgora_store.fkp"), "w").write("\n".join(["fkp 3 fulgora_store",
       "e lds fast-inserter -66,-89 W use_filters=true filters='[{\"index\":1,\"name\":\"low-density-structure\",\"quality\":\"normal\",\"comparator\":\"=\"}]' " + lim("low-density-structure", 2300),
@@ -87,4 +94,7 @@ if __name__ == "__main__":
     w = cut("nauvis", '["whole"] = {["low-density-structure"] = 2400, ["copper-plate"] = 3000, ["copper-cable"] = 8000}, ["iron"] = {["iron-plate"] = 3000}', '["low-density-structure"] = "fulgora", ["copper-plate"] = "fulgora", ["copper-cable"] = "fulgora", ')
     a = w.index("f.import_from, f.minimum_delivery_count = "); b = w.index("\n", a); w = w[:a] + 'f.import_from, f.minimum_delivery_count = FROM[item] or "nauvis", math.min(whole, count)' + w[b:]
     open(os.path.join(OUT, "cargo_shuttle4.lua"), "w").write(w)
+    full = lambda w: (lambda a: w[:a] + 'f.import_from, f.minimum_delivery_count = FROM[item] or "nauvis", math.min(whole, count)' + w[w.index("\n", a):])(w.index("f.import_from, f.minimum_delivery_count = "))
+    for n, planet, trips, frm in ((5, "nauvis", '["gleba"] = {["low-density-structure"] = 800, ["processing-unit"] = 300}', '["low-density-structure"] = "gleba", '), (6, "gleba", '["units"] = {["processing-unit"] = 300}', ""), (7, "nauvis", '["units"] = {["processing-unit"] = 900}', '["processing-unit"] = "fulgora", ')):
+        open(os.path.join(OUT, f"cargo_shuttle{n}.lua"), "w").write(full(cut(planet, trips, frm)))
     open(os.path.join(OUT, "cargo_shuttlef.lua"), "w").write(cut("fulgora", '["fuel"] = {["rocket-fuel"] = 400, ["assembling-machine-3"] = 1, ["speed-module-2"] = 4}, ["tools"] = {["rocket-fuel"] = 900, ["assembling-machine-3"] = 2, ["speed-module-2"] = 8, ["fast-inserter"] = 3, ["medium-electric-pole"] = 1, ["passive-provider-chest"] = 1}, ["carry"] = {["assembling-machine-3"] = 2, ["speed-module-2"] = 8, ["fast-inserter"] = 3}'))
