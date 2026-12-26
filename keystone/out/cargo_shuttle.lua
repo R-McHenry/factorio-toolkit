@@ -1,5 +1,5 @@
 local PLANET = "nauvis"
-local TRIPS = {["parts"] = {["low-density-structure"] = 2400, ["processing-unit"] = 2400}}
+local TRIPS = {["parts"] = {["low-density-structure"] = 2400, ["processing-unit"] = 2400}, ["aquilo"] = {["processing-unit"] = 1700}}
 local FROM = {["low-density-structure"] = "fulgora", ["processing-unit"] = "fulgora", ["calcite"] = "vulcanus", ["foundry"] = "vulcanus", ["big-mining-drill"] = "vulcanus", ["tungsten-carbide"] = "vulcanus", ["tungsten-plate"] = "vulcanus", ["metallurgic-science-pack"] = "vulcanus", ["holmium-plate"] = "fulgora", ["superconductor"] = "fulgora", ["electromagnetic-plant"] = "fulgora", ["recycler"] = "fulgora", ["electromagnetic-science-pack"] = "fulgora", ["biochamber"] = "gleba", ["carbon-fiber"] = "gleba", ["agricultural-science-pack"] = "gleba", ["lithium-plate"] = "aquilo", ["quantum-processor"] = "aquilo", ["railgun-turret"] = "aquilo", ["cryogenic-science-pack"] = "aquilo", ["carbon"] = "aboard"}
 -- One list, as the hub's and the landing pad's own request screens set it (out/cargo_PLANET.lua has PLANET, TRIPS and FROM above this).
 --   hub=PLATFORM trip=N      the platform asks the planets that make them for the trip's items: Nauvis, or what FROM names

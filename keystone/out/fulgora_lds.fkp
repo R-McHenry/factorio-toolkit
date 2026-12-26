@@ -1,0 +1,9 @@
+fkp 3 fulgora_lds
+e o medium-electric-pole -36,-78
+e p medium-electric-pole -32,-80
+e a fast-inserter -32,-82 W
+e b fast-inserter -32,-81 W
+e m assembling-machine-3 -30,-81 recipe=low-density-structure items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e out fast-inserter -30,-79 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2300,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e c passive-provider-chest -30,-78
+w 0 copper o p
