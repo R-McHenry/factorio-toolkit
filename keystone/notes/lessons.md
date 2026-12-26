@@ -170,3 +170,16 @@
 - **A gauge must see everything between the hand and itself.** Ram's ring was read, the seven belts from the hands to it were not: twenty-six pieces nobody counted, every limit passed by as much, two jams. Read them too and the limits hold to within three.
 - **What every load asks for is made to stock, not to a count.** Concrete stopped the ship twice, by 177 and by 31; `out/concreteworks.fkp` keeps 1,500.
 - **Do not save on what a test said was the cure.** Fourteen spare railguns had brought Ram through three times of three; I sent her with two, for the sake of a dozen launches, and lost her at 0.95.
+
+## From the replay's hours 45 to 95 and the fresh run's behind it (26 December)
+- **Circles of waiting stop a run more surely than any nest.** The freighter waited for purple, purple for stone, the stone's drill for the freighter (hour 68). The third iron waited for two splitters, the splitters for circuits, the circuits for iron (47). The plastic works waited for a first barrel of heavy oil that stood behind forty structures in the kit bench's list, and structures wait for plastic (48 to 55). Before a stage is called done, ask of each thing it waits for who makes it, and what that maker waits for.
+- **What has no limit eats the last of something.** Purple was made without end: ten thousand packs for three thousand five hundred wanted, and all of home's stone in them. No bricks, no concrete, no walls from hour 84 on.
+- **A silo takes the parts first.** With four silos to fill no structure is ever left in store: nothing may wait for forty of them "in store", and the freighter's own two hundred came only when nothing else asked (yellow now takes them out of a surplus).
+- **"Quiet for four minutes" over the home pad may never come**: calcite went down 500 at a time as it was used, and every landing began the wait anew. She stood four hours, full. Name the goods instead.
+- **Rockets for platform pieces leave full or not at all.** A rocket takes ten rocket turrets; Albatross lacked six, the shop kept eight in store: ten hours. A store's limit must be over one rocket's load.
+- **Belts in no port's reach are ghosts nobody sees**: fourteen of the north copper's way, for sixteen hours. After each stage count the ghosts that are not mines.
+- **The ring of mines lay on the fruit trees.** 5 trees of 17 plots, then 4, and the farm starved. `lua/sow2.lua` keeps off them.
+- **Guard first, and by the straightest way.** Rocket turrets from their own bench half an hour after the first fibre, flown alone: hour 46.4 instead of 52 (never). And their rockets: 200 in store were shot off by hour 62, twelve labs went; 600 now.
+- **Aquilo's pipes want a floor, not ice**; two cells of the fluorine line were sea.
+- **Quarries**: home's stone fields give some 25,000, 95,000 and no more; one big drill empties its square in ten to fifteen hours.
+- A checkpoint's key holds the *content* of every pasted layout and Lua file already used, and the text of each statement begun, a `when` that still waits included. So a mended file of an early hour sends a play back there: a new file, a new block at the end of the stage's list, and the play goes on. `lab` helper: the replay runs from a frozen copy of the plan in a worktree.

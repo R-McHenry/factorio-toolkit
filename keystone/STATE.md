@@ -15,6 +15,10 @@ The goal is in `GOAL.md`, facts and fair play in `REFERENCE.md`. This says what 
 | Ram, hull and engine room (`ship/ramx.fk`) | **flown** whole from Nauvis on her own power, fuel, water and presses: every flight so far arrived (`notes/ship.md`) |
 | Ram's yard, load and voyage (`make_ramplan.py`) | **on a bench** by her own plan on M11's base, from the first tile **to the edge**: hull in 40 minutes, some five hours of pressing with 650 carriers, 92 minutes of flight; whole floor, 19 of 20 railguns |
 
+## Now (26 December)
+- **The fresh run** (`.game/clean`, `run.plan`, nothing lent, nobody stepping in) is at hour 65: three planets settled, M11 whole, the Aquilo study begun, 237 turrets lost in all, none for thirty hours. It was sent back often for mended faults (`notes/lessons.md`, last part); what stands is one plan's play from the kit.
+- **The replay** (`.game/full2`) goes some twenty-five hours ahead of it to find the faults first: Aquilo stands, Ram's platform is begun. Since hour 93.5 it no longer counts as unlent (stone, brick and concrete: its uncapped purple had used up home's stone before the cap was in the plan).
+
 ## Now (25 December)
 - The replay from the kit by its plan alone, `.game/full2` (`run.plan`), reached hour 25 with the new guard and 140 turrets lost, but with all labs standing still from hour 14 on (a study without its packs at the queue's head, taken out since); it runs again from hour 11.6. `raid3` and `full` are stopped: Gleba fell in `full` after hour 68 and went dark for good in `raid3` at hour 97. Both causes have their cure in the plan (`make_gguard.py`), benched, not yet played in the chain.
 - Cryogenic packs in a lab: seen once, in `raid3` at hour 127, with Gleba restarted, its bays and guard lent. Three faults had kept them away, all mended in the plan: Aquilo's towers burnt the silo's fuel, Gleba's pad was full, its lab chests full of spoilage.
