@@ -356,5 +356,8 @@ from m10
 [ when built nc_w and have splitter >= 1      # (make_northcopper.py)
   paste out/nc_melt.fkp @0,0 ghosts force
 ]
+[ when built nc_w and have big-mining-drill >= 2 and have speed-module >= 8 and have bulk-inserter >= 3 and have requester-chest >= 3      # (make_northcopper.py)
+  paste out/homecopper.fkp @0,0 ghosts force
+]
 on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack stronger-explosives-2 stronger-explosives-3 asteroid-reprocessing mining-productivity-2
 end +900m

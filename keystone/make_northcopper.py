@@ -15,10 +15,16 @@ def plan():
         "  nc_p: paste out/nc_port.fkp @0,0 ghosts force", "  when built nc_p and have gun-turret >= 60"] + [l for k, (x, y) in enumerate(J["stands"]) for l in arm(k, x, y)] + ["  when built nc0 and built nc1"] + clear(NC) + [
         "  when built bc and have big-mining-drill >= 4 and have transport-belt >= 300", "  nc_m: paste out/nc_mine.fkp @0,0 ghosts force", "  nc_w: paste out/nc_way.fkp @0,0 ghosts force", "  when built nc_m and built nc_w", "  game --file out/cargo_yard.lua hub=swallow trip=0 as=yardd", "  save northcopper", "]"]
 # fourteen of the way's belts, x 93 to 106, lay in no port's reach: the mine stood full and still from hour 60 to 76, and the yard's cable wanted copper
+# Home's first copper field still holds 75,000 under the old furnaces and drills; two big drills take twice that out of it and a fifth, into chests, and seven hundred idle carriers bring it to the head of the north's belt
+HOME = ["[ when built nc_w and have big-mining-drill >= 2 and have speed-module >= 8 and have bulk-inserter >= 3 and have requester-chest >= 3      # (make_northcopper.py)", "  paste out/homecopper.fkp @0,0 ghosts force", "]"]
 # the two melters of the structures' foundries hang on the far mine's ore alone, upstream of where this one joins: at hour 87 they stood dry beside its full belt
 MELT = ["[ when built nc_w and have splitter >= 1      # (make_northcopper.py)", "  paste out/nc_melt.fkp @0,0 ghosts force", "]"]
 GAP = ["[ # a port over the way's middle (make_northcopper.py)", "  when built nc_o and have roboport >= 1 and have big-electric-pole >= 2", "  paste out/nc_gap.fkp @0,0 ghosts force", "]"]
 if __name__ == "__main__":
+    from make_mines import ask
+    fast = "items='[{\"id\":{\"name\":\"speed-module\"},\"items\":{\"in_inventory\":[" + ",".join('{"inventory":2,"stack":%d}' % k for k in range(4)) + "]}}]'"
+    write("homecopper", [f"a big-mining-drill -48,28 S {fast}", "ac passive-provider-chest -48,31", f"b big-mining-drill -41,37 S {fast}", "bc passive-provider-chest -41,40", "old medium-electric-pole 205,-87", "p medium-electric-pole 205,-91"]
+          + [q for y in (-94, -93, -92) for q in (f"i{y} bulk-inserter 205,{y} E", f"c{y} requester-chest 206,{y} " + ask([("copper-ore", 600)]))], ["old p"])
     write("nc_melt", ["y splitter 203,-91 S"] + [f"b{y} transport-belt 203,{y} S" for y in range(-90, -85)])
     write("nc_gap", ["s big-electric-pole 165,-190", "a big-electric-pole 138,-192", "b big-electric-pole 118,-194", "p roboport 115,-194"], ["s a", "a b"])
     c, n = J["poles"], J["port"]; i = min(range(len(c)), key=lambda i: abs(c[i][0] - J["at"][0]) + abs(c[i][1] - J["at"][1]))

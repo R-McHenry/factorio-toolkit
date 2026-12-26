@@ -1,0 +1,14 @@
+fkp 3 homecopper
+e a big-mining-drill -48,28 S items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2},{"inventory":2,"stack":3}]}}]'
+e ac passive-provider-chest -48,31
+e b big-mining-drill -41,37 S items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2},{"inventory":2,"stack":3}]}}]'
+e bc passive-provider-chest -41,40
+e old medium-electric-pole 205,-87
+e p medium-electric-pole 205,-91
+e i-94 bulk-inserter 205,-94 E
+e c-94 requester-chest 206,-94 request_filters='{"sections":[{"filters":[{"comparator":"=","count":600,"index":1,"name":"copper-ore","quality":"normal"}],"index":1}]}'
+e i-93 bulk-inserter 205,-93 E
+e c-93 requester-chest 206,-93 request_filters='{"sections":[{"filters":[{"comparator":"=","count":600,"index":1,"name":"copper-ore","quality":"normal"}],"index":1}]}'
+e i-92 bulk-inserter 205,-92 E
+e c-92 requester-chest 206,-92 request_filters='{"sections":[{"filters":[{"comparator":"=","count":600,"index":1,"name":"copper-ore","quality":"normal"}],"index":1}]}'
+w 0 copper old p

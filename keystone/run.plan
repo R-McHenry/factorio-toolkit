@@ -5760,6 +5760,9 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ when built m11_nc_w and have splitter >= 1      # (make_northcopper.py)
       paste out/nc_melt.fkp @0,0 ghosts force
     ]
+    [ when built m11_nc_w and have big-mining-drill >= 2 and have speed-module >= 8 and have bulk-inserter >= 3 and have requester-chest >= 3      # (make_northcopper.py)
+      paste out/homecopper.fkp @0,0 ghosts force
+    ]
   )
 ]
 # ---- albatross
@@ -5975,6 +5978,9 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file lua/icegap.lua 78,5
       at +15m
       paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
+    ]
+    [ when research quantum-processor
+      game --file lua/route5.lua name=albatross short=rocket>5000 home=rocket<1500 nauvis:loaded,rocket>6400,firearm-magazine>1500,carbon>200 fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>240,ice>110,thruster-fuel>15000,or,rocket<3500,cryogenic-science-pack>900 gleba:loaded,quiet>60
     ]
   )
 ]
