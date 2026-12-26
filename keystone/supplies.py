@@ -1,0 +1,77 @@
+"""What the shared supplies have to carry. python3.12 keystone/supplies.py -> SUPPLIES.md
+Every use of the run is a line here, in things a minute; the game's own recipes take it apart. A new need is a new line, and the answer is a larger supply, never one of its own."""
+import os, sys
+from collections import defaultdict
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(H))
+from fk.facts.catalog import Catalog
+from fk.api import technologies
+C = Catalog.load(); T = technologies()
+SPARE = 2.0      # built to twice what is known: the first attempt found a need nobody had listed every few hours
+SUPPLIES = "iron-plate copper-plate steel-plate plastic-bar electronic-circuit advanced-circuit processing-unit low-density-structure stone coal petroleum-gas".split()
+STOP = {"iron-plate", "copper-plate", "stone", "coal", "petroleum-gas", "light-oil", "heavy-oil", "water", "steam", "crude-oil", "uranium-238", "uranium-235"}      # taken as they come; steel is counted, and the iron in it
+PACK = lambda n, *kinds: {f"{k}-science-pack": n for k in kinds}
+ROCKET = {"low-density-structure": 50, "processing-unit": 50, "rocket-fuel": 50}
+def times(n, d): return {k: v * n for k, v in d.items()}
+# (phase, use, things a minute). Science at sixty a minute; a launch is fifty of each part.
+USES = [
+  ("1", "science: red, green, blue", PACK(60, "automation", "logistic", "chemical")),
+  ("1", "science: military", PACK(20, "military")),
+  ("1", "land: ports, poles, mines", {"roboport": 1.5, "big-electric-pole": 3, "land-mine": 40}),
+  ("1", "robots", {"construction-robot": 4, "logistic-robot": 2}),
+  ("1", "building: belts, hands, machines, drills", {"fast-transport-belt": 20, "transport-belt": 120, "underground-belt": 10, "splitter": 5, "inserter": 30, "fast-inserter": 15, "assembling-machine-2": 4, "electric-mining-drill": 5, "steel-furnace": 6, "chemical-plant": 1, "pipe": 60, "medium-electric-pole": 10, "gun-turret": 1, "piercing-rounds-magazine": 5}),
+  ("2", "science: the six of home", PACK(60, "automation", "logistic", "chemical", "production", "utility")),
+  ("2", "science: military", PACK(20, "military")),
+  ("2", "land", {"roboport": .5, "big-electric-pole": 1, "land-mine": 40}),
+  ("2", "robots", {"construction-robot": 3, "logistic-robot": 3}),
+  ("2", "building, planets' goods with it", {"fast-transport-belt": 40, "transport-belt": 60, "fast-inserter": 30, "assembling-machine-2": 4, "electric-furnace": 2, "chemical-plant": 2, "speed-module": 1, "requester-chest": 2, "rocket-turret": .5} | {"concrete": 60}),
+  ("2", "thirty launches an hour", times(.5, ROCKET)),
+  ("2", "platform floor", {"space-platform-foundation": 15}),
+  ("3", "science: the six of home", PACK(60, "automation", "logistic", "chemical", "production", "utility")),
+  ("3", "science: military", PACK(20, "military")),
+  ("3", "land, robots", {"roboport": .3, "land-mine": 40, "construction-robot": 3, "logistic-robot": 1}),
+  ("3", "building", {"fast-transport-belt": 20, "fast-inserter": 10, "assembling-machine-3": 1, "speed-module-2": .5}),
+  ("3", "sixty launches an hour", times(1, ROCKET)),
+  ("3", "platform floor for a ship that makes its own ammunition", {"space-platform-foundation": 30}),
+]
+PHASE = {"1": "Land: from the first oil to the first rocket", "2": "Planets: launches, every pack of home", "3": "The ship"}
+def split(goods):
+    """{item: how many a minute pass through}, every step of the way down counted once."""
+    out = defaultdict(float)
+    def go(item, n):
+        out[item] += n
+        if item in STOP: return
+        r = C.recipe(item) if C.has_recipe(item) else None
+        if not r: LOST.add(item); return
+        made = next((p.get("amount", 1) for p in r["products"] if p["name"] == item), 1)
+        for i in r["ingredients"]: go(i["name"], n * i["amount"] / made)
+    for k, n in goods.items(): go(k, n)
+    return out
+LOST = set()
+def research():
+    """Packs of each kind over the shortest way to the edge."""
+    need, todo, packs, units = set(), [n for n in T if n.endswith("solar-system-edge")], defaultdict(float), 0
+    while todo:
+        n = todo.pop()
+        if n in need: continue
+        need.add(n); todo += T[n].prerequisites
+        u = T[n].unit
+        if u and u.get("ingredients"):
+            units += u["count"]
+            for k, a in u["ingredients"].items(): packs[k] += a * u["count"]
+    return len(need), units, packs
+if __name__ == "__main__":
+    by = {p: [(u, split(g)) for q, u, g in USES if q == p] for p in PHASE}
+    n = lambda v: f"{v:,.0f}" if v >= 9.5 else f"{v:.1f}"
+    o = ["# The shared supplies", "", f"Written by `supplies.py` from the uses it lists and the game's recipes, plain, with no modules or foundries. Things a minute. **Build** is {SPARE:g} times the sum: the spare is for needs nobody has listed yet.", ""]
+    for p, title in PHASE.items():
+        o += [f"## {p}. {title}", "", "| supply | sum | **build** | the largest users |", "|---|---|---|---|"]
+        for s in SUPPLIES:
+            us = sorted(((d.get(s, 0), u) for u, d in by[p]), reverse=True); t = sum(v for v, _ in us)
+            if t: o.append(f"| {s.replace('-', ' ')} | {n(t)} | **{n(t * SPARE)}** | " + ", ".join(f"{u.split(':')[0] if 'science' not in u else u} {100 * v / t:.0f} %" for v, u in us[:3] if v / t > .04) + " |")
+        o.append("")
+    k, units, packs = research()
+    o += ["## The whole research", "", f"{k} technologies, {units:,.0f} units, {units / 60:,.0f} minutes of packs at sixty: " + ", ".join(f"{i.replace('-science-pack', '')} {v:,.0f}" for i, v in sorted(packs.items(), key=lambda q: -q[1])) + ".", ""]
+    tot = split({i: v for i, v in packs.items() if C.has_recipe(i) and i.split("-")[0] in ("automation", "logistic", "chemical", "production", "utility", "military")})
+    o += [f"Home's packs alone take {tot['iron-plate'] / 1e6:.1f} million iron plates and {tot['copper-plate'] / 1e6:.1f} million copper."]
+    if LOST: o += ["", "Taken as they come, no recipe followed: " + ", ".join(sorted(LOST)) + "."]
+    open(os.path.join(H, "SUPPLIES.md"), "w").write("\n".join(o) + "\n"); print("\n".join(o))

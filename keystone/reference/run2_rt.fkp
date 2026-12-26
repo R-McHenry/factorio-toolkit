@@ -1,0 +1,2 @@
+fkp 3 rt_more
+e o inserter 241,-33 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"rocket-turret","type":"item"}}'

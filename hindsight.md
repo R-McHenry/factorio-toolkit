@@ -4,8 +4,8 @@ What I only knew afterwards, met again while it can still help. Each part below 
 brings it back; the toolkit puts the numbers in. They stop nothing. `fk help hindsight` says how one is written, `fk hindsight` where
 each stands now. When something has cost me days, the thought that would have saved them goes in here.
 
-plan: keystone/sketch.py keystone/GOAL.md
-blocks: keystone/modules/*.fk
+plan: keystone/PLAN.md keystone/supplies.py
+blocks: keystone/blocks/*.fk
 
 ## Keeping a run alive
 when: resumes >= 3

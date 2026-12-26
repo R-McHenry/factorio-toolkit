@@ -1,0 +1,7 @@
+fkp 3 run2_st
+e a electric-mining-drill 62,-21 S
+e b electric-mining-drill 62,-17 N
+e p medium-electric-pole 65,-17
+e q medium-electric-pole 70,-17
+w 0 copper p q
+e h fast-inserter 34,-107 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"production-science-pack","type":"item"}}'
