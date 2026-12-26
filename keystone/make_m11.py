@@ -1,7 +1,7 @@
 """M11: plastic from coal, purple and yellow science: m11.plan, from the save m10. Drawn by make_m11a/b/c.py, benched together (lab/m11bench.py): purple 25 a minute, yellow till the processing units ran out, structures 37 a minute."""
 import re
 from base import *
-import make_eastcopper, make_gguard, make_glabs, make_mines, make_northcopper, make_reds, make_stone
+import make_gguard, make_glabs, make_mines, make_northcopper, make_reds, make_stone
 # The coal works wants heavy oil to start on, and ten barrels were not enough: the five crackers beside it took all five hundred into their own buffers, and six refineries stood dry (hour 45 to 48). The same ten go round until fifty have been emptied there
 # It stood at the end of the kit's bench list, behind forty structures no silo would leave it: from hour 48 on eleven refineries wanted the first barrel, and every structure hung on their plastic
 # The surplus never came: with four silos to fill no fifty structures lay in store from hour 65 to 73, and no yellow pack was made. Once the coal's plastic flows there are two thousand an hour, and yellow takes its share
@@ -40,6 +40,6 @@ if __name__ == "__main__":
     P += ["[ # purple", "  when built q and built r and have foundry >= 9 and have electromagnetic-plant >= 8 and have bulk-inserter >= 10", paste("b", "m11b_q"), "  paste out/quarry_big.fkp @0,0 ghosts force      # purple's stone (make_stone.py)", "  when built b", paste("o", "m11b_ore", " force"), "  save m11b", "  when have foundry >= 9", paste("t", "m11d_frame"), paste("u", "m11d"), "  when built t and built u", paste("v", "m11d_ore", " force"), "  paste out/loops.fkp @0,0 ghosts      # and the new ground's poles into a mesh",
           "  when have chemical-plant >= 6", paste("x", "m11e_frame", " force"), paste("i", "m11e", " force"), "  when built x and built i", paste("j", "m11e_coal", " force"), "  save m11", "]"]
     # no artillery (make_artillery.py): each time its guns got shells every nest in reach came at once, 300 turrets and 25 labs the first time, the far copper the second; with them silent the ring lost twenty turrets an hour
-    P += make_glabs.plan() + make_stone.PLAN + make_reds.FIRST + make_reds.MALL + make_glabs.swap() + make_glabs.spares() + make_glabs.copper() + make_northcopper.plan() + SEED + make_stone.TWO + make_northcopper.GAP + OIL + make_mines.COAL + make_mines.COAL2 + make_stone.TWO_ + make_gguard.LATE + YELLOW + make_eastcopper.plan() + make_gguard.ROUND + make_eastcopper.SPLIT + make_northcopper.MELT + make_eastcopper.GUARD
+    P += make_glabs.plan() + make_stone.PLAN + make_reds.FIRST + make_reds.MALL + make_glabs.swap() + make_glabs.spares() + make_glabs.copper() + make_northcopper.plan() + SEED + make_stone.TWO + make_northcopper.GAP + OIL + make_mines.COAL + make_mines.COAL2 + make_stone.TWO_ + make_gguard.LATE + YELLOW + make_gguard.ROUND + make_northcopper.MELT      # not make_eastcopper.py: its robots flew over three groups of nests, 3,700 of them in twelve hours, and its drills stood for two
     P += ["on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack stronger-explosives-2 stronger-explosives-3 asteroid-reprocessing mining-productivity-2", "end +900m", ""]
     open(os.path.join(HERE, "m11.plan"), "w").write("\n".join(P)); print(len(P), "lines")
