@@ -10,6 +10,7 @@ BOTH = [*[f"  game --file out/cargo_yard2.lua hub=albatross trip=0 as={a}" for a
   "  game --file out/cargo_shuttle2.lua hub=albatross trip=even as=trip",
   ROUTE + "name=swallow home=firearm-magazine<200 nauvis:firearm-magazine>450 fulgora:low-density-structure>900,processing-unit>700",
   ROUTE + "name=albatross home=firearm-magazine<200 nauvis:firearm-magazine>450 fulgora:low-density-structure>900,processing-unit>700"]
+SAIL = "nauvis:railgun-ammo>2800,rocket>12300,piercing-rounds-magazine>6000,ice>2300,space-platform-foundation>2400,rocket-turret>25,gun-turret>45,repair-pack>350,uranium-fuel-cell>30,carbon>200,calcite>200 fulgora:quiet>120,keeps aquilo:railgun-turret>13,quiet>120,keeps solar-system-edge:quiet>600"
 PLAN = ["[ # nothing left to study: Fulgora keeps what it took apart, and Albatross takes Aquilo the units for its silo, thirty-four railguns are thirty-four launches (make_shuttle.py)",
   "  when research stellar-discovery-solar-system-edge",
   "  game --file out/cargo_fulgora.lua pad=-4,-10 trip=0",
@@ -53,6 +54,14 @@ PLAN = ["[ # nothing left to study: Fulgora keeps what it took apart, and Albatr
   *[f"  game --file out/cargo_shuttle3.lua hub={p} trip=late as=trip" for p in ("albatross", "swallow")],
   "  request @38,157 cargo-landing-pad calcite=1500 carbon=300 low-density-structure=3000 processing-unit=3000 copper-plate=6000 copper-cable=12000",
   *[ROUTE + f"name={p} home=firearm-magazine<200 nauvis:firearm-magazine>450 fulgora:low-density-structure>500" for p in ("albatross", "swallow")],
+  "]",
+  # Fulgora's silo sent fifty structures a rocket, for which it takes fifty (the lists' least load is a quarter of a rocket): five hundred an hour of eleven hundred went into launches, and its rocket fuel ran out. Whole rockets from now on, and one ship: Albatross without rockets shoots a thousand magazines a round. And Ram goes with six thousand piercing magazines: of 7,300 she had 2,134 left at the edge (`notes/ship.md`, ch2)
+  "[ when research stellar-discovery-solar-system-edge and have calcite >= 700",
+  "  game --file out/cargo_yard2.lua hub=albatross trip=0 as=trip", ROUTE + "name=albatross nauvis:firearm-magazine>9999",
+  "  game --file out/cargo_shuttle4.lua hub=swallow trip=whole as=trip",
+  ROUTE + "name=swallow home=firearm-magazine<30 nauvis:firearm-magazine>800 fulgora:low-density-structure>750",      # a round takes four hundred, and she set out with that and had none left at a third of the way
+  "  game --file out/cargo_shuttle4.lua hub=swallow trip=iron as=own",
+  "  game --file lua/route.lua name=ram " + SAIL,
   "]"]
 if __name__ == "__main__":
     open(os.path.join(OUT, "fulgora_store.fkp"), "w").write("\n".join(["fkp 3 fulgora_store",
@@ -73,4 +82,7 @@ if __name__ == "__main__":
     open(os.path.join(OUT, "cargo_shuttle3.lua"), "w").write(cut("nauvis", '["late"] = {["low-density-structure"] = 2400, ["copper-plate"] = 3000, ["copper-cable"] = 6000}', '["low-density-structure"] = "fulgora", ["copper-plate"] = "fulgora", ["copper-cable"] = "fulgora", '))
     open(os.path.join(OUT, "fulgora_copper.fkp"), "w").write("\n".join(["fkp 3 fulgora_copper"] + [q for x, item, n in ((-36, "copper-plate", 4500), (-35, "copper-cable", 9000)) for q in (
       f"e i{-x} fast-inserter {x},-80 N use_filters=true filters='[{{\"index\":1,\"name\":\"{item}\",\"quality\":\"normal\",\"comparator\":\"=\"}}]' " + lim(item, n), f"e c{-x} passive-provider-chest {x},-79")]) + "\n")
+    w = cut("nauvis", '["whole"] = {["low-density-structure"] = 2400, ["copper-plate"] = 3000, ["copper-cable"] = 8000}, ["iron"] = {["iron-plate"] = 3000}', '["low-density-structure"] = "fulgora", ["copper-plate"] = "fulgora", ["copper-cable"] = "fulgora", ')
+    a = w.index("f.import_from, f.minimum_delivery_count = "); b = w.index("\n", a); w = w[:a] + 'f.import_from, f.minimum_delivery_count = FROM[item] or "nauvis", math.min(whole, count)' + w[b:]
+    open(os.path.join(OUT, "cargo_shuttle4.lua"), "w").write(w)
     open(os.path.join(OUT, "cargo_shuttlef.lua"), "w").write(cut("fulgora", '["fuel"] = {["rocket-fuel"] = 400, ["assembling-machine-3"] = 1, ["speed-module-2"] = 4}, ["tools"] = {["rocket-fuel"] = 900, ["assembling-machine-3"] = 2, ["speed-module-2"] = 8, ["fast-inserter"] = 3, ["medium-electric-pole"] = 1, ["passive-provider-chest"] = 1}, ["carry"] = {["assembling-machine-3"] = 2, ["speed-module-2"] = 8, ["fast-inserter"] = 3}'))
