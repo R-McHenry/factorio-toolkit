@@ -183,3 +183,15 @@
 - **Aquilo's pipes want a floor, not ice**; two cells of the fluorine line were sea.
 - **Quarries**: home's stone fields give some 25,000, 95,000 and no more; one big drill empties its square in ten to fifteen hours.
 - A checkpoint's key holds the *content* of every pasted layout and Lua file already used, and the text of each statement begun, a `when` that still waits included. So a mended file of an early hour sends a play back there: a new file, a new block at the end of the stage's list, and the play goes on. `lab` helper: the replay runs from a frozen copy of the plan in a worktree.
+
+## From the fresh run's hours 95 to 120 (26 December): home's copper runs out while Ram loads
+- **Copper is the run's clock.** Home, the north and the far field were empty at hour 109, with every study done and nine tenths of Ram's ammunition still to press. The eastern field (922,-247) was tried and cost 3,700 robots for two hours of ore: its straight flight crosses three groups of nests.
+- **Fulgora throws away what home dies for.** Its scrap yields 1,550 processing units and 780 structures an hour; the chests kept 300 and 150, and the recyclers took the rest apart. Two limits raised, and the freighter on a round, and home launches without a copper mine. One machine at the end of the belt (copper plate, steel, plastic, all on it) makes 300 structures more.
+- **A list's least load is what a silo sends when goods are short.** A quarter of a rocket was the rule of our lists: fifty structures lifted by fifty structures. Where the goods are made more slowly than the silo works, the least load has to be the whole rocket.
+- **Send home the scarce half only.** Units and structures are used one for one, so 2,400 units over were eight launches for nothing.
+- **A pad that is full stops every ship.** 240 slots of white packs, ice and Aquilo's parts nobody asked for any more. The pad has a switch for it (trash unrequested, `lua/padtrash.lua`); without it nothing ever leaves.
+- **Orders by the clock go wrong with a late ship.** The pack trip was ordered, she still waited for units, and two hours later the calcite trip took its place: Gleba's labs stood without a pack while she hung over home with 3,400 of each. One round that does both needs no clock.
+- **What stands at the head of a list does not go first.** Albatross waited two hours for three rockets of explosives behind Ram's lists. To send one ship off, empty the other's lists.
+- **Never let a ship wait at home for what only she can bring.** Iron for her magazines needs a launch, a launch needs structures, and those lay on Fulgora: leave with five hundred, not eight hundred.
+- **Yellow packs and purple want a cap by what is left to study**, not by the shelf. Yellow ate half of the last copper.
+- A resume reads the whole record again: with 340 MB of it, four minutes before the play goes on.
