@@ -34,6 +34,12 @@ PLAN = ["[ # nothing left to study: Fulgora keeps what it took apart, and Albatr
   "  at +30m", "  game --file out/cargo_ram.lua hub=ram trip=raw as=raw", "  at +20m", "  game --file out/cargo_ram.lua hub=ram trip=spares as=spares",
   "  game --file out/cargo_shuttle2.lua hub=swallow trip=even as=trip      # structures are the scarce half: 780 an hour to 1,550 units, and a launch takes as many of the one as of the other",
   ROUTE + "name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1200 fulgora:low-density-structure>900,processing-unit>700",
+  "]",
+  # her second load hung over home for an hour: the pad's 240 slots were full of six thousand white packs, ice and Aquilo's parts, and nothing leaves a pad that nobody asks for
+  "[ when research stellar-discovery-solar-system-edge and have calcite >= 700", "  at +1m", "  game --file lua/padtrash.lua 38,157 on=nauvis",
+  "  request @38,157 cargo-landing-pad calcite=1500 carbon=300 low-density-structure=3000 processing-unit=3000",
+  *[f"  game --file out/cargo_yard2.lua hub=swallow trip=0 as={a}" for a in "lime spares aquilo fuel".split()],
+  ROUTE + "name=swallow home=firearm-magazine<300 nauvis:firearm-magazine>900 fulgora:low-density-structure>900,processing-unit>700",
   "]"]
 if __name__ == "__main__":
     open(os.path.join(OUT, "fulgora_store.fkp"), "w").write("\n".join(["fkp 3 fulgora_store",
