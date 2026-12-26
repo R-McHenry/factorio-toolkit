@@ -1,0 +1,15 @@
+fkp 3 ec_split
+e y splitter 560,-153 W
+e s-152 transport-belt 559,-152 S
+e s-151 transport-belt 559,-151 S
+e s-150 transport-belt 559,-150 S
+e s-149 transport-belt 559,-149 S
+e s-148 transport-belt 559,-148 S
+e s-147 transport-belt 559,-147 S
+e s-146 transport-belt 559,-146 S
+e s-145 transport-belt 559,-145 S
+e s-144 transport-belt 559,-144 S
+e s-143 transport-belt 559,-143 S
+e t559 transport-belt 559,-142 W
+e t558 transport-belt 558,-142 W
+e t557 transport-belt 557,-142 W

@@ -500,5 +500,8 @@ from m10
 [ when research planet-discovery-aquilo      # (lua/route2.lua)
   game --file lua/route2.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>4200,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200 vulcanus:metallurgic-science-pack>1500,calcite>1900,quiet>60,ice>100 gleba:quiet>60 fulgora:electromagnetic-science-pack>1500,quiet>60
 ]
+[ when built ecm and have splitter >= 1      # (make_eastcopper.py)
+  paste out/ec_split.fkp @0,0 ghosts force
+]
 on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack stronger-explosives-2 stronger-explosives-3 asteroid-reprocessing mining-productivity-2
 end +900m

@@ -46,6 +46,8 @@ def draw():
         ks = [k for k, (a, b) in enumerate([(572, -112)] + P) if abs(a - x) <= 53 and abs(b - y) <= 53]; assert ks, (x, y); G[max(min(ks) - 1, 0)].append(i)
     for k, idx in enumerate(G):
         E = [l for i in idx for l in pieces(f"b{i}_", [way[i]])]; n[f"ec_w{k}"] = write(f"ec_w{k}", E) if E else 0
+    # and half of it to the second line: the first one's smelters stood full while the structures' foundries, on the other, had none
+    write("ec_split", ["y splitter 560,-153 W"] + [f"s{y} transport-belt 559,{y} S" for y in range(-152, -142)] + [f"t{x} transport-belt {x},-142 W" for x in (559, 558, 557)])
     print(n, P); return P, n
 def plan():
     """Each port gets twelve guns before a mine is laid: without them it was gone in the second minute, for fourteen nests sat round 740,-150, and the belts' ghosts drew 650 builders an hour into their fire. Then four rounds of the held ground's own strike (lua/mineround.lua: the nearest first, each with the mines it takes, or none), and only then the next."""
@@ -57,4 +59,5 @@ def plan():
         L += ["  when have transport-belt >= 100", f"  ecw{k}: paste out/ec_w{k}.fkp @0,0 ghosts force"]
     return L + ["  when have big-mining-drill >= 4 and have transport-belt >= 20", "  ecm: paste out/ec_mine.fkp @0,0 ghosts force"] + gun(953, -214) + gun(912, -222) + [
         "  when built ecm and have big-mining-drill >= 4", "  ecn: paste out/ec_mine2.fkp @0,0 ghosts force", "  when built ecn", "  at +10m", "  when have land-mine >= 400", "  game --file lua/sow.lua field 905,-265,985,-190 step=6", "]"]
+SPLIT = ["[ when built ecm and have splitter >= 1      # (make_eastcopper.py)", "  paste out/ec_split.fkp @0,0 ghosts force", "]"]
 if __name__ == "__main__": draw()
