@@ -6121,6 +6121,13 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +40m
       request @38,157 cargo-landing-pad calcite=1500 carbon=300 low-density-structure=3000 copper-plate=6000 copper-cable=12000 processing-unit=3000
     ]
+    [ when research stellar-discovery-solar-system-edge and have calcite >= 700
+      game --file out/cargo_shuttle8.lua hub=albatross trip=thousand as=trip
+      game --file out/cargo_yard2.lua hub=swallow trip=0 as=own
+      game --file out/cargo_yard2.lua hub=swallow trip=0 as=home
+      game --file lua/route5.lua name=albatross fulgora:low-density-structure>950 nauvis:low-density-structure<50,quiet>60
+      game --file lua/route.lua name=ram nauvis:railgun-ammo>2800,rocket>11600,piercing-rounds-magazine>6000,ice>2300,space-platform-foundation>2400,rocket-turret>25,gun-turret>45,repair-pack>350,uranium-fuel-cell>30,carbon>200,calcite>200 fulgora:quiet>120,keeps aquilo:railgun-turret>13,quiet>120,keeps solar-system-edge:quiet>600
+    ]
   )
 ]
 # ---- ram
