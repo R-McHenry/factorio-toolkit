@@ -17,6 +17,8 @@ The goal is in `GOAL.md`, facts and fair play in `REFERENCE.md`. This says what 
 
 ## Now (26 December)
 - **The fresh run** (`.game/clean`, `run.plan`, from the kit, nothing lent) has every study done at hour 107.8 and Ram's hull, floor, spares and railguns ready; at hour 119.7 she has 1,780 of 2,800 railgun rounds, 5,700 of 12,300 rockets, 2,960 of 6,000 piercing magazines. Home's copper gave out at hour 109; since then every launch is made of what comes from Fulgora (`make_shuttle.py`), some sixteen an hour. 260 turrets lost in all.
+- **Ram was lost at hour 130.47**, at 0.71 of the leg from Fulgora to Aquilo, for want of railguns (`notes/ship.md`, last row): the plan has her take them all aboard over Aquilo, and nothing had tried that leg without any. `make_shuttle.py`'s route let her go past the plan's own gate, whose two railgun studies had not run either, Gleba's labs being gone. The play has ended there; the edge is not reached.
+- **Next**: land taken ahead of need, and ships that make their own goods (`notes/lessons.md`, last two parts).
 - **It is not yet one straight play.** It was sent back for mended faults some dozens of times, and the last hours' orders were added while it ran: the blocks of `make_shuttle.py` all wait for the same thing and would all fire at once in a play without a stop. Before the real run they have to become one block, and Fulgora's chests and the shuttle should start as soon as Fulgora's silo stands, not when home is empty.
 - **The replay** (`.game/full2`) went some twenty-five hours ahead of it to find the faults first, and is stopped (no copper at home). Since hour 93.5 it no longer counts as unlent (stone, brick and concrete: its uncapped purple had used up home's stone before the cap was in the plan).
 
