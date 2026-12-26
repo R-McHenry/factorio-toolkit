@@ -1,0 +1,11 @@
+# bench: the ground taken at hour 4.26, before anybody has settled on it. Lent: ports, poles, mines and their study; the base's own forty builders (lua/landpush2.lua)
+from m1
+[ # look, then push
+  game --file lua/know.lua land-mine
+  game --file lua/lend.lua 49,49 roboport=200 big-electric-pole=400
+  game --file lua/lend.lua 51,48 land-mine=4500
+  game --file lua/landtell2.lua
+]
+on push repeat 3m when time > 0 do game --file lua/landpush2.lua most=300 free=15 ports=8 step=8
+on tell repeat 15m when time > 0 do game --file lua/landtell2.lua
+end +480m
