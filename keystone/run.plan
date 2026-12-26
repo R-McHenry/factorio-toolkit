@@ -5960,6 +5960,10 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +1m
       game --file lua/route3.lua name=albatross short=rocket>5000 home=rocket<2300 nauvis:loaded,rocket>6400,firearm-magazine>1500,carbon>200 fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>240,ice>110,thruster-fuel>15000 gleba:loaded,quiet>60
     ]
+    [ when done aquilo_silo1a      # (lua/route4.lua)
+      at +2m
+      game --file lua/route4.lua name=swallow short=iron-plate>2400 home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>4200,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200 vulcanus:metallurgic-science-pack>1500,calcite>1900,quiet>60,ice>100 gleba:quiet>60 fulgora:electromagnetic-science-pack>1500,quiet>60
+    ]
   )
 ]
 # ---- ram

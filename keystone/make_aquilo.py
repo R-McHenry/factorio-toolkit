@@ -103,4 +103,6 @@ if __name__ == "__main__":
     k = max(i for i, l in enumerate(plan) if l == "]"); plan[k + 1:k + 1] = ["[ when research planet-discovery-aquilo", "  at +1m", req, "]"]
     rnd = [l for l in plan if "route.lua name=albatross" in l and "gleba:loaded,quiet>60" in l][-1].split("      #")[0].replace("../spine/", "").replace("lua/route.lua", "lua/route3.lua").replace("name=albatross", "name=albatross short=rocket>5000")
     k = max(i for i, l in enumerate(plan) if l == "]"); plan[k + 1:k + 1] = ["[ when done silo1a      # (lua/route3.lua)", "  at +1m", rnd, "]"]
+    from make_gguard import ROUND
+    k = max(i for i, l in enumerate(plan) if l == "]"); plan[k + 1:k + 1] = ["[ when done silo1a      # (lua/route4.lua)", "  at +2m", ROUND[1].replace("route2.lua name=swallow", "route4.lua name=swallow short=iron-plate>2400"), "]"]
     put("../aquilo.plan", "\n".join(plan)); print(len(ship), len(plan), "lines")
