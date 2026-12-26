@@ -105,6 +105,7 @@ from m10
 ]
 [ # plastic
   when built f and built p and done s1 and have fast-transport-belt >= 200 and have oil-refinery >= 6
+  when built sv_farore      # it took the way's fast splitters: the third iron stood finished but for two of them, the mall got no iron, and nobody could make two more
   w: paste out/m11a_water.fkp @0,0 ghosts
   g: paste out/m11a_gp.fkp @0,0 ghosts
   l: paste out/m11a.fkp @0,0 ghosts

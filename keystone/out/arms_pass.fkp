@@ -1,0 +1,6 @@
+fkp 3 arms_pass
+e m assembling-machine-2 197,173 recipe=passive-provider-chest
+e a fast-inserter 196,171 N
+e o inserter 198,171 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
+e r requester-chest 196,170 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"steel-chest","quality":"normal"},{"comparator":"=","count":15,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":5,"index":3,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
+e p storage-chest 198,170

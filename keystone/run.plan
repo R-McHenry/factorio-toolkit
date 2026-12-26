@@ -3909,6 +3909,9 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file lua/sow.lua field 274,-236,288,-222 step=4
       game --file lua/sow.lua field 204,-262,216,-228 step=4
     ]
+    [ when built sv_struck and have requester-chest >= 1 and have storage-chest >= 1
+      paste out/arms_pass.fkp @0,0 ghosts
+    ]
   )
 ]
 # ---- fulgora
@@ -5507,6 +5510,7 @@ paste out/opening_frame.fkp @0,0 ghosts
     ]
     [ # plastic
       when built m11_f and built m11_p and done m11_s1 and have fast-transport-belt >= 200 and have oil-refinery >= 6
+      when built sv_farore      # it took the way's fast splitters: the third iron stood finished but for two of them, the mall got no iron, and nobody could make two more
       m11_w: paste out/m11a_water.fkp @0,0 ghosts
       m11_g: paste out/m11a_gp.fkp @0,0 ghosts
       m11_l: paste out/m11a.fkp @0,0 ghosts

@@ -68,7 +68,7 @@ p10: passive-provider-chest 238,-32
 q10: medium-electric-pole 237,-33
 m11: assembling-machine-2 240,-35 recipe=rocket-turret
 a11: fast-inserter 239,-33 S
-o11: inserter 241,-33 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"rocket-turret","type":"item"}}'
+o11: inserter 241,-33 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"rocket-turret","type":"item"}}'
 r11: requester-chest 239,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":4,"index":3,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"carbon-fiber","quality":"normal"},{"comparator":"=","count":4,"index":5,"name":"rocket-launcher","quality":"normal"}],"index":1}]}'
 p11: passive-provider-chest 241,-32
 q11: medium-electric-pole 240,-33
