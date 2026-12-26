@@ -81,3 +81,12 @@ What the play itself had for it, nothing lent:
 - At hour 6.28 military packs are studied, 304 walls and 76 grenades lie in store, coal, sulfur and steel flow. Two studies are missing for mines, explosives and land-mine: 200 red and green packs and 100 military.
 - Builders are no question from then on. Ports are: 48 an hour took the land above, 8 or 9 are made. 48 ports take 2,160 red circuits an hour.
 - Next: from hour 6.28 with nothing lent, the two studies first, the mine works, and red circuits for ports before anything else.
+
+### Arms or a grid (`land4_bench.plan`, as `land3_bench.plan`; `lua/landpush3.lua gain=60 look=4`)
+| hour | grid: land, thousand cells | new ports | arms: land | new ports |
+|---|---|---|---|---|
+| 4.76 | 191 | 48 | 221 | 37 |
+| 6.01 | 326 | 104 | 393 | 77 |
+
+- **4,400 cells a port in arms, 2,800 in a grid**, and more land an hour. 9 builders and 92 mines lost to hour 6, no port, no turret.
+- An arm reaches ground nobody has seen: with the rule of the grid (45 cells ahead seen) it opened hardly any site. In a play it wants a radar at its head; the bench's order sees nests in the dark, a player does not.

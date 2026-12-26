@@ -1,6 +1,7 @@
 -- The land bench's order, given again and again: clear what the builders reach, step one port further out, sow. Everything as ghosts, out of the base's own store.
 -- ARGS [most=300] mines a look for nests  [ports=4] sites open at once  [step=6] one mine to STEP x STEP cells of new ground  [near=42] no port nearer to a worm or nest than this (a big worm shoots 38)  [at=200,0] the middle the land grows round
 local kv, F, s = ARGS.kv, game.forces.player, game.surfaces.nauvis
+local look = tonumber(kv.look or 45)      -- how far ahead of a site the ground must have been seen
 local most, open, step, near = tonumber(kv.most or 300), tonumber(kv.ports or 4), tonumber(kv.step or 6), tonumber(kv.near or 42)
 local cx, cy = (kv.at or "200,0"):gsub('"', ""):match("(-?%d+),(-?%d+)") cx, cy = tonumber(cx), tonumber(cy)
 local manual = defines.build_check_type.manual_ghost
@@ -40,7 +41,7 @@ if calm and wait < open and have > wait then
   for _, q in pairs(P) do if q.built then for _, d in pairs{{1, 0}, {-1, 0}, {0, 1}, {0, -1}} do for _, r in ipairs{48, 36, 24} do
     local x, y = math.floor(q.x + d[1] * r), math.floor(q.y + d[2] * r) local ok = true
     for _, o in pairs(P) do if math.max(math.abs(o.x - x), math.abs(o.y - y)) < r - 8 then ok = false break end end
-    if ok then if not F.is_chunk_charted(s, {math.floor((x + d[1] * 45) / 32), math.floor((y + d[2] * 45) / 32)}) then why.dark = why.dark + 1 elseif foe(x, y, near) then why.foe = why.foe + 1 else local g = gain(x, y) if g >= tonumber(kv.gain or 30) then C[#C + 1] = {((x - cx) ^ 2 + (y - cy) ^ 2) ^ .5 / 10 - g, x, y, q} end break end end end end end end
+    if ok then if not F.is_chunk_charted(s, {math.floor((x + d[1] * look) / 32), math.floor((y + d[2] * look) / 32)}) then why.dark = why.dark + 1 elseif foe(x, y, near) then why.foe = why.foe + 1 else local g = gain(x, y) if g >= tonumber(kv.gain or 30) then C[#C + 1] = {((x - cx) ^ 2 + (y - cy) ^ 2) ^ .5 / 10 - g, x, y, q} end break end end end end end end
   table.sort(C, function(a, b) return a[1] < b[1] end)
 end
 local function spot(name, x, y, r, ok) local b, bd for a = -r, r do for c = -r, r do local d = a * a + c * c if (not bd or d < bd) and (not ok or ok(x + a, y + c)) and s.can_place_entity{name = name, position = {x + a, y + c}, force = F, build_check_type = manual, forced = true} and s.count_entities_filtered{force = F, area = {{x + a - 2, y + c - 2}, {x + a + 2, y + c + 2}}, name = "land-mine", invert = true, limit = 1} == 0 then b, bd = {x + a, y + c}, d end end end return b end
