@@ -46,7 +46,7 @@ Written by `sketch.py`, which holds the data and checks it. Rates are items a se
 
 ## Land and copper
 
-Land is a stock like power, and a larger one: aimed at ten times what is built on, never under five. Copper: the plates used so far against what the fields inside our ground can give.
+Ground taken before biters settle on it is cheap, and later it is not: so land is taken ahead of what will be built. Five to ten times what is built on is the figure the port lines are sized by. Copper: the plates used so far against what the fields inside our ground can give.
 
 | hour | after | land held, thousand cells | built on | times | copper used, thousand plates | the fields give |
 |---|---|---|---|---|---|---|
