@@ -15,6 +15,8 @@ from aquilo
   game --file out/cargo_ram.lua hub=ram trip=own as=own
   at +20m
   when research quantum-processor      # Albatross' first round comes before: in the chain Ram's raw goods took every rocket for three hours, and the last studies waited for plates
+  at +20m
+  when have calcite >= 1500      # and home's structures: they hang on Vulcanus' calcite, and with three ships loading none was left to fetch it (hour 97 to 102)
   game --file out/cargo_ram.lua hub=ram trip=raw as=raw      # what her presses eat, kept at a level while they press
   at +1h      # fifty rockets of spare floor would stand before the presses' first steel
   game --file out/cargo_ram.lua hub=ram trip=spares as=spares
