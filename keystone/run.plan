@@ -5985,7 +5985,9 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ when research quantum-processor
       game --file lua/route5.lua name=albatross short=rocket>5000 home=rocket<1500 nauvis:loaded,rocket>6400,firearm-magazine>1500,carbon>200 fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>240,ice>110,thruster-fuel>15000,or,rocket<3500,cryogenic-science-pack>900 gleba:loaded,quiet>60
     ]
-    [ when research railgun
+    [ when research railgun      # first to Vulcanus and back at once, for calcite; plates she has not, but sixteen hundred magazines do for two legs
+      game --file lua/route5.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,ice>100,low-density-structure>200 vulcanus:calcite>1900,quiet>60,ice>100
+      at +2h
       game --file lua/route5.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>1200,ice>100,low-density-structure>200 vulcanus:calcite>1900,quiet>60,ice>100 gleba:quiet>60 fulgora:electromagnetic-science-pack>1500,quiet>60
     ]
   )

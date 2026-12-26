@@ -114,5 +114,5 @@ if __name__ == "__main__":
     k = max(i for i, l in enumerate(plan) if l == "]"); plan[k + 1:k + 1] = ["[ when research quantum-processor", rnd5.replace("rocket<2900", "rocket<3500"), "]"]
     # and the freighter waits for nothing any more but her rounds, a rocket of plates and the structures Vulcanus' silo needs: with Ram loading no processing unit was ever left for her, home's calcite ran out at hour 98, and with it the foundries that make every rocket's structures
     fr = next(l for l in plan if "lua/route4.lua name=swallow" in l).replace("route4.lua", "route5.lua").replace("short=iron-plate>2400", "").replace("  home=", " home=").replace("iron-plate>4200", "iron-plate>1200").replace(",processing-unit>200,rocket-fuel>200", "").replace("metallurgic-science-pack>1500,", "")
-    k = max(i for i, l in enumerate(plan) if l == "]"); plan[k + 1:k + 1] = ["[ when research railgun", fr, "]"]
+    k = max(i for i, l in enumerate(plan) if l == "]"); plan[k + 1:k + 1] = ["[ when research railgun      # first to Vulcanus and back at once, for calcite; plates she has not, but sixteen hundred magazines do for two legs", fr[:fr.index(" nauvis:")] + " nauvis:firearm-magazine>1600,ice>100,low-density-structure>200 vulcanus:calcite>1900,quiet>60,ice>100", "  at +2h", fr, "]"]
     put("../aquilo.plan", "\n".join(plan)); print(len(ship), len(plan), "lines")
