@@ -5728,6 +5728,11 @@ paste out/opening_frame.fkp @0,0 ghosts
       when built m11_oil
       carry barrel 10 in @278,117 --name steel-chest --slot 5
     ]
+    [ when built m11_oil
+      at +2m
+      when have barrel >= 10
+      carry barrel 10 in @278,117 --name steel-chest --slot 6
+    ]
   )
 ]
 # ---- albatross

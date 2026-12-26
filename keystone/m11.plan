@@ -324,5 +324,10 @@ from m10
   when built oil
   carry barrel 10 in @278,117 --name steel-chest
 ]
+[ when built oil
+  at +2m
+  when have barrel >= 10
+  carry barrel 10 in @278,117 --name steel-chest
+]
 on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack stronger-explosives-2 stronger-explosives-3 asteroid-reprocessing mining-productivity-2
 end +900m

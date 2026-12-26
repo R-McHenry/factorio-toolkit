@@ -5,6 +5,8 @@ import make_glabs, make_northcopper, make_reds, make_stone
 # The coal works wants heavy oil to start on, and ten barrels were not enough: the five crackers beside it took all five hundred into their own buffers, and six refineries stood dry (hour 45 to 48). The same ten go round until fifty have been emptied there
 # It stood at the end of the kit's bench list, behind forty structures no silo would leave it: from hour 48 on eleven refineries wanted the first barrel, and every structure hung on their plastic
 OIL = ["[ # the first heavy oil goes to the coal in barrels (make_m11.py)", "  when built sv_m10 and have barrel >= 10", "  oil: paste out/heavybarrel.fkp @0,0 ghosts", "  when built oil", "  carry barrel 10 in @278,117 --name steel-chest", "]"]
+# and ten more: the first ten went six to the yard and four to the plastic, and neither had enough to start on
+OIL += ["[ when built oil", "  at +2m", "  when have barrel >= 10", "  carry barrel 10 in @278,117 --name steel-chest", "]"]
 SEED = ["[ # heavy oil for the plastic's coal, again and again (make_m11.py)"] + [l for k in range(1, 5) for l in (f"  when finished @352,-210 >= {10 * k} and have barrel >= 10", "  carry barrel 10 in @278,117 --name steel-chest")] + ["]"]
 from make_m10 import GUARD, goods
 from make_gasfuel import GAS
