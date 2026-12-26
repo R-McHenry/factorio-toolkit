@@ -17,10 +17,12 @@ e b-221 transport-belt 945,-221 S
 e b-220 transport-belt 945,-220 S
 e b-219 transport-belt 945,-219 S
 e b-218 transport-belt 945,-218 S
-e m0 medium-electric-pole 939,-212
-e m1 medium-electric-pole 935,-206
-e far big-electric-pole 935,-204
+e m0 medium-electric-pole 938,-213
+e m1 medium-electric-pole 931,-210
+e m2 medium-electric-pole 924,-209
+e far big-electric-pole 923,-206
 w 0 copper p-227 p-221
 w 0 copper p-221 m0
 w 0 copper m0 m1
-w 0 copper m1 far
+w 0 copper m1 m2
+w 0 copper m2 far

@@ -64,4 +64,5 @@ def stage(route):
 G3 = G.replace("guard.lua", "guard3.lua")
 LATE = ["[ when research advanced-asteroid-processing and built sv_m11b      # (make_gguard.py)", "  game --file " + threeround([("low-density-structure", 200), ("processing-unit", 200), ("rocket-fuel", 200)], "calcite>1900,", full=True).replace("iron-plate>2400", "iron-plate>4200"), "]",
         "[ when built gleba_gtur2      # and the rockets as soon as all its turrets stand", G3 + "hub=swallow trip=more as=guard", G3 + "pad=-84,-278 trip=more as=guard", "]"]
+ROUND = ["[ when research planet-discovery-aquilo      # (lua/route2.lua)", "  game --file " + threeround([("low-density-structure", 200), ("processing-unit", 200), ("rocket-fuel", 200)], "calcite>1900,", full=True).replace("iron-plate>2400", "iron-plate>4200").replace("route.lua", "route2.lua"), "]"]
 if __name__ == "__main__": files(); print(len(stage("")), "lines")

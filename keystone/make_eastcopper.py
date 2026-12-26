@@ -4,7 +4,7 @@ Writes out/ec_p0..6.fkp (port and its poles), ec_w0..6.fkp (the belt's stretch w
 from base import *
 sys.path.insert(0, os.path.join(HERE, "lab"))
 from way import search, pieces, took
-PORTS = [(656, -136), (704, -150), (752, -162), (800, -174), (848, -186), (896, -200), (938, -204)]
+PORTS = [(656, -136), (704, -138), (752, -138), (800, -138), (848, -142), (886, -172), (926, -206)]
 FROM, X, Y = (609, -114), 945, [-239, -233, -227, -221]      # out_f's pole; the mine's belt; its drills' rows, two and two
 def write(n, E, W=()): open(os.path.join(OUT, n + ".fkp"), "w").write(f"fkp 3 {n}\n" + "".join(f"e {l}\n" for l in E) + "".join(f"w 0 copper {w}\n" for w in W)); return len(E)
 def ground():
@@ -24,7 +24,7 @@ def draw():
         ids = ["o"] + [f"m{i}" for i in range(len(mid))] + ["e"]
         n[f"ec_p{k}"] = write(f"ec_p{k}", [f"o big-electric-pole {at[0]},{at[1]}"] + [f"m{i} big-electric-pole {a},{b}" for i, (a, b) in enumerate(mid)] + [f"e big-electric-pole {end[0]},{end[1]}", f"p roboport {x},{y}"], [f"{a} {b}" for a, b in zip(ids, ids[1:])])
         for a, b in mid + [end]: full |= rect(a - 1, b - 1, a, b)
-        full |= rect(x - 2, y - 2, x + 1, y + 1); P.append((x, y)); at = end
+        full |= rect(x - 2, y - 2, x + 1, y + 1) | rect(x + 3, y - 3, x + 12, y + 5); P.append((x, y)); at = end
     for q in P: assert max(abs(q[0] - r[0]) for r in P[:1]) >= 0
     for a, b in zip([(612, -114)] + P, P): assert max(abs(a[0] - b[0]), abs(a[1] - b[1])) <= 50, (a, b)
     # the mine: two rows, then two more
@@ -38,21 +38,23 @@ def draw():
             E += [f"m{i} medium-electric-pole {a},{b}" for i, (a, b) in enumerate(m)] + [f"far big-electric-pole {q[0]},{q[1]}"]; ids = [f"p{Y[3]}"] + [f"m{i}" for i in range(len(m))] + ["far"]; W += [f"{a} {b}" for a, b in zip(ids, ids[1:])]; full |= set(m)
         n[t] = write(t, E, W)
     full |= rect(X - 6, Y[0] - 3, X + 6, Y[-1] + 3)
-    way = search((X, Y[-1] + 4), "S", ((555, -149), "W"), full - {(555, -149)}, occ, box=(545, -255, 960, -100)); assert way, "no way"
+    down = [((X, y), "S", "b") for y in range(Y[-1] + 4, -153)]; assert not {c for c, _, _ in down} & full, {c for c, _, _ in down} & full      # straight down, then straight west
+    way = search((X, -153), "W", ((555, -149), "W"), full - {(555, -149)}, occ, box=(545, -156, 946, -145)); assert way, "no way"; way = down + way
     print(len(way), "steps", sum(h != "b" for _, _, h in way), "undergrounds")
     G = [[] for _ in P]
     for i, ((x, y), d, how) in enumerate(way):
-        ks = [k for k, (a, b) in enumerate([(572, -112)] + P) if abs(a - x) <= 50 and abs(b - y) <= 50]; assert ks, (x, y); G[max(min(ks) - 1, 0)].append(i)
+        ks = [k for k, (a, b) in enumerate([(572, -112)] + P) if abs(a - x) <= 53 and abs(b - y) <= 53]; assert ks, (x, y); G[max(min(ks) - 1, 0)].append(i)
     for k, idx in enumerate(G):
         E = [l for i in idx for l in pieces(f"b{i}_", [way[i]])]; n[f"ec_w{k}"] = write(f"ec_w{k}", E) if E else 0
     print(n, P); return P, n
 def plan():
-    from make_mines import clear
+    """Each port gets twelve guns before a mine is laid: without them it was gone in the second minute, for fourteen nests sat round 740,-150, and the belts' ghosts drew 650 builders an hour into their fire. Then four rounds of the held ground's own strike (lua/mineround.lua: the nearest first, each with the mines it takes, or none), and only then the next."""
     L = ["[ # the last copper (make_eastcopper.py)", "  when built b and have land-mine >= 400"]
+    gun = lambda x, y: ["  when have gun-turret >= 12", f"  paste out/guns12.fkp @{x},{y} ghosts force", "  at +2m", f"  game --file lua/arm.lua {x - 1},{y - 1},{x + 7},{y + 5} firearm-magazine=15 better=piercing-rounds-magazine", "  at +1m"]
     for k, q in enumerate(PORTS):
-        L += ["  when have roboport >= 1 and have big-electric-pole >= 3", f"  ecp{k}: paste out/ec_p{k}.fkp @0,0 ghosts force", f"  when built ecp{k}", "  at +2m      # the port shows the ground two chunks on"] + clear(q, 2)
-        if k < len(PORTS) - 1: L += [f"  when have transport-belt >= 100", f"  ecw{k}: paste out/ec_w{k}.fkp @0,0 ghosts force"]
-    gun = lambda n, x, y: [f"  when have gun-turret >= 12", f"  paste out/guns12.fkp @{x},{y} ghosts force", "  at +3m", f"  game --file lua/arm.lua {x - 1},{y - 1},{x + 7},{y + 5} firearm-magazine=15 better=piercing-rounds-magazine"]
-    return L + ["  when have big-mining-drill >= 4 and have transport-belt >= 20", "  ecm: paste out/ec_mine.fkp @0,0 ghosts force"] + gun(0, 953, -214) + gun(1, 928, -214) + [
+        L += ["  when have roboport >= 1 and have big-electric-pole >= 3", f"  ecp{k}: paste out/ec_p{k}.fkp @0,0 ghosts force", f"  when built ecp{k}"] + gun(q[0] + 4, q[1] - 2) + ["  when have land-mine >= 300"]
+        L += [l for i in range(4) for l in ("  game --file lua/mineround.lua most=400", "  at +4m")][:-1]
+        L += ["  when have transport-belt >= 100", f"  ecw{k}: paste out/ec_w{k}.fkp @0,0 ghosts force"]
+    return L + ["  when have big-mining-drill >= 4 and have transport-belt >= 20", "  ecm: paste out/ec_mine.fkp @0,0 ghosts force"] + gun(953, -214) + gun(912, -222) + [
         "  when built ecm and have big-mining-drill >= 4", "  ecn: paste out/ec_mine2.fkp @0,0 ghosts force", "  when built ecn", "  at +10m", "  when have land-mine >= 400", "  game --file lua/sow.lua field 905,-265,985,-190 step=6", "]"]
 if __name__ == "__main__": draw()

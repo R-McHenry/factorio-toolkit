@@ -1,4 +1,7 @@
 fkp 3 ec_w3
+e b156_0 transport-belt 853,-153 W
+e b157_0 transport-belt 852,-153 W
+e b158_0 transport-belt 851,-153 W
 e b159_0 transport-belt 850,-153 W
 e b160_0 transport-belt 849,-153 W
 e b161_0 transport-belt 848,-153 W
@@ -44,6 +47,3 @@ e b200_0 transport-belt 809,-153 W
 e b201_0 transport-belt 808,-153 W
 e b202_0 transport-belt 807,-153 W
 e b203_0 transport-belt 806,-153 W
-e b204_0 transport-belt 805,-153 W
-e b205_0 transport-belt 804,-153 W
-e b206_0 transport-belt 803,-153 W

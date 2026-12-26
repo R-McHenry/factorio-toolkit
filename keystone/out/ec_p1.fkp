@@ -1,7 +1,7 @@
 fkp 3 ec_p1
 e o big-electric-pole 653,-136
-e m0 big-electric-pole 680,-143
-e e big-electric-pole 701,-150
-e p roboport 704,-150
+e m0 big-electric-pole 681,-136
+e e big-electric-pole 701,-138
+e p roboport 704,-138
 w 0 copper o m0
 w 0 copper m0 e
