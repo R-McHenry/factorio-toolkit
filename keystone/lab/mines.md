@@ -66,3 +66,18 @@ In the first half hour 134 thousand cells more (57 to 191) by 48 ports, no build
 To hour 6.76: 398 thousand cells (16 times what the base of that hour is built on, 4.5 times what it is built on at hour 14.5), by 128 ports and 2,300 mines; 34 nests and worms killed, 10 builders and 65 mines lost, **0.3 builders a kill** against 3.5. Then the bench's reactor stood full of burnt cells and all went dark: nothing after that hour counts.
 **The first two benches by their second order**, to hour 18.7: best 314 thousand cells (3.6 times) with nothing lent, 356 (4.0 times) with ports lent; 115 and 154 killed. The first then stood three hours behind two nests its mines did not touch (its order waited for the whole edge), the second at 20 to 45 builders.
 (The benches first printed 1.0 to 1.3 times: the count of what is built on had taken trees and cliffs for buildings.)
+
+**Again with the reactor kept, to hour 10.5** (`land3_bench.plan`): 455 thousand cells at hour 8.26, 5.2 times what the play had built on by hour 14.5, on 144 ports and 2,500 mines. By then 32 of the forty builders were gone (44 killed: 0.7 a kill; none are made there), and nothing was mended after. Two hours and a quarter on, with three builders, it still held 430; one port, 116 mines and no turret lost in all. What is lost is lost at the edge: 41 nests and worms within a hundred cells at the end, 36 of them where a mine could have been laid.
+
+What the play itself had for it, nothing lent:
+
+| hour | builders | steel an hour | red circuits an hour | ports made an hour | nests and worms |
+|---|---|---|---|---|---|
+| 4.26 | 40 | 1,200 | 1,330 | 8 | none |
+| 5.09 | 54 | 1,620 | 1,330 | 9 | 14 |
+| 6.28 | 504 | 3,600 | 870 | 9 | 27 |
+| 8.06 | 729 | 10,600 | 2,280 | 8 | 67 |
+
+- At hour 6.28 military packs are studied, 304 walls and 76 grenades lie in store, coal, sulfur and steel flow. Two studies are missing for mines, explosives and land-mine: 200 red and green packs and 100 military.
+- Builders are no question from then on. Ports are: 48 an hour took the land above, 8 or 9 are made. 48 ports take 2,160 red circuits an hour.
+- Next: from hour 6.28 with nothing lent, the two studies first, the mine works, and red circuits for ports before anything else.
