@@ -101,4 +101,6 @@ if __name__ == "__main__":
     # the parts shop's list for spares came after this stage's and took the carbide off the pad: a thousand lay in the freighter, and Albatross hung over Nauvis from hour 75 to 88 for twenty
     req = next(l for l in plan if l.startswith("  request @38,157") and "tungsten-carbide=1500" in l).split("      #")[0]
     k = max(i for i, l in enumerate(plan) if l == "]"); plan[k + 1:k + 1] = ["[ when research planet-discovery-aquilo", "  at +1m", req, "]"]
+    rnd = [l for l in plan if "route.lua name=albatross" in l and "gleba:loaded,quiet>60" in l][-1].split("      #")[0].replace("../spine/", "").replace("lua/route.lua", "lua/route3.lua").replace("name=albatross", "name=albatross short=rocket>5000")
+    k = max(i for i, l in enumerate(plan) if l == "]"); plan[k + 1:k + 1] = ["[ when done silo1a      # (lua/route3.lua)", "  at +1m", rnd, "]"]
     put("../aquilo.plan", "\n".join(plan)); print(len(ship), len(plan), "lines")
