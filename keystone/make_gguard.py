@@ -64,7 +64,7 @@ def stage(route):
 G3 = G.replace("guard.lua", "guard3.lua")
 LATE = ["[ when research advanced-asteroid-processing and built sv_m11b      # (make_gguard.py)", "  game --file " + threeround([("low-density-structure", 200), ("processing-unit", 200), ("rocket-fuel", 200)], "calcite>1900,", full=True).replace("iron-plate>2400", "iron-plate>4200"), "]",
         "[ when built gleba_gtur2      # and the rockets as soon as all its turrets stand", G3 + "hub=swallow trip=more as=guard", G3 + "pad=-84,-278 trip=more as=guard", "]"]
-# A hand at -59,-295 threw every yumako seed over eight on the belt into the fire: 2,500 in fifty hours, and at hour 94 there was none left to plant. The one at -80,-291 puts them by without it
-SEEDS = ["[ when built gleba_gtur2      # (make_gguard.py)", "  decon -59,-295,-59,-295 on gleba", "]"]
+# One chest took both kinds of seed, and by hour 93 its 48 slots held 480 of the jellynut's: no yumako seed was put by any more, a hundred went round on the belt, the hand at -59,-295 burnt what was over eight, and there was none to plant. Now the yumako's have a chest of their own, only what is over a hundred and fifty in store burns, and a chest that asks for them draws the jellynut's off (out/gleba_seeds.fkp, by hand)
+SEEDS = ["[ when built gleba_gtur2 and have requester-chest >= 1      # (make_gguard.py)", "  paste out/gleba_seeds.fkp @0,0 ghosts on gleba", "]"]
 ROUND = ["[ when research planet-discovery-aquilo      # (lua/route2.lua)", "  game --file " + threeround([("low-density-structure", 200), ("processing-unit", 200), ("rocket-fuel", 200)], "calcite>1900,", full=True).replace("iron-plate>2400", "iron-plate>4200").replace("route.lua", "route2.lua"), "]"]
 if __name__ == "__main__": files(); print(len(stage("")), "lines")

@@ -1,0 +1,5 @@
+fkp 3 gleba_seeds
+e h inserter -81,-294 E filters='[{"comparator":"=","index":1,"name":"yumako-seed","quality":"normal"}]' use_filters=true
+e c passive-provider-chest -82,-294
+e b inserter -59,-295 S filters='[{"comparator":"=","index":1,"name":"yumako-seed","quality":"normal"}]' use_filters=true connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":150,"first_signal":{"name":"yumako-seed","type":"item"}}'
+e q requester-chest -70,-273 request_filters='{"sections":[{"filters":[{"comparator":"=","count":400,"index":1,"name":"jellynut-seed","quality":"normal"}],"index":1}]}'
