@@ -5144,9 +5144,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have splitter >= 3
       carry splitter 3 in @289,191 --name steel-chest --slot 28
       when made fast-splitter >= 4
-      m10_hb: paste out/heavybarrel.fkp @0,0 ghosts      # the first heavy oil goes to the coal in barrels
-      when built m10_hb
-      carry barrel 10 in @278,117 --name steel-chest --slot 0
+      game --file lua/lacks.lua hub=swallow      # (a look: the list's last bench has nothing behind it)
     ]
     [ # three silos, one after the other, where the first was made, when Gleba's ground and concrete have come out of there
       when made landfill >= 185 and (have concrete >= 1000 or research agricultural-science-pack)
@@ -5431,7 +5429,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when finished @203,-126 >= 2      # the yard makes its fuel: the first barrels were its own
       decon 338,-121,338,-121      # the yard's own unbarrelling asks no more: the next heavy oil is the plastic works'
       when have barrel >= 10
-      carry barrel 10 in @278,117 --name steel-chest --slot 1
+      carry barrel 10 in @278,117 --name steel-chest --slot 0
       decon 59,37,59,37
       decon 62,39,62,39
       recipe @62,37 assembling-machine-2 concrete
@@ -5708,13 +5706,13 @@ paste out/opening_frame.fkp @0,0 ghosts
     ]
     [ # heavy oil for the plastic's coal, again and again (make_m11.py)
       when finished @352,-210 >= 10 and have barrel >= 10
-      carry barrel 10 in @278,117 --name steel-chest --slot 2
+      carry barrel 10 in @278,117 --name steel-chest --slot 1
       when finished @352,-210 >= 20 and have barrel >= 10
-      carry barrel 10 in @278,117 --name steel-chest --slot 3
+      carry barrel 10 in @278,117 --name steel-chest --slot 2
       when finished @352,-210 >= 30 and have barrel >= 10
-      carry barrel 10 in @278,117 --name steel-chest --slot 4
+      carry barrel 10 in @278,117 --name steel-chest --slot 3
       when finished @352,-210 >= 40 and have barrel >= 10
-      carry barrel 10 in @278,117 --name steel-chest --slot 5
+      carry barrel 10 in @278,117 --name steel-chest --slot 4
     ]
     [ # purple's second quarry (make_stone.py)
       when built m11_nc_m and have big-mining-drill >= 1 and have speed-module >= 4
@@ -5723,6 +5721,12 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # a port over the way's middle (make_northcopper.py)
       when built m11_nc_o and have roboport >= 1 and have big-electric-pole >= 2
       paste out/nc_gap.fkp @0,0 ghosts force
+    ]
+    [ # the first heavy oil goes to the coal in barrels (make_m11.py)
+      when built sv_m10 and have barrel >= 10
+      m11_oil: paste out/heavybarrel.fkp @0,0 ghosts
+      when built m11_oil
+      carry barrel 10 in @278,117 --name steel-chest --slot 5
     ]
   )
 ]

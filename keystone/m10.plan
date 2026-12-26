@@ -105,9 +105,7 @@ game --file ../spine/lua/limit.lua 304,185 6000
   when have splitter >= 3
   carry splitter 3 in @289,191 --name steel-chest
   when made fast-splitter >= 4
-  hb: paste out/heavybarrel.fkp @0,0 ghosts      # the first heavy oil goes to the coal in barrels
-  when built hb
-  carry barrel 10 in @278,117 --name steel-chest
+  game --file lua/lacks.lua hub=swallow      # (a look: the list's last bench has nothing behind it)
 ]
 [ # three silos, one after the other, where the first was made, when Gleba's ground and concrete have come out of there
   when made landfill >= 185 and (have concrete >= 1000 or research agricultural-science-pack)

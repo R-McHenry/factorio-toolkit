@@ -3,6 +3,8 @@ import re
 from base import *
 import make_glabs, make_northcopper, make_reds, make_stone
 # The coal works wants heavy oil to start on, and ten barrels were not enough: the five crackers beside it took all five hundred into their own buffers, and six refineries stood dry (hour 45 to 48). The same ten go round until fifty have been emptied there
+# It stood at the end of the kit's bench list, behind forty structures no silo would leave it: from hour 48 on eleven refineries wanted the first barrel, and every structure hung on their plastic
+OIL = ["[ # the first heavy oil goes to the coal in barrels (make_m11.py)", "  when built sv_m10 and have barrel >= 10", "  oil: paste out/heavybarrel.fkp @0,0 ghosts", "  when built oil", "  carry barrel 10 in @278,117 --name steel-chest", "]"]
 SEED = ["[ # heavy oil for the plastic's coal, again and again (make_m11.py)"] + [l for k in range(1, 5) for l in (f"  when finished @352,-210 >= {10 * k} and have barrel >= 10", "  carry barrel 10 in @278,117 --name steel-chest")] + ["]"]
 from make_m10 import GUARD, goods
 from make_gasfuel import GAS
@@ -33,6 +35,6 @@ if __name__ == "__main__":
     P += ["[ # purple", "  when built q and built r and have foundry >= 9 and have electromagnetic-plant >= 8 and have bulk-inserter >= 10", paste("b", "m11b_q"), "  paste out/quarry_big.fkp @0,0 ghosts force      # purple's stone (make_stone.py)", "  when built b", paste("o", "m11b_ore", " force"), "  save m11b", "  when have foundry >= 9", paste("t", "m11d_frame"), paste("u", "m11d"), "  when built t and built u", paste("v", "m11d_ore", " force"), "  paste out/loops.fkp @0,0 ghosts      # and the new ground's poles into a mesh",
           "  when have chemical-plant >= 6", paste("x", "m11e_frame", " force"), paste("i", "m11e", " force"), "  when built x and built i", paste("j", "m11e_coal", " force"), "  save m11", "]"]
     # no artillery (make_artillery.py): each time its guns got shells every nest in reach came at once, 300 turrets and 25 labs the first time, the far copper the second; with them silent the ring lost twenty turrets an hour
-    P += make_glabs.plan() + make_stone.PLAN + make_reds.FIRST + make_reds.MALL + make_glabs.swap() + make_glabs.spares() + make_glabs.copper() + make_northcopper.plan() + SEED + make_stone.TWO + make_northcopper.GAP
+    P += make_glabs.plan() + make_stone.PLAN + make_reds.FIRST + make_reds.MALL + make_glabs.swap() + make_glabs.spares() + make_glabs.copper() + make_northcopper.plan() + SEED + make_stone.TWO + make_northcopper.GAP + OIL
     P += ["on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack stronger-explosives-2 stronger-explosives-3 asteroid-reprocessing mining-productivity-2", "end +900m", ""]
     open(os.path.join(HERE, "m11.plan"), "w").write("\n".join(P)); print(len(P), "lines")
