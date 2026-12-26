@@ -1,0 +1,2 @@
+-- the bench only: takes the burnt cells out of the reactors, as the plan's own hands do in a play, and keeps ten fresh ones in
+for _, e in pairs(game.surfaces.nauvis.find_entities_filtered{type = "reactor"}) do e.get_burnt_result_inventory().clear() local n = 10 - e.get_fuel_inventory().get_item_count() if n > 0 then e.insert{name = "uranium-fuel-cell", count = n} end rcon.print("reactor " .. math.floor(e.temperature)) end

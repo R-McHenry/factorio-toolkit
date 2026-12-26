@@ -9,7 +9,8 @@ for k, c in pairs(G) do local free = true for _, f in pairs(foes) do if (f.posit
   if free and not s.get_tile(c[1], c[2]).collides_with("player") then own = own + 1 B[k] = true
     for _, o in pairs(s.find_entities_filtered{type = "resource", area = {{c[1] - 4, c[2] - 4}, {c[1] + 4, c[2] + 4}}}) do if o.name:find("ore") or o.name == "coal" then ore[o.name] = (ore[o.name] or 0) + o.amount end end end end
 local built, seen = 0, {}
-for _, e in pairs(s.find_entities_filtered{force = F, type = {"land-mine", "electric-pole", "roboport", "entity-ghost", "logistic-robot", "construction-robot", "character", "cargo-pod", "item-request-proxy", "spider-vehicle", "spider-leg"}, invert = true}) do local k = math.floor(e.position.x / 8) * 10000 + math.floor(e.position.y / 8) if not seen[k] then seen[k] = true built = built + 1 end end
+local NOT = {["land-mine"] = 1, ["electric-pole"] = 1, roboport = 1, ["entity-ghost"] = 1, ["logistic-robot"] = 1, ["construction-robot"] = 1, character = 1, ["cargo-pod"] = 1, ["item-request-proxy"] = 1, ["spider-vehicle"] = 1, ["spider-leg"] = 1}
+for _, e in pairs(s.find_entities_filtered{force = F}) do if not NOT[e.type] then local k = math.floor(e.position.x / 8) * 10000 + math.floor(e.position.y / 8) if not seen[k] then seen[k] = true built = built + 1 end end end
 local st, kl = F.get_item_production_statistics(s), F.get_kill_count_statistics(s) local en = F.get_entity_build_count_statistics(s)
 local w for _, q in pairs(F.logistic_networks[s.name] or {}) do if not w or #q.cells > #w.cells then w = q end end local function n(k) return w and w.get_item_count(k) or 0 end
 local lost = {} for _, k in pairs{"gun-turret", "land-mine", "construction-robot", "roboport", "big-electric-pole"} do lost[#lost + 1] = k .. "=" .. kl.get_output_count(k) end

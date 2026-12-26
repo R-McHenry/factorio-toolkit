@@ -48,12 +48,12 @@ Four benches from one save (the play from the kit at hour 16.9, evolution 0.57: 
 - What is dear is the roboport, 45 steel, 45 gears and 45 red circuits: a hundred and more mines' worth of work each.
 
 ## How fast land is taken (`land_bench.plan`, `land2_bench.plan`, `lua/landpush.lua`), from hour 14.47 of the play from the kit
-Land held there: 255 thousand cells, 1.0 times what is built on.
+Land held there: 255 thousand cells, 2.9 times the 88 thousand built on (cells of 8 x 8 with a building of ours, mines, poles and ports left out).
 
 | first order given (ports whenever one lay in store, fields before strikes) | land held, best | nests and worms killed | builders | mines unused at hour 17.2 |
 |---|---|---|---|---|
-| nothing lent | 1.2 times | 40 | 301, to none at the lowest | 2,000 |
-| ports lent | 1.3 times | 42 | 301, to 2 | 2,000 |
+| nothing lent | 310 thousand cells, 3.5 times | 40 | 301, to none at the lowest | 2,000 |
+| ports lent | 351, 4.0 times | 42 | 301, to 2 | 2,000 |
 
 - It stood still after an hour: fields ate the mines, ports were opened beside nests nobody could strike, and the builders died one by one renewing mines in their shadow. With 150 builders free and mines in store one look cleared 7 to 18 for 20 to 70 mines.
 - So: strike all in reach at once, call off mines beside what is not struck, step out only when nothing in reach lives (second order, running).
@@ -63,3 +63,6 @@ Second order (strike first), 1.75 hours on: 53 thousand cells more with nothing 
 ### Before anybody has settled (`land3_bench.plan`, hour 4.26; ports, poles, mines and their study lent, forty builders of the base's own)
 Nests and worms on all ground made by then, in the play from the kit: hour 4.26 none, 5.1: 14, 6.3: 27, 8.1: 67, 9.6: 94, 12.2: 195. Evolution 0.12 to 0.49.
 In the first half hour 134 thousand cells more (57 to 191) by 48 ports, no builder, port or mine lost: some 270 thousand an hour against 30 to 48 at hour 14.5.
+To hour 6.76: 398 thousand cells (16 times what the base of that hour is built on, 4.5 times what it is built on at hour 14.5), by 128 ports and 2,300 mines; 34 nests and worms killed, 10 builders and 65 mines lost, **0.3 builders a kill** against 3.5. Then the bench's reactor stood full of burnt cells and all went dark: nothing after that hour counts.
+**The first two benches by their second order**, to hour 18.7: best 314 thousand cells (3.6 times) with nothing lent, 356 (4.0 times) with ports lent; 115 and 154 killed. The first then stood three hours behind two nests its mines did not touch (its order waited for the whole edge), the second at 20 to 45 builders.
+(The benches first printed 1.0 to 1.3 times: the count of what is built on had taken trees and cliffs for buildings.)

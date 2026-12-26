@@ -8,4 +8,5 @@ from m1
 ]
 on push repeat 3m when time > 0 do game --file lua/landpush2.lua most=300 free=15 ports=8 step=8
 on tell repeat 15m when time > 0 do game --file lua/landtell2.lua
+on cells repeat 15m when time > 0 do game --file lua/spent.lua
 end +480m

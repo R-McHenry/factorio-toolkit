@@ -17,7 +17,7 @@ local function mine(x, y)
     s.create_entity{name = "entity-ghost", inner_name = "land-mine", position = {x, y}, force = F, expires = false} mines = mines + 1 return true end
 end
 -- 1. nests in reach, the nearest first, each by enough at once
-local free, store = 0, 0 for _, w in pairs(F.logistic_networks[s.name] or {}) do if w.available_construction_robots > free then free = w.available_construction_robots store = w.get_item_count("land-mine") end end
+local free, store, cells = 0, 0, 0 for _, w in pairs(F.logistic_networks[s.name] or {}) do if #w.cells > cells then cells = #w.cells free = w.available_construction_robots store = w.get_item_count("land-mine") end end
 local L = {} for _, f in pairs(foes) do local d = 1e9 for _, q in pairs(P) do if q.built then d = math.min(d, dist(q.x, q.y, f)) end end if d <= 54 then L[#L + 1] = {d, f} end end
 table.sort(L, function(a, b) return a[1] < b[1] end)
 local left, struck = math.min(most, free * .8, store), 0
@@ -30,7 +30,7 @@ for _, q in ipairs(L) do local f = q[2] local r = f.prototype.resistances and f.
 local hit, called, wait2 = {}, 0, 0 for k = 1, struck do hit[L[k][2].unit_number] = true end
 for _, f in pairs(foes) do if not hit[f.unit_number] then local near = 0 for _, g in pairs(s.find_entities_filtered{name = "entity-ghost", ghost_name = "land-mine", position = f.position, radius = 34}) do local mineof = false
   for k = 1, struck do local p = L[k][2].position if (p.x - g.position.x) ^ 2 + (p.y - g.position.y) ^ 2 < 36 then mineof = true break end end if not mineof then g.destroy() called = called + 1 end end end end
-local calm = struck == #L and #L == 0 and free >= tonumber(kv.free or 120) and store >= 300
+local calm = struck == #L and free >= tonumber(kv.free or 120) and store >= 300
 -- 2. a port further out where nothing lives within NEAR cells of it, the one that brings most new ground first (a cell of 8 x 8 for ten cells of way)
 local net for _, w in pairs(F.logistic_networks[s.name] or {}) do if not net or #w.cells > #net.cells then net = w end end local have, poles = net and net.get_item_count("roboport") or 0, net and net.get_item_count("big-electric-pole") or 0
 local G, gone = {}, {} for _, q in pairs(P) do for a = math.ceil((q.x - 54) / 8), math.floor((q.x + 54) / 8) do for b = math.ceil((q.y - 54) / 8), math.floor((q.y + 54) / 8) do G[a * 10000 + b] = true end end end
