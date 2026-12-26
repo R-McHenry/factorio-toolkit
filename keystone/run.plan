@@ -6022,6 +6022,35 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_glabs4.lua hub=swallow trip=0 as=packs
       game --file lua/route5.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,low-density-structure>400,processing-unit>400,rocket-fuel>300 gleba:automation-science-pack<1800,logistic-science-pack<1800,chemical-science-pack<1800,space-science-pack<1800,production-science-pack<1800,utility-science-pack<1800,or,quiet>60 vulcanus:calcite>3400,quiet>60,ice>100
     ]
+    [ # nothing left to study: Fulgora keeps what it took apart, and Albatross takes Aquilo the units for its silo, thirty-four railguns are thirty-four launches (make_shuttle.py)
+      when research stellar-discovery-solar-system-edge
+      game --file out/cargo_fulgora.lua pad=-4,-10 trip=0
+      game --file out/cargo_shuttlef.lua pad=-4,-10 trip=fuel as=fuel
+      paste out/fulgora_store.fkp @0,0 ghosts force on fulgora
+      game --file out/cargo_yard2.lua hub=albatross trip=0 as=trip
+      game --file out/cargo_yard2.lua hub=albatross trip=0 as=home4
+      game --file out/cargo_yard2.lua hub=albatross trip=0 as=guns
+      game --file lua/route5.lua name=albatross home=rocket<1500 nauvis:rocket>5000,firearm-magazine>1500,carbon>200 fulgora:keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:processing-unit<50,quiet>60,ice>110,thruster-fuel>15000,or,rocket<1500 gleba:quiet>60
+    ]
+    [ when research stellar-discovery-solar-system-edge and have calcite >= 800      # the freighter is home with the last calcite
+      game --file out/cargo_yard2.lua hub=swallow trip=0 as=vulcanus
+      game --file out/cargo_yard2.lua hub=swallow trip=0 as=fulgora
+      game --file out/cargo_yard2.lua hub=swallow trip=0 as=gleba
+      game --file out/cargo_yard2.lua hub=swallow trip=0 as=guard
+      game --file out/cargo_yard2.lua hub=swallow trip=0 as=glabs
+      game --file out/cargo_yard2.lua hub=swallow trip=0 as=store
+      game --file out/cargo_yard2.lua hub=swallow trip=0 as=chest
+      game --file out/cargo_yard2.lua hub=swallow trip=0 as=round
+      game --file out/cargo_yard2.lua hub=swallow trip=0 as=home2
+      game --file out/cargo_yard2.lua hub=swallow trip=0 as=home3
+      game --file out/cargo_yard2.lua hub=swallow trip=0 as=packs
+      game --file out/cargo_yard2.lua hub=swallow trip=0 as=yardv
+      game --file out/cargo_shuttlef.lua hub=swallow trip=fuel as=fuel
+      game --file out/cargo_shuttle.lua hub=swallow trip=parts as=trip
+      game --file lua/route5.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,rocket-fuel>300 fulgora:low-density-structure>1100,processing-unit>1100
+      at +50m      # Albatross is gone by then: the pad would take what she has for Aquilo
+      request @38,157 cargo-landing-pad calcite=3000 carbon=300 low-density-structure=3000 processing-unit=3000
+    ]
   )
 ]
 # ---- ram

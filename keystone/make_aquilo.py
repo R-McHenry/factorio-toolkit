@@ -126,6 +126,7 @@ if __name__ == "__main__":
     k = max(i for i, l in enumerate(plan) if l == "]"); plan[k + 1:k + 1] = ["[ when research railgun", rnd5.replace("rocket<2900", "rocket<3500").replace("nauvis:loaded,rocket>6400", "nauvis:rocket>6300").replace("short=rocket>5000 ", ""), "]"]
     # two thousand of each kind come down at once: what is left of the studies takes thirteen hundred. Nothing is asked for Gleba's own building any more, its silo's processing units above all
     k = max(i for i, l in enumerate(plan) if l == "]"); plan[k + 1:k + 1] = ["[ when research railgun      # packs to Gleba, then calcite from Vulcanus, round and round", "  game --file out/cargo_glabs4.lua pad=-84,-278 trip=last as=packs", "  game --file out/cargo_glabs4.lua pad=-84,-278 trip=0", "  game --file out/cargo_glabs4.lua hub=swallow trip=0 as=packs", RG, "]"]
+    import make_shuttle; k = max(i for i, l in enumerate(plan) if l == "]"); plan[k + 1:k + 1] = make_shuttle.PLAN
     import make_glabs; g = open(os.path.join(OUT, "cargo_glabs.lua")).read(); i = g.index("local TRIPS = {") + len("local TRIPS = {")
     put("cargo_glabs2.lua", g[:i] + '["load2"] = {' + ", ".join([f'["{q}"] = 1800' for q in make_glabs.HOME] + ['["electromagnetic-science-pack"] = 1600']) + "}, " + g[i:])
     put("cargo_glabs3.lua", g[:g.index("local TRIPS = {") + 15] + '["load3"] = {' + ", ".join(f'["{q}"] = 3400' for q in [*make_glabs.HOME, "electromagnetic-science-pack"]) + "}, " + g[g.index("local TRIPS = {") + 15:])

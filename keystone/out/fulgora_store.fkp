@@ -1,0 +1,5 @@
+fkp 3 fulgora_store
+e lds fast-inserter -66,-89 W use_filters=true filters='[{"index":1,"name":"low-density-structure","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2300,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e pu fast-inserter -66,-91 W use_filters=true filters='[{"index":1,"name":"processing-unit","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4500,"first_signal":{"name":"processing-unit","type":"item"}}'
+e rf inserter -33,-76 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e fuel assembling-machine-3 -33,-78 E recipe=rocket-fuel items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
