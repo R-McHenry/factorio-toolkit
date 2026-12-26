@@ -195,3 +195,9 @@
 - **Never let a ship wait at home for what only she can bring.** Iron for her magazines needs a launch, a launch needs structures, and those lay on Fulgora: leave with five hundred, not eight hundred.
 - **Yellow packs and purple want a cap by what is left to study**, not by the shelf. Yellow ate half of the last copper.
 - A resume reads the whole record again: with 340 MB of it, four minutes before the play goes on.
+
+## Land first (26 December, the rule for the next plan)
+- **Have land, then build on it.** For the first two hours or so there is only enough to protect what matters. After that every piece of ground is either ours or the biters', and the plan has to keep taking it, whether or not anything is short.
+- **Land is a surplus, as power is, and a larger one**: power at about 1.5 times the need, land at 5 to 10 times. Measure: cleared ground inside the mines over ground built on, and hours of ore left inside the mines.
+- **The mines are how land is taken, not only a wall.** Forward to the nests, nests cleared, then ports, belts and drills. No robot flies over ground that is not ours.
+- **What breaking it cost**: from before hour 78 to hour 127 this run took no new ground at home, with 1.3 million copper ore counted at hour 78 and a launch eating three thousand. The one try (922,-247) sent robots over three groups of nests, lost 3,700 of them, and was dropped instead of clearing the nests. The copper gave out at hour 109.
