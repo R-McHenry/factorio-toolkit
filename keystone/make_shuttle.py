@@ -82,6 +82,10 @@ PLAN = ["[ # nothing left to study: Fulgora keeps what it took apart, and Albatr
   "[ when research stellar-discovery-solar-system-edge and have calcite >= 700", "  paste out/fulgora_iron.fkp @0,0 ghosts on fulgora",
   "  game --file out/cargo_shuttle9.lua hub=albatross trip=iron as=own",
   ROUTE + "name=albatross at=1 fulgora:low-density-structure>950,firearm-magazine>400 nauvis:low-density-structure<50,quiet>60",
+  "]",
+  # Ram's hold had six slots free and a silo sends nothing under ten: rounds and magazines are complete, so cable and copper go down to the pad and she asks for what the last eleven hundred rockets are pressed of
+  "[ when research stellar-discovery-solar-system-edge and have calcite >= 700", "  game --file out/cargo_shuttle10.lua hub=ram trip=rockets as=raw",
+  "  request @38,157 cargo-landing-pad calcite=1500 carbon=300 low-density-structure=3000 processing-unit=3000 copper-plate=9000 copper-cable=20000",
   "]"]
 if __name__ == "__main__":
     open(os.path.join(OUT, "fulgora_store.fkp"), "w").write("\n".join(["fkp 3 fulgora_store",
@@ -107,6 +111,6 @@ if __name__ == "__main__":
     open(os.path.join(OUT, "cargo_shuttle4.lua"), "w").write(w)
     open(os.path.join(OUT, "fulgora_iron.fkp"), "w").write("fkp 3 fulgora_iron\ne i fast-inserter -59,-80 N use_filters=true filters='[{\"index\":1,\"name\":\"iron-plate\",\"quality\":\"normal\",\"comparator\":\"=\"}]' " + lim("iron-plate", 4500) + "\ne c passive-provider-chest -59,-79\n")
     full = lambda w: (lambda a: w[:a] + 'f.import_from, f.minimum_delivery_count = FROM[item] or "nauvis", math.min(whole, count)' + w[w.index("\n", a):])(w.index("f.import_from, f.minimum_delivery_count = "))
-    for n, planet, trips, frm in ((5, "nauvis", '["gleba"] = {["low-density-structure"] = 800, ["processing-unit"] = 300}', '["low-density-structure"] = "gleba", '), (6, "gleba", '["units"] = {["processing-unit"] = 300}', ""), (7, "nauvis", '["units"] = {["processing-unit"] = 900}', '["processing-unit"] = "fulgora", '), (8, "nauvis", '["thousand"] = {["low-density-structure"] = 1200}', '["low-density-structure"] = "fulgora", '), (9, "nauvis", '["iron"] = {["iron-plate"] = 2000}', '["iron-plate"] = "fulgora", ')):
+    for n, planet, trips, frm in ((5, "nauvis", '["gleba"] = {["low-density-structure"] = 800, ["processing-unit"] = 300}', '["low-density-structure"] = "gleba", '), (6, "gleba", '["units"] = {["processing-unit"] = 300}', ""), (7, "nauvis", '["units"] = {["processing-unit"] = 900}', '["processing-unit"] = "fulgora", '), (8, "nauvis", '["thousand"] = {["low-density-structure"] = 1200}', '["low-density-structure"] = "fulgora", '), (9, "nauvis", '["iron"] = {["iron-plate"] = 2000}', '["iron-plate"] = "fulgora", '), (10, "nauvis", '["rockets"] = {["iron-plate"] = 1500, ["explosives"] = 500}', "")):
         open(os.path.join(OUT, f"cargo_shuttle{n}.lua"), "w").write(full(cut(planet, trips, frm)))
     open(os.path.join(OUT, "cargo_shuttlef.lua"), "w").write(cut("fulgora", '["fuel"] = {["rocket-fuel"] = 400, ["assembling-machine-3"] = 1, ["speed-module-2"] = 4}, ["tools"] = {["rocket-fuel"] = 900, ["assembling-machine-3"] = 2, ["speed-module-2"] = 8, ["fast-inserter"] = 3, ["medium-electric-pole"] = 1, ["passive-provider-chest"] = 1}, ["carry"] = {["assembling-machine-3"] = 2, ["speed-module-2"] = 8, ["fast-inserter"] = 3}'))

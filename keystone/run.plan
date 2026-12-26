@@ -6133,6 +6133,10 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_shuttle9.lua hub=albatross trip=iron as=own
       game --file lua/route5.lua name=albatross at=1 fulgora:low-density-structure>950,firearm-magazine>400 nauvis:low-density-structure<50,quiet>60
     ]
+    [ when research stellar-discovery-solar-system-edge and have calcite >= 700
+      game --file out/cargo_shuttle10.lua hub=ram trip=rockets as=raw
+      request @38,157 cargo-landing-pad calcite=1500 carbon=300 low-density-structure=3000 processing-unit=3000 copper-plate=9000 copper-cable=20000
+    ]
   )
 ]
 # ---- ram
