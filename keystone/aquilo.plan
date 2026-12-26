@@ -183,6 +183,14 @@ from albatross
   at +3m
   game --file lua/route5.lua name=albatross short=rocket>5000 home=rocket<1500 nauvis:loaded,rocket>6400,firearm-magazine>1500,carbon>200 fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>240,ice>110,thruster-fuel>15000,or,rocket<2900,cryogenic-science-pack>900 gleba:loaded,quiet>60
 ]
+[ when done silo1a
+  at +4m
+  game --file lua/icegap.lua 78,5
+  at +15m
+  game --file lua/icegap.lua 78,5
+  at +15m
+  paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
+]
 on study2 repeat 1m when alert no-research do research quantum-processor railgun fusion-reactor stellar-discovery-solar-system-edge
 on boarda repeat 5m when done folda and stands radar < 4 do game --file lua/spider.lua board x=-65 y=-279 unit=spider-g surface=gleba ship=albatross aboard=cargo-landing-pad:1,roboport:1,concrete:200,heat-pipe:253,rocket-fuel:600,heating-tower:3,chemical-plant:3,medium-electric-pole:30,solar-panel:11,requester-chest:6,storage-chest:3,steam-turbine:2,heat-exchanger:2,offshore-pump:1,pumpjack:1,ice:50,construction-robot:50,logistic-robot:10
 on upa repeat 10m when done folda and stands radar < 4 do game --file lua/spider.lua launch x=-65 y=-279 platform=albatross surface=gleba with=spidertron

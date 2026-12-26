@@ -108,4 +108,6 @@ if __name__ == "__main__":
     # over Aquilo she shoots eleven hundred rockets an hour while the packs come up; under 2,300 she turned for home with three thousand packs aboard, was filled for hours and did the same again (the replay, hour 98 and 139). With nine hundred packs and fewer than 2,900 rockets she goes on to Gleba, seventeen hundred away
     rnd5 = rnd.replace("route3.lua", "route5.lua").replace("home=rocket<2300", "home=rocket<1500").replace("thruster-fuel>15000 gleba", "thruster-fuel>15000,or,rocket<2900,cryogenic-science-pack>900 gleba"); assert "or,rocket" in rnd5
     k = max(i for i, l in enumerate(plan) if l == "]"); plan[k + 1:k + 1] = ["[ when done silo1a      # (lua/route5.lua)", "  at +3m", rnd5, "]"]
+    ice2 = "  game --file lua/icegap.lua 78,5"      # and one of the brine line's, which cut off the first of its three wells
+    k = max(i for i, l in enumerate(plan) if l == "]"); plan[k + 1:k + 1] = ["[ when done silo1a", "  at +4m", ice2, "  at +15m", ice2, "  at +15m", "  paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo", "]"]
     put("../aquilo.plan", "\n".join(plan)); print(len(ship), len(plan), "lines")
