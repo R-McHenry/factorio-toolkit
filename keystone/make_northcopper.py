@@ -15,8 +15,11 @@ def plan():
         "  nc_p: paste out/nc_port.fkp @0,0 ghosts force", "  when built nc_p and have gun-turret >= 60"] + [l for k, (x, y) in enumerate(J["stands"]) for l in arm(k, x, y)] + ["  when built nc0 and built nc1"] + clear(NC) + [
         "  when built bc and have big-mining-drill >= 4 and have transport-belt >= 300", "  nc_m: paste out/nc_mine.fkp @0,0 ghosts force", "  nc_w: paste out/nc_way.fkp @0,0 ghosts force", "  when built nc_m and built nc_w", "  game --file out/cargo_yard.lua hub=swallow trip=0 as=yardd", "  save northcopper", "]"]
 # fourteen of the way's belts, x 93 to 106, lay in no port's reach: the mine stood full and still from hour 60 to 76, and the yard's cable wanted copper
+# the two melters of the structures' foundries hang on the far mine's ore alone, upstream of where this one joins: at hour 87 they stood dry beside its full belt
+MELT = ["[ when built nc_w and have splitter >= 1      # (make_northcopper.py)", "  paste out/nc_melt.fkp @0,0 ghosts force", "]"]
 GAP = ["[ # a port over the way's middle (make_northcopper.py)", "  when built nc_o and have roboport >= 1 and have big-electric-pole >= 2", "  paste out/nc_gap.fkp @0,0 ghosts force", "]"]
 if __name__ == "__main__":
+    write("nc_melt", ["y splitter 203,-91 S"] + [f"b{y} transport-belt 203,{y} S" for y in range(-90, -85)])
     write("nc_gap", ["s big-electric-pole 165,-190", "a big-electric-pole 138,-192", "b big-electric-pole 118,-194", "p roboport 115,-194"], ["s a", "a b"])
     c, n = J["poles"], J["port"]; i = min(range(len(c)), key=lambda i: abs(c[i][0] - J["at"][0]) + abs(c[i][1] - J["at"][1]))
     write("nc_port", ["o medium-electric-pole 73,-141"] + [f"p{k} medium-electric-pole {x},{y}" for k, (x, y) in enumerate(c)] + ["z medium-electric-pole 25,-213"] + [f"q{k} medium-electric-pole {x},{y}" for k, (x, y) in enumerate(n)] + ["q medium-electric-pole %d,%d" % (J["at"][0] + 2, J["at"][1]), "r roboport %d,%d" % tuple(J["at"])],

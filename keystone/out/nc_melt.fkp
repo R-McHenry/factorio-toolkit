@@ -1,0 +1,7 @@
+fkp 3 nc_melt
+e y splitter 203,-91 S
+e b-90 transport-belt 203,-90 S
+e b-89 transport-belt 203,-89 S
+e b-88 transport-belt 203,-88 S
+e b-87 transport-belt 203,-87 S
+e b-86 transport-belt 203,-86 S

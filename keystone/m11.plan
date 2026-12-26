@@ -535,5 +535,620 @@ from m10
   paste out/ec_w5.fkp @0,0 ghosts
   paste out/ec_w6.fkp @0,0 ghosts
 ]
+[ when built nc_w and have splitter >= 1      # (make_northcopper.py)
+  paste out/nc_melt.fkp @0,0 ghosts force
+]
+[ when built ecn and have rocket-turret >= 12      # (make_eastcopper.py)
+  paste out/ec_guard.fkp @0,0 ghosts force
+  when have gun-turret >= 12
+  paste out/guns12.fkp @966,-238 ghosts force
+  when have gun-turret >= 12
+  paste out/guns12.fkp @916,-240 ghosts force
+  when have gun-turret >= 12
+  paste out/guns12.fkp @941,-262 ghosts force
+  at +3m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+  at +15m
+  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine
+  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12
+]
 on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack stronger-explosives-2 stronger-explosives-3 asteroid-reprocessing mining-productivity-2
 end +900m

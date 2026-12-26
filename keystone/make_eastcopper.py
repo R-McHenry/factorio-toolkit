@@ -48,6 +48,8 @@ def draw():
         E = [l for i in idx for l in pieces(f"b{i}_", [way[i]])]; n[f"ec_w{k}"] = write(f"ec_w{k}", E) if E else 0
     # and half of it to the second line: the first one's smelters stood full while the structures' foundries, on the other, had none
     write("ec_split", ["y splitter 560,-153 W"] + [f"s{y} transport-belt 559,{y} S" for y in range(-152, -142)] + [f"t{x} transport-belt {x},-142 W" for x in (559, 558, 557)])
+    RT = [(929, -244), (929, -234), (929, -224), (961, -244), (961, -234), (961, -224), (938, -249), (945, -251), (952, -249), (934, -214), (964, -206), (920, -212)]
+    write("ec_guard", [f"t{k} rocket-turret {x},{y}" for k, (x, y) in enumerate(RT)])
     print(n, P); return P, n
 def plan():
     """Each port gets twelve guns before a mine is laid: without them it was gone in the second minute, for fourteen nests sat round 740,-150, and the belts' ghosts drew 650 builders an hour into their fire. Then four rounds of the held ground's own strike (lua/mineround.lua: the nearest first, each with the mines it takes, or none), and only then the next."""
@@ -62,4 +64,7 @@ def plan():
         "  when built ecm and have big-mining-drill >= 4", "  ecn: paste out/ec_mine2.fkp @0,0 ghosts force", "  when built ecn", "  at +10m", "  when have land-mine >= 400", "  game --file lua/sow.lua field 905,-265,985,-190 step=6", "]"]
 SPLIT = ["[ when built ecm and have splitter >= 1      # (make_eastcopper.py)", "  paste out/ec_split.fkp @0,0 ghosts force", "]",
          "[ when built ecn      # and all of the way once more: a piece laid on a nest is refused and leaves no ghost; in the replay one belt at 752 was missing"] + [l for i in range(2) for l in ("  at +20m", *(f"  paste out/ec_w{k}.fkp @0,0 ghosts" for k in range(7)))] + ["]"]
+# All eight drills were gone within two hours, in both plays: the round that refills home's guns ends at x 620, and what stood here shot its first fifteen magazines and nothing more. Rocket turrets round the mine, three stands more, and rounds and rockets every quarter of an hour
+ARM = ["  game --file lua/arm.lua 620,-300,1010,-60 firearm-magazine=15 below=6 better=piercing-rounds-magazine", "  game --file lua/rocketarm.lua surface=nauvis rocket=20 below=12"]
+GUARD = ["[ when built ecn and have rocket-turret >= 12      # (make_eastcopper.py)", "  paste out/ec_guard.fkp @0,0 ghosts force"] + [l for x, y in ((966, -238), (916, -240), (941, -262)) for l in ("  when have gun-turret >= 12", f"  paste out/guns12.fkp @{x},{y} ghosts force")] + ["  at +3m"] + ARM + [l for _ in range(200) for l in ("  at +15m", *ARM)] + ["]"]
 if __name__ == "__main__": draw()

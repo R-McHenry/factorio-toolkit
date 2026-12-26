@@ -98,4 +98,7 @@ if __name__ == "__main__":
     # the fluorine well stood full and no coolant ran, hour 84 to 88: two cells of its line are sea here, and the drawing has no platform for them
     k = max(i for i, l in enumerate(plan) if l == "]"); ice = "  game --file lua/icegap.lua -49,61 -48,61"
     plan[k + 1:k + 1] = ["[ when done silo1a", ice, "  at +15m", ice, "  at +15m", "  paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo", "  at +1h", ice, "  paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo", "]"]
+    # the parts shop's list for spares came after this stage's and took the carbide off the pad: a thousand lay in the freighter, and Albatross hung over Nauvis from hour 75 to 88 for twenty
+    req = next(l for l in plan if l.startswith("  request @38,157") and "tungsten-carbide=1500" in l).split("      #")[0]
+    k = max(i for i, l in enumerate(plan) if l == "]"); plan[k + 1:k + 1] = ["[ when research planet-discovery-aquilo", "  at +1m", req, "]"]
     put("../aquilo.plan", "\n".join(plan)); print(len(ship), len(plan), "lines")
