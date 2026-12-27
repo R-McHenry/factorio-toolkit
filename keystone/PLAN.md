@@ -45,7 +45,7 @@ It runs south from y 20, its west edge at x 120. Groups of four places with two 
 
 | places | carries | laid first | as built in phase two |
 |---|---|---|---|
-| 4 | iron | 3 | 1.5 belts past the circuits |
+| 4 | iron | 4 | 1.5 belts past the circuits |
 | 4 | copper | 2 | 2.2 past the circuits |
 | 4 | green circuits | 1 | 2.0 |
 | 2 + 2 | steel, plastic | 1, 1 | 0.9, 1.0 |
@@ -54,11 +54,13 @@ It runs south from y 20, its west edge at x 120. Groups of four places with two 
 | 1 | sulfur | 1 | a tenth |
 | 7 | nothing: kept free, on the east side | - | whatever we find out |
 
+A group is laid with one, two or four lanes, never three: three do not balance with plain splitters.
+
 Every supply joins its own lanes at the head, from however many places it is made in, and is balanced there, so that no user hangs on one maker. Circuits stand east of the bus from x 175 in rows of two cells, growing south; they take their iron and copper before the bus begins.
 
 ## How we work
 
-The plan and what a block has to do are written here, by me. Building the blocks and running the tests goes to helpers, who bring back numbers and whatever surprised them, and mend nothing on the way. The game answers one question at a time, on whatever ground suits the question, and the answer changes this plan; then the save is done with. Whole bases now and then, on free items, to see if the plan holds together. The full run comes last.
+The plan and what a block has to do are written here, by me. Building the blocks and running the tests goes to helpers, who bring back numbers and whatever surprised them, mend nothing on the way, and measure in the toolkit's own games by its own rules. The game answers one question at a time, on whatever ground suits the question, and the answer changes this plan; then the save is done with. Whole bases now and then, on free items, to see if the plan holds together. The full run comes last.
 
 ## What I do not know yet
 
