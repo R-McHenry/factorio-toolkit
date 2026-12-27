@@ -68,6 +68,16 @@ Green circuits: the copper and iron that go into them fill 6.0 blue belts, the c
 
 On blue belts, as built: 8.9 of iron if all of it travels as plates; with steel smelted at the patches **3.5 of iron and 1.1 of steel**; 6.3 of copper.
 
+## Ore, in furnaces and in foundries
+
+Things a second, 2 times the sum as built. A foundry melts and casts, half more at each; gears, cable, pipes and structures straight from the melt.
+
+| phase | iron ore, furnaces | copper ore, furnaces | iron ore, foundries | copper ore, foundries | calcite a minute |
+|---|---|---|---|---|---|
+| 1 | 126 | 43 | 40 | 10 | 60 |
+| 2 | 356 | 233 | 116 | 72 | 225 |
+| 3 | 399 | 285 | 131 | 89 | 264 |
+
 ## The whole research
 
 86 technologies, 21,805 units, 363 minutes of packs at sixty: automation 21,805, logistic 21,605, chemical 18,850, space 16,000, agricultural 12,000, utility 10,500, metallurgic 9,000, electromagnetic 8,500, production 8,500, cryogenic 5,500, military 3,320.

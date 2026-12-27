@@ -12,12 +12,14 @@ One supply does not mean one place. Steel takes five iron, so it is smelted wher
 
 Land is the first of them. Within five hundred tiles of the kit stand 29 spawners and 21 small worms from the start, just outside the ground first seen; they are weak, and robots with mines clear them cheaply for the first hours. Later they are many and strong. Everything we will want to build on or dig up lies in that ground, so it is taken early.
 
+**Metal grows by foundries, not by fields.** Smelted in furnaces, phase two as built would dig 356 iron ore and 233 copper ore a second (`SUPPLIES.md`, the last table but one). By my estimate from the cells the two eastern iron fields give some 113 a second with electric drills, and the western copper some 60; that is being counted on the real tiles. A foundry melts with half more and casts with half more, so plates and steel cast at the same fields take 123 and 104 a second for the same goods, and Vulcanus's large drills take half the ore out of the ground for each piece dug. So the mines and the ground of phase one serve the whole run, if **Vulcanus is the first planet and its foundries come home before the six kinds of science are laid out**. What it costs is calcite, some 110 to 230 a minute from Vulcanus or out of ice chunks. Before that, home makes three kinds of science, launches and what Vulcanus needs, on phase one as built: its known 21 copper a second and 24 for thirty launches an hour stay under the 60 its smelters give, plastic 540 of 720 a minute.
+
 ## The order
 
 1. **Opening.** From the kit to steel, oil and the first red circuits.
 2. **Land.** Ports and mines before the ground is settled, out to fields that will last the whole run. The supplies are laid out here at their full width, on ground with room beside them.
-3. **Supplies.** Iron, copper, steel, plastic and circuits grown to the second phase of `SUPPLIES.md`. Science runs on them at sixty a minute.
-4. **Planets.** Launches, then Vulcanus, Fulgora and Gleba, and what each gives back: foundries, Fulgora's scrap circuits, biolabs. Then Aquilo.
+3. **Supplies.** Iron, copper, steel, plastic and circuits as phase one of `SUPPLIES.md` builds them, twice the known need. Three kinds of science run on them at sixty a minute, and the first launches.
+4. **Planets.** Launches, then **Vulcanus first**, for foundries and large drills: with them the metal supply is made three times as large on the ground it has. Then purple and yellow packs, Fulgora and Gleba with what each gives back: scrap circuits, biolabs. Then Aquilo.
 5. **The ship.** Large, making its own ammunition and fuel out of asteroids. It reaches Aquilo on what can be made before Aquilo, and takes its railguns there.
 
 ## Where it stands

@@ -53,6 +53,25 @@ def split(goods):
     for k, n in goods.items(): go(k, n)
     return out
 LOST = set()
+FOUNDRY = {"iron-plate": "casting-iron", "copper-plate": "casting-copper", "steel-plate": "casting-steel", "iron-gear-wheel": "casting-iron-gear-wheel", "copper-cable": "casting-copper-cable",
+           "pipe": "casting-pipe", "iron-stick": "casting-iron-stick", "low-density-structure": "casting-low-density-structure"}
+GAIN = 1.5      # a foundry's own half more, at the melting and again at the casting; no modules
+def ore(goods, foundry):
+    """Iron ore and copper ore a minute, and calcite: smelted in furnaces, or melted and cast in foundries all the way they can go."""
+    out = defaultdict(float)
+    def go(item, n):
+        if item in ("iron-ore", "copper-ore"): out[item] += n; return
+        if foundry and item in ("molten-iron", "molten-copper"):
+            out[item[7:] + "-ore"] += n / 10 / GAIN; out["calcite"] += n / 500 / GAIN; return
+        k = FOUNDRY.get(item) if foundry else None
+        k = k or {"iron-plate": "iron-plate", "copper-plate": "copper-plate"}.get(item) or OTHER.get(item, item)
+        if item in STOP and item not in ("iron-plate", "copper-plate"): return
+        r = C.recipe(k) if C.has_recipe(k) else None
+        if not r: return
+        made = next((p.get("amount", 1) for p in r["products"] if p["name"] == item), 1) * (GAIN if k in FOUNDRY.values() else 1)
+        for i in r["ingredients"]: go(i["name"], n * i["amount"] / made)
+    for k, n in goods.items(): go(k, n)
+    return out
 def research():
     """Packs of each kind over the shortest way to the edge."""
     need, todo, packs, units = set(), [n for n in T if n.endswith("solar-system-edge")], defaultdict(float), 0
@@ -81,6 +100,12 @@ if __name__ == "__main__":
         g, r_ = (sum(d.get(i, 0) for _, d in by[p]) for i in ("electronic-circuit", "advanced-circuit"))
         o += ["", f"Green circuits: the copper and iron that go into them fill {b2(g * 2.5)} blue belts, the circuits themselves {b2(g)}. Copper that goes elsewhere: {b2(sum(d.get('copper-plate', 0) for _, d in by[p]) - g * 1.5)}."]
         o += ["", f"On blue belts, as built: {b(t['iron-plate'])} of iron if all of it travels as plates; with steel smelted at the patches **{b(iron)} of iron and {b(t['steel-plate'])} of steel**; {b(t['copper-plate'])} of copper.", ""]
+    o += ["## Ore, in furnaces and in foundries", "", f"Things a second, {SPARE:g} times the sum as built. A foundry melts and casts, half more at each; gears, cable, pipes and structures straight from the melt.", "",
+          "| phase | iron ore, furnaces | copper ore, furnaces | iron ore, foundries | copper ore, foundries | calcite a minute |", "|---|---|---|---|---|---|"]
+    for p in PHASE:
+        a, f = ({k: sum(ore(g, w)[k] for q, _, g in USES if q == p) * SPARE for k in ("iron-ore", "copper-ore", "calcite")} for w in (False, True))
+        o.append(f"| {p} | {a['iron-ore'] / 60:.0f} | {a['copper-ore'] / 60:.0f} | {f['iron-ore'] / 60:.0f} | {f['copper-ore'] / 60:.0f} | {f['calcite']:.0f} |")
+    o.append("")
     k, units, packs = research()
     o += ["## The whole research", "", f"{k} technologies, {units:,.0f} units, {units / 60:,.0f} minutes of packs at sixty: " + ", ".join(f"{i.replace('-science-pack', '')} {v:,.0f}" for i, v in sorted(packs.items(), key=lambda q: -q[1])) + ".", ""]
     tot = split({i: v for i, v in packs.items() if C.has_recipe(i) and i.split("-")[0] in ("automation", "logistic", "chemical", "production", "utility", "military")})
