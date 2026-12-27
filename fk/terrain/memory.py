@@ -80,15 +80,20 @@ def ground(m, game, box, surface: str):
         cell = e[3] >> 8, e[4] >> 8
         if t == "cliff":
             stones.append((e, k[0], cell))
-        elif t in ("tree", "resource", "simple-entity", "unit-spawner", "turret") \
+        elif t == "simple-entity":
+            # a rock is every cell its box overlaps (Z1), one centred beside the box too
+            on = {(x, y) for x in range(e[5] >> 8, -(-e[7] >> 8))
+                  for y in range(e[6] >> 8, -(-e[8] >> 8))
+                  if x0 <= x <= x1 and y0 <= y <= y1 and (x >> 5, y >> 5) in have}
+            if on:
+                rocks.setdefault(k[0], set()).update(on)
+        elif t in ("tree", "resource", "unit-spawner", "turret") \
                 and x0 <= cell[0] <= x1 and y0 <= cell[1] <= y1 \
                 and (cell[0] >> 5, cell[1] >> 5) in have:
             if t == "tree":
                 trees.add(cell)
             elif t == "resource":
                 ore.append((e[0], k[0], cell))
-            elif t == "simple-entity":
-                rocks.setdefault(k[0], set()).add(cell)
             else:
                 worms.append((e[0], k[0], cell))
     for (_e, name, cell), (n,) in zip(ore, struct.iter_unpack("<I", p.gather(

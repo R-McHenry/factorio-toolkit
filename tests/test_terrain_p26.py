@@ -141,6 +141,19 @@ class ReadFromAGame(unittest.TestCase):
         self.assertEqual(t.ungenerated, frozenset((x, y) for x in range(32, 41)
                                                   for y in range(0, 32)))
 
+    def test_Z1_Z2_a_rock_is_every_cell_its_box_overlaps(self):
+        """Z1 Z2: a huge rock off the grid; its cells are clipped to the box asked, and a file
+        of centre cells alone still reads."""
+        items = dict(self.ITEMS, rock=["huge-rock 8.5000 8.5000 7.0000 7.4000 10.0000 9.6000",
+                                       "big-rock 30.9000 1.5000 29.9000 0.6000 31.9000 2.5000"])
+        t = TR.read_terrain(FakeGame(items), (0, 0, 30, 31))
+        self.assertEqual(t.rocks["huge-rock"],
+                         frozenset((x, y) for x in (7, 8, 9) for y in (7, 8, 9)))
+        self.assertEqual(t.rocks["big-rock"], frozenset((x, y) for x in (29, 30) for y in (0, 1, 2)))
+        self.assertEqual(loads(dumps(t)).rocks, t.rocks)
+        old = loads("terrain 1 nauvis 0,0,9,9\nrock huge-rock 4,4\n")
+        self.assertEqual(old.rocks, {"huge-rock": frozenset({(4, 4)})})
+
     def test_Z2_a_long_answer_is_taken_in_slices_and_loses_nothing(self):
         items = dict(self.ITEMS, tree=[f"{x}.5000 1.5000" for x in range(30)])
         t = TR.read_terrain(FakeGame(items, per=7), (0, 0, 31, 31))

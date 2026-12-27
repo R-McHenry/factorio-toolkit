@@ -364,7 +364,7 @@ def cmd_terrain(args) -> int:
         print(f"wrote {o.output}")
     n = lambda g: sum(len(v) for v in g.values())          # noqa: E731
     print(f"terrain {t.surface} {t.box}: {n(t.blocked)} blocked cells, {n(t.resources)} resource "
-          f"cells, {len(t.cliffs)} cliffs, {len(t.trees)} trees, {n(t.rocks or {})} rocks, "
+          f"cells, {len(t.cliffs)} cliffs, {len(t.trees)} trees, {n(t.rocks or {})} rock cells, "
           f"{n(t.nests or {})} nests, {len(t.ungenerated)} ungenerated cells")
     return OK
 

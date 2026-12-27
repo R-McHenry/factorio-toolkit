@@ -119,7 +119,12 @@ elseif kind == 'cliff' then
 elseif kind == 'tree' then
   ent('tree', nil, pos)
 elseif kind == 'rock' then
-  ent('simple-entity', nil, function(e) return e.name .. ' ' .. pos(e) end)
+  -- a rock covers cells round its position: each rock whose box reaches the area, with its box
+  for _, e in pairs(s.find_entities_filtered{{{{area = A, type = 'simple-entity'}}}}) do
+    local b = e.bounding_box
+    items[#items + 1] = string.format('%s %s %.4f %.4f %.4f %.4f', e.name, pos(e),
+      b.left_top.x, b.left_top.y, b.right_bottom.x, b.right_bottom.y)
+  end
 elseif kind == 'nest' then
   ent({{'unit-spawner', 'turret'}}, {{force = 'enemy'}}, function(e) return e.name .. ' ' .. pos(e) end)
 end
@@ -184,6 +189,16 @@ def _cliff_cells(w) -> frozenset:
                      for x in range(math.floor(left), math.ceil(right)))
 
 
+def _rock_cells(w) -> frozenset:
+    """One rock line, ``name x y left top right bottom`` -> the cells its box overlaps (Z1); a
+    line with no box is its position's cell."""
+    if len(w) < 7:
+        return frozenset({boundary.cell_of(float(w[1]), float(w[2]))})
+    left, top, right, bottom = (float(v) for v in w[3:7])
+    return frozenset((x, y) for y in range(math.floor(top), math.ceil(bottom))
+                     for x in range(math.floor(left), math.ceil(right)))
+
+
 def read_terrain(game, area, surface: str | None = None) -> Terrain:
     """Read the ground of ``area`` (a box of cells or ``X0,Y0,X1,Y1``, first and last cell) from
     a game (a ``fk.game.Game``; the call uses ``game.lua``). Returns a ``Terrain``. The surface
@@ -227,9 +242,12 @@ def read_terrain(game, area, surface: str | None = None) -> Terrain:
                         cliffs.update(c for c in _cliff_cells(w) if _inside(c, sub))
                     elif kind == "tree":
                         trees.add(boundary.cell_of(float(w[0]), float(w[1])))
+                    elif kind == "rock":
+                        on = {c for c in _rock_cells(w) if _inside(c, sub)}
+                        rocks.setdefault(w[0], set()).update(on)
                     else:
                         cell = boundary.cell_of(float(w[1]), float(w[2]))
-                        (rocks if kind == "rock" else nests).setdefault(w[0], set()).add(cell)
+                        nests.setdefault(w[0], set()).add(cell)
     return Terrain(surface, box, blocked, resources, frozenset(cliffs), frozenset(trees),
                    rocks, nests, frozenset(ungen),
                    # nothing more is asked of a game where no chunk of the box is generated (Z2)

@@ -14,6 +14,7 @@ from fk.covers.budget import NO_SOURCE, SHORT
 from fk.covers.result import SPLIT
 from fk.facts.catalog import Catalog
 from fk.game import read as R
+from fk.layout.record import WireRec
 from fk.report import Misuse
 from tests import _fake_link as F
 from tests.test_covers_power import codes, layout, merged, supplies
@@ -174,6 +175,48 @@ class PowerBudget(unittest.TestCase):
         self.assertEqual(check_power_budget(lay, ids=ids, switches=sw, catalog=CAT), ())
         b, = power_budget(lay, ids=ids, switches=sw, catalog=CAT)
         self.assertEqual((b.nets, b.draw_w, b.make_w), (("0", "1"), 310000.0, 900000.0))
+
+    def test_Q14_two_grids_with_no_wire_between_them_are_weighed_apart(self):
+        """Q14: one net id, two grids out of reach: the one with no engine is no-source though
+        the other has power to spare; a wire between them weighs them as one."""
+        lay = layout(("a/m", ASM2, 0, 0), ("a/p", MEDIUM, 3, 0),
+                     ("b/m", ASM2, 30, 0), ("b/p", MEDIUM, 33, 0), ("b/e", "steam-engine", 34, 0))
+        found = check_power_budget(lay, catalog=CAT)
+        self.assertEqual(codes(found), [(NO_SOURCE, "power 0 at a/p")])
+        self.assertEqual([(b.grid, b.make_w) for b in power_budget(lay, catalog=CAT)],
+                         [("a/p", 0), ("b/p", 900000.0)])
+        wired = lay._replace(wires=(WireRec("0", "copper", "a/p", "b/p"),))
+        self.assertEqual(check_power_budget(wired, catalog=CAT), ())
+
+    def test_Q14_a_consumer_of_two_grids_counts_on_each_and_a_source_on_neither(self):
+        """Q14: poles of two ids both supply the middle entity."""
+        poles = (("a/p", MEDIUM, 0, 0, {"power": "0"}), ("b/p", MEDIUM, 6, 0, {"power": "1"}))
+        lay = layout(*poles, ("m", ASM2, 2, 1), ("a/e", "steam-engine", -3, 0),
+                     ("b/e", "steam-engine", 7, 0))
+        got = power_budget(lay, catalog=CAT)
+        self.assertEqual([(b.draw_w, b.make_w) for b in got],
+                         [(155000.0, 900000.0), (155000.0, 900000.0)])
+        lay = layout(*poles, ("e", "steam-engine", 2, 1), ("a/m", ASM2, -3, 0))
+        found = check_power_budget(lay, catalog=CAT)
+        self.assertEqual(codes(found), [(NO_SOURCE, "power 0")])
+        self.assertIn("counted on neither", found[0].msg)
+
+    def test_Q14_an_unsupplied_consumer_of_an_id_with_two_grids_is_not_dropped(self):
+        """Q14"""
+        lay = layout(("a/p", MEDIUM, 0, 0), ("b/p", MEDIUM, 30, 0),
+                     ("a/e", "steam-engine", 1, 0), ("b/e", "steam-engine", 31, 0),
+                     ("m", ASM2, 60, 0))
+        found = check_power_budget(lay, catalog=CAT)
+        self.assertEqual(codes(found), [(NO_SOURCE, "power 0 (no pole)")])
+
+    def test_Q14_two_grids_wired_to_a_switch_are_weighed_as_one(self):
+        """Q14 M26: copper to both sides of a switch joins the grids, no ids given."""
+        lay = layout(("a/p", MEDIUM, 0, 0), ("b/p", MEDIUM, 30, 0), ("a/m", ASM2, 1, 0),
+                     ("b/e", "steam-engine", 31, 0), ("s/sw", "power-switch", 15, 0),
+                     wires=(WireRec("0", "copper", "a/p", "s/sw.left"),
+                            WireRec("0", "copper", "b/p", "s/sw.right")))
+        b, = power_budget(lay, catalog=CAT)
+        self.assertEqual((b.draw_w, b.make_w, b.switched), (155000.0, 900000.0, True))
 
     def test_Q14_the_budget_is_a_check_of_its_own_among_the_checks(self):
         """Q14 B10 Q11: `power-budget` is one of CHECKS and gives what the call gives; the power

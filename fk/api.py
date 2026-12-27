@@ -195,7 +195,9 @@ def check_ground(layout, ground, catalog=None, *, paste=False):  # -> [Finding] 
     """Where the game would not let a piece of ``layout`` stand on ``ground``, a terrain the
     script hands over (``read_terrain``, ``platform_ground``): a surface condition its properties
     fail, a footprint on empty space, a thruster's or collector's edge rule, a cliff under a
-    footprint. Findings with code ``ground``; also the ``ground`` check of ``checks(...,
+    footprint, a mining drill with nothing to dig under its mining area or none of the ore it is
+    set to mine (``dry-drill``; ``ground-unknown`` where the ground does not cover the area).
+    The layout stands in the ground's own cells. Findings with code ``ground``; also the ``ground`` check of ``checks(...,
     ground=)``. The toolkit draws nothing from ground it was not handed (Z4). ``paste=True``
     judges the ground as the layout's paste leaves it (K26, ``with_foundation`` over every cell
     the layout occupies): on a platform only a piece on an island stands on empty space, and a

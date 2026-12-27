@@ -57,7 +57,12 @@ def ground_findings(layout, ground, catalog=None) -> list:
     - a footprint cell on empty space (a platform's ``empty-space`` tile);
     - a thruster's or asteroid collector's edge rule broken: foundation under its rule's
       foundation cells, empty space on its empty cells; a thruster turned (it does not turn);
-    - a footprint cell a cliff occupies (Z6: the toolkit holds this for every kind).
+    - a footprint cell a cliff occupies (Z6: the toolkit holds this for every kind);
+    - a mining drill with nothing to dig: no resource of a kind it digs under its mining area, or
+      none of the ``resource`` it is set to mine (``dry-drill``); where that area leaves the box
+      or meets ungenerated cells and none is seen, it is said as not known (``ground-unknown``).
+
+    The layout stands in the ground's own cells.
     """
     from ..facts import platform as _platform
     from ..report import Finding
@@ -83,10 +88,47 @@ def ground_findings(layout, ground, catalog=None) -> list:
         if on:
             out.append(Finding("ground", key, f"{e.name} stands on a cliff at {on[0][0]},{on[0][1]}"
                                f" (cliff)", step="checks"))
+        dry = _dry_drill(layout, e, ground, catalog)
+        if dry:
+            out.append(Finding("ground", key, dry, step="checks"))
     return out
     # TEST: Z9 a layout with an iron-chest and a thruster on platform_ground gives a surface
     #       finding for the chest and none for a thruster with empty space behind it; the same
     #       layout with no ground gives no finding
+
+
+def _dry_drill(layout, e, ground, catalog) -> str:
+    """Why the mining drill ``e`` has nothing to dig on ``ground`` (Z9), or ""."""
+    from ..covers import areas as A
+    from ..facts import facts as _facts
+    from ..facts import quality as _quality
+    name = _quality.base(e.name)
+    if A.kind_of(catalog, name) != "mining-drill":
+        return ""
+    radius = _facts.mining_radius(name)
+    if radius is None:
+        return ""
+    try:
+        x0, y0, x1, y1 = area = A.box2_cells(
+            A.square2_at(A.entity_centre2(layout, e, catalog), radius))
+    except (ValueError, KeyError, AttributeError):
+        return ""                       # the invariants check reports an entity it cannot place
+    cells = [(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)]
+    here = sorted(res for res, at in ground.resources.items()
+                  if _facts.mines(name, res) and any(c in at for c in cells))
+    want = e.attr("resource")
+    if want in here or (here and not want):
+        return ""
+    where = f"its mining area {x0},{y0}..{x1},{y1}"
+    what = want or "resource it can dig"
+    gx0, gy0, gx1, gy1 = ground.box
+    if x0 < gx0 or y0 < gy0 or x1 > gx1 or y1 > gy1 or any(c in ground.ungenerated for c in cells):
+        return (f"{name}: no {what} seen in {where}, and the ground handed over does not cover "
+                f"all of it (ground-unknown)")
+    if here:
+        return f"{name}: no {want} in {where}, only {', '.join(here)} (dry-drill)"
+    return (f"{name}: no {what} in {where}: it digs nothing, and the game refuses it at the "
+            f"paste (dry-drill)")
 
 
 def _ground(design, layout, catalog, ground=None, **_):

@@ -1113,9 +1113,17 @@ poles, roboports and beacons.
   placed it, and reports the same findings. A kept cover that no longer serves its targets is
   reported on every compile that runs the check. A pole placed only to carry a circuit wire is not a
   power pole: the power check reads it as neither part of a network nor idle.
-- **Q14.** The power budget has a check of its own that is a call (B10). For each power net id
-  of a layout (M26) it weighs what the net's sources of power make against what its consumers
-  draw at full work; ids a power switch joins are weighed as one. It reports `power-short`
+- **Q14.** The power budget has a check of its own that is a call (B10). For each grid of a
+  layout it weighs what the grid's sources of power make against what its consumers draw at full
+  work. A grid is the poles copper joins, with the wires a write of the layout gives them (Y13:
+  the layout's own, and poles of one power net id (M26) within reach), and what those poles
+  supply: two grids with no wire between them are weighed apart, though they share an id, and
+  grids a power switch joins are weighed as one. A layout with no pole has no grids to tell
+  apart, and each power net id is weighed as one. An entity in no supply area counts on the one
+  grid of its id; where its id has several grids, such consumers are weighed by themselves, with
+  no source. An entity that poles of two grids supply is on one of them and the game chooses
+  which, so a consumer is counted on each and a source on neither, and a finding says so. A
+  finding names its grid by a pole where an id has more than one. It reports `power-short`
   where the consumers draw more than the sources make, with both figures and the kinds that
   draw most, and `no-source` where a net has consumers and nothing that makes power. A source
   the player passes in as standing counts (Q3). The figures are the game's (F2): a consumer's
@@ -1658,7 +1666,10 @@ the toolkit does not hold them.
 - **Z1.** A terrain file is data about the ground of a game over a box of cells: the cells that
   block building (water and other tiles), the resource cells with their amounts, cliffs, trees
   and rocks, nests, and the cells not yet generated. Every position in it is a cell. A cliff is
-  the cells it occupies, as measured from the game for each cliff kind and orientation.
+  the cells it occupies, as measured from the game for each cliff kind and orientation. A rock
+  is every cell its collision box, as the game gives it, overlaps, so one rock is several cells.
+  A terrain file written before rocks were read so holds each rock's centre cell alone, and
+  reads as it did; reading the area again gives all their cells.
 - **Z2.** A terrain file is generated from a game's map by a call: an area in, a terrain file
   out. The call changes nothing in the game and generates no chunk. A script can read a game's
   ground as terrain and write it as a terrain file, by calls of the API.
@@ -1693,3 +1704,8 @@ the toolkit does not hold them.
   islands) and what it does on a standing thruster's or collector's empty cells, as measured:
   nothing is removed; as tile ghosts the hub never builds them and the cells stay empty space;
   pasted at once the tiles go in under the entity, which still stands.
+  The same check reports each mining drill that has nothing to dig (the game refuses it at the
+  paste): no resource of a kind it can dig under its mining area (the square of its mining
+  radius about its centre, from the game's data), or none of the resource it is set to mine
+  (its `resource`), naming what is there. Where none is seen and the area leaves the ground
+  handed over or meets cells not yet generated, the finding says it is not known.

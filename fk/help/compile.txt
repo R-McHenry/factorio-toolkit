@@ -30,8 +30,10 @@ Covers (placed after the route, merged into the layout)
   pole= also takes a list in order of preference: pole=["small-electric-pole",
   "medium-electric-pole"] places small poles, and a medium one only where no small one has a
   free spot that supplies a machine, or no chain of small ones bridges a gap.
-- check_power_budget(layout, ids=power_ids(d, layout)) weighs, for each power net, what its
-  sources of power make against what its consumers draw at full work. It counts modules and
+- check_power_budget(layout, ids=power_ids(d, layout)) weighs, for each grid (the poles copper
+  joins and what they supply; two grids with no wire between them are two, a switch makes them
+  one), what its sources of power make against what its consumers draw at full work. A finding
+  names a grid by one of its poles where there are several ("power 0 at KEY"). It counts modules and
   beacons, a solar panel at its average over a day (42 kW of 60 kW at noon) and a roboport at
   what it draws idle; a burner draws nothing and an accumulator is no source. Its findings:
   power-short (the consumers draw more: both figures and the kinds that draw most) and
@@ -67,6 +69,14 @@ Beside what stands (a layout pasted where things are built already)
 - ground = read_terrain("ground.txt"): ground.blocking() (water and other tiles nothing
   stands on), ground.cliffs, ground.trees, ground.rocks {name: cells},
   ground.resources {ore: {cell: amount}}.
+- A rock is all the cells it covers, in a file read now; a file read earlier holds each rock's
+  centre cell alone (a huge rock covers up to 5 cells across), so read it again.
+- check_ground(layout, ground) says where the game would refuse a piece of the layout on that
+  ground: run it on the final layout before you write it. Above all, every mining drill with no
+  ore it can dig, or none of the ore it is set to mine, under its mining area (dry-drill): the
+  judge does not see the ground, so it calls such a design complete. The layout must be in the
+  ground's cells (as pasted at @0,0).
+      for f in check_ground(layout, ground): print(f.where, f.msg)
 - keep_off is yours to make, from the ground and from what stands:
       cat = Catalog.load()
       off = set(ground.blocking()) | ground.cliffs | ground.trees

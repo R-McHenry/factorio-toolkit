@@ -52,6 +52,23 @@ WANTED = {
 }
 
 
+def _middles(cells) -> list:
+    """One cell for each run of touching cells, the one nearest its middle: a rock is several
+    cells of a terrain (Z1), and the viewer stands one rock there."""
+    left, out = {tuple(c) for c in cells}, []
+    while left:
+        group = [left.pop()]
+        for x, y in group:
+            for c in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if c in left:
+                    left.remove(c)
+                    group.append(c)
+        mx = sum(x for x, _y in group) / len(group)
+        my = sum(y for _x, y in group) / len(group)
+        out.append(min(group, key=lambda c: (abs(c[0] - mx) + abs(c[1] - my), c)))
+    return sorted(out)
+
+
 class ViewerError(Exception):
     """The viewer could not start or draw (SPEC V8: the caller reports it as data)."""
 
@@ -310,7 +327,8 @@ class Viewer:
         place("(function() for k, p in pairs(prototypes.entity) do if p.type == 'tree' then "
               "return k end end end)()", t.get("trees", ()), "neutral")
         for name, at in t.get("rocks", {}).items():
-            place(f"prototypes.entity[{json.dumps(name)}] and {json.dumps(name)}", at, "neutral")
+            place(f"prototypes.entity[{json.dumps(name)}] and {json.dumps(name)}",
+                  _middles(at), "neutral")
         for name, at in t.get("nests", {}).items():
             place(f"prototypes.entity[{json.dumps(name)}] and {json.dumps(name)}", at, "enemy")
         return got

@@ -1178,7 +1178,7 @@ Asked against got for each connection (O5): ``rows`` are ``fk.judge.table.JudgeR
 
 ### `PowerBudget`
 
-One power network's budget (Q14): a power net id, or the ids a switch joins.
+One power grid's budget (Q14): poles copper joins and what they supply, the grids a switch joins as one.
 
 | field | type | default |
 |---|---|---|
@@ -1188,6 +1188,10 @@ One power network's budget (Q14): a power net id, or the ids a switch joins.
 | `consumers` | `tuple` |  |
 | `sources` | `tuple` |  |
 | `solar` | `bool` | `False` |
+| `grid` | `str` | `''` |
+| `shared` | `tuple` | `()` |
+| `switched` | `bool` | `False` |
+| `loose` | `bool` | `False` |
 
 ### `PlanError`
 
@@ -1425,7 +1429,7 @@ join_standing(layout, reading, *, name='stands', catalog=None, power_ids=None)
 power_budget(layout, *, ids=None, switches=(), catalog=None) -> tuple
 ```
 
-The budget of each power network of ``layout`` as it stands (Q14): a ``PowerBudget`` for each power net id that has a consumer or a source, the ids a power switch joins as one.
+The budget of each power grid of ``layout`` as it stands (Q14): a ``PowerBudget`` for each group of poles copper joins that has a consumer or a source, the groups a power switch joins as one. A layout with no pole has one for each power net id.
 
 ### `check_power_budget`
 
@@ -1477,7 +1481,7 @@ The capital reads of a play's record (a ``PlayRecord`` or its file's path), olde
 check_ground(layout, ground, catalog=None, *, paste=False)
 ```
 
-Where the game would not let a piece of ``layout`` stand on ``ground``, a terrain the script hands over (``read_terrain``, ``platform_ground``): a surface condition its properties fail, a footprint on empty space, a thruster's or collector's edge rule, a cliff under a footprint. Findings with code ``ground``; also the ``ground`` check of ``checks(..., ground=)``. The toolkit draws nothing from ground it was not handed (Z4). ``paste=True`` judges the ground as the layout's paste leaves it (K26, ``with_foundation`` over every cell the layout occupies): on a platform only a piece on an island stands on empty space, and a piece in a thruster's exhaust or a collector's mouth breaks its rule.
+Where the game would not let a piece of ``layout`` stand on ``ground``, a terrain the script hands over (``read_terrain``, ``platform_ground``): a surface condition its properties fail, a footprint on empty space, a thruster's or collector's edge rule, a cliff under a footprint, a mining drill with nothing to dig under its mining area or none of the ore it is set to mine (``dry-drill``; ``ground-unknown`` where the ground does not cover the area). The layout stands in the ground's own cells. Findings with code ``ground``; also the ``ground`` check of ``checks(..., ground=)``. The toolkit draws nothing from ground it was not handed (Z4). ``paste=True`` judges the ground as the layout's paste leaves it (K26, ``with_foundation`` over every cell the layout occupies): on a platform only a piece on an island stands on empty space, and a piece in a thruster's exhaust or a collector's mouth breaks its rule.
 
 ### `cliff_blocks`
 

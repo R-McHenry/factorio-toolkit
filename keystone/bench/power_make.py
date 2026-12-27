@@ -87,6 +87,7 @@ for x in check_power_budget(layout, ids=power_ids(d, layout)):
 print(power_budget(layout))
 os.makedirs(os.path.join(ROOT, ".game", "mod"), exist_ok=True)
 out = os.path.join(ROOT, ".game", "mod", f"power-{N}-{M}.fkp")
+dry = [f for f in check_ground(layout, g) if "dry-drill" in f.msg]; print("  drills over no ore, which the game will refuse:", len(dry))
 write_layout(layout, out)
 from collections import Counter
 say("written", out, len(layout.entities), dict(Counter(e.name for e in layout.entities.values())))
