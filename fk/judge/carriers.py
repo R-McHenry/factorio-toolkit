@@ -62,9 +62,9 @@ HOLDER_TYPES = frozenset({"assembling-machine", "furnace", "mining-drill", "lab"
                           "rocket-silo", "asteroid-collector", "fusion-reactor",
                           "cargo-landing-pad", "space-platform-hub", "cargo-bay",
                           "agricultural-tower", "infinity-container"})
-#: The longest side, in cells, of the box one pipe segment may span: past it the game moves no
-#: fluid through the segment until a pump breaks it up (Factorio 2.0 "Fluid system": inside a
-#: segment flow has no length limit, but a segment is bounded to 10x10 chunks).
+#: A fluid segment wider or taller than this, by the tiles of what stands in it, moves nothing
+#: ("pipeline_overextended"; the game's ``default_pipeline_extent``, which no vanilla box overrides;
+#: measured in 2.1.28: 320 runs, 321 does not, each way on its own; a pump ends the segment)
 # NOTE: this is a game fact and belongs in fk.facts (F2, Q9); no data file carries it yet.
 PIPE_EXTENT = 320
 _RUN_KINDS = frozenset({"pipe", "pipe-to-ground", "storage-tank"})
@@ -504,11 +504,12 @@ def endpoint_box(boxes, item, side):
 # -- pipe runs ------------------------------------------------------------------------------------
 @dataclass(frozen=True)
 class PipeRun:
-    """One connected run of pipe: its keys, its box (x0, y0, x1, y1, cells, inclusive) and the
-    nets its pipes name."""
+    """One connected run of pipe: its keys, its box (x0, y0, x1, y1, cells, inclusive), the
+    nets its pipes name and its fluid boxes ``(key, box)``."""
     keys: tuple
     box: tuple
     nets: tuple
+    boxes: tuple = ()
 
     @property
     def width(self):
@@ -520,8 +521,20 @@ class PipeRun:
 
 
 def pipe_runs(graph_) -> tuple:
-    """The connected runs of pipe: pipes, pipes-to-ground and tanks joined to each other; a pump
-    or a machine between two is a boundary."""
+    """The connected runs of pipe, the game's fluid segments: pipes, pipes-to-ground and tanks
+    joined to each other, and the machines that pass a fluid through (a box with two or more
+    connections: a boiler's water, a steam engine's steam). A pump ends a run; so does any other
+    machine, whose box is no part of it."""
+    through = {nid for nid, box in graph_.boxes.items()
+               if len(box.conns) > 1 and graph_.nodes[nid[0]].kind not in _RUN_KINDS
+               and graph_.nodes[nid[0]].kind != "pump"}
+
+    def member(nid):
+        """What a box is in a run: its entity (a pipe, a tank), itself (a passing machine's
+        box), or None."""
+        if graph_.nodes[nid[0]].kind in _RUN_KINDS:
+            return (nid[0], None)
+        return nid if nid in through else None
     parent = {}
 
     def find(x):
@@ -530,24 +543,34 @@ def pipe_runs(graph_) -> tuple:
             parent[x] = parent[parent[x]]
             x = parent[x]
         return x
-    runs = [k for k, n in graph_.nodes.items() if n.kind in _RUN_KINDS]
-    for k in runs:
-        find(k)
-    for (a, _ba), (b, _bb), _via in graph_.joins:
-        if graph_.nodes[a].kind in _RUN_KINDS and graph_.nodes[b].kind in _RUN_KINDS:
-            parent[find(a)] = find(b)
+    for k, n in graph_.nodes.items():
+        if n.kind in _RUN_KINDS:
+            find((k, None))
+    for nid in sorted(through):
+        find(nid)
+    for a, b, _via in graph_.joins:
+        ma, mb = member(a), member(b)
+        if ma is not None and mb is not None:
+            parent[find(ma)] = find(mb)
     for a, b in graph_.fluid_pairs.items():
-        if a in parent and b in parent:
-            parent[find(a)] = find(b)
+        if (a, None) in parent and (b, None) in parent:
+            parent[find((a, None))] = find((b, None))
     groups = {}
-    for k in runs:
-        groups.setdefault(find(k), []).append(k)
+    for m in list(parent):
+        groups.setdefault(find(m), set()).add(m)
+    wet = {}
+    for nid in graph_.boxes:
+        m = member(nid)
+        if m is not None:
+            wet.setdefault(find(m), []).append(nid)
     out = []
-    for keys in groups.values():
+    for root, members in groups.items():
+        keys = {m[0] for m in members}
         tiles = [t for k in keys for t in graph_.nodes[k].tiles]
         xs, ys = [t[0] for t in tiles], [t[1] for t in tiles]
         nets = tuple(sorted({n for k in keys for n in graph_.nodes[k].nets}))
-        out.append(PipeRun(tuple(sorted(keys)), (min(xs), min(ys), max(xs), max(ys)), nets))
+        boxes = tuple(sorted(wet.get(root, ())))
+        out.append(PipeRun(tuple(sorted(keys)), (min(xs), min(ys), max(xs), max(ys)), nets, boxes))
     return tuple(sorted(out, key=lambda r: r.keys))
 
 

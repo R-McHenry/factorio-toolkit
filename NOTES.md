@@ -368,8 +368,13 @@ Decisions:
   give no rates: the port's ask is then by policy or written.
 
 ### Judge (part 5)
-- A pipe run spanning more than 320 cells is "needs a pump" (N5). `PIPE_EXTENT` sits in
-  `fk/judge/carriers.py`; no facts file carries it yet (F2). A fluid net through a
+- A pipe run wider or taller than 320 cells is "needs a pump" (N5). `PIPE_EXTENT` sits in
+  `fk/judge/carriers.py`; no facts file carries it yet (F2). Measured in 2.1.28
+  (`pipeline_overextended`): 320 runs and 321 does not, for width and height each on its own (an L
+  of 320 by 320 runs); underground gaps count; a tank counts with its 3x3; a boiler or a steam
+  engine passes its fluid through and joins the two sides; a chemical plant at the end adds
+  nothing; a pump ends the run and adds nothing. A run is a net's when the net's pipes name it
+  or its ends reach it: Literal pipes name no net. A fluid net through a
   `pump` entity is capped at `facts.rates.pump_rate` (Q9, below); otherwise it is judged on
   connection, leaks and long runs.
 - A joined net's total is the largest of its parts' totals (J7, A4).
@@ -5774,5 +5779,6 @@ Written on a copy of `15e7b46`, not committed. No game was needed but for the me
 
 ## Found by the blocks of keystone (27 December)
 
-- **N5: a run of pipes over 320 tiles is called complete** and moves nothing in the game (`keystone/blocks/oil.fk` at ten segments, 343 wide). The judge should say "needs a pump".
-- A module that takes a library piece of its own name (`Refinery` importing `Refinery`) ends in a RecursionError, where a finding should name the clash.
+- **N5, mended:** a run of pipes over 320 tiles was called complete (`keystone/blocks/oil.fk` at ten segments, 343 wide). The judge had
+  the check, but tied a run to a net by the net names on its pipes, which a Literal's pipes do not have.
+- **Mended:** a file that imports a name it defines itself (`Refinery` importing `Refinery`) ended in a RecursionError; it is refused with both lines (M2).

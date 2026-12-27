@@ -222,7 +222,9 @@ Rails are left out.
 - **N5.** A fluid net is carried by pipes. Its pipes stay on the surface wherever a route on
   the surface joins it, and go underground only where the make script asks for that effort
   (P2). The player places pumps. A fluid run too long to join without one is reported as
-  design-bound, "needs a pump".
+  design-bound, "needs a pump": the game moves nothing through a run (pipes, pipes-to-ground,
+  tanks and the machines that pass the fluid through, up to a pump) wider or taller than 320
+  cells.
 - **N6.** A player can add a driver or a consumer to a net that already stands. A bus is a net a
   player builds this way: a net with inputs and outputs, to which inputs and outputs are added.
 - **N7.** A sushi net is a net with more than one item: more than one item goes onto it (N13).
@@ -1118,6 +1120,7 @@ poles, roboports and beacons.
 - **M1.** Source is `.fk` text. A file holds module definitions, kind definitions, parameters,
   and the statements of its top level, which is itself a design.
 - **M2.** `import NAME from "FILE"` brings in a module, a kind or an interface of another file.
+  A file does not import a name it defines itself: that is refused, naming both lines.
 - **M3.** Every instance, port and net has a path: its own name after the names of the instances
   it stands inside. A path is stable across compiles. A make script names things by path.
 - **M4.** A line the parser refuses says the line to write instead.

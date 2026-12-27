@@ -57,6 +57,18 @@ def one(rate="0.5/s"):
     return design(ONE.format(rate=rate))
 
 
+FLUID_PAIR = '''
+module FIn box (0, 0) (0, 0) {{
+  port out: out water @(0, 0, e)
+}}
+module FOut box (0, 0) (0, 0) {{
+  port feed: in water @(0, 0, w)
+}}
+s = FIn @(0, 0)
+t = FOut @({far}, 0)
+net w: s.out{asked} -> t.feed{asked}
+'''
+
 class Grades(unittest.TestCase):
     """J1: reach, leaks and asks, each failing alone."""
 
@@ -353,6 +365,26 @@ net w: s.out rate=100/s -> t.feed rate=100/s
 ''')
         short = judge(near, lay(standing(near), [f"~w/p{x} pipe {x},0 net=w" for x in range(1, 40)]))
         self.assertTrue(short.verdict.complete, short.lines)
+
+    def test_N5_a_long_run_of_pipes_that_name_no_net_needs_a_pump(self):
+        # a Literal's or a player's pipes carry no net name; the run is the net's by its ends
+        def run(far, asked="", pump=False):
+            d = design(FLUID_PAIR.format(far=far, asked=asked))
+            pipes = [f"p{x} pipe {x},0" for x in range(1, far) if not (pump and x in (200, 201))]
+            return judge(d, lay(standing(d), pipes + (["pu pump 200,0 E"] if pump else [])))
+        for asked in (" rate=100/s", ""):
+            n = run(322, asked).of("w")                                    # pipes 1..321
+            self.assertEqual(n.cls, DESIGN_BOUND)
+            self.assertIn("pump", n.bound)
+        self.assertTrue(run(321, " rate=100/s").verdict.complete)         # pipes 1..320
+        pumped = run(402, "", pump=True)
+        self.assertTrue(pumped.verdict.complete, pumped.lines)
+
+    def test_N5_a_boiler_passes_its_water_on_and_the_run_with_it(self):
+        d = design(FLUID_PAIR.format(far=404, asked=""))
+        pipes = [f"p{x} pipe {x},0" for x in range(1, 404) if not 200 <= x <= 202]
+        j = judge(d, lay(standing(d), pipes + ["b boiler 201,0"]))
+        self.assertEqual(j.of("w").cls, DESIGN_BOUND, j.lines)
 
     def test_J3_short_on_its_own_hands_is_unresolved_and_says_the_hands_that_fit(self):
         d = one("2/s")

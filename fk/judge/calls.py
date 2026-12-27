@@ -527,6 +527,8 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs, quick=False):
     net_met = all(r.met for r in rows) and (asked <= 0 or fn.sushi or config.met(asked, got))
     if not pairs and not rows:
         net_met = True
+    if fluid_short is not None:            # N5: an over-long run moves nothing, asked or not
+        net_met = False
     # the class
     cls = bound = where = ""
     short_rows = [r for r in rows if not r.met]
@@ -539,7 +541,7 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs, quick=False):
         if fluid_short is not None:
             cut = ()
         cls, bound, where = shortmod.classify(fn, worst, lg, flat.layout, options, rec, cut=cut,
-                                              long_runs=long_runs)
+                                              long_runs=(fluid_short,) if fluid_short else ())
         if ok and is_routed and net_met:
             cls = bound = ""
     # findings
@@ -617,9 +619,15 @@ def _together_short(fn, flows, asked, got, lg) -> tuple:
 
 
 def _long_run(lg, fn, long_runs):
+    """The first of ``long_runs`` the net's fluid stands in or goes through: one its pipes name,
+    or one reached from its ends (pipes a Literal or a player laid name no net)."""
+    if not long_runs:
+        return None
+    ends = {nid for c in fn.connections for nid in reachmod._fluid_ends(lg, c)}
+    wet = lg.graph.fluid_reach(ends, ok=lambda nid: True, stops=lg.stops)
     canon = lg.canon
     for run in long_runs:
-        if fn.net in {canon.get(x, x) for x in run.nets}:
+        if fn.net in {canon.get(x, x) for x in run.nets} or not wet.isdisjoint(run.boxes):
             return run
     return None
 

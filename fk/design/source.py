@@ -42,7 +42,7 @@ def library_path(name: str) -> str | None:
 def load(path: str) -> Source:
     """A ``.fk`` file and everything it imports. Raises ``FkSyntaxError`` for source that cannot
     be read (J6): a refused line, an import of a file or a name that is not there, an import
-    cycle."""
+    cycle, an import of a name the file defines itself."""
     # TEST: M2 import NAME from "FILE" brings in a module or a kind of another file
     # TEST: M29 a library module is imported like a player's own; a copy beside the file wins
     import hashlib
@@ -82,10 +82,16 @@ def load(path: str) -> Source:
         modules = {m.name: (p, m) for m in f.modules}
         kinds = {k.name: (p, k) for k in f.kinds}
         faces = {i.name: (p, i) for i in f.interfaces}
+        own = {name: v[1] for d in (modules, kinds, faces) for name, v in d.items()}
         for imp in f.imports:
             src = resolve(p, imp)
             sf = files[src]
             for name in imp.names:
+                if name in own:            # M2: one name, one thing: the own one would win unseen
+                    raise FkSyntaxError(p, imp.line, f"import of {name} from {imp.file!r}: this "
+                                        f"file defines {name} itself (line {own[name].line}), and "
+                                        "every use of the name would mean that one, its own "
+                                        "included; give the file's one another name")
                 mod = next((m for m in sf.modules if m.name == name), None)
                 kind = next((k for k in sf.kinds if k.name == name), None)
                 face = next((i for i in sf.interfaces if i.name == name), None)

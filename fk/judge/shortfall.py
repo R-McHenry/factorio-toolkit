@@ -91,13 +91,11 @@ def bounds(flat_net, row, lane_graph, layout, *, cut=(), long_runs=()) -> list:
             break
     # a missing pump
     if flat_net.fluid:
-        canon = lg.canon
-        for run in long_runs:
-            if flat_net.net in {canon.get(x, x) for x in run.nets}:
-                b = run.box
-                out.append((BOUNDS[3], f"one pipe run of {len(run.keys)} pipes spans "
-                            f"{run.width}x{run.height} cells ({b[0]},{b[1]} to {b[2]},{b[3]})"))
-                break
+        for run in long_runs:                  # the net's own (``calls._long_run``)
+            b = run.box
+            out.append((BOUNDS[3], f"one pipe run of {len(run.keys)} pipes spans "
+                        f"{run.width}x{run.height} cells ({b[0]},{b[1]} to {b[2]},{b[3]})"))
+            break
     # placements the player wrote that shut a connection in
     for c in ([conn] if conn is not None else
               ([] if row is not None else list(flat_net.connections))):
