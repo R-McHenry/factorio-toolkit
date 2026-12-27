@@ -1,9 +1,9 @@
 fkp 3 opening
-inst b1 literal origin 2,24 rot 0
-inst b2 literal origin 2,28 rot 0
-inst b3 literal origin 2,32 rot 0
+inst b1 literal origin 14,-6 rot 0
+inst b2 literal origin 14,-2 rot 0
+inst b3 literal origin 14,2 rot 0
 inst coal literal origin 48,47 rot 0
-inst cu1 literal origin -47,30 rot 0
+inst cu1 literal origin -44,30 rot 0
 inst fe1 literal origin -24,72 rot 0
 inst fe2 literal origin -15,73 rot 0
 inst fe3 literal origin -6,74 rot 0
@@ -27,26 +27,34 @@ inst plant/west/m literal origin -14,-8 rot 2
 inst ports literal origin 0,0 rot 0
 inst pump module origin -33,-33 rot 0 box 0,0,0,0
 inst pump/m literal origin -33,-33 rot 0
+inst s_asm literal origin 0,0 rot 0
+inst s_belt literal origin 0,0 rot 0
+inst s_drl literal origin 0,0 rot 0
+inst s_head literal origin 0,0 rot 0
+inst s_ins literal origin 0,0 rot 0
+inst s_labs literal origin 0,0 rot 0
+inst s_red literal origin 0,0 rot 0
+inst s_redfeed literal origin 0,0 rot 0
 net plant/steam_e
 net plant/steam_w
 net water
 cover power
 cover stands
-e cu1/a inserter -48,31 E
-e cu1/b inserter -46,31 W
-e cu1/c inserter -47,32
-e cu1/ca storage-chest -49,35
-e cu1/cb storage-chest -45,35
-e cu1/coal requester-chest -47,31 request_filters='{"sections":[{"filters":[{"comparator":"=","count":15,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
-e cu1/d inserter -48,33 E
-e cu1/da burner-mining-drill -50,30 S resource=copper-ore
-e cu1/db burner-mining-drill -45,30 S resource=copper-ore
-e cu1/e inserter -46,33 W
-e cu1/fa stone-furnace -49,33
-e cu1/fb stone-furnace -44,33
-e cu1/oa inserter -49,34
-e cu1/ob inserter -45,34
-e cu1/t transport-belt -47,33 S
+e cu1/a inserter -45,31 E
+e cu1/b inserter -43,31 W
+e cu1/c inserter -44,32
+e cu1/ca storage-chest -46,35
+e cu1/cb storage-chest -42,35
+e cu1/coal requester-chest -44,31 request_filters='{"sections":[{"filters":[{"comparator":"=","count":15,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e cu1/d inserter -45,33 E
+e cu1/da burner-mining-drill -47,30 S resource=copper-ore
+e cu1/db burner-mining-drill -42,30 S resource=copper-ore
+e cu1/e inserter -43,33 W
+e cu1/fa stone-furnace -46,33
+e cu1/fb stone-furnace -41,33
+e cu1/oa inserter -46,34
+e cu1/ob inserter -42,34
+e cu1/t transport-belt -44,33 S
 e fe1/a inserter -25,73 E
 e fe1/b inserter -23,73 W
 e fe1/c inserter -24,74

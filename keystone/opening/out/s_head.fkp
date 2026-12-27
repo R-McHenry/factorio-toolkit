@@ -1,0 +1,164 @@
+fkp 3 opening
+inst b1 literal origin 14,-6 rot 0
+inst b2 literal origin 14,-2 rot 0
+inst b3 literal origin 14,2 rot 0
+inst coal literal origin 48,47 rot 0
+inst cu1 literal origin -44,30 rot 0
+inst fe1 literal origin -24,72 rot 0
+inst fe2 literal origin -15,73 rot 0
+inst fe3 literal origin -6,74 rot 0
+inst labs literal origin 0,37 rot 0
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst ports literal origin 0,0 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+inst s_asm literal origin 0,0 rot 0
+inst s_belt literal origin 0,0 rot 0
+inst s_drl literal origin 0,0 rot 0
+inst s_head literal origin 0,0 rot 0
+inst s_ins literal origin 0,0 rot 0
+inst s_labs literal origin 0,0 rot 0
+inst s_red literal origin 0,0 rot 0
+inst s_redfeed literal origin 0,0 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+e s_head/c0 transport-belt -26,46 E
+e s_head/c1 transport-belt -25,46
+e s_head/e fast-inserter -25,44 W filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
+e s_head/n fast-inserter -26,43 S filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="}]' use_filters=true
+e s_head/req requester-chest -26,44 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":200,"index":2,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e s_head/s fast-inserter -26,45 filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="}]' use_filters=true
+e s_head/w fast-inserter -27,44 E filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
+e s_head/wc1 transport-belt -25,45 E
+e s_head/wc2 transport-belt -24,45 E
+e s_head/wc3 transport-belt -23,45 E
+e s_head/wc4 transport-belt -22,45 E
+e s_head/wc5 transport-belt -21,45 E
+e s_head/wc6 transport-belt -20,45 E
+e s_head/wc7 transport-belt -19,45 E
+e s_head/wc8 transport-belt -18,45 E
+e s_head/wc9 transport-belt -17,45 E
+e s_head/wc10 transport-belt -16,45 E
+e s_head/wc11 transport-belt -15,45 E
+e s_head/wc12 transport-belt -14,45 E
+e s_head/wc13 transport-belt -13,45 E
+e s_head/wc14 transport-belt -12,45 E
+e s_head/wc15 transport-belt -11,45 E
+e s_head/wc16 transport-belt -10,45 E
+e s_head/wc17 transport-belt -9,45 E
+e s_head/wc18 transport-belt -8,45 E
+e s_head/wc19 transport-belt -7,45 E
+e s_head/wc20 transport-belt -6,45 E
+e s_head/wc21 transport-belt -5,45 E
+e s_head/wc22 transport-belt -4,45 E
+e s_head/wc23 transport-belt -3,45 E
+e s_head/wc24 transport-belt -2,45 E
+e s_head/wc25 transport-belt -1,45 E
+e s_head/wc26 transport-belt 0,45 E
+e s_head/wc27 transport-belt 1,45 E
+e s_head/wc28 transport-belt 2,45 E
+e s_head/wc29 transport-belt 3,45 E
+e s_head/wc30 transport-belt 4,45 E
+e s_head/wc31 transport-belt 5,45 E
+e s_head/wc32 transport-belt 6,45 E
+e s_head/wc33 transport-belt 7,45 E
+e s_head/wc34 transport-belt 8,45 E
+e s_head/wc35 transport-belt 9,45 E
+e s_head/wc36 transport-belt 10,45 E
+e s_head/wc37 transport-belt 11,45 E
+e s_head/wc38 transport-belt 12,45 E
+e s_head/wc39 transport-belt 13,45 E
+e s_head/wc40 transport-belt 14,45 E
+e s_head/wc41 transport-belt 15,45 E
+e s_head/wc42 transport-belt 16,45 E
+e s_head/wc43 transport-belt 17,45 E
+e s_head/wc44 transport-belt 18,45 E
+e s_head/wc45 transport-belt 19,45 E
+e s_head/wc46 transport-belt 20,45 E
+e s_head/wc47 transport-belt 21,45 E
+e s_head/wc48 transport-belt 22,45 E
+e s_head/wc49 transport-belt 23,45 E
+e s_head/wc50 transport-belt 24,45 E
+e s_head/wc51 transport-belt 25,45 E
+e s_head/wc52 transport-belt 26,45 E
+e s_head/wc53 transport-belt 27,45 E
+e s_head/wc54 transport-belt 28,45 E
+e s_head/wc55 transport-belt 29,45 E
+e s_head/wc56 transport-belt 30,45 E
+e s_head/wi2 transport-belt -24,44 E
+e s_head/wi3 transport-belt -23,44 E
+e s_head/wi4 transport-belt -22,44 E
+e s_head/wi5 transport-belt -21,44 E
+e s_head/wi6 transport-belt -20,44 E
+e s_head/wi7 transport-belt -19,44 E
+e s_head/wi8 transport-belt -18,44 E
+e s_head/wi9 transport-belt -17,44 E
+e s_head/wi10 transport-belt -16,44 E
+e s_head/wi11 transport-belt -15,44 E
+e s_head/wi12 transport-belt -14,44 E
+e s_head/wi13 transport-belt -13,44 E
+e s_head/wi14 transport-belt -12,44 E
+e s_head/wi15 transport-belt -11,44 E
+e s_head/wi16 transport-belt -10,44 E
+e s_head/wi17 transport-belt -9,44 E
+e s_head/wi18 transport-belt -8,44 E
+e s_head/wi19 transport-belt -7,44 E
+e s_head/wi20 transport-belt -6,44 E
+e s_head/wi21 transport-belt -5,44 E
+e s_head/wi22 transport-belt -4,44 E
+e s_head/wi23 transport-belt -3,44 E
+e s_head/wi24 transport-belt -2,44 E
+e s_head/wi25 transport-belt -1,44 E
+e s_head/wi26 transport-belt 0,44 E
+e s_head/wi27 transport-belt 1,44 E
+e s_head/wi28 transport-belt 2,44 E
+e s_head/wi29 transport-belt 3,44 E
+e s_head/wi30 transport-belt 4,44 E
+e s_head/wi31 transport-belt 5,44 E
+e s_head/wi32 transport-belt 6,44 E
+e s_head/wi33 transport-belt 7,44 E
+e s_head/wi34 transport-belt 8,44 E
+e s_head/wi35 transport-belt 9,44 E
+e s_head/wi36 transport-belt 10,44 E
+e s_head/wi37 transport-belt 11,44 E
+e s_head/wi38 transport-belt 12,44 E
+e s_head/wi39 transport-belt 13,44 E
+e s_head/wi40 transport-belt 14,44 E
+e s_head/wi41 transport-belt 15,44 E
+e s_head/wi42 transport-belt 16,44 E
+e s_head/wi43 transport-belt 17,44 E
+e s_head/wi44 transport-belt 18,44 E
+e s_head/wi45 transport-belt 19,44 E
+e s_head/wi46 transport-belt 20,44 E
+e s_head/wi47 transport-belt 21,44 E
+e s_head/wi48 transport-belt 22,44 E
+e s_head/wi49 transport-belt 23,44 E
+e s_head/wi50 transport-belt 24,44 E
+e s_head/wi51 transport-belt 25,44 E
+e s_head/wi52 transport-belt 26,44 E
+e s_head/wi53 transport-belt 27,44 E
+e s_head/wi54 transport-belt 28,44 E
+e s_head/wi55 transport-belt 29,44 E
+e s_head/wi56 transport-belt 30,44 E
+e s_head/wi57 transport-belt 31,44 E
+e s_head/wi58 transport-belt 32,44 E
+e s_head/wi59 transport-belt 33,44 E
+e s_head/wi60 transport-belt 34,44 E

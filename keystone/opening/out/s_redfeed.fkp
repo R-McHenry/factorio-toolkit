@@ -1,0 +1,173 @@
+fkp 3 opening
+inst b1 literal origin 14,-6 rot 0
+inst b2 literal origin 14,-2 rot 0
+inst b3 literal origin 14,2 rot 0
+inst coal literal origin 48,47 rot 0
+inst cu1 literal origin -44,30 rot 0
+inst fe1 literal origin -24,72 rot 0
+inst fe2 literal origin -15,73 rot 0
+inst fe3 literal origin -6,74 rot 0
+inst labs literal origin 0,37 rot 0
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst ports literal origin 0,0 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+inst s_asm literal origin 0,0 rot 0
+inst s_belt literal origin 0,0 rot 0
+inst s_drl literal origin 0,0 rot 0
+inst s_head literal origin 0,0 rot 0
+inst s_ins literal origin 0,0 rot 0
+inst s_labs literal origin 0,0 rot 0
+inst s_red literal origin 0,0 rot 0
+inst s_redfeed literal origin 0,0 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+e s_redfeed/rc26 transport-belt -26,26
+e s_redfeed/rc27 transport-belt -26,27
+e s_redfeed/rc28 transport-belt -26,28
+e s_redfeed/rc29 transport-belt -26,29
+e s_redfeed/rc30 transport-belt -26,30
+e s_redfeed/rc31 transport-belt -26,31
+e s_redfeed/rc32 transport-belt -26,32
+e s_redfeed/rc33 transport-belt -26,33
+e s_redfeed/rc34 transport-belt -26,34
+e s_redfeed/rc35 transport-belt -26,35
+e s_redfeed/rc36 transport-belt -26,36
+e s_redfeed/rc37 transport-belt -26,37
+e s_redfeed/rc38 transport-belt -26,38
+e s_redfeed/rc39 transport-belt -26,39
+e s_redfeed/rc40 transport-belt -26,40
+e s_redfeed/rc41 transport-belt -26,41
+e s_redfeed/rc42 transport-belt -26,42
+e s_redfeed/rcc0 transport-belt -26,25 E
+e s_redfeed/rcc1 transport-belt -25,25 E
+e s_redfeed/rcc2 transport-belt -24,25 E
+e s_redfeed/rcc3 transport-belt -23,25 E
+e s_redfeed/rcc4 transport-belt -22,25 E
+e s_redfeed/rcc5 transport-belt -21,25 E
+e s_redfeed/rcc6 transport-belt -20,25 E
+e s_redfeed/rcc7 transport-belt -19,25 E
+e s_redfeed/rcc8 transport-belt -18,25 E
+e s_redfeed/rcc9 transport-belt -17,25 E
+e s_redfeed/rcc10 transport-belt -16,25 E
+e s_redfeed/rcc11 transport-belt -15,25 E
+e s_redfeed/rcc12 transport-belt -14,25 E
+e s_redfeed/rcc13 transport-belt -13,25 E
+e s_redfeed/rcc14 transport-belt -12,25 E
+e s_redfeed/rcc15 transport-belt -11,25 E
+e s_redfeed/rcc16 transport-belt -10,25 E
+e s_redfeed/rcc17 transport-belt -9,25 E
+e s_redfeed/rcc18 transport-belt -8,25 E
+e s_redfeed/rcc19 transport-belt -7,25 E
+e s_redfeed/rcc20 transport-belt -6,25 E
+e s_redfeed/rcc21 transport-belt -5,25 E
+e s_redfeed/rcc22 transport-belt -4,25 E
+e s_redfeed/rcc23 transport-belt -3,25 E
+e s_redfeed/rcc24 transport-belt -2,25 E
+e s_redfeed/rcc25 transport-belt -1,25 E
+e s_redfeed/rcc26 transport-belt 0,25 E
+e s_redfeed/rcc27 transport-belt 1,25 E
+e s_redfeed/rcc28 transport-belt 2,25 E
+e s_redfeed/rcc29 transport-belt 3,25 E
+e s_redfeed/rcc30 transport-belt 4,25 E
+e s_redfeed/rcc31 transport-belt 5,25 E
+e s_redfeed/rcc32 transport-belt 6,25 E
+e s_redfeed/rcc33 transport-belt 7,25 E
+e s_redfeed/rcc34 transport-belt 8,25 E
+e s_redfeed/rcc35 transport-belt 9,25 E
+e s_redfeed/rcc36 transport-belt 10,25 E
+e s_redfeed/rcc37 transport-belt 11,25 E
+e s_redfeed/rcc38 transport-belt 12,25 E
+e s_redfeed/rcc39 transport-belt 13,25 E
+e s_redfeed/rcc40 transport-belt 14,25 E
+e s_redfeed/rcc41 transport-belt 15,25 E
+e s_redfeed/rcc42 transport-belt 16,25 E
+e s_redfeed/rcc43 transport-belt 17,25 E
+e s_redfeed/rcc44 transport-belt 18,25 E
+e s_redfeed/rcc45 transport-belt 19,25 E
+e s_redfeed/ri25 transport-belt -28,25
+e s_redfeed/ri26 transport-belt -28,26
+e s_redfeed/ri27 transport-belt -28,27
+e s_redfeed/ri28 transport-belt -28,28
+e s_redfeed/ri29 transport-belt -28,29
+e s_redfeed/ri30 transport-belt -28,30
+e s_redfeed/ri31 transport-belt -28,31
+e s_redfeed/ri32 transport-belt -28,32
+e s_redfeed/ri33 transport-belt -28,33
+e s_redfeed/ri34 transport-belt -28,34
+e s_redfeed/ri35 transport-belt -28,35
+e s_redfeed/ri36 transport-belt -28,36
+e s_redfeed/ri37 transport-belt -28,37
+e s_redfeed/ri38 transport-belt -28,38
+e s_redfeed/ri39 transport-belt -28,39
+e s_redfeed/ri40 transport-belt -28,40
+e s_redfeed/ri41 transport-belt -28,41
+e s_redfeed/ri42 transport-belt -28,42
+e s_redfeed/ri43 transport-belt -28,43
+e s_redfeed/ri44 transport-belt -28,44
+e s_redfeed/ric0 transport-belt -26,24 E
+e s_redfeed/ric1 transport-belt -25,24 E
+e s_redfeed/ric2 transport-belt -24,24 E
+e s_redfeed/ric3 transport-belt -23,24 E
+e s_redfeed/ric4 transport-belt -22,24 E
+e s_redfeed/ric5 transport-belt -21,24 E
+e s_redfeed/ric6 transport-belt -20,24 E
+e s_redfeed/ric7 transport-belt -19,24 E
+e s_redfeed/ric8 transport-belt -18,24 E
+e s_redfeed/ric9 transport-belt -17,24 E
+e s_redfeed/ric10 transport-belt -16,24 E
+e s_redfeed/ric11 transport-belt -15,24 E
+e s_redfeed/ric12 transport-belt -14,24 E
+e s_redfeed/ric13 transport-belt -13,24 E
+e s_redfeed/ric14 transport-belt -12,24 E
+e s_redfeed/ric15 transport-belt -11,24 E
+e s_redfeed/ric16 transport-belt -10,24 E
+e s_redfeed/ric17 transport-belt -9,24 E
+e s_redfeed/ric18 transport-belt -8,24 E
+e s_redfeed/ric19 transport-belt -7,24 E
+e s_redfeed/ric20 transport-belt -6,24 E
+e s_redfeed/ric21 transport-belt -5,24 E
+e s_redfeed/ric22 transport-belt -4,24 E
+e s_redfeed/ric23 transport-belt -3,24 E
+e s_redfeed/ric24 transport-belt -2,24 E
+e s_redfeed/ric25 transport-belt -1,24 E
+e s_redfeed/ric26 transport-belt 0,24 E
+e s_redfeed/ric27 transport-belt 1,24 E
+e s_redfeed/ric28 transport-belt 2,24 E
+e s_redfeed/ric29 transport-belt 3,24 E
+e s_redfeed/ric30 transport-belt 4,24 E
+e s_redfeed/ric31 transport-belt 5,24 E
+e s_redfeed/ric32 transport-belt 6,24 E
+e s_redfeed/ric33 transport-belt 7,24 E
+e s_redfeed/ric34 transport-belt 8,24 E
+e s_redfeed/ric35 transport-belt 9,24 E
+e s_redfeed/ric36 transport-belt 10,24 E
+e s_redfeed/ric37 transport-belt 11,24 E
+e s_redfeed/ric38 transport-belt 12,24 E
+e s_redfeed/ric39 transport-belt 13,24 E
+e s_redfeed/ric40 transport-belt 14,24 E
+e s_redfeed/ric41 transport-belt 15,24 E
+e s_redfeed/ric42 transport-belt 16,24 E
+e s_redfeed/ric43 transport-belt 17,24 E
+e s_redfeed/ric44 transport-belt 18,24 E
+e s_redfeed/ric45 transport-belt 19,24 E
+e s_redfeed/ric-1 transport-belt -27,24 E
+e s_redfeed/ric-2 transport-belt -28,24 E

@@ -1,0 +1,55 @@
+fkp 3 opening
+inst b1 literal origin 14,-6 rot 0
+inst b2 literal origin 14,-2 rot 0
+inst b3 literal origin 14,2 rot 0
+inst coal literal origin 48,47 rot 0
+inst cu1 literal origin -44,30 rot 0
+inst fe1 literal origin -24,72 rot 0
+inst fe2 literal origin -15,73 rot 0
+inst fe3 literal origin -6,74 rot 0
+inst labs literal origin 0,37 rot 0
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst ports literal origin 0,0 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+inst s_asm literal origin 0,0 rot 0
+inst s_belt literal origin 0,0 rot 0
+inst s_drl literal origin 0,0 rot 0
+inst s_head literal origin 0,0 rot 0
+inst s_ins literal origin 0,0 rot 0
+inst s_labs literal origin 0,0 rot 0
+inst s_red literal origin 0,0 rot 0
+inst s_redfeed literal origin 0,0 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+e s_drl/a assembling-machine-1 -2,48 recipe=electric-mining-drill
+e s_drl/ai long-handed-inserter -2,46
+e s_drl/c assembling-machine-1 6,48 recipe=copper-cable
+e s_drl/ce inserter 4,48 E
+e s_drl/ci inserter 6,46
+e s_drl/e assembling-machine-1 2,48 recipe=electronic-circuit
+e s_drl/ea inserter 0,48 E
+e s_drl/ei long-handed-inserter 2,46
+e s_drl/g assembling-machine-1 -6,48 recipe=iron-gear-wheel
+e s_drl/ga inserter -4,48 W
+e s_drl/gi long-handed-inserter -6,46
+e s_drl/oc passive-provider-chest -2,51
+e s_drl/oh inserter -2,50 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-mining-drill"},"comparator":"<","constant":40}'

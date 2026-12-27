@@ -14,46 +14,103 @@ paste out/pits.fkp @0,0 ghosts
   carry coal 8 in @48,47 --name burner-mining-drill
   carry coal 8 in @52,50 --name burner-mining-drill
 ]
+on queue repeat 1m when alert no-research do research automation electric-mining-drill logistic-science-pack steel-processing logistics fast-inserter military stone-wall gun-turret radar lamp repair-pack heavy-armor physical-projectile-damage-1 weapon-shooting-speed-1
+decon -16,68,-11,71
 [ yd: paste out/yard.fkp @0,0 ghosts
   when built yd
-  request @2,24 requester-chest stone=200
-  recipe @5,24 assembling-machine-1 stone-furnace
-  request @2,28 requester-chest iron-plate=100
-  recipe @5,28 assembling-machine-1 iron-gear-wheel
-  request @2,32 requester-chest iron-plate=40 copper-cable=120
-  recipe @5,32 assembling-machine-1 electronic-circuit
+  request @14,-6 requester-chest stone=200
+  recipe @17,-6 assembling-machine-1 stone-furnace
+  request @14,-2 requester-chest iron-plate=150
+  recipe @17,-2 assembling-machine-1 iron-gear-wheel
+  request @14,2 requester-chest iron-plate=40 copper-cable=120
+  recipe @17,2 assembling-machine-1 electronic-circuit
   when made stone-furnace >= 38
-  request @2,24 requester-chest copper-plate=60
-  decon 3,24,3,24
+  request @14,-6 requester-chest copper-plate=60
+  decon 15,-6,15,-6
   at +30s
-  recipe @5,24 assembling-machine-1 copper-cable
+  recipe @17,-6 assembling-machine-1 copper-cable
   paste out/hand1.fkp @0,0 ghosts
   when made electronic-circuit >= 20 and made iron-gear-wheel >= 40
-  request @2,28 requester-chest iron-gear-wheel=20 electronic-circuit=20 transport-belt=8
-  decon 3,28,3,28
+  request @14,-2 requester-chest iron-gear-wheel=20 electronic-circuit=20 transport-belt=8
+  decon 15,-2,15,-2
   at +30s
-  recipe @5,28 assembling-machine-1 lab
+  recipe @17,-2 assembling-machine-1 lab
   paste out/hand2.fkp @0,0 ghosts
   lb: paste out/labs.fkp @0,0 ghosts
   when made lab >= 2
-  request @2,24 requester-chest iron-plate=200
-  decon 3,24,3,24
+  request @14,-6 requester-chest iron-plate=200
+  decon 15,-6,15,-6
   at +30s
-  recipe @5,24 assembling-machine-1 iron-gear-wheel
+  recipe @17,-6 assembling-machine-1 iron-gear-wheel
   paste out/hand1.fkp @0,0 ghosts
-  request @2,28 requester-chest copper-plate=30 iron-gear-wheel=30
-  decon 3,28,3,28
+  request @14,-2 requester-chest copper-plate=30 iron-gear-wheel=30
+  decon 15,-2,15,-2
   at +30s
-  recipe @5,28 assembling-machine-1 automation-science-pack
+  recipe @17,-2 assembling-machine-1 automation-science-pack
   paste out/hand2.fkp @0,0 ghosts
-  request @2,32 requester-chest copper-plate=30 iron-gear-wheel=30
-  decon 3,32,3,32
+  request @14,2 requester-chest copper-plate=30 iron-gear-wheel=30
+  decon 15,2,15,2
   at +30s
-  recipe @5,32 assembling-machine-1 automation-science-pack
+  recipe @17,2 assembling-machine-1 automation-science-pack
   paste out/hand3.fkp @0,0 ghosts
-  research electric-mining-drill automation
+  when research automation
+  # the first assemblers, by the kit's three
+  request @14,-6 requester-chest copper-plate=120
+  decon 15,-6,15,-6
+  at +30s
+  recipe @17,-6 assembling-machine-1 copper-cable
+  paste out/hand1.fkp @0,0 ghosts
   when research electric-mining-drill
+  request @14,-2 requester-chest iron-plate=60 copper-cable=120
+  decon 15,-2,15,-2
+  at +30s
+  recipe @17,-2 assembling-machine-1 electronic-circuit
+  paste out/hand2.fkp @0,0 ghosts
+  when have electronic-circuit >= 14 and have iron-gear-wheel >= 14
+  request @14,2 requester-chest iron-plate=30 iron-gear-wheel=20 electronic-circuit=20
+  decon 15,2,15,2
+  at +30s
+  recipe @17,2 assembling-machine-1 assembling-machine-1
+  paste out/hand3.fkp @0,0 ghosts
   save lab
+  s_head: paste out/s_head.fkp @0,0 ghosts
+  when have assembling-machine-1 >= 4
+  s_asm: paste out/s_asm.fkp @0,0 ghosts
+  when built s_asm
+  # the Starter's own assemblers from here: the kit's benches make the last labs
+  when have assembling-machine-1 >= 2
+  s_belt: paste out/s_belt.fkp @0,0 ghosts
+  request @14,2 requester-chest iron-plate=20 iron-gear-wheel=70 electronic-circuit=70 transport-belt=30
+  decon 15,2,15,2
+  at +30s
+  recipe @17,2 assembling-machine-1 lab
+  paste out/hand3.fkp @0,0 ghosts
+  when have assembling-machine-1 >= 4
+  s_ins: paste out/s_ins.fkp @0,0 ghosts
+  when have assembling-machine-1 >= 4
+  s_drl: paste out/s_drl.fkp @0,0 ghosts
+  (
+  [
+  when have lab >= 6
+  # nothing of the kit's benches is wanted any more: three assemblers, requesters and chests come back
+  decon 20,-6,20,-6
+  decon 15,-6,15,-6
+  decon 17,-6,17,-6
+  decon 19,-6,19,-6
+  decon 14,-6,14,-6
+  decon 20,-2,20,-2
+  decon 15,-2,15,-2
+  decon 17,-2,17,-2
+  decon 19,-2,19,-2
+  decon 14,-2,14,-2
+  decon 20,2,20,2
+  decon 15,2,15,2
+  decon 17,2,17,2
+  decon 19,2,19,2
+  decon 14,2,14,2
+  ]
+  [
+  when have electric-mining-drill >= 8 and have inserter >= 6 and have transport-belt >= 60 and have requester-chest >= 2
   decon -51,39,-51,39
   decon -51,41,-51,41
   decon -49,43,-49,43
@@ -73,39 +130,25 @@ paste out/pits.fkp @0,0 ghosts
   decon -21,79,-21,79
   paste out/frame2.fkp @0,0 ghosts
   paste out/rports.fkp @0,0 ghosts
-  request @2,24 requester-chest copper-plate=120
-  decon 3,24,3,24
-  at +30s
-  recipe @5,24 assembling-machine-1 copper-cable
-  paste out/hand1.fkp @0,0 ghosts
-  request @2,28 requester-chest iron-plate=60 copper-cable=180
-  decon 3,28,3,28
-  at +30s
-  recipe @5,28 assembling-machine-1 electronic-circuit
-  paste out/hand2.fkp @0,0 ghosts
-  when made electronic-circuit >= 80
-  request @2,32 requester-chest iron-plate=180 iron-gear-wheel=90 electronic-circuit=54
-  decon 3,32,3,32
-  at +30s
-  recipe @5,32 assembling-machine-1 electric-mining-drill
-  paste out/hand3.fkp @0,0 ghosts
-  when made electric-mining-drill >= 17
+  cp: paste out/iron1.fkp @0,0 ghosts
+  at +6m
+  save rows1
   # the burner pits give back their hands, furnaces, drills and requesters
-  decon -48,31,-48,31
-  decon -46,31,-46,31
-  decon -47,32,-47,32
-  decon -49,35,-49,35
-  decon -45,35,-45,35
-  decon -47,31,-47,31
-  decon -48,33,-48,33
-  decon -50,30,-50,30
-  decon -45,30,-45,30
+  decon -45,31,-45,31
+  decon -43,31,-43,31
+  decon -44,32,-44,32
+  decon -46,35,-46,35
+  decon -42,35,-42,35
+  decon -44,31,-44,31
+  decon -45,33,-45,33
+  decon -47,30,-47,30
+  decon -42,30,-42,30
+  decon -43,33,-43,33
   decon -46,33,-46,33
-  decon -49,33,-49,33
+  decon -41,33,-41,33
+  decon -46,34,-46,34
+  decon -42,34,-42,34
   decon -44,33,-44,33
-  decon -49,34,-49,34
-  decon -45,34,-45,34
-  decon -47,33,-47,33
   decon -25,73,-25,73
   decon -23,73,-23,73
   decon -24,74,-24,74
@@ -151,64 +194,20 @@ paste out/pits.fkp @0,0 ghosts
   decon -8,78,-8,78
   decon -4,78,-4,78
   decon -6,77,-6,77
-  decon -46,34,-46,34
+  decon -43,34,-43,34
   decon -23,74,-23,74
   decon -14,75,-14,75
-  cp: paste out/iron1.fkp @0,0 ghosts
-  request @2,24 requester-chest iron-plate=20 iron-gear-wheel=15 electronic-circuit=15
-  decon 3,24,3,24
-  at +30s
-  recipe @5,24 assembling-machine-1 inserter
-  paste out/hand1.fkp @0,0 ghosts
-  when built cp
-  save rows1
-  # the second rows and the electric coal drills: cable and circuits first, gears beside them
-  request @2,24 requester-chest copper-plate=200
-  decon 3,24,3,24
-  at +30s
-  recipe @5,24 assembling-machine-1 copper-cable
-  paste out/hand1.fkp @0,0 ghosts
-  request @2,28 requester-chest iron-plate=60 copper-cable=200
-  decon 3,28,3,28
-  at +30s
-  recipe @5,28 assembling-machine-1 electronic-circuit
-  paste out/hand2.fkp @0,0 ghosts
-  request @2,32 requester-chest iron-plate=250
-  decon 3,32,3,32
-  at +30s
-  recipe @5,32 assembling-machine-1 iron-gear-wheel
-  paste out/hand3.fkp @0,0 ghosts
-  when have electronic-circuit >= 110 and have iron-gear-wheel >= 150
-  request @2,24 requester-chest iron-plate=60 iron-gear-wheel=40 electronic-circuit=40
-  decon 3,24,3,24
-  at +30s
-  recipe @5,24 assembling-machine-1 inserter
-  paste out/hand1.fkp @0,0 ghosts
-  request @2,28 requester-chest iron-plate=200 iron-gear-wheel=100 electronic-circuit=60
-  decon 3,28,3,28
-  at +30s
-  recipe @5,28 assembling-machine-1 electric-mining-drill
-  paste out/hand2.fkp @0,0 ghosts
-  when have electric-mining-drill >= 22
+  decon -5,76,-5,76
+  when have transport-belt >= 120 and have inserter >= 8 and have lab >= 6
+  s_redfeed: paste out/s_redfeed.fkp @0,0 ghosts
+  s_red: paste out/s_red.fkp @0,0 ghosts
+  s_labs: paste out/s_labs.fkp @0,0 ghosts
+  when have electric-mining-drill >= 10 and have inserter >= 6 and have transport-belt >= 40
   rw: paste out/iron2.fkp @0,0 ghosts
   paste medium-electric-pole @-19,77
-  at +1m
-  request @2,24 requester-chest copper-plate=100
-  decon 3,24,3,24
-  at +30s
-  recipe @5,24 assembling-machine-1 copper-cable
-  paste out/hand1.fkp @0,0 ghosts
-  request @2,28 requester-chest iron-plate=60 copper-cable=150
-  decon 3,28,3,28
-  at +30s
-  recipe @5,28 assembling-machine-1 electronic-circuit
-  paste out/hand2.fkp @0,0 ghosts
-  request @2,32 requester-chest iron-plate=60 iron-gear-wheel=30
-  decon 3,32,3,32
-  at +30s
-  recipe @5,32 assembling-machine-1 transport-belt
-  paste out/hand3.fkp @0,0 ghosts
-  when built rw
+  paste medium-electric-pole @-10,77
+  ]
+  )
   save rows2
 ]
-end +60m
+end +90m

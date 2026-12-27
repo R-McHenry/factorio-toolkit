@@ -10,8 +10,8 @@ MORE = [(73, [-29, -26, -23, -20, -17, -14, -11, -8, -5], "iron-ore", "storage-c
 PORTS = [(-18, 93), (-46, 50)]
 
 rows.write(os.path.join(HERE, "ents/rows.ent"), ROWS)
-coal = [f"cd{i}: electric-mining-drill {x},56 N resource=coal" for i, x in enumerate((43, 46, 49, 52))]
-coal += [f"cb{i}: {c} {x},54" for i, (x, c) in enumerate(zip((43, 46, 49, 52), ("passive-provider-chest",) * 3 + ("storage-chest",)))]
+coal = [f"cd{i}: electric-mining-drill {x},56 N resource=coal" for i, x in enumerate((46, 49))]
+coal += [f"cb{i}: {c} {x},54" for i, (x, c) in enumerate(zip((46, 49), ("storage-chest",) * 2))]
 rows.write(os.path.join(HERE, "ents/rows2.ent"), MORE, first=2, extra=coal)
 with open(os.path.join(HERE, "ents/rowports.ent"), "w") as f:
     f.write("".join(f"p{i}: roboport {x},{y}\n" for i, (x, y) in enumerate(PORTS)))
@@ -26,7 +26,7 @@ for part in ("pits",):
         if w[:1] == ["e"] and w[2] != "medium-electric-pole":
             gone.add(tuple(int(v) for v in w[3].split(",")[:2]))
 lay = stands.layout
-gone |= {(-46, 34), (-23, 74), (-14, 75)}
+gone |= {(-43, 34), (-23, 74), (-14, 75), (-5, 76)}
 drop = [k for k, e in lay.entities.items() if tuple(lay.xy(e)) in gone]
 stands = dataclasses.replace(stands, layout=lay.with_entities(remove=drop))
 d = elaborate(os.path.join(HERE, "rows.fk"))

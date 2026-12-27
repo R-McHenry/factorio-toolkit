@@ -4,14 +4,10 @@ inst r literal origin 0,0 rot 0
 inst s literal origin 0,0 rot 0
 cover power
 cover stands
-e s/cb0 passive-provider-chest 43,54
-e s/cb1 passive-provider-chest 46,54
-e s/cb2 passive-provider-chest 49,54
-e s/cb3 storage-chest 52,54
-e s/cd0 electric-mining-drill 43,56 resource=coal
-e s/cd1 electric-mining-drill 46,56 resource=coal
-e s/cd2 electric-mining-drill 49,56 resource=coal
-e s/cd3 electric-mining-drill 52,56 resource=coal
+e s/cb0 storage-chest 46,54
+e s/cb1 storage-chest 49,54
+e s/cd0 electric-mining-drill 46,56 resource=coal
+e s/cd1 electric-mining-drill 49,56 resource=coal
 e s/r2_b0 transport-belt -33,79 E
 e s/r2_b1 transport-belt -32,79 E
 e s/r2_b2 transport-belt -31,79 E

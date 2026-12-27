@@ -1,9 +1,9 @@
 fkp 3 opening
-inst b1 literal origin 2,24 rot 0
-inst b2 literal origin 2,28 rot 0
-inst b3 literal origin 2,32 rot 0
+inst b1 literal origin 14,-6 rot 0
+inst b2 literal origin 14,-2 rot 0
+inst b3 literal origin 14,2 rot 0
 inst coal literal origin 48,47 rot 0
-inst cu1 literal origin -47,30 rot 0
+inst cu1 literal origin -44,30 rot 0
 inst fe1 literal origin -24,72 rot 0
 inst fe2 literal origin -15,73 rot 0
 inst fe3 literal origin -6,74 rot 0
@@ -27,6 +27,14 @@ inst plant/west/m literal origin -14,-8 rot 2
 inst ports literal origin 0,0 rot 0
 inst pump module origin -33,-33 rot 0 box 0,0,0,0
 inst pump/m literal origin -33,-33 rot 0
+inst s_asm literal origin 0,0 rot 0
+inst s_belt literal origin 0,0 rot 0
+inst s_drl literal origin 0,0 rot 0
+inst s_head literal origin 0,0 rot 0
+inst s_ins literal origin 0,0 rot 0
+inst s_labs literal origin 0,0 rot 0
+inst s_red literal origin 0,0 rot 0
+inst s_redfeed literal origin 0,0 rot 0
 net plant/steam_e
 net plant/steam_w
 net water

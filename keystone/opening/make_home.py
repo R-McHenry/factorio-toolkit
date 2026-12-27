@@ -99,5 +99,10 @@ def compile_design(src, parts, research="none", keep=(), stands=None, box=(-100,
 
 
 if __name__ == "__main__":
+    import starter
+    names = starter.write()
+    src = open(os.path.join(HERE, "opening.fk")).read().split("# starter")[0]
+    open(os.path.join(HERE, "opening.fk"), "w").write(src + "# starter\n" + "".join(f'{n} = Literal<file="ents/{n}.ent"> @(0, 0)\n' for n in names))
     compile_design("opening.fk", {"frame": [], "power": ["plant", "pump"], "ports": ["ports"], "yard": ["b1", "b2", "b3"], "labs": ["labs"],
-                                  "coalpit": ["coal"], "pits": ["fe1", "fe2", "fe3", "cu1"], "pipes": ["*"]})
+                                  "coalpit": ["coal"], "pits": ["fe1", "fe2", "fe3", "cu1"],
+                                  **{n: [n] for n in names}, "pipes": ["*"]})

@@ -1,0 +1,13 @@
+# written by starter.py
+h0: inserter -22,32 N
+l0: lab -22,34
+h1: inserter -18,32 N
+l1: lab -18,34
+h2: inserter -14,32 N
+l2: lab -14,34
+h3: inserter -10,32 N
+l3: lab -10,34
+h4: inserter -6,32 N
+l4: lab -6,34
+h5: inserter -2,32 N
+l5: lab -2,34

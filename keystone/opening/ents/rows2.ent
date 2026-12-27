@@ -1,12 +1,8 @@
 # written by rows.py
-cd0: electric-mining-drill 43,56 N resource=coal
-cd1: electric-mining-drill 46,56 N resource=coal
-cd2: electric-mining-drill 49,56 N resource=coal
-cd3: electric-mining-drill 52,56 N resource=coal
-cb0: passive-provider-chest 43,54
-cb1: passive-provider-chest 46,54
-cb2: passive-provider-chest 49,54
-cb3: storage-chest 52,54
+cd0: electric-mining-drill 46,56 N resource=coal
+cd1: electric-mining-drill 49,56 N resource=coal
+cb0: storage-chest 46,54
+cb1: storage-chest 49,54
 r2_d0: electric-mining-drill -29,74 S resource=iron-ore
 r2_f0: stone-furnace -29,77
 r2_c0: inserter -29,78 S
