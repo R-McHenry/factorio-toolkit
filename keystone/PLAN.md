@@ -125,10 +125,10 @@ So Vulcanus is a small place with four things to do: carbide, packs, calcite, an
 | | an hour | rockets an hour |
 |---|---|---|
 | packs, sixty a minute (made in foundries, half more: 40 crafts) | 3,600 | 4 |
-| calcite for phase two at home, 225 a minute, if no ship gathered it | 13,500 | 27 |
+| calcite for phase two at home, 225 a minute | 13,500 | 27 |
 | carbide for home's foundries, over some four hours | 2,100 | 4 |
 
-Tungsten for it: some 7.5 ore a second for the packs and 1.2 for home's carbide, a handful of large drills. **Calcite is the freight that never ends**, 270 slots of a hold every hour, and it need not come off Vulcanus at all: see the next page.
+Tungsten for it: some 7.5 ore a second for the packs and 1.2 for home's carbide, a handful of large drills. **Calcite is the freight that never ends.** Ships cannot gather it yet when it is first wanted: crushing ice for calcite is a study of Gleba's packs with purple and yellow (I had overlooked that). So it comes off Vulcanus: 27 rockets an hour for all of phase two, seven for the metal of phase one. A yard like home's sends up 33. On the ship it is 4,100 a round trip of eighteen minutes, 82 slots, so one freighter carries it all. A rocket of 500 calcite melts 25,000 ore into half as much again, twice over: it is worth its rocket many times.
 
 The home mines need not wait for all of it. A row of furnaces is changed for foundries where it stands closest to running short: iron first, the eastern trio falling fastest.
 
@@ -146,9 +146,15 @@ Measured (`bench/chunks_*`; five of the cases asked again by me and alike within
 
 **A ship that lies still catches almost nothing; a flying one drowns in it.** Most of the catch is what shot rocks leave, two chunks to a small one and six to a medium. In flight only collectors on the bow count, one to every ten or thirteen tiles of width. Going out from Nauvis metal, coal and ice come three, two and one; towards Aquilo mostly ice.
 
-**So the freighter gathers the calcite on its way.** One of thirty wide, slow, between Nauvis and Vulcanus catches 72 metal, 39 coal and 21 ice chunks a minute. By the recipes the ice makes 47 calcite a minute, and 90 if the coal chunks not needed for fuel are turned into ice first: three such ships carry phase two at home. It shoots some 16 medium and 46 small rocks a minute; in plain magazines that is about 930 iron, and its own metal chunks give 2,000 ore. It feeds itself twice over, without any damage research. It has to go to Vulcanus for packs and carbide anyway.
+**So a ship feeds itself on its way.** `blocks/shuttle.fk` was built to see what that takes: thirty wide, 110 long, 2,500 tiles of deck, 18 gun turrets, 28 electric furnaces, solar power. It flew ten round trips to Vulcanus and back in three hours with no damage studies, on magazines and fuel wholly its own, 500 packs and 1,000 carbide aboard each time (the helper's run). What it taught:
 
-This is the first ship to build well: **the shuttle**, thirty wide, that makes its rounds and its fuel of what it catches, lands calcite, and is copied when more is wanted. What it learns, the great ship is made of.
+- **Rounds bind, not fuel.** It makes 270 magazines a minute. At 26 km/s its guns ask 140, at 46 some 315, and then some stand dry. The first ship wants more iron on deck or better rounds, not more engine.
+- **Walls and spares keep a ship alive.** Two before it, without walls on the flanks and with few spares, died on the first and third trip: a rock took one belt on the edge, the ice stopped, the oxidizer ran out; or a hole stood in the lane of the rounds. With both it wore away slowly: 220 tiles of deck, 15 hands and all spare collectors in three hours. So a ship is supplied anew every five trips, no lane it lives by runs along the edge, and guns cover the flanks too.
+- **Speed costs pieces.** At 64 km/s on average it lost four in a round trip, at 98 thirty-four, at full fuel it was wrecked.
+- Calcite, once it may, is a gift by the way: 44 a minute landed, not the 90 of my sum.
+- It takes 88 rockets to build and 28 to stock. Deck is half of that, 48,000 steel.
+
+**The first ship to build is therefore a plain freighter**: this one with ice crushed the plain way and no reprocessing, with a hold for calcite, more rounds and guns on the flanks. What it learns, the great ship is made of.
 
 ## What it costs to build
 
@@ -183,7 +189,7 @@ Everything phase one is built of hangs on 27 studies: some 2,000 red and 1,800 g
 ## What I do not know yet
 
 - **Where the oil comes from.** Phase two asks for some 630 crude a second as built, half of it known need; a well starts near ten and sinks to two. Wells carry phase one. After that: coal made into oil (it wants Vulcanus's packs), modules that make more plastic of the same gas, or both.
-- **What a ship can crush, smelt and shoot at once** on its own deck, and whether plain magazines hold off the rocks at every speed. The catch is known ("Ships gather as they fly"), a working ship is not.
+- **What the way to Aquilo asks of a ship.** To Vulcanus plain magazines do. Farther out come big rocks that shrug off bullets, and there is no railgun before Aquilo: rockets made on deck, and how many, is the next thing to measure.
 
 ## The second power supply, on its ground
 
