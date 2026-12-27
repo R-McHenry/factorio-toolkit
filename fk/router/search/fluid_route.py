@@ -84,6 +84,23 @@ def _holds(r, net):
 
 _CONTESTED = "\0contested"          # a connection tile two nets (or a net and nobody) need
 PIPE_COST, TURN_COST = 1.0, 0.25
+
+
+def _shared(reserve, t, net):
+    """The reserve of tile ``t`` once ``net`` needs it too. The parts of one joined net (``n``,
+    ``n:p1`` ...: ``ends``) carry one fluid and are joined as they stand, so they share the tile:
+    a module's ``i -> o``, whole by its own pipes, took the tile outside its open port from the
+    run that comes to it."""
+    if t not in reserve or reserve[t] == net:
+        return net
+    held = reserve[t]
+    if held is None or held == _CONTESTED or net is None:
+        return _CONTESTED
+    both = (held if isinstance(held, frozenset) else frozenset((held,))) \
+        | (net if isinstance(net, frozenset) else frozenset((net,)))
+    return both if len({n.rsplit(":p", 1)[0] for n in both}) == 1 else _CONTESTED
+
+
 JUMP_COST, JUMP_PER_TILE = 4.0, 0.1   # a pair costs less than pipes from 5 tiles end to end
 _PER_TILE = 0.5                       # the cheapest cost of a tile (a 10-tile jump): A* stays exact
 
@@ -391,10 +408,7 @@ def _world(flat, lay, cat, nets_all, blocked, box, keep, standing=((), ())):
                     b = _port_end(flat, pe, key, item, side)
                     owners.setdefault((key, b.box), net)
                     t = b.conns[0].target
-                    if t in w.reserve and w.reserve[t] != net:
-                        w.reserve[t] = _CONTESTED
-                    else:
-                        w.reserve[t] = net
+                    w.reserve[t] = _shared(w.reserve, t, net)
                     continue
                 e = lay.entities.get(key)
                 con = key in (getattr(flat, "connectors", None) or {})
@@ -412,7 +426,7 @@ def _world(flat, lay, cat, nets_all, blocked, box, keep, standing=((), ())):
                     for t in (fkpmod.tiles_of(cat, e) if e is not None else ()):
                         w.owner[t] = net
                     t = pb.conns[0].target
-                    w.reserve[t] = net if w.reserve.get(t, net) == net else _CONTESTED
+                    w.reserve[t] = _shared(w.reserve, t, net)
                     lit_ports.add(key)
                     continue
                 b = connectmod.endpoint_box(_boxes(cat, e), item, side) if e is not None else None
@@ -450,10 +464,7 @@ def _world(flat, lay, cat, nets_all, blocked, box, keep, standing=((), ())):
                                   or at[(n, key)] == (tuple(c.tile), tuple(c.target)))
                     if not o:
                         o = None
-                if c.target in w.reserve and w.reserve[c.target] != o:
-                    w.reserve[c.target] = _CONTESTED
-                else:
-                    w.reserve[c.target] = o
+                w.reserve[c.target] = _shared(w.reserve, c.target, o)
     g = connectmod.graph(list(lay.entities.values()), cat, edges or None)
     for a, b in sorted(g.fluid_pairs.items()):
         if a < b:

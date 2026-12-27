@@ -8,10 +8,10 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 216 |
-| Tests | 2301 |
+| Test files | 217 |
+| Tests | 2303 |
 | Of them xfail | 1 |
-| Tests naming no id | 56 |
+| Tests naming no id | 57 |
 | Promises in SPEC.md | 300 |
 | Promises a test names | 287 |
 | Promises no test names | 13 |
@@ -26,7 +26,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 4. Nets | 14 | 14 | 0 | 118 |
 | 5. Asks | 9 | 9 | 0 | 75 |
 | 6. Judging and the verdict | 10 | 10 | 0 | 129 |
-| 7. What stands | 7 | 7 | 0 | 67 |
+| 7. What stands | 7 | 7 | 0 | 68 |
 | 8. Sharing a belt | 4 | 4 | 0 | 50 |
 | 9. Reuse | 6 | 6 | 0 | 43 |
 | 10. The make script | 33 | 30 | 3 | 249 |
@@ -36,7 +36,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 14. Pictures | 9 | 9 | 0 | 24 |
 | 15. The planner and its plans | 39 | 38 | 1 | 377 |
 | 16. Covers | 14 | 14 | 0 | 113 |
-| 17. The language | 47 | 46 | 1 | 328 |
+| 17. The language | 47 | 46 | 1 | 329 |
 | 18. Working with a game | 23 | 23 | 0 | 274 |
 | 19. Circuits | 20 | 18 | 2 | 101 |
 | 20. Terrain | 9 | 7 | 2 | 72 |
@@ -150,7 +150,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 |---|---|---|
 | S1 | 1 | test_router_calls.py (1) |
 | S2 | 21 | test_corpus_p39_bus.py (1), test_judge_bare_ports.py (1), test_merge_p39_kiss.py (3), test_router_calls.py (4), test_router_p39_already_routed.py (3), test_router_p40_tier_floor.py (1), test_router_p44_hierarchy.py (2), test_router_p65_carried_unplanned.py (2), test_router_pass25_net_met.py (2), test_router_time_judge.py (2) |
-| S3 | 15 | test_compile_p26_promises.py (1), test_corpus_p39_bus.py (1), test_covers_power.py (1), test_design_p29_seeds_add_net.py (1), test_judge_bare_ports.py (1), test_p59_hand_standing_line.py (1), test_router_calls.py (2), test_router_fluid_player.py (4), test_router_hand_line.py (1), test_router_p40_tier_floor.py (1), test_router_p44_hand_other_belt.py (1) |
+| S3 | 16 | test_compile_p26_promises.py (1), test_corpus_p39_bus.py (1), test_covers_power.py (1), test_design_p29_seeds_add_net.py (1), test_judge_bare_ports.py (1), test_p59_hand_standing_line.py (1), test_router_calls.py (2), test_router_fluid_player.py (4), test_router_fluid_through_port.py (1), test_router_hand_line.py (1), test_router_p40_tier_floor.py (1), test_router_p44_hand_other_belt.py (1) |
 | S4 | 15 | test_design_p29_seeds_add_net.py (2), test_design_p44_port_edge.py (1), test_design_power_search_edit.py (2), test_lang_parser.py (3), test_router_calls.py (1), test_router_p39_already_routed.py (1), test_router_p40_seed_reach.py (3), test_router_p57_cut_every_port.py (1), test_router_pass18_h4_seeds.py (1) |
 | S5 | 6 | test_design_power_search_edit.py (1), test_lang_parser.py (1), test_router_calls.py (3), test_router_p39_already_routed.py (1) |
 | S6 | 2 | test_router_calls.py (1), test_router_keep_off_ends.py (1) |
@@ -345,7 +345,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | M13 | 13 | test_design_elaborate.py (2), test_inst_shape.py (2), test_lang_parser.py (3), test_layout_box.py (1), test_merge_p39_merge.py (2), test_promises_g1_whole_cells.py (1), test_router_box.py (1), test_router_p40_bus_parts.py (1) |
 | M14 | 13 | test_design_elaborate.py (2), test_router_belt_only_module.py (1), test_router_p43_module_area.py (2), test_router_p44_named_tier.py (1), test_router_p46_shut_box.py (3), test_router_p57_cut_every_port.py (3), test_router_splitter_port.py (1) |
 | M15 | 5 | test_compile_p26_promises.py (5) |
-| M16 | 18 | test_design_elaborate.py (2), test_design_p44_port_edge.py (2), test_lang_p19_fluid_box.py (1), test_lang_parser.py (2), test_p59_hand_standing_line.py (1), test_router_p55_connector.py (5), test_router_p56_corridor.py (1), test_router_p57_cut_every_port.py (4) |
+| M16 | 19 | test_design_elaborate.py (2), test_design_p44_port_edge.py (2), test_lang_p19_fluid_box.py (1), test_lang_parser.py (2), test_p59_hand_standing_line.py (1), test_router_fluid_through_port.py (1), test_router_p55_connector.py (5), test_router_p56_corridor.py (1), test_router_p57_cut_every_port.py (4) |
 | M17 | 13 | test_design_elaborate.py (4), test_judge_ports.py (1), test_lang_parser.py (3), test_router_calls.py (2), test_router_hand_line.py (1), test_router_port_cells.py (2) |
 | M18 | 6 | test_circuits.py (2), test_circuits_p29_connectors.py (2), test_lang_parser.py (2) |
 | M19 | 6 | test_design_elaborate.py (1), test_design_power_search_edit.py (3), test_lang_parser.py (2) |
@@ -613,6 +613,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_router_end_lanes.py | 5 | 0 | F1 H1 N2 | F1 H1 N2 |
 | test_router_fluid_merged.py | 2 | 0 | G12 J1 | G12 J1 |
 | test_router_fluid_player.py | 4 | 0 | N5 S3 | M17 N5 S3 |
+| test_router_fluid_through_port.py | 2 | 0 | M16 S3 | M16 S3 |
 | test_router_grow_bus.py | 1 | 0 | - | N6 S2 |
 | test_router_hand_line.py | 1 | 0 | M17 S3 | M17 N1 S3 |
 | test_router_join_place.py | 1 | 0 | - | N6 |
@@ -688,6 +689,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 - test_oracle_fluid_amount.py: `FluidAmount.test_carry_drops_residue`, `FluidAmount.test_fluid_amount_floor`, `FluidAmount.test_meter_sends_no_residue`, `FluidAmount.test_lua_refuses_small_amounts`
 - test_planner_play_items.py: `Defence.test_the_defence_modules_lay_their_turrets_and_mines`
 - test_router_carried_fluid.py: `CarriedFluid.test_a_refinery_rows_gas_routes_to_a_port_away_from_it`
+- test_router_fluid_through_port.py: `WireEnds.test_a_wire_end_names_its_side_on_a_key_without_a_slash_too`
 - test_router_grow_bus.py: `GrowBus.test_a_lane_and_a_cell_more_leave_what_stands_and_are_judged_whole`
 - test_router_join_place.py: `JoinPlace.test_one_maker_of_two_places_routes_and_the_empty_place_brings_nothing`
 - test_router_obstacles.py: `RouterObstacles.test_blocked_allows_underground_tunnel`, `RouterObstacles.test_no_underground_blocks_tunnel_through_tile`, `RouterObstacles.test_ug_ends_avoids_combining_with_existing_underground`

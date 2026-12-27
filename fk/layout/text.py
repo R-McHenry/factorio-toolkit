@@ -91,7 +91,7 @@ def _natural_key(s):
 def split_end(end: str):
     """A ``w`` end -> (entity key, connector word or None)."""
     key, dot, port = end.rpartition(".")
-    if dot and port in _PORTS and "/" in key:
+    if dot and port in _PORTS and key:
         return key, port
     return end, None
 
