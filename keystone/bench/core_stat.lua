@@ -11,9 +11,9 @@ for _, i in ipairs({"sulfuric-acid", "lubricant", "heavy-oil", "petroleum-gas"})
 out.units = F.current_research and F.research_progress * F.current_research.research_unit_count or -1
 F.research_progress = 0
 local name = {} for k, v in pairs(defines.entity_status) do name[v] = k end
-local areas = {circuits = {212, 20, 36, 22}, plastic = {220, 96, 13, 13}, sulfur = {220, 126, 6, 17}, red = {212, 150, 139, 18},
-  works = {212, 366, 240, 34}, science = {212, 426, 62, 36}, labs = {220, 486, 180, 9}, refinery = {212, 70, 71, 21},
-  acid = {220, 196, 6, 11}, lube = {220, 212, 6, 7}, battery = {220, 224, 6, 16}, robots = {220, 246, 57, 17}}
+local areas = {circuits = {164, -238, 36, 22}, plastic = {168, -149, 13, 13}, sulfur = {172, -121, 6, 17}, red = {172, -88, 139, 18},
+  works = {164, 140, 251, 34}, science = {164, 185, 62, 36}, labs = {204, 240, 180, 9}, refinery = {164, -171, 71, 21},
+  acid = {172, -50, 6, 11}, lube = {172, -38, 6, 7}, battery = {176, -30, 6, 16}, robots = {172, -6, 57, 17}}
 for b, a in pairs(areas) do
   local r = {}
   for _, e in pairs(s.find_entities_filtered{area = {{a[1], a[2]}, {a[1] + a[3], a[2] + a[4]}}, type = {"assembling-machine", "lab"}}) do
@@ -44,7 +44,7 @@ end
 local goods = {{"roboport", 1.5}, {"big-electric-pole", 3}, {"land-mine", 40}, {"fast-transport-belt", 20}, {"transport-belt", 120}, {"underground-belt", 10}, {"splitter", 5},
   {"inserter", 30}, {"fast-inserter", 15}, {"assembling-machine-2", 4}, {"electric-mining-drill", 5}, {"steel-furnace", 6}, {"chemical-plant", 1}, {"pipe", 60},
   {"medium-electric-pole", 10}, {"gun-turret", 1}, {"piercing-rounds-magazine", 5}}
-local chests = s.find_entities_filtered{area = {{212, 400}, {452, 404}}, name = "passive-provider-chest"}
+local chests = s.find_entities_filtered{area = {{164, 174}, {416, 178}}, name = "passive-provider-chest"}
 out.chests = #chests
 for _, g in ipairs(goods) do
   local n, gone = 0, 0
@@ -58,9 +58,9 @@ for _, t in pairs(s.find_entities_filtered{name = "storage-tank"}) do
   for f, a in pairs(t.get_fluid_contents()) do out.fluid[f] = (out.fluid[f] or 0) + math.floor(a) end end
 -- the robots made and not flying: in the robot works' chests and roboports
 out.bots = {}
-for _, c in pairs(s.find_entities_filtered{area = {{220, 246}, {277, 263}}, name = "passive-provider-chest"}) do
+for _, c in pairs(s.find_entities_filtered{area = {{172, -6}, {229, 11}}, name = "passive-provider-chest"}) do
   for _, i in ipairs({"construction-robot", "logistic-robot"}) do out.bots[i] = (out.bots[i] or 0) + c.get_item_count(i) end end
-local net = s.find_logistic_network_by_position({230, 254}, F)
+local net = s.find_logistic_network_by_position({182, 1}, F)
 out.net = net and {cells = #net.cells, construction = net.get_item_count("construction-robot"), logistic = net.get_item_count("logistic-robot")} or {cells = 0}
 local p = s.find_entities_filtered{position = {-12.5, 200.5}, type = "electric-pole"}[1]
 local es, mw = p.electric_network_statistics, 0

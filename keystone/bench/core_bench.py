@@ -19,10 +19,10 @@ def counters(green=1):
     for g, (item, x, lanes, how, y, rate) in G.GROUPS.items():
         if g == "gc": lanes = green
         for k in range(lanes):
-            c[f"{g}.head{k}"] = (x + k, y + 21) if how == "join" else (x + k, 0) if y == 0 else (0, y + k)
+            c[f"{g}.head{k}"] = (x + k, y + 21) if how == "join" else (x + k, y)
         mine = sorted((t for t in G.TAPS if t[0] == g), key=lambda t: t[2])
         for _, user, ty, _ in mine: c[f"take.{g}_{user}"] = (x + 4, ty + 4)
-        for k in range(lanes): c[f"{g}.south{k}"] = (x + k, G.HEIGHT - 3)
+        for k in range(lanes): c[f"{g}.south{k}"] = (x + k, G.SOUTH - 3)
     return c
 
 def state(): return os.path.join(B, "state.json")
@@ -37,9 +37,9 @@ if cmd == "setup":
     for g, (item, x, lanes, how, y, rate) in G.GROUPS.items():
         if how != "head": continue
         k = 43 if g == "fe" else 16 if g == "st" else 60
-        words += [f"north:{item}:{x + i}:{k}" if y == 0 else f"west:{item}:{y + i}:{k}" for i in range(lanes)]
-    words += [f"pipe:{fluid}:{y}" for _, fluid, _, (x, y), _ in G.PIPES]
-    words += [f"ports:212:{G.BLOCKS['works'][2]}", f"study:{STUDY}"] + [f"port:{x}:{y}" for x, y in G.PORTS]
+        words += [f"north:{item}:{x + i}:{y}:{k}" for i in range(lanes)]
+    words += [f"pipe:{fluid}:{x}:{y - 1 if side == 'n' else y + 1}" for _, fluid, (x, y), side, _ in G.PIPES]
+    words += [f"study:{STUDY}"] + [f"port:{x}:{y}" for x, y in G.PORTS]
     words += [f"count:{n}:{x}:{y}" for n, (x, y) in counters().items()]
     print(lua("core_feed.lua", *words).strip()[-1200:])
 elif cmd == "run":
@@ -53,7 +53,7 @@ elif cmd in ("cut", "back"):
     x, y = next((x + 4, ty + 4) for g, u, ty, _ in G.TAPS for x in [G.GROUPS[g][1]] if (g, u) == ("co", "plastic"))
     print(lua("core_cut.lua", cmd, x, y).strip())
 elif cmd == "grow":
-    def stamp(): return set(l for l in fk("game", "--file", f"{H}/stamp.lua", "-2,-2", "480", str(G.HEIGHT + 5), "--sim", "--folder", B).splitlines() if l.strip())
+    def stamp(): return set(l for l in fk("game", "--file", f"{H}/stamp.lua", f"{G.WEST - 2},{G.NORTH - 2}", str(G.EAST - G.WEST + 5), str(G.SOUTH - G.NORTH + 5), "--sim", "--folder", B).splitlines() if l.strip())
     old = stamp()
     o = fk("paste", sys.argv[3], "@0,0", "--sim", "--folder", B, ok=False); print("\n".join(o.strip().split("\n")[-8:])[:1500])
     now = stamp()

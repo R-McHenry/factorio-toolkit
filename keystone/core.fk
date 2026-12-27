@@ -4,88 +4,352 @@ import Refinery from "blocks/oil.fk"
 import Plastic from "blocks/plastic.fk"
 import Sulfur from "blocks/sulfur.fk"
 import RedCircuits from "blocks/red.fk"
-import Works from "blocks/works.fk"
+import Mines, Gears1, Gears, Sticks, Cable, Roboport, Assembler2, Drill, Turret, Rounds, ChemicalPlant, BigPole, MediumPole, Furnace, Splitter, Underground, FastInserter, Inserter, Pipe, FastBelt, Belt from "blocks/works.fk"
 import Science from "blocks/science.fk"
 import Labs from "blocks/labs.fk"
 import Acid, Lube from "blocks/acid.fk"
 import Battery from "blocks/battery.fk"
 import Robots from "blocks/robots.fk"
 import TapE1, TapE2, TapE4, JoinE2to1, JoinE2to2 from "blocks/lanes.fk"
-box (0, 0) (470, 536)
+import Pump from "power.fk"
+box (66, -255) (422, 281)
 
-circuits = Circuits<n=2> @(212, 20)
-refinery = Refinery<n=2> @(212, 70)
-plastic = Plastic<n=3> @(220, 96)
-sulfur = Sulfur<n=1> @(220, 126)
-red = RedCircuits<n=2> @(212, 150)
-acid = Acid<n=1> @(220, 196)
-lube = Lube<n=1> @(220, 212)
-battery = Battery<n=1> @(220, 224)
-robots = Robots<n=3> @(220, 246)
-works = Works @(212, 366)
-science = Science<n=2> @(212, 426)
-labs = Labs<n=30, p1=logistic-science-pack, p2=automation-science-pack> @(220, 486)
-port fe_head0: in iron-plate @(120, 0, n) rate=21.5/s
-port fe_head1: in iron-plate @(121, 0, n) rate=21.5/s
-port fe_head2: in iron-plate @(122, 0, n) rate=21.5/s
-port fe_head3: in iron-plate @(123, 0, n) rate=21.5/s
-fe_circuits = TapE4<item=iron-plate> @(120, 24)
-fe_chem = TapE4<item=iron-plate> @(120, 190)
-fe_works = TapE4<item=iron-plate> @(120, 296)
-fe_science = TapE4<item=iron-plate> @(120, 456)
-port fe_end0: out iron-plate @(120, 536, s) rate=0/s
-port fe_end1: out iron-plate @(121, 536, s) rate=0/s
-port fe_end2: out iron-plate @(122, 536, s) rate=0/s
-port fe_end3: out iron-plate @(123, 536, s) rate=0/s
-port cu_head0: in copper-plate @(126, 0, n) rate=30/s
-port cu_head1: in copper-plate @(127, 0, n) rate=30/s
-cu_circuits = TapE2<item=copper-plate> @(126, 8)
-cu_circuits2 = TapE2<item=copper-plate> @(126, 40)
-cu_red = TapE2<item=copper-plate> @(126, 110)
-cu_battery = TapE2<item=copper-plate> @(126, 222)
-cu_works = TapE2<item=copper-plate> @(126, 344)
-cu_science = TapE2<item=copper-plate> @(126, 424)
-port cu_end0: out copper-plate @(126, 536, s) rate=0/s
-port cu_end1: out copper-plate @(127, 536, s) rate=0/s
-gc_join = JoinE2to1<item=electronic-circuit> @(128, 8)
-gc_red = TapE1<item=electronic-circuit> @(132, 126)
-gc_robots = TapE1<item=electronic-circuit> @(132, 254)
-gc_works = TapE1<item=electronic-circuit> @(132, 312)
-gc_science = TapE1<item=electronic-circuit> @(132, 440)
-port gc_end0: out electronic-circuit @(132, 536, s) rate=0/s
-port st_head0: in steel-plate @(0, 70, w) rate=8/s
-st_robots = TapE1<item=steel-plate> @(138, 238)
-st_works = TapE1<item=steel-plate> @(138, 328)
-st_science = TapE1<item=steel-plate> @(138, 472)
-port st_end0: out steel-plate @(138, 536, s) rate=0/s
-pl_join = JoinE2to1<item=plastic-bar> @(140, 74)
-pl_red = TapE1<item=plastic-bar> @(144, 142)
-port pl_end0: out plastic-bar @(144, 536, s) rate=0/s
-rc_join = JoinE2to1<item=advanced-circuit> @(146, 100)
-rc_robots = TapE1<item=advanced-circuit> @(150, 270)
-rc_works = TapE1<item=advanced-circuit> @(150, 360)
-rc_science = TapE1<item=advanced-circuit> @(150, 504)
-port rc_end0: out advanced-circuit @(150, 536, s) rate=0/s
-port br_head0: in stone-brick @(0, 164, w) rate=30/s
-br_works = TapE1<item=stone-brick> @(156, 376)
-port br_end0: out stone-brick @(156, 536, s) rate=0/s
-port co_head0: in coal @(162, 0, n) rate=30/s
-co_plastic = TapE1<item=coal> @(162, 64)
-co_works = TapE1<item=coal> @(162, 392)
-port co_end0: out coal @(162, 536, s) rate=0/s
-su_join = JoinE2to1<item=sulfur> @(164, 80)
-su_acid = TapE1<item=sulfur> @(168, 206)
-su_works = TapE1<item=sulfur> @(168, 408)
-su_science = TapE1<item=sulfur> @(168, 488)
-port su_end0: out sulfur @(168, 536, s) rate=0/s
-ba_join = JoinE2to1<item=battery> @(170, 150)
-ba_robots = TapE1<item=battery> @(174, 174)
-port ba_end0: out battery @(174, 536, s) rate=0/s
-port water_ref: in water @(0, 88, w) rate=212/s
-port water_acid: in water @(0, 196, w) rate=100/s
-port crude: in crude-oil @(0, 66, w) rate=160/s
-port water_su: in water @(0, 128, w) rate=60/s
-port water_works: in water @(0, 395, w) rate=40/s
+module GroundWorks box (0, 0) (250, 37) {
+  mines = Mines @(0, 0)
+  g1 = Gears1 @(16, 0)
+  g2 = Gears @(24, 0)
+  g3 = Gears @(32, 0)
+  g4 = Gears @(40, 0)
+  g5 = Gears @(48, 0)
+  g6 = Gears @(56, 0)
+  sticks = Sticks @(64, 0)
+  cable = Cable @(72, 0)
+  b0 = Roboport @(80, 0)
+  b1 = Assembler2 @(93, 0)
+  b2 = Drill @(103, 0)
+  b3 = Turret @(113, 0)
+  b4 = Rounds @(123, 0)
+  b5 = ChemicalPlant @(133, 0)
+  b6 = BigPole @(143, 0)
+  b7 = MediumPole @(153, 0)
+  b8 = Furnace @(163, 0)
+  b9 = Splitter @(173, 0)
+  b10 = Underground @(183, 0)
+  b11 = FastInserter @(193, 0)
+  b12 = Inserter @(203, 0)
+  b13 = Pipe @(213, 0)
+  b14 = FastBelt @(231, 0)
+  b15 = Belt @(241, 0)
+  port i0: in iron-plate @(0, 0, w)
+  port o0: out iron-plate @(250, 0, e)
+  port o1: out iron-gear-wheel @(250, 3, e)
+  port i2: in electronic-circuit @(0, 6, w)
+  port o2: out electronic-circuit @(250, 6, e)
+  port i3: in steel-plate @(0, 9, w)
+  port o3: out steel-plate @(250, 9, e)
+  port i4: in copper-plate @(0, 12, w)
+  port o4: out copper-plate @(250, 12, e)
+  port i5: in advanced-circuit @(0, 15, w)
+  port o5: out advanced-circuit @(250, 15, e)
+  port i6: in stone-brick @(0, 18, w)
+  port o6: out stone-brick @(250, 18, e)
+  port o7: out iron-stick @(250, 21, e)
+  port o8: out copper-cable @(250, 24, e)
+  port water: in water @(0, 29, w)
+  port coal: in coal @(0, 35, w)
+  port sulfur: in sulfur @(0, 37, w)
+  net w: water -> mines.water
+  net cl: coal -> mines.coal
+  net su: sulfur -> mines.sulfur
+  net n0_mines: i0 -> mines.i0
+  net n0_g1: mines.o0 -> g1.i0
+  net n0_g2: g1.o0 -> g2.i0
+  net n0_g3: g2.o0 -> g3.i0
+  net n0_g4: g3.o0 -> g4.i0
+  net n0_g5: g4.o0 -> g5.i0
+  net n0_g6: g5.o0 -> g6.i0
+  net n0_sticks: g6.o0 -> sticks.i0
+  net n0_cable: sticks.o0 -> cable.i0
+  net n0_b0: cable.o0 -> b0.i0
+  net n0_b1: b0.o0 -> b1.i0
+  net n0_b2: b1.o0 -> b2.i0
+  net n0_b3: b2.o0 -> b3.i0
+  net n0_b4: b3.o0 -> b4.i0
+  net n0_b5: b4.o0 -> b5.i0
+  net n0_b6: b5.o0 -> b6.i0
+  net n0_b7: b6.o0 -> b7.i0
+  net n0_b8: b7.o0 -> b8.i0
+  net n0_b9: b8.o0 -> b9.i0
+  net n0_b10: b9.o0 -> b10.i0
+  net n0_b11: b10.o0 -> b11.i0
+  net n0_b12: b11.o0 -> b12.i0
+  net n0_b13: b12.o0 -> b13.i0
+  net n0_b14: b13.o0 -> b14.i0
+  net n0_b15: b14.o0 -> b15.i0
+  net n0_end: b15.o0 -> o0 rate=0/s
+  net n1_g2: g1.o1 -> g2.i1
+  net n1_g3: g2.o1 -> g3.i1
+  net n1_g4: g3.o1 -> g4.i1
+  net n1_g5: g4.o1 -> g5.i1
+  net n1_g6: g5.o1 -> g6.i1
+  net n1_sticks: g6.o1 -> sticks.i1
+  net n1_cable: sticks.o1 -> cable.i1
+  net n1_b0: cable.o1 -> b0.i1
+  net n1_b1: b0.o1 -> b1.i1
+  net n1_b2: b1.o1 -> b2.i1
+  net n1_b3: b2.o1 -> b3.i1
+  net n1_b4: b3.o1 -> b4.i1
+  net n1_b5: b4.o1 -> b5.i1
+  net n1_b6: b5.o1 -> b6.i1
+  net n1_b7: b6.o1 -> b7.i1
+  net n1_b8: b7.o1 -> b8.i1
+  net n1_b9: b8.o1 -> b9.i1
+  net n1_b10: b9.o1 -> b10.i1
+  net n1_b11: b10.o1 -> b11.i1
+  net n1_b12: b11.o1 -> b12.i1
+  net n1_b13: b12.o1 -> b13.i1
+  net n1_b14: b13.o1 -> b14.i1
+  net n1_b15: b14.o1 -> b15.i1
+  net n1_end: b15.o1 -> o1 rate=0/s
+  net n2_mines: i2 -> mines.i2
+  net n2_g1: mines.o2 -> g1.i2
+  net n2_g2: g1.o2 -> g2.i2
+  net n2_g3: g2.o2 -> g3.i2
+  net n2_g4: g3.o2 -> g4.i2
+  net n2_g5: g4.o2 -> g5.i2
+  net n2_g6: g5.o2 -> g6.i2
+  net n2_sticks: g6.o2 -> sticks.i2
+  net n2_cable: sticks.o2 -> cable.i2
+  net n2_b0: cable.o2 -> b0.i2
+  net n2_b1: b0.o2 -> b1.i2
+  net n2_b2: b1.o2 -> b2.i2
+  net n2_b3: b2.o2 -> b3.i2
+  net n2_b4: b3.o2 -> b4.i2
+  net n2_b5: b4.o2 -> b5.i2
+  net n2_b6: b5.o2 -> b6.i2
+  net n2_b7: b6.o2 -> b7.i2
+  net n2_b8: b7.o2 -> b8.i2
+  net n2_b9: b8.o2 -> b9.i2
+  net n2_b10: b9.o2 -> b10.i2
+  net n2_b11: b10.o2 -> b11.i2
+  net n2_b12: b11.o2 -> b12.i2
+  net n2_b13: b12.o2 -> b13.i2
+  net n2_b14: b13.o2 -> b14.i2
+  net n2_b15: b14.o2 -> b15.i2
+  net n2_end: b15.o2 -> o2 rate=0/s
+  net n3_mines: i3 -> mines.i3
+  net n3_g1: mines.o3 -> g1.i3
+  net n3_g2: g1.o3 -> g2.i3
+  net n3_g3: g2.o3 -> g3.i3
+  net n3_g4: g3.o3 -> g4.i3
+  net n3_g5: g4.o3 -> g5.i3
+  net n3_g6: g5.o3 -> g6.i3
+  net n3_sticks: g6.o3 -> sticks.i3
+  net n3_cable: sticks.o3 -> cable.i3
+  net n3_b0: cable.o3 -> b0.i3
+  net n3_b1: b0.o3 -> b1.i3
+  net n3_b2: b1.o3 -> b2.i3
+  net n3_b3: b2.o3 -> b3.i3
+  net n3_b4: b3.o3 -> b4.i3
+  net n3_b5: b4.o3 -> b5.i3
+  net n3_b6: b5.o3 -> b6.i3
+  net n3_b7: b6.o3 -> b7.i3
+  net n3_b8: b7.o3 -> b8.i3
+  net n3_b9: b8.o3 -> b9.i3
+  net n3_b10: b9.o3 -> b10.i3
+  net n3_b11: b10.o3 -> b11.i3
+  net n3_b12: b11.o3 -> b12.i3
+  net n3_b13: b12.o3 -> b13.i3
+  net n3_b14: b13.o3 -> b14.i3
+  net n3_b15: b14.o3 -> b15.i3
+  net n3_end: b15.o3 -> o3 rate=0/s
+  net n4_mines: i4 -> mines.i4
+  net n4_g1: mines.o4 -> g1.i4
+  net n4_g2: g1.o4 -> g2.i4
+  net n4_g3: g2.o4 -> g3.i4
+  net n4_g4: g3.o4 -> g4.i4
+  net n4_g5: g4.o4 -> g5.i4
+  net n4_g6: g5.o4 -> g6.i4
+  net n4_sticks: g6.o4 -> sticks.i4
+  net n4_cable: sticks.o4 -> cable.i4
+  net n4_b0: cable.o4 -> b0.i4
+  net n4_b1: b0.o4 -> b1.i4
+  net n4_b2: b1.o4 -> b2.i4
+  net n4_b3: b2.o4 -> b3.i4
+  net n4_b4: b3.o4 -> b4.i4
+  net n4_b5: b4.o4 -> b5.i4
+  net n4_b6: b5.o4 -> b6.i4
+  net n4_b7: b6.o4 -> b7.i4
+  net n4_b8: b7.o4 -> b8.i4
+  net n4_b9: b8.o4 -> b9.i4
+  net n4_b10: b9.o4 -> b10.i4
+  net n4_b11: b10.o4 -> b11.i4
+  net n4_b12: b11.o4 -> b12.i4
+  net n4_b13: b12.o4 -> b13.i4
+  net n4_b14: b13.o4 -> b14.i4
+  net n4_b15: b14.o4 -> b15.i4
+  net n4_end: b15.o4 -> o4 rate=0/s
+  net n5_mines: i5 -> mines.i5
+  net n5_g1: mines.o5 -> g1.i5
+  net n5_g2: g1.o5 -> g2.i5
+  net n5_g3: g2.o5 -> g3.i5
+  net n5_g4: g3.o5 -> g4.i5
+  net n5_g5: g4.o5 -> g5.i5
+  net n5_g6: g5.o5 -> g6.i5
+  net n5_sticks: g6.o5 -> sticks.i5
+  net n5_cable: sticks.o5 -> cable.i5
+  net n5_b0: cable.o5 -> b0.i5
+  net n5_b1: b0.o5 -> b1.i5
+  net n5_b2: b1.o5 -> b2.i5
+  net n5_b3: b2.o5 -> b3.i5
+  net n5_b4: b3.o5 -> b4.i5
+  net n5_b5: b4.o5 -> b5.i5
+  net n5_b6: b5.o5 -> b6.i5
+  net n5_b7: b6.o5 -> b7.i5
+  net n5_b8: b7.o5 -> b8.i5
+  net n5_b9: b8.o5 -> b9.i5
+  net n5_b10: b9.o5 -> b10.i5
+  net n5_b11: b10.o5 -> b11.i5
+  net n5_b12: b11.o5 -> b12.i5
+  net n5_b13: b12.o5 -> b13.i5
+  net n5_b14: b13.o5 -> b14.i5
+  net n5_b15: b14.o5 -> b15.i5
+  net n5_end: b15.o5 -> o5 rate=0/s
+  net n6_mines: i6 -> mines.i6
+  net n6_g1: mines.o6 -> g1.i6
+  net n6_g2: g1.o6 -> g2.i6
+  net n6_g3: g2.o6 -> g3.i6
+  net n6_g4: g3.o6 -> g4.i6
+  net n6_g5: g4.o6 -> g5.i6
+  net n6_g6: g5.o6 -> g6.i6
+  net n6_sticks: g6.o6 -> sticks.i6
+  net n6_cable: sticks.o6 -> cable.i6
+  net n6_b0: cable.o6 -> b0.i6
+  net n6_b1: b0.o6 -> b1.i6
+  net n6_b2: b1.o6 -> b2.i6
+  net n6_b3: b2.o6 -> b3.i6
+  net n6_b4: b3.o6 -> b4.i6
+  net n6_b5: b4.o6 -> b5.i6
+  net n6_b6: b5.o6 -> b6.i6
+  net n6_b7: b6.o6 -> b7.i6
+  net n6_b8: b7.o6 -> b8.i6
+  net n6_b9: b8.o6 -> b9.i6
+  net n6_b10: b9.o6 -> b10.i6
+  net n6_b11: b10.o6 -> b11.i6
+  net n6_b12: b11.o6 -> b12.i6
+  net n6_b13: b12.o6 -> b13.i6
+  net n6_b14: b13.o6 -> b14.i6
+  net n6_b15: b14.o6 -> b15.i6
+  net n6_end: b15.o6 -> o6 rate=0/s
+  net n7_cable: sticks.o7 -> cable.i7
+  net n7_b0: cable.o7 -> b0.i7
+  net n7_b1: b0.o7 -> b1.i7
+  net n7_b2: b1.o7 -> b2.i7
+  net n7_b3: b2.o7 -> b3.i7
+  net n7_b4: b3.o7 -> b4.i7
+  net n7_b5: b4.o7 -> b5.i7
+  net n7_b6: b5.o7 -> b6.i7
+  net n7_b7: b6.o7 -> b7.i7
+  net n7_b8: b7.o7 -> b8.i7
+  net n7_b9: b8.o7 -> b9.i7
+  net n7_b10: b9.o7 -> b10.i7
+  net n7_b11: b10.o7 -> b11.i7
+  net n7_b12: b11.o7 -> b12.i7
+  net n7_b13: b12.o7 -> b13.i7
+  net n7_b14: b13.o7 -> b14.i7
+  net n7_b15: b14.o7 -> b15.i7
+  net n7_end: b15.o7 -> o7 rate=0.5/s
+  net n8_b0: cable.o8 -> b0.i8
+  net n8_b1: b0.o8 -> b1.i8
+  net n8_b2: b1.o8 -> b2.i8
+  net n8_b3: b2.o8 -> b3.i8
+  net n8_b4: b3.o8 -> b4.i8
+  net n8_b5: b4.o8 -> b5.i8
+  net n8_b6: b5.o8 -> b6.i8
+  net n8_b7: b6.o8 -> b7.i8
+  net n8_b8: b7.o8 -> b8.i8
+  net n8_b9: b8.o8 -> b9.i8
+  net n8_b10: b9.o8 -> b10.i8
+  net n8_b11: b10.o8 -> b11.i8
+  net n8_b12: b11.o8 -> b12.i8
+  net n8_b13: b12.o8 -> b13.i8
+  net n8_b14: b13.o8 -> b14.i8
+  net n8_b15: b14.o8 -> b15.i8
+  net n8_end: b15.o8 -> o8 rate=0.5/s
+}
+
+circuits = Circuits<n=2> @(164, -238)
+refinery = Refinery<n=2> @(164, -171)
+plastic = Plastic<n=3> @(168, -149)
+sulfur = Sulfur<n=1> @(172, -121)
+red = RedCircuits<n=2> @(172, -88)
+acid = Acid<n=1> @(172, -50)
+lube = Lube<n=1> @(172, -38)
+battery = Battery<n=1> @(176, -30)
+robots = Robots<n=3> @(172, -6)
+works = GroundWorks @(164, 140)
+science = Science<n=2> @(164, 185)
+labs = Labs<n=30, p1=logistic-science-pack, p2=automation-science-pack> @(204, 240)
+water_pump = Pump<fluid=water> @(158, -20, rot 2)
+crude_pump = Pump<fluid=crude-oil> @(156, 40, rot 0)
+port fe_head0: in iron-plate @(72, -255, n) rate=21.5/s
+port fe_head1: in iron-plate @(73, -255, n) rate=21.5/s
+port fe_head2: in iron-plate @(74, -255, n) rate=21.5/s
+port fe_head3: in iron-plate @(75, -255, n) rate=21.5/s
+fe_circuits = TapE4<item=iron-plate> @(72, -231)
+fe_chem = TapE4<item=iron-plate> @(72, -65)
+fe_works = TapE4<item=iron-plate> @(72, 41)
+fe_science = TapE4<item=iron-plate> @(72, 201)
+port fe_end0: out iron-plate @(72, 281, s) rate=0/s
+port fe_end1: out iron-plate @(73, 281, s) rate=0/s
+port fe_end2: out iron-plate @(74, 281, s) rate=0/s
+port fe_end3: out iron-plate @(75, 281, s) rate=0/s
+port cu_head0: in copper-plate @(78, -255, n) rate=30/s
+port cu_head1: in copper-plate @(79, -255, n) rate=30/s
+cu_circuits = TapE2<item=copper-plate> @(78, -247)
+cu_circuits2 = TapE2<item=copper-plate> @(78, -215)
+cu_red = TapE2<item=copper-plate> @(78, -145)
+cu_battery = TapE2<item=copper-plate> @(78, -33)
+cu_works = TapE2<item=copper-plate> @(78, 89)
+cu_science = TapE2<item=copper-plate> @(78, 169)
+port cu_end0: out copper-plate @(78, 281, s) rate=0/s
+port cu_end1: out copper-plate @(79, 281, s) rate=0/s
+gc_join = JoinE2to1<item=electronic-circuit> @(80, -247)
+gc_red = TapE1<item=electronic-circuit> @(84, -129)
+gc_robots = TapE1<item=electronic-circuit> @(84, -1)
+gc_works = TapE1<item=electronic-circuit> @(84, 57)
+gc_science = TapE1<item=electronic-circuit> @(84, 185)
+port gc_end0: out electronic-circuit @(84, 281, s) rate=0/s
+port st_head0: in steel-plate @(90, -255, n) rate=8/s
+st_robots = TapE1<item=steel-plate> @(90, -17)
+st_works = TapE1<item=steel-plate> @(90, 73)
+st_science = TapE1<item=steel-plate> @(90, 217)
+port st_end0: out steel-plate @(90, 281, s) rate=0/s
+pl_join = JoinE2to1<item=plastic-bar> @(92, -165)
+pl_red = TapE1<item=plastic-bar> @(96, -113)
+port pl_end0: out plastic-bar @(96, 281, s) rate=0/s
+rc_join = JoinE2to1<item=advanced-circuit> @(98, -155)
+rc_robots = TapE1<item=advanced-circuit> @(102, 15)
+rc_works = TapE1<item=advanced-circuit> @(102, 105)
+rc_science = TapE1<item=advanced-circuit> @(102, 261)
+port rc_end0: out advanced-circuit @(102, 281, s) rate=0/s
+port br_head0: in stone-brick @(108, -255, n) rate=30/s
+br_works = TapE1<item=stone-brick> @(108, 121)
+port br_end0: out stone-brick @(108, 281, s) rate=0/s
+port co_head0: in coal @(114, -255, n) rate=30/s
+co_plastic = TapE1<item=coal> @(114, -191)
+co_works = TapE1<item=coal> @(114, 137)
+port co_end0: out coal @(114, 281, s) rate=0/s
+su_join = JoinE2to1<item=sulfur> @(116, -175)
+su_acid = TapE1<item=sulfur> @(120, -49)
+su_works = TapE1<item=sulfur> @(120, 153)
+su_science = TapE1<item=sulfur> @(120, 233)
+port su_end0: out sulfur @(120, 281, s) rate=0/s
+ba_join = JoinE2to1<item=battery> @(122, -105)
+ba_robots = TapE1<item=battery> @(126, -81)
+port ba_end0: out battery @(126, 281, s) rate=0/s
+port water: in water @(250, -255, n) rate=412/s
+port crude: in crude-oil @(160, 281, s) rate=160/s
 
 net fe0_to_circuits: fe_head0 -> fe_circuits.i0
 net fe1_to_circuits: fe_head1 -> fe_circuits.i1
@@ -187,8 +451,7 @@ net lubricant: lube.out -> robots.lube
 net packs_r: science.rp -> labs.p2
 net packs_g: science.gp -> labs.p1
 net packs_b: science.bp -> labs.p3
-net water_ref_pipe: water_ref -> refinery.water
-net water_acid_pipe: water_acid -> acid.water
-net crude_pipe: crude -> refinery.crude
-net water_su_pipe: water_su -> sulfur.water
-net water_works_pipe: water_works -> works.water
+net water_pipe: water -> refinery.water, sulfur.water, acid.water, water_pump.back rate=40/s
+net water_works: water_pump.front -> works.water
+net crude_south: crude -> crude_pump.back rate=160/s
+net crude_north: crude_pump.front -> refinery.crude

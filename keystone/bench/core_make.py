@@ -11,14 +11,24 @@ os.makedirs(W, exist_ok=True)
 t0 = time.time()
 def say(*a): print(f"[{time.time() - t0:5.0f}s]", *a, flush=True)
 def box(x0, y0, x1, y1): return {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
-# kept free: second rows of circuits, plastic and red; the growth of acid, lubricant and batteries
-ROOM = {"circuits row 2": box(212, 44, 280, 65), "plastic row 2": box(214, 111, 260, 122), "red row 2": box(212, 169, 350, 186),
-        **{k: box(*v) for k, v in G.GROWTH.items()}}
-off = set().union(*ROOM.values())
-off |= box(-12, -12, G.WIDTH + 12, -1) | box(-12, 0, -1, G.HEIGHT + 12)     # the bench's ground, north and west
-wy = G.BLOCKS["works"][2]
-off |= box(212, wy + 38, 455, wy + 48)          # the bench's ports and their poles, over the works
-for px, py in G.PORTS: off |= box(px, py, px + 6, py + 3)   # ... its further ports, each with a pole east of it
+# the ground (nothing on water, a cliff or a rock; trees are left to the paste), the ground kept for growth (core_gen.ROOM), the
+# wells, what lies outside the box (the bench's sources stand there, and nothing goes west) and the bench's ports
+g = read_terrain(os.path.join(ROOT, "keystone", "fields", "core.ground"))
+ground = set(g.blocking()) | g.cliffs | {c for cells in g.rocks.values() for c in cells}
+off = set(ground) | set().union(*(box(*v) for v in G.ROOM.values())) | box(*G.WELLS)
+others = {}     # cell -> the neighbour's layout that has a piece on it
+for n in G.NEIGHBOURS:
+    p = os.path.join(ROOT, n)
+    if not os.path.exists(p): say("not here, so not kept off:", n); continue
+    lay_n, cat_n = read_layout(p), Catalog.load()
+    others.update({c: n for e in lay_n.entities.values() for c in lay_n.cells(cat_n, e)})
+off |= set(others)
+off |= box(G.WEST - 12, G.NORTH - 12, G.EAST + 12, G.NORTH - 1) | box(G.WEST - 12, G.SOUTH + 1, G.EAST + 12, G.SOUTH + 12)
+off |= box(G.WEST - 12, G.NORTH, G.WEST - 1, G.SOUTH) | box(G.EAST + 1, G.NORTH, G.EAST + 12, G.SOUTH)
+for px, py in G.PORTS: off |= box(px, py, px + 6, py + 3)   # the bench's ports, each with a pole east of it
+# the place of green's second lane, south of the last bend of the first: without this the first lane steps round the rocks at
+# (84, 253) through it, and growing moves those pieces
+if name == "core": off |= box(85, 245, 85, G.SOUTH)
 force(research="logistics")
 d = elaborate(os.path.join(ROOT, "keystone", name + ".fk")); t = asks(d)
 say("elaborated", len(d.findings), "findings")
@@ -73,4 +83,6 @@ for x in c.findings[:20]: say("  pole", x.code, x.msg[:300])
 lay = merge(lay, c.layout)
 write_layout(lay, os.path.join(W, out + ".fkp"))
 pos = [p for e in lay.entities.values() for p in lay.cells(cat, e)]
+say("cells shared with the neighbours:", sorted(set(pos) & set(others))[:10] or "none")
+say("pieces on water, cliff or rock:", sorted(set(pos) & ground)[:10] or "none", " west of x 66:", sum(x < G.WEST for x, y in pos))
 say("footprint x", min(p[0] for p in pos), max(p[0] for p in pos), "y", min(p[1] for p in pos), max(p[1] for p in pos), "entities", len(lay.entities))

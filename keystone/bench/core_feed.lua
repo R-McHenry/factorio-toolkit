@@ -1,6 +1,6 @@
 -- the bench only: what is free, the study and the counters. ARGS:
---   north:ITEM:X:K  west:ITEM:Y:K (a lane head at the north or west edge; of 60 ticks its last belt runs K; 60 always)
---   pipe:FLUID:Y (west edge)  ports:X:Y (six roboports over the works)  study:TECH  count:LABEL:X:Y
+--   north:ITEM:X:Y:K (a lane head at the north edge, whose first cell is X,Y; of 60 ticks its last belt runs K; 60 always)
+--   pipe:FLUID:X:Y (the cell outside a pipe head)  study:TECH  count:LABEL:X:Y
 local s, F = game.surfaces.nauvis, game.forces.player
 local function ent(t) t.force = F local e = s.create_entity(t) assert(e, t.name .. " " .. t.position[1] .. "," .. t.position[2]) return e end
 local R, G = defines.wire_connector_id.circuit_red, defines.wire_connector_id.circuit_green
@@ -33,14 +33,9 @@ local function source(item, x, y, dx, dy, dir, k)    -- (x, y): the layout's fir
 end
 for _, w in ipairs(ARGS.words) do
   local f = {} for p in w:gmatch("[^:]+") do f[#f + 1] = p end
-  if f[1] == "north" then source(f[2], tonumber(f[3]), 0, 0, -1, 8, tonumber(f[4]))
-  elseif f[1] == "west" then source(f[2], 0, tonumber(f[3]), -1, 0, 4, tonumber(f[4]))
+  if f[1] == "north" then source(f[2], tonumber(f[3]), tonumber(f[4]), 0, -1, 8, tonumber(f[5]))
   elseif f[1] == "pipe" then
-    ent{name = "infinity-pipe", position = {-.5, tonumber(f[3]) + .5}}.set_infinity_pipe_filter{name = f[2], percentage = 1, mode = "at-least"}
-  elseif f[1] == "ports" then
-    local x, y = tonumber(f[2]), tonumber(f[3])
-    for k = 0, 5 do ent{name = "roboport", position = {x + 20 + 46 * k, y + 44}}.energy = 1e8 end
-    for px = x - 4, x + 250, 7 do if #s.find_entities_filtered{position = {px + .5, y + 40.5}} == 0 then ent{name = "medium-electric-pole", position = {px + .5, y + 40.5}} end end
+    ent{name = "infinity-pipe", position = {tonumber(f[3]) + .5, tonumber(f[4]) + .5}}.set_infinity_pipe_filter{name = f[2], percentage = 1, mode = "at-least"}
   elseif f[1] == "port" then    -- a further roboport, its north-west cell, with a pole east of it
     local x, y = tonumber(f[2]), tonumber(f[3])
     ent{name = "roboport", position = {x + 2, y + 2}}.energy = 1e8

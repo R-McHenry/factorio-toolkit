@@ -1,56 +1,87 @@
 """Writes keystone/core.fk and keystone/core_grown.fk (one more red cell, one more green lane): python3.12 keystone/bench/core_gen.py
-Change the core here. Places, heads, taps and blocks are the tables below."""
-import os
+Change the core here. Places, heads, taps and blocks are the tables below. All cells are the world's (PLAN.md's core cells +
+(-48, -255)): the core is pasted at @0,0 on its real ground, fields/middle.ground."""
+import os, re
 KS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NORTH, SOUTH, WEST, EAST = -255, 281, 66, 422      # the box; nothing west of x 66 (the kit, and the ground kept for later)
 # group: item, west place x, lanes laid, how it begins: ("head", y) free supply, or ("join", y) a JoinE whose north row is y
-GROUPS = {"fe": ("iron-plate", 120, 4, "head", 0, 21.5), "cu": ("copper-plate", 126, 2, "head", 0, 30),
-          "gc": ("electronic-circuit", 132, 1, "join", 8, None), "st": ("steel-plate", 138, 1, "head", 70, 8),
-          "pl": ("plastic-bar", 144, 1, "join", 74, None), "rc": ("advanced-circuit", 150, 1, "join", 100, None),
-          "br": ("stone-brick", 156, 1, "head", 164, 30), "co": ("coal", 162, 1, "head", 0, 30),
-          "su": ("sulfur", 168, 1, "join", 80, None),
-          "ba": ("battery", 174, 1, "join", 150, None)}
+GROUPS = {"fe": ("iron-plate", 72, 4, "head", NORTH, 21.5), "cu": ("copper-plate", 78, 2, "head", NORTH, 30),
+          "gc": ("electronic-circuit", 84, 1, "join", -247, None), "st": ("steel-plate", 90, 1, "head", NORTH, 8),
+          "pl": ("plastic-bar", 96, 1, "join", -165, None), "rc": ("advanced-circuit", 102, 1, "join", -155, None),
+          "br": ("stone-brick", 108, 1, "head", NORTH, 30), "co": ("coal", 114, 1, "head", NORTH, 30),
+          "su": ("sulfur", 120, 1, "join", -175, None),
+          "ba": ("battery", 126, 1, "join", -105, None)}
 # blocks: name -> (instance, west x, north y). Labs takes its first two kinds swapped: science sends red on the north lane
-# westward, which is the right lane, and turns round into the labs' west edge still on the right.
-BLOCKS = {"circuits": ("Circuits<n=2>", 212, 20), "refinery": ("Refinery<n=2>", 212, 70), "plastic": ("Plastic<n=3>", 220, 96),
-          "sulfur": ("Sulfur<n=1>", 220, 126), "red": ("RedCircuits<n=$RED>", 212, 150), "acid": ("Acid<n=1>", 220, 196),
-          "lube": ("Lube<n=1>", 220, 212), "battery": ("Battery<n=1>", 220, 224), "robots": ("Robots<n=3>", 220, 246),
-          "works": ("Works", 212, 366), "science": ("Science<n=2>", 212, 426), "labs": ("Labs<n=30, p1=logistic-science-pack, p2=automation-science-pack>", 220, 486)}
+# westward, which is the right lane, and turns round into the labs' west edge still on the right. The labs stand 32 further
+# east than the plan drew, clear of the oil wells (168..192, 234..244). Blocks stand off the plan's places where the real ground
+# has a rock or a cliff under them or at their ports, and the refinery stands south of the power plant's row (bench/site.py).
+BLOCKS = {"circuits": ("Circuits<n=2>", 164, -238), "refinery": ("Refinery<n=2>", 164, -171), "plastic": ("Plastic<n=3>", 168, -149),
+          "sulfur": ("Sulfur<n=1>", 172, -121), "red": ("RedCircuits<n=$RED>", 172, -88), "acid": ("Acid<n=1>", 172, -50),
+          "lube": ("Lube<n=1>", 172, -38), "battery": ("Battery<n=1>", 176, -30), "robots": ("Robots<n=3>", 172, -6),
+          "works": ("GroundWorks", 164, 140), "science": ("Science<n=2>", 164, 185),
+          "labs": ("Labs<n=30, p1=logistic-science-pack, p2=automation-science-pack>", 204, 240)}
+# The works as one row of benches (blocks/works.fk, `Works`) does not fit between the rocks: here the same benches stand in the
+# same order with gaps, x from the works' west edge, and the router carries the trunk across the rocks
+WORKS_AT = (0, 16, 24, 32, 40, 48, 56, 64, 72, 80, 93, 103, 113, 123, 133, 143, 153, 163, 173, 183, 193, 203, 213, 231, 241)
 # taps: group, user, north row, the ports its taken belt feeds. From the north: batteries, what the acid, battery and robot
 # works take (one iron belt for the three), the works, science.
-TAPS = [("cu", "circuits", 8, "circuits.copper"), ("fe", "circuits", 24, "circuits.iron"), ("cu", "circuits2", 40, "circuits.copper2"),
-        ("co", "plastic", 64, "plastic.coal"),
-        ("cu", "red", 110, "red.copper"), ("gc", "red", 126, "red.green"), ("pl", "red", 142, "red.plastic"),
-        ("ba", "robots", 174, "robots.battery"), ("fe", "chem", 190, "acid.iron, battery.iron, robots.iron"), ("su", "acid", 206, "acid.sulfur"),
-        ("cu", "battery", 222, "battery.copper"), ("st", "robots", 238, "robots.steel"), ("gc", "robots", 254, "robots.green"),
-        ("rc", "robots", 270, "robots.red"),
-        ("fe", "works", 296, "works.i0"), ("gc", "works", 312, "works.i2"), ("st", "works", 328, "works.i3"), ("cu", "works", 344, "works.i4"),
-        ("rc", "works", 360, "works.i5"), ("br", "works", 376, "works.i6"), ("co", "works", 392, "works.coal"), ("su", "works", 408, "works.sulfur"),
-        ("cu", "science", 424, "science.copper"), ("gc", "science", 440, "science.green"), ("fe", "science", 456, "science.iron"),
-        ("st", "science", 472, "science.steel"), ("su", "science", 488, "science.sulfur"), ("rc", "science", 504, "science.red")]
+TAPS = [("cu", "circuits", -247, "circuits.copper"), ("fe", "circuits", -231, "circuits.iron"), ("cu", "circuits2", -215, "circuits.copper2"),
+        ("co", "plastic", -191, "plastic.coal"),
+        ("cu", "red", -145, "red.copper"), ("gc", "red", -129, "red.green"), ("pl", "red", -113, "red.plastic"),
+        ("ba", "robots", -81, "robots.battery"), ("fe", "chem", -65, "acid.iron, battery.iron, robots.iron"), ("su", "acid", -49, "acid.sulfur"),
+        ("cu", "battery", -33, "battery.copper"), ("st", "robots", -17, "robots.steel"), ("gc", "robots", -1, "robots.green"),
+        ("rc", "robots", 15, "robots.red"),
+        ("fe", "works", 41, "works.i0"), ("gc", "works", 57, "works.i2"), ("st", "works", 73, "works.i3"), ("cu", "works", 89, "works.i4"),
+        ("rc", "works", 105, "works.i5"), ("br", "works", 121, "works.i6"), ("co", "works", 137, "works.coal"), ("su", "works", 153, "works.sulfur"),
+        ("cu", "science", 169, "science.copper"), ("gc", "science", 185, "science.green"), ("fe", "science", 201, "science.iron"),
+        ("st", "science", 217, "science.steel"), ("su", "science", 233, "science.sulfur"), ("rc", "science", 261, "science.red")]
 # ground kept free for the growth of a block, (x0, y0, x1, y1) inclusive: Acid 2, Lube 2, Battery 5, east of each
-GROWTH = {"acid 2": (226, 196, 231, 206), "lube 2": (226, 212, 231, 218), "battery 5": (226, 224, 241, 239)}
-# the bench's further roboports, cell of the north-west corner: a chain from the works' row of ports up to the robot works, which
-# keeps its hands in the logistic network
-PORTS = ((238, 266), (238, 314), (238, 360))
-# a head at y 0 is on the north edge; one further south comes in from the west edge on its row
-# free pipes, from the west edge: name, fluid, the user's port, port cell, rate
-PIPES = [("water_ref", "water", "refinery.water", (0, 88), 212), ("water_acid", "water", "acid.water", (0, 196), 100), ("crude", "crude-oil", "refinery.crude", (0, 66), 160),
-         ("water_su", "water", "sulfur.water", (0, 128), 60), ("water_works", "water", "works.water", (0, 395), 40)]
+GROWTH = {"acid 2": (178, -50, 183, -40), "lube 2": (178, -38, 183, -32), "battery 5": (182, -30, 197, -15)}
+# ... and the further rows of circuits, plastic and red; east of the refinery 4 segments, east of the plastic 5
+ROOM = {"circuits row 2": (164, -214, 232, -193), "plastic row 2": (162, -134, 208, -123), "red row 2": (172, -69, 310, -52),
+        "refinery +4": (235, -171, 370, -151), "plastic +5": (181, -149, 195, -137), **GROWTH}
+# what else stands on this ground, drawn by others and compiled on its own (layouts in world cells, where they have been compiled
+# here): the trunks from the fields and the power plant. The core keeps off every cell of them
+NEIGHBOURS = (".game/mod/trunks-east.fkp", ".game/mod/power-4-4.fkp")
+# the oil wells' pumpjacks (3 x 3 on each well): no pipe or belt over them
+WELLS = (168, 234, 192, 244)
+# the bench's roboports, cell of the north-west corner: a chain from the row under the works up to the robot works, which keeps
+# its hands in the logistic network
+PORTS = ((190, 11), (190, 59), (190, 105), (156, 150)) + tuple((182 + 46 * k, 178) for k in range(6))   # ... and six under the works
+# the fluid heads: name, fluid, port cell, side, rate. Water from the north (the lake at 315,-320), crude from the south (the wells)
+PIPES = [("water", "water", (250, NORTH), "n", 412), ("crude", "crude-oil", (160, SOUTH), "s", 160)]
+# the pumps: a run holds at most 320 cells (N5). name -> (fluid, cell of its south half, rot: 0 drives north, 2 south)
+PUMPS = {"water_pump": ("water", 158, -20, 2), "crude_pump": ("crude-oil", 156, 40, 0)}
+PIPE_NETS = [("water_pipe", "water -> refinery.water, sulfur.water, acid.water, water_pump.back rate=40/s", "water"),
+             ("water_works", "water_pump.front -> works.water", "water_pump"),
+             ("crude_south", "crude -> crude_pump.back rate=160/s", "crude_pump"),
+             ("crude_north", "crude_pump.front -> refinery.crude", "refinery")]
 IMPORTS = {"circuits.fk": "Circuits", "oil.fk": "Refinery", "plastic.fk": "Plastic", "sulfur.fk": "Sulfur", "red.fk": "RedCircuits",
-           "works.fk": "Works", "science.fk": "Science", "labs.fk": "Labs",
+           "works.fk": "Mines, Gears1, Gears, Sticks, Cable, Roboport, Assembler2, Drill, Turret, Rounds, ChemicalPlant, BigPole, "
+           "MediumPole, Furnace, Splitter, Underground, FastInserter, Inserter, Pipe, FastBelt, Belt", "science.fk": "Science", "labs.fk": "Labs",
            "acid.fk": "Acid, Lube", "battery.fk": "Battery", "robots.fk": "Robots"}
-WIDTH, HEIGHT = 470, 536
 
 # module instances routed by themselves before the links (SPEC M15): none needed
 UNITS = ()
+
+def works(path):
+    """module GroundWorks: blocks/works.fk's Works with its benches at WORKS_AT"""
+    s = open(path).read(); s = s[s.index("module Works box"):]; s = s[:s.index("\n}\n") + 3]
+    at = iter(WORKS_AT)
+    s = re.sub(r"^(  \w+ = \w+ @\()\d+, 0\)", lambda m: f"{m[1]}{next(at)}, 0)", s, flags=re.M)
+    assert next(at, None) is None, "a bench too few in blocks/works.fk"
+    end = WORKS_AT[-1] + 9
+    return s.replace("module Works box (0, 0) (239, 37)", f"module GroundWorks box (0, 0) ({end}, 37)").replace("@(239, ", f"@({end}, ")
 
 def write(out, red=2, green=1, only=None, imports="blocks/"):  # only: a part of the core, for finding a fault
     have = lambda ports: only is None or all(p.split(".")[0] in only for p in ports.replace(" ", "").split(","))
     o = ["# The joined core: the bus of PLAN.md and its users, one design. Written by keystone/bench/core_gen.py; change it there."]
     o += [f'import {m} from "{imports}{f}"' for f, m in IMPORTS.items()]
-    o += ['import TapE1, TapE2, TapE4, JoinE2to1, JoinE2to2 from "' + imports + 'lanes.fk"', f"box (0, 0) ({WIDTH}, {HEIGHT})", ""]
+    o += ['import TapE1, TapE2, TapE4, JoinE2to1, JoinE2to2 from "' + imports + 'lanes.fk"', 'import Pump from "' + imports.replace("blocks/", "") + 'power.fk"', f"box ({WEST}, {NORTH}) ({EAST}, {SOUTH})", ""]
     for name, (inst, x, y) in BLOCKS.items():
         if only is None or name in only: o.append(f"{name} = {inst.replace('$RED', str(red))} @({x}, {y})")
+    o.insert(o.index(""), "\n" + works(os.path.join(KS, "blocks", "works.fk")).rstrip())
+    for n, (fluid, x, y, rot) in PUMPS.items(): o.append(f"{n} = Pump<fluid={fluid}> @({x}, {y}, rot {rot})")
     nets = []
     for g, (item, x, lanes, how, y, rate) in GROUPS.items():
         if g == "gc": lanes = green
@@ -61,8 +92,7 @@ def write(out, red=2, green=1, only=None, imports="blocks/"):  # only: a part of
         else:
             prev = []
             for k in range(lanes):
-                at = f"({x + k}, 0, n)" if y == 0 else f"(0, {y + k}, w)"
-                o.append(f"port {g}_head{k}: in {item} @{at} rate={rate}/s"); prev.append(f"{g}_head{k}")
+                o.append(f"port {g}_head{k}: in {item} @({x + k}, {y}, n) rate={rate}/s"); prev.append(f"{g}_head{k}")
             last = y
         for _, user, ty, port in sorted((t for t in TAPS if t[0] == g and have(t[3])), key=lambda t: t[2]):
             tap = f"{g}_{user}"
@@ -72,7 +102,7 @@ def write(out, red=2, green=1, only=None, imports="blocks/"):  # only: a part of
             nets.append(f"net {tap}_taken: {tap}.tap -> {port}")
             last = ty + 16
         for k in range(lanes):
-            o.append(f"port {g}_end{k}: out {item} @({x + k}, {HEIGHT}, s) rate=0/s")
+            o.append(f"port {g}_end{k}: out {item} @({x + k}, {SOUTH}, s) rate=0/s")
             nets.append(f"net {g}{k}_end: {prev[k]} -> {g}_end{k}")
     # one maker to a join: its belt feeds one way in
     nets += ["net green_made: circuits.out -> gc_join.a0", "net plastic_made: plastic.out -> pl_join.a0",
@@ -86,9 +116,9 @@ def write(out, red=2, green=1, only=None, imports="blocks/"):  # only: a part of
         nets = [n for n in nets if not any(f"{g}_join" in n for g in drop)]
         o = [l for l in o if not any(l.startswith(f"{g}_join =") or l.startswith(f"port {g}_end") for g in drop)]
         nets = [n for n in nets if not any(f" {g}_end" in n or f"-> {g}_end" in n for g in drop)]
-    for n, fluid, port, (x, y), rate in PIPES:
-        if only is not None and port.split(".")[0] not in only: continue
-        o.append(f"port {n}: in {fluid} @({x}, {y}, w) rate={rate}/s"); nets.append(f"net {n}_pipe: {n} -> {port}")
+    for n, fluid, (x, y), side, rate in PIPES:
+        o.append(f"port {n}: in {fluid} @({x}, {y}, {side}) rate={rate}/s")
+    nets += [f"net {n}: {body}" for n, body, _ in PIPE_NETS]
     open(out, "w").write("\n".join(o + [""] + nets) + "\n")
 
 if __name__ == "__main__":
