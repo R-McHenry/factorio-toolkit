@@ -167,9 +167,9 @@ Everything phase one is built of hangs on 27 studies: some 2,000 red and 1,800 g
 
 `fields/nuclear_site.fk`, 2,236 pieces beside phase one, laid over it while it ran: reactors at x 279..326, y 32..124, room for a second cluster at x 231..278, y -36..56, the uranium mine and its plant at x 400..445, y 18..107, water from the eastern lake, acid off the core's pipe, iron plates 72 an hour by a hand off the eastern trunk. It takes nothing from phase one but that, and no coal.
 
-Played twice alike: science held at sixty from the laying on. First cells 19 minutes after it, reactors lit after 55, hot after 75; then 500 MW asked on top of the base and all of it given, 470 to 489 MW by the turbines. At rest the turbines carry most of the base and the coal plant burns 2 a second where it burnt 15: **so coal goes back to the smelters**. A switch that wakes the coal plant only when the accumulators sink would save those two as well; not built.
+Played twice alike: science held at sixty from the laying on. First cells 19 minutes after it, reactors lit after 55, hot after 75; then 500 MW asked on top of the base and all of it given, 470 to 489 MW by the turbines. At rest the turbines carry most of the base and the coal plant burns 2 a second where it burnt 15 (in the longer of the two plays; the other ended before it settled): **so coal goes back to the smelters**. A switch that wakes the coal plant only when the accumulators sink would save those two as well; not built.
 
-- **The wait is luck.** Uranium-235 comes in seven of a thousand: one came in the first forty minutes where five were due. The reactors want 40 cells to start, and the kit gives a hundred with its own reactor. **Forty of those are kept for this**, and power comes some 25 minutes after the laying.
+- **The wait is luck.** Uranium-235 comes in seven of a thousand: one came in the first forty minutes where five were due. The reactors want 40 cells to start, and the kit gives a hundred with its own reactor. **Forty of those are kept for this**, and power should come some 25 minutes after the laying; not tried.
 - It costs 19,600 iron, 20,400 copper, 8,100 steel and 2,760 red circuits. Steel is the long wait: 25 minutes of all that phase one makes.
 - A counter on the cells holds 150 under way for one cluster, 72 more for each further one, so the uranium is not spent on full belts.
 
