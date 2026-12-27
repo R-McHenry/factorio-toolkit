@@ -203,7 +203,7 @@ The home mines need not wait for all of it. A row of furnaces is changed for fou
 
 Scrap is one part in a hundred holmium, so sixty packs a minute want some 7,000 to 9,000 scrap, and everything else follows from that: four segments of the sorter, 24 large drills, two pack segments. **Joined end to end on flat ground there, under its lightning, it gave sixty packs a minute for three hours** (my run; the helper's two hours before it), and beside them **8,300 processing units and 4,100 structures an hour**. That is twice the units home needs and most of its structures; the first attempt threw them away.
 
-- **Nothing that is full may stop the sorter, and this one still jams.** Every good has an overflow into two loops of recyclers; with all outputs shut it took its scrap for the few minutes that were tried. On the real ground, with outputs full, the first segment stood still after two hours and the second followed. A processing unit comes apart into five and a half pieces, a structure into nearly seven, and they go back into the loop they came from until no recycler can put anything down. (My own three hours had shown it: 8,800 scrap a minute, then 7,000 in the last twenty minutes, and I read past it.) So what grows in number goes one way through recyclers of its own, and only what shrinks may go round, its own leavings before anything new. **The proof is four hours with every output shut**, not three minutes.
+- **Nothing that is full may stop the sorter.** The first one did jam, after two hours with its outputs full: a processing unit comes apart into five and a half pieces, a structure into nearly seven, a red circuit into two, and they went back into the loop they came from until no recycler could put anything down. (My own three hours had shown it, 8,800 scrap a minute and then 7,000, and I read past it.) **Now what grows in number goes one way through ten recyclers, and only what shrinks goes round, its own leavings before anything new.** Two segments with every output shut took their 3,600 scrap a minute for four hours, and ten single ones with one good each shut their 1,800 (the helper's runs). My run held both, and a single segment with everything shut besides, for **eight hours** at the full rate. A segment is 36 x 64 now.
 - **The first base runs on lightning rods.** Collectors are studied with its own packs. 48 rod segments carried it from empty accumulators and never fell below three quarters full when looked at; it draws 51 MW on average. With collectors 22 segments do, half again in hand.
 - Plastic, green circuits and cable come out of recycled red circuits, iron out of gears; water out of the ice in the scrap; holmium plate is cast in a foundry from Vulcanus. Only heavy oil is wanted besides, from the ocean by one pump.
 - **What home wants made there: electromagnetic plants**, by the helper's sum 76 for all circuits of phase two, sixteen rockets.
@@ -227,10 +227,23 @@ Scrap is one part in a hundred holmium, so sixty packs a minute want some 7,000 
 - Lightning broke an inserter 17 tiles from the nearest rod: rods stand no more than fourteen apart.
 - 3,744 accumulators would be the greatest freight of all, 75 rockets; the scrap's own batteries and iron make them on the spot.
 
-**The half-size base on its ground** (`fields/fulg_base.fk`, `bench/fulg_site_*`; 9,739 pieces, everything of it, one grid, no piece farther than ten tiles from a rod). Pasted cold with nothing fed it ran, until the jam: 4,000 processing units, 2,000 structures, some 30 plants an hour, on 23 MW, the store never under four fifths. Packs stood at eighteen a minute and not thirty, for the plants' works takes its holmium off the same lane until eighty plants lie ready. Twelve drills on two patches, one of them thin after three hours; a third of 140,000 is spare. Its bill is some 140 rockets, 27 of them before anything runs (estimated); belts are half of it, 6,900 pieces.
+**The half-size base on its ground** (`fields/fulg_base.fk`, `bench/fulg_site_*`; 10,456 pieces, one grid, no piece farther than ten tiles from a rod). Pasted cold with nothing fed it ran five hours without a stop: at first nineteen packs a minute, 4,200 processing units and 2,100 structures an hour and 26 plants, for the plants' works eat its holmium; **from the eightieth plant on, at three and a half hours, 31 packs a minute.** 6,484 packs in all, 29 MW at most, nothing lost. Holmium cut for ten minutes stopped the packs, and ten minutes after it came back all was well.
+- **Its scrap wants a third pair of mines.** One of the two was dry after 220 minutes and at 300 the intake was falling. The path to the edge takes 8,500 packs: some two hours more than the patches in the drawing hold.
+- Rockets come to 15 or 16 an hour, for there is no more to load than that; the silos wait.
+- It is some 145 rockets to build, 27 of them before anything runs (estimated); belts are half of it.
 - **The spidertron walks over the oil.** It went to the rich island and its robots mined the vault, which gives the recycling study. The landing pad stands in the west; a pod can be dropped there from the ship.
 
-Not made yet: the sorter's mend, the start by robots.
+Not made yet: the further mines, the start by robots.
+
+## Gleba, and what comes home from it
+
+Sized and charted (`bench/gleb_size.py`, `fields/gleb_base.ground`); its blocks are being drawn.
+
+- **What rots decides.** The path to the edge takes 12,000 of its packs, and a pack is worth what is left of its hour: at half fresh, some thirty minutes from making to use, 24,000 have to be made. So it is small loads often, two ships in turn if one is too slow, and perhaps packs made only when a ship is near.
+- **One segment first, 45 packs a minute**, eleven biochambers fed by one tower of each fruit, with room for a second and a third. Labs stay at home. Processing units and structures for its rockets come from Fulgora, which has them over; fuel it makes itself. No iron and no copper is made there.
+- It gives home carbon fiber besides, about 5,000 for all turrets and processors on the path, fifteen a minute.
+- The eggs hatch after a quarter of an hour, so every egg is used or burned, the breeder stands beside the pack chamber, and guns stand over both. One breeder lives on nutrients out of stored spoilage, so that the line of eggs outlives a failed harvest; a lost line means killing a nest again.
+- **The ground of our seed:** clear ground of 96 x 64 at 68 tiles from the landing place, natural soil for yumako 219 tiles south and for jellynut 216 north, 1,400 tiles each, more than two segments need. Stone near by, no other ore. The nearest nests are small, 118 tiles from the one farm and 125 from the other; five lie within the spores' reach of the farms, and one of them is large.
 
 ## Ships gather as they fly
 

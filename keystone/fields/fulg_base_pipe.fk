@@ -5,9 +5,12 @@ import OilPump from "../blocks/fulg_pump.fk"
 
 box (-445, -200) (-140, 200)
 
-pump2 = OilPump @(-363, -40, rot 1)
-port k_heavy: out heavy-oil @(-374, 1, w)
+pump2 = OilPump @(-363, -42, rot 1)
+port k_heavy: out heavy-oil @(-374, -11, w)
 net heavy2: pump2.out -> k_heavy
 port s_solid: in solid-fuel @(-405, 62, e) rate=4/s
 port f_solid: out solid-fuel @(-295, 95, w)
 net solid: s_solid -> f_solid
+port p_stone: in stone @(-419, -36, e) rate=1.5/s
+port m_stone: out stone @(-237, -48, w)
+net stone2: p_stone -> m_stone

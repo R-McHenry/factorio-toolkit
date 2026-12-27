@@ -36,13 +36,13 @@ step = sys.argv[1]
 if step == "setup":
     fk("sim", "load", "start", "--folder", B) if False else None
     print(lua("setup")); paste(0)
-    print(lua("feed", f"in:scrap@{X + 18},{Y}:N", *[f"out:-@{west(i)}" for i in range(len(GOODS))], f"power:{X - 10},{Y + 4}"))
+    print(lua("feed", f"in:scrap@{X + 17},{Y}:N", *[f"out:-@{west(i)}" for i in range(len(GOODS))], f"power:{X - 10},{Y + 4}"))
     print(fk("game", f"local s=game.planets.fulgora.surface local p=s.create_entity{{name='medium-electric-pole',position={{{X - 2.5},{Y + 1.5}}},force='player'}} rcon.print('pole')", "--sim", "--folder", B))
 elif step == "one":
     run(120); window("one segment", 4)
 elif step == "grow":
     before = set(lua("mode", "stamp", f"{X - 12},{Y - 6},{X + 36},{Y + 55}").split("\n"))
-    paste(1); lua("feed", f"in:scrap@{X + 36 + 18},{Y}:N")
+    paste(1); lua("feed", f"in:scrap@{X + 36 + 17},{Y}:N")
     now = set(lua("mode", "stamp", f"{X - 12},{Y - 6},{X + 36},{Y + 55}").split("\n"))
     print(f"standing {len(before)} pieces, gone or changed {len(before - now)}")
     run(120); window("two segments", 4)

@@ -1,0 +1,5 @@
+# the reserve merge: the west input first
+fast-transport-belt 0,0 S
+fast-transport-belt 1,0 S
+fast-splitter 0,1 S input_priority=right
+fast-transport-belt 0,2 S

@@ -15,6 +15,8 @@ def source(kind, n):
         return 'import FuelWorks from "../../keystone/blocks/fulg_fuel.fk"\nm = FuelWorks @(0, 0)\n'
     if kind == "yard":
         return f'import Yard from "../../keystone/blocks/yard.fk"\nm = Yard<n={n}> @(0, 0)\n'
+    if kind == "reserve":
+        return 'import Reserve from "../../keystone/blocks/fulg_mine.fk"\nm = Reserve @(0, 0)\n'
     if kind == "accu":
         return 'import AccuWorks from "../../keystone/blocks/fulg_accu.fk"\nm = AccuWorks @(0, 0)\n'
     if kind == "export":

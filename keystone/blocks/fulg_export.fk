@@ -1,7 +1,7 @@
-# What the silos' robots take: a lane's goods into three provider chests (each held to `bar` stacks), the lane going on west
-# to whoever takes it as parts. When the chests are full the goods all go on. In (7, 2) from the east, out (0, 2) west.
-module Export<item, bar = 10> box (0, 0) (7, 2) {
+# What the silos take: their parts first (a belt going on west from a priority splitter), and what is left over into three
+# provider chests (each held to `bar` stacks), the rockets' cargo. In (7, 3) from the east, out (0, 3) west.
+module Export<item, bar = 10> box (0, 0) (7, 3) {
   b = Literal<file="ents/fulg_export.ent", bar=$bar> @(0, 0)
-  port i: in $item @(7, 2, e)
-  port o: out $item @(0, 2, w)
+  port i: in $item @(7, 3, e)
+  port o: out $item @(0, 3, w)
 }

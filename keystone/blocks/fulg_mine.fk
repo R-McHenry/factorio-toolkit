@@ -18,3 +18,12 @@ module ScrapMine<n = 1> box (0, 0) (6 * $n - 1, 10) {
   port out: out scrap @(0, 5, w)
   net m: row[0].o -> out
 }
+
+# Two mine belts into one, the first served first and the second in reserve: a priority splitter keeps both lanes of the
+# first (a side-load would cost it one). In: first (0, 0), reserve (1, 0), from the north; out (0, 2), south.
+module Reserve box (0, 0) (1, 2) {
+  b = Literal<file="ents/fulg_reserve.ent"> @(0, 0)
+  port a: in scrap @(0, 0, n)
+  port c: in scrap @(1, 0, n)
+  port o: out scrap @(0, 2, s)
+}

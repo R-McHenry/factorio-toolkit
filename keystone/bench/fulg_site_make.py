@@ -8,13 +8,13 @@ force(research="logistics")
 MOD = os.path.join(ROOT, ".game", "mod"); T0 = time.time()
 def say(*a): print(f"[{time.time() - T0:6.1f}]", *a, flush=True)
 def box(x0, y0, x1, y1): return {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
-BLOCKS = [("s", "fulg-scrap-2", -404, 23), ("k", "fulg-packs-seg", -418, -32), ("m", "fulg-maker-1", -273, -56), ("a", "fulg-accu-1", -314, -5),
-          ("f", "fulg-fuel-1", -329, 95), ("y", "fulg-yard-2", -365, 86), ("xu", "fulg-export-1", -385, 88), ("xl", "fulg-export-2", -385, 92),
-          ("xp", "fulg-export-3", -385, 96), ("oa", "fulg-mine-3", -402, 79), ("ob", "fulg-mine-3", -437, -39)]
+BLOCKS = [("s", "fulg-scrap-2", -404, 13), ("k", "fulg-packs-seg", -418, -44), ("m", "fulg-maker-1", -273, -56), ("a", "fulg-accu-1", -314, -5),
+          ("f", "fulg-fuel-1", -329, 95), ("y", "fulg-yard-2", -365, 86), ("xu", "fulg-export-1", -382, 89), ("xl", "fulg-export-2", -382, 94),
+          ("xp", "fulg-export-3", -382, 84), ("oa", "fulg-mine-3", -402, 79), ("ob", "fulg-mine-3", -437, -39), ("oc", "fulg-mine-2", -433, 10), ("res", "fulg-reserve-1", -431, 27)]
 SEGS = [(-259, -9), (-255, 9), (-241, -17), (-223, -17), (-223, -35), (-205, -17), (-250, 27), (-250, 45), (-223, -53), (-205, -35), (-187, -17), (-259, -77),
         (-241, -77), (-223, -71), (-205, -53), (-187, -35), (-169, -17), (-241, -95), (-223, -89), (-205, -71), (-187, -53), (-169, -35), (-151, -17), (-241, -113)]
 BLOCKS += [(f"r{i}", "fulg-rodpower-1", x, y) for i, (x, y) in enumerate(SEGS)]
-KEPT = {"sorter, second half": box(-332, 23, -261, 76), "packs, second": box(-332, -178, -289, -136)}
+KEPT = {"sorter, second half": box(-332, 13, -261, 76), "packs, second": box(-332, -178, -289, -136)}
 for i, (x, y) in enumerate([(-243, 73), (-225, 73), (-270, 82), (-288, 82), (-205, -89), (-187, -71), (-169, -53), (-151, -35), (-207, 73), (-225, 91), (-288, 100), (-187, -89),
                             (-169, -71), (-151, -53), (-189, 73), (-207, 91), (-225, 109), (-259, -132), (-259, -150), (-277, -132), (-241, -150), (-151, -71), (-171, 73), (-189, 91)]):
     KEPT[f"power {i}"] = box(x, y, x + 17, y + 17)
@@ -69,7 +69,7 @@ if "reuse" not in sys.argv[1:]:
     joinports = [(int(m.group(1)), int(m.group(2))) for m in re.finditer(r"@\((-?\d+), (-?\d+), [nesw]\)", open(os.path.join(ROOT, "keystone", "fields", "fulg_base.fk")).read())]
     psrc = os.path.join(ROOT, "keystone", "fields", "fulg_base_pipe.fk")
     pd = elaborate(psrc); pt = asks(pd)
-    poff = frozenset((hard | boxes | occupied | kept | set(joinports)) - {(-363, -40), (-374, 1), (-405, 62), (-295, 95)})
+    poff = frozenset((hard | boxes | occupied | kept | set(joinports)) - {(-363, -42), (-374, -11), (-405, 62), (-295, 95), (-419, -36), (-237, -48)})
     pr = route(pd, standing_layout(pd), pt, options=Options(keep_off=poff, effort=Scoped(default=Effort(ground=True, tier="fast-transport-belt"))))
     pj = judge(pd, pr.layout, pt, routed=pr)
     say("pack segment's pipe", "complete" if pj.verdict.complete else pj.verdict)
@@ -121,7 +121,34 @@ for k, e in rc.layout.entities.items():
     if k not in lay.entities:
         x, y = rc.layout.xy(e); four = set(c[:2] for c in rc.layout.cells(cat, e))
         ents[f"port/{n}"] = f"e port/{n} {e.name} {x},{y}"; cells[f"port/{n}"] = four; occupied |= four; n += 1
-say("roboports added", n, "with the yard's", len(ports))
+# one robots' network (the plants must reach the silos): where the cover left parts, a chain of ports on free ground between them
+def pcentre(k): c = cells[k]; return (sum(x for x, y in c) / len(c) + .5, sum(y for x, y in c) / len(c) + .5)
+def linked(a, b): return max(abs(a[0] - b[0]), abs(a[1] - b[1])) <= 50
+def parts():
+    ps = [pcentre(k) for k, l in ents.items() if l.split()[2] == "roboport"]
+    out = []
+    for p in ps:
+        hit = [q for q in out if any(linked(p, r) for r in q)]
+        out = [q for q in out if q not in hit] + [[p] + [r for q in hit for r in q]]
+    return out
+spots = [(x, y) for x in range(-436, -200, 2) for y in range(-60, 130, 2) if free({(x + i, y + j) for i in range(-2, 2) for j in range(-2, 2)})]
+while len(parts()) > 1:
+    ps = parts(); main = max(ps, key=len)
+    prev = {p: None for p in main}; queue = list(main); found = None
+    for a in queue:
+        if found: break
+        for q in ps:
+            if q is not main and any(linked(a, r) for r in q): found = a; break
+        for s in spots:
+            if s not in prev and linked(a, s): prev[s] = a; queue.append(s)
+    if not found: print("   roboports: no chain joins the parts", len(ps)); break
+    if found in main: print("   roboports: parts already touch"); break
+    while found not in main:
+        x, y = int(found[0]), int(found[1])
+        add("roboport", x, y, f"port/{n}", size=1); cells[f"port/{n}"] = {(x + i, y + j) for i in range(-2, 2) for j in range(-2, 2)}; occupied |= cells[f"port/{n}"]; n += 1
+        found = prev[found]
+    spots = [s for s in spots if free({(int(s[0]) + i, int(s[1]) + j) for i in range(-2, 2) for j in range(-2, 2)})]
+say("roboports added", n, "with the yard's", len(ports), "| networks", len(parts()))
 
 # -- rods: every piece within 10 of a rod (so rods stand no more than some 14 apart where anything is)
 rods = [next(iter(cells[k])) for k, l in ents.items() if l.split()[2] == "lightning-rod"]

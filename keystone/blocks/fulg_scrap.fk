@@ -1,25 +1,33 @@
-# The scrap sorter of Fulgora. A segment (36 x 54) takes one fast belt of scrap (30 a second) from the north at column 18
+# The scrap sorter of Fulgora. A segment (36 x 64) takes one fast belt of scrap (30 a second) from the north at column 17
 # and gives each good on a lane of its own running WEST through every segment. A segment stands east of the last and nothing
 # standing is touched; open lanes simply end.
-# Rows: 0-6 two void loops (recyclers fed by their own return, merged with priority) | 7-13 scrap belt, 12 recyclers and one
-# for red circuits (its plastic, cable and green go back onto the mixed belt) | 14-16 the two mixed belts, one a lane |
-# 17 the sorter, a filtered splitter a good | 20 an overflow splitter a good: its priority side to the lane, the rest to a
-# void, so no full good ever stops the others | 22 the two collect belts | 25 on: the lanes, a free row under each.
-# Every lane is fed on its north side only (15 a second). Fed by bench/fulg_gen.py (ents/fulg_scrap.ent).
-module ScrapSeg box (0, 0) (35, 53) {
+# Rows: 0..6 the one-way bank | 7..13 two loops | 15..21 scrap belt, 12 recyclers and one for red circuits (its plastic,
+# cable and green go back onto the mixed belt) | 22..24 the two mixed belts, one a lane | 25 the sorter, a filtered splitter a
+# good | 28 an overflow splitter a good: its priority side to the lane, the rest away, so no full good ever stops the others |
+# 30 and 32 the two collects (of 32 the first columns, ice, go to loop A, the rest to B) | 35 on: the lanes, a free row under each. Every lane is fed on its north side only (15 a second).
+#
+# WHAT OVERFLOWS, AND WHY IT CANNOT JAM. A recycler gives back a quarter of the ingredients, so most goods give less than one
+# piece for one (gear .5, battery .5, concrete .15, plates, ice, stone, ore .25, cable .125); green circuits give 1, red 2,
+# processing units 5.5, structures 6.75. A loop that feeds recyclers their own leavings fills and stops if pieces grow in it
+# (the first sorter did, after two hours). So units, structures, red, green and gears (the last for room on the belts) go by
+# row 30 through step 1 (5 recyclers), its leavings through step 2 (5), and only then, as new goods, to loop A. Nothing on
+# that way goes back. The loops (6 and 7 recyclers) take the rest; their own leavings come first at a priority splitter, new
+# goods only where there is room, so a loop's belts never hold more than it can swallow.
+# Written by bench/fulg_gen.py (ents/fulg_scrap.ent).
+module ScrapSeg box (0, 0) (35, 63) {
   b = Literal<file="ents/fulg_scrap.ent"> @(0, 0)
-  port scrap: in scrap @(18, 0, n)
-  port p0: out iron-gear-wheel @(0, 25, w) rate=1/s
-  port p1: out ice @(0, 27, w) rate=1/s
-  port p2: out stone @(0, 29, w) rate=1/s
-  port p3: out copper-cable @(0, 32, w) rate=1/s
-  port p4: out holmium-ore @(0, 34, w) rate=1/s
-  port p5: out low-density-structure @(0, 36, w) rate=1/s
-  port p6: out solid-fuel @(0, 39, w) rate=1/s
-  port p7: out concrete @(0, 41, w) rate=1/s
-  port p8: out steel-plate @(0, 43, w) rate=1/s
-  port p9: out battery @(0, 46, w) rate=1/s
-  port p10: out processing-unit @(0, 48, w) rate=1/s
-  port p11: out electronic-circuit @(0, 50, w) rate=1/s
-  port p12: out plastic-bar @(0, 53, w) rate=1/s
+  port scrap: in scrap @(17, 0, n)
+  port p0: out iron-gear-wheel @(0, 35, w) rate=1/s
+  port p1: out ice @(0, 37, w) rate=1/s
+  port p2: out stone @(0, 39, w) rate=1/s
+  port p3: out copper-cable @(0, 42, w) rate=1/s
+  port p4: out holmium-ore @(0, 44, w) rate=1/s
+  port p5: out low-density-structure @(0, 46, w) rate=1/s
+  port p6: out solid-fuel @(0, 49, w) rate=1/s
+  port p7: out concrete @(0, 51, w) rate=1/s
+  port p8: out steel-plate @(0, 53, w) rate=1/s
+  port p9: out battery @(0, 56, w) rate=1/s
+  port p10: out processing-unit @(0, 58, w) rate=1/s
+  port p11: out electronic-circuit @(0, 60, w) rate=1/s
+  port p12: out plastic-bar @(0, 63, w) rate=1/s
 }

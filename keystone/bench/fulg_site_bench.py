@@ -3,7 +3,7 @@
 Given free: the whole base pasted at once, the ruins and rocks on its cells cleared (robots' work), the researches named
 below and every recipe, 150 logistic robots into its ports, a platform over Fulgora (its hub made
 unbreakable: a bare hub in orbit is broken by asteroids within two hours) asking for units, structures and packs
-(six rockets of units, two of structures and one of packs a ten minutes; the hold emptied each window), and nothing else: no power, no goods, no fluid."""
+(five rockets of units, two of structures and one of packs a ten minutes asked: 48 an hour; the hold emptied each window), and nothing else: no power, no goods, no fluid."""
 import os, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT)
 B = ".game/fulg"; ENV = {**os.environ, "FK_HINDSIGHT": "off"}
@@ -23,6 +23,8 @@ READ = ("local sn={} for k,v in pairs(defines.entity_status) do sn[v]=k end "
   "for _,c in pairs(s.find_entities_filtered{name='passive-provider-chest',area="+A+"}) do for _,q in pairs(c.get_inventory(1).get_contents()) do o['chest_'..q.name]=(o['chest_'..q.name] or 0)+q.count end end "
   "local n,e,full=0,0,0 for _,a in pairs(s.find_entities_filtered{name='accumulator',area="+A+"}) do n=n+1 e=e+a.energy end o.acc=n o.stored_MJ=math.floor(e/1e6) "
   "for _,m in pairs(s.find_entities_filtered{type={'assembling-machine','furnace','mining-drill','rocket-silo'},area="+A+"}) do local k='st_'..m.name:sub(1,7)..':'..(sn[m.status] or '?') o[k]=(o[k] or 0)+1 end "
+  "local i=0 for _,m in pairs(s.find_entities_filtered{name='rocket-silo',area="+A+"}) do i=i+1 o['silo_'..i..'_units']=m.get_item_count('processing-unit') o['silo_'..i..'_parts']=m.products_finished end "
+  "local d=0 for _,m in pairs(s.find_entities_filtered{name='big-mining-drill',area="+A+"}) do if m.status==defines.entity_status.working then d=d+1 end end o.drills=d "
   "o.corpses=#s.find_entities_filtered{type='corpse',area="+A+"} "
   "local p=s.find_entities_filtered{name='substation',area="+A+",limit=1}[1] local es=p.electric_network_statistics "
   "local tot=0 for name,_ in pairs(es.input_counts) do if name~='accumulator' then tot=tot+es.get_flow_count{name=name,category='input',precision_index=defines.flow_precision_index.ten_minutes,count=false}*60/1e6 end end o.drawMW=math.floor(tot*10)/10 "
@@ -35,7 +37,7 @@ def window(label, minutes):
     hub = lambda n: b.get("hub_" + n, 0) / h
     print(f"--- {label} to {b['tick'] / 3600:.0f} min: per hour: packs made {per('electromagnetic-science-pack'):.0f} ({per('electromagnetic-science-pack') / 60:.1f}/min), units {per('processing-unit'):.0f}, structures {per('low-density-structure'):.0f}, "
           f"plants {per('electromagnetic-plant'):.0f}, rockets {(b['rockets'] - a['rockets']) / h:.0f} | landed in the hold/h: units {hub('processing-unit'):.0f} structures {hub('low-density-structure'):.0f} packs {hub('electromagnetic-science-pack'):.0f}\n"
-          f"    scrap {(b.get('used_scrap', 0) - a.get('used_scrap', 0)) / h / 60:.0f}/min | ore used {(b.get('used_holmium-ore', 0) - a.get('used_holmium-ore', 0)) / h / 60:.0f}/min | power drawn {b['drawMW']:.0f} MW, stored {b['stored_MJ']:.0f} of {b['acc'] * 5:.0f} MJ | corpses {b['corpses']:.0f}\n"
+          f"    scrap {(b.get('used_scrap', 0) - a.get('used_scrap', 0)) / h / 60:.0f}/min | ore used {(b.get('used_holmium-ore', 0) - a.get('used_holmium-ore', 0)) / h / 60:.0f}/min | power drawn {b['drawMW']:.0f} MW, stored {b['stored_MJ']:.0f} of {b['acc'] * 5:.0f} MJ | corpses {b['corpses']:.0f} | drills working {b['drills']:.0f} | silos hold units {b.get('silo_1_units', 0):.0f}, {b.get('silo_2_units', 0):.0f}, made parts/h {(b.get('silo_1_parts', 0) - a.get('silo_1_parts', 0)) / h:.0f}, {(b.get('silo_2_parts', 0) - a.get('silo_2_parts', 0)) / h:.0f}\n"
           f"    chests: " + " ".join(f"{k[6:]}={int(v)}" for k, v in sorted(b.items()) if k.startswith("chest_")) + "\n    " + " ".join(f"{k[3:]}x{int(v)}" for k, v in sorted(b.items()) if k.startswith("st_")), flush=True)
 step = sys.argv[1]
 if step == "setup":
@@ -59,7 +61,7 @@ if step == "setup":
     print(code("""local n,r=0,0 for _,e in pairs(s.find_entities_filtered{name='roboport',area={{-450,-260},{-101,235}}}) do e.get_inventory(defines.inventory.roboport_robot).insert{name='logistic-robot',count=20} r=r+1 n=n+20 end
       local pf=F.create_space_platform{name='home',planet='fulgora',starter_pack='space-platform-starter-pack'} pf.apply_starter_pack() pf.hub.destructible=false
       local rp=pf.hub.get_requester_point() local sec=rp.add_section()
-      for i,q in ipairs{{'processing-unit',1800},{'low-density-structure',400},{'electromagnetic-science-pack',1000}} do sec.set_slot(i,{value={type='item',name=q[1],quality='normal',comparator='='},min=q[2],max=q[2],import_from='fulgora'}) end
+      for i,q in ipairs{{'processing-unit',1500},{'low-density-structure',400},{'electromagnetic-science-pack',1000}} do sec.set_slot(i,{value={type='item',name=q[1],quality='normal',comparator='='},min=q[2],max=q[2],import_from='fulgora'}) end
       local pads=#s.find_entities_filtered{name='cargo-landing-pad'} local gh=#s.find_entities_filtered{name='entity-ghost'}
       rcon.print('ports '..r..' robots '..n..' pads '..pads..' ghosts '..gh)"""))
 elif step == "window": window(sys.argv[3], float(sys.argv[2]))
