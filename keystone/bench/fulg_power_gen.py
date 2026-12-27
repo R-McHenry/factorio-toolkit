@@ -6,7 +6,8 @@ for name, att in (("fulg_power_rod", "lightning-rod"), ("fulg_power", "lightning
     used = {(x, y) for x in (8, 9) for y in (8, 9)}; L = ["substation 9,9"]
     cells = [(x, y) for x in (8, 9) for y in (2, 3, 14, 15)]
     if att == "lightning-collector": L += ["lightning-collector 9,3", "lightning-collector 9,15"]; used |= set(cells)
-    else: L += ["lightning-rod 8,2", "lightning-rod 9,15"]; used |= {(8, 2), (9, 2), (8, 3), (9, 3), (8, 14), (9, 14), (8, 15), (9, 15)}
+    else:
+        L += [f"lightning-rod {x},{y}" for x, y in ((3, 3), (14, 3), (3, 14), (14, 14))]; used |= {(x + i, y + j) for x in (2, 14) for y in (2, 14) for i in (0, 1) for j in (0, 1)}
     n = 0
     for y in range(0, 18, 2):
         for x in range(0, 18, 2):

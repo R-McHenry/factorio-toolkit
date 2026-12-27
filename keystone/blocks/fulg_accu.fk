@@ -1,0 +1,30 @@
+# Accumulators made on Fulgora from the scrap's own batteries, and iron out of its gears: they are the greatest freight the
+# base would otherwise ask (some 75 rockets). An electromagnetic plant makes 18 a minute from 60 batteries, into a chest
+# held to a stock (bar 10: 500). In from the east: battery (17, 0), gear (17, 2).
+module Em box (-2, -2) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=electromagnetic-plant, recipe=accumulator> @(0, 0)
+  port feed: in @cells box (-2, -2) (1, 1)
+  port take: out @cells box (-2, -2) (1, 1)
+}
+module Recyc box (-1, -2) (0, 1) {
+  m = Literal<file="ents/single.ent", entity=recycler> @(0, 0)
+  port feed: in iron-gear-wheel @cells box (-1, -2) (0, 1)
+  port take: out iron-plate @cells box (-1, -2) (0, 1) rate=2/s
+}
+module Stock<stacks = 10> box (0, 0) (0, 0) {
+  m = Literal<file="ents/single.ent", entity=passive-provider-chest> @(0, 0)
+  set m: bar = $stacks
+  port fill: in @cells (0, 0)
+}
+module AccuWorks<stacks = 10> box (0, 0) (17, 9) {
+  rods = Literal<file="ents/fulg_accu_rods.ent"> @(0, 0)
+  rec = Recyc @(3, 6)
+  em = Em @(9, 6)
+  chest = Stock<stacks=$stacks> @(14, 6)
+  port ba: in battery @(17, 0, e) rate=1/s
+  port ge: in iron-gear-wheel @(17, 2, e) rate=1/s
+  net b: ba -> em.feed
+  net g: ge -> rec.feed
+  net i: rec.take -> em.feed
+  net o: em.take -> chest.fill
+}

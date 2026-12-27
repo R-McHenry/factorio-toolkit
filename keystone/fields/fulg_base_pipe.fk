@@ -1,0 +1,13 @@
+# What is routed first: the pack segment's heavy oil, from a pump of its own north-east of it (water east), and the solid
+# fuel from the sorter to the fuel block. Routed by bench/fulg_site_make.py before the
+# joins of fulg_base.fk, which then keep off it (routed together, the joins left this pipe no way).
+import OilPump from "../blocks/fulg_pump.fk"
+
+box (-445, -200) (-140, 200)
+
+pump2 = OilPump @(-363, -40, rot 1)
+port k_heavy: out heavy-oil @(-374, 1, w)
+net heavy2: pump2.out -> k_heavy
+port s_solid: in solid-fuel @(-405, 62, e) rate=4/s
+port f_solid: out solid-fuel @(-295, 95, w)
+net solid: s_solid -> f_solid

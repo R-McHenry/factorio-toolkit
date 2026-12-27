@@ -1,0 +1,116 @@
+# The first base on Fulgora, half size, on the western island of our seed (world cells: paste at @0,0). This file is what
+# joins the blocks: every block is compiled and benched by itself (blocks/fulg_*.fk, vulc_mine.fk through fulg_mine.fk, home's
+# yard.fk) and bench/fulg_site_make.py stands them at the cells below, routes these nets between their ports, adds rod
+# segments, rods, poles, ports and wires, and checks the ground (fulg_base.ground).
+#
+#   block                      origin        cells                       room kept for its second half
+#   ScrapSeg x2 (sorter)      -404,23        x -404..-333 y 23..76       x -332..-261, the lanes' east ends open
+#   PackSeg x1                -418,-32       x -418..-375 y -32..10 (ocean stands east of it: its ports want room)      x -332..-289 y -178..-136
+#   PlantWorks                -273,-56       x -273..-238 y -56..-23
+#   AccuWorks                 -314,-5        x -314..-297 y -5..4
+#   FuelWorks                 -329,95        x -329..-296 y 95..113
+#   OilPump                   -304,125       on the shore, water east
+#   Yard<2> (with the pad)    -365,86        x -365..-334 y 86..102
+#   Export units / LDS / packs -385,88 / -385,92 / -385,96
+#   Mines  A 6 drills -402,79 (366k scrap under them) | B 6 drills -437,-39 (181k), a full fast belt each, one a sorter
+#          segment. Merged side by side, two smaller mines lose a lane: the patch at -434,10 (140k) is kept for later.
+#   24 rod segments at SEGS in fulg_site_make.py; 24 more places for rods' second half or collectors at KEPT there.
+# Shared supplies, each with an open end for a later user: the sorter's thirteen lanes (west of the export stations and past
+# the pack segment), heavy oil (the pipe at the fuel block and the pack segment), the power grid (any pole), robots' network.
+import OilPump from "../blocks/fulg_pump.fk"
+
+box (-445, -200) (-140, 200)
+
+# two pumps, one by each user: this one for the fuel south of the sorter; the pack segment's is fulg_base_pipe.fk
+pump = OilPump @(-304, 125, rot 1)
+
+# the sorter's lanes, leaving its west edge (x -404): gear 48, ice 50, stone 52, cable 55, holmium 57, LDS 59,
+# solid 62, concrete 64, steel 66, battery 69, units 71, green 73, plastic 76
+port s_gear: in iron-gear-wheel @(-405, 48, e) rate=6/s
+port s_ice: in ice @(-405, 50, e) rate=2/s
+port s_stone: in stone @(-405, 52, e) rate=3/s
+port s_cable: in copper-cable @(-405, 55, e) rate=3/s
+port s_holm: in holmium-ore @(-405, 57, e) rate=1.2/s
+port s_lds: in low-density-structure @(-405, 59, e) rate=1.2/s
+port s_concrete: in concrete @(-405, 64, e) rate=3/s
+port s_steel: in steel-plate @(-405, 66, e) rate=2/s
+port s_battery: in battery @(-405, 69, e) rate=2.4/s
+port s_pu: in processing-unit @(-405, 71, e) rate=2.4/s
+port s_green: in electronic-circuit @(-405, 73, e) rate=2/s
+port s_plastic: in plastic-bar @(-405, 76, e) rate=1/s
+
+# the pack segment: fed at its east edge, what it passes on leaves its west edge, the packs at row 39
+port k_gear: out iron-gear-wheel @(-374, -32, w)
+port k_cable: out copper-cable @(-374, -30, w)
+port k_ice: out ice @(-374, -28, w)
+port k_holm: out holmium-ore @(-374, -26, w)
+port k_stone: out stone @(-374, -24, w)
+port k_battery: out battery @(-374, -18, w)
+port k_green: out electronic-circuit @(-374, -16, w)
+port k_plastic: out plastic-bar @(-374, -8, w)
+port p_gear: in iron-gear-wheel @(-419, -32, e) rate=4/s
+port p_cable: in copper-cable @(-419, -30, e) rate=2/s
+port p_ice: in ice @(-419, -28, e) rate=1.5/s
+port p_holm: in holmium-ore @(-419, -26, e) rate=0.4/s
+port p_stone: in stone @(-419, -24, e) rate=1.5/s
+port p_battery: in battery @(-419, -18, e) rate=1/s
+port p_packs: in electromagnetic-science-pack @(-419, 7, e) rate=0.55/s
+
+# the plants' works: in at its east edge
+port m_gear: out iron-gear-wheel @(-237, -56, w)
+port m_cable: out copper-cable @(-237, -54, w)
+port m_ice: out ice @(-237, -52, w)
+port m_holm: out holmium-ore @(-237, -50, w)
+port m_stone: out stone @(-237, -48, w)
+port m_steel: out steel-plate @(-237, -46, w)
+port m_concrete: out concrete @(-237, -44, w)
+port m_pu: out processing-unit @(-237, -42, w)
+
+# accumulators, fuel
+port a_battery: out battery @(-296, -5, w)
+port a_gear: out iron-gear-wheel @(-296, -3, w)
+port f_ice: out ice @(-295, 97, w)
+port f_heavy: out heavy-oil @(-295, 111, w)
+port f_fuel: in rocket-fuel @(-330, 95, e) rate=0.4/s
+
+# the export stations and the yard
+port xu_i: out processing-unit @(-377, 90, w)
+port xu_o: in processing-unit @(-386, 90, e) rate=2/s
+port xl_i: out low-density-structure @(-377, 94, w)
+port xl_o: in low-density-structure @(-386, 94, e) rate=1/s
+port xp_i: out electromagnetic-science-pack @(-377, 98, w)
+port y_pu: out processing-unit @(-366, 86, e)
+port y_fuel: out rocket-fuel @(-366, 88, e)
+port y_lds: out low-density-structure @(-366, 89, e)
+
+# the mines' belts into the two sorter segments, from the north
+port o_a: in scrap @(-403, 84, e) rate=30/s
+port o_b: in scrap @(-438, -34, e) rate=30/s
+port in0: out scrap @(-386, 22, s)
+port in1: out scrap @(-350, 22, s)
+
+net ice: s_ice -> k_ice
+net stone: s_stone -> k_stone
+net gear: s_gear -> k_gear
+net gear2: p_gear -> m_gear, a_gear
+net cable: s_cable -> k_cable
+net cable2: p_cable -> m_cable
+net ice2: p_ice -> m_ice, f_ice
+net holm: s_holm -> k_holm
+net holm2: p_holm -> m_holm
+net stone2: p_stone -> m_stone
+net battery: s_battery -> k_battery
+net battery2: p_battery -> a_battery
+net green: s_green -> k_green
+net plastic: s_plastic -> k_plastic
+net steel: s_steel -> m_steel
+net concrete: s_concrete -> m_concrete
+net pu: s_pu -> xu_i
+net pu2: xu_o -> y_pu, m_pu
+net lds: s_lds -> xl_i
+net lds2: xl_o -> y_lds
+net packs: p_packs -> xp_i
+net fuel: f_fuel -> y_fuel
+net heavy: pump.out -> f_heavy
+net ore_a: o_a -> in0
+net ore_b: o_b -> in1
