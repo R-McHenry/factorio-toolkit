@@ -10,7 +10,7 @@ local function wire(a, ai, b, bi) assert(a.get_wire_connector(ai, true).connect_
 ent{name = "electric-energy-interface", position = {-16, 200}}
 ent{name = "medium-electric-pole", position = {-12.5, 200.5}}
 ent{name = "medium-electric-pole", position = {-15.5, 197.5}}    -- the clock
-for py = 418, 424, 3 do for px = -22, 38, 6 do ent{name = "medium-electric-pole", position = {px + .5, py + .5}} end end    -- the counters
+for py = 418, 448, 3 do for px = -22, -4, 6 do ent{name = "medium-electric-pole", position = {px + .5, py + .5}} end end    -- the counters
 local one = ent{name = "constant-combinator", position = {-17.5, 194.5}}
 one.get_or_create_control_behavior().add_section().set_slot(1, {value = {type = "virtual", name = "signal-T", quality = "normal"}, min = 1})
 local clk = ent{name = "arithmetic-combinator", position = {-15.5, 195}}
@@ -41,6 +41,10 @@ for _, w in ipairs(ARGS.words) do
     local x, y = tonumber(f[2]), tonumber(f[3])
     for k = 0, 5 do ent{name = "roboport", position = {x + 20 + 46 * k, y + 44}}.energy = 1e8 end
     for px = x - 4, x + 250, 7 do if #s.find_entities_filtered{position = {px + .5, y + 40.5}} == 0 then ent{name = "medium-electric-pole", position = {px + .5, y + 40.5}} end end
+  elseif f[1] == "port" then    -- a further roboport, its north-west cell, with a pole east of it
+    local x, y = tonumber(f[2]), tonumber(f[3])
+    ent{name = "roboport", position = {x + 2, y + 2}}.energy = 1e8
+    ent{name = "medium-electric-pole", position = {x + 5.5, y + 2.5}}
   elseif f[1] == "study" then
     local function pre(t) for _, p in pairs(t.prerequisites) do if not p.researched then pre(p) p.researched = true end end end
     local t = F.technologies[f[2]] pre(t)
@@ -59,7 +63,7 @@ for _, w in ipairs(ARGS.words) do
       cb.read_contents_mode = defines.control_behavior.transport_belt.content_read_mode.pulse
       if not label:match("%.head") or cb.circuit_enable_disable ~= true then cb.circuit_enable_disable = false end
       n = n + 1
-      local m = ent{name = "arithmetic-combinator", position = {(n % 30) * 2 - 21.5, 420 + 3 * math.floor(n / 30)}}
+      local m = ent{name = "arithmetic-combinator", position = {(n % 9) * 2 - 21.5, 420 + 3 * math.floor(n / 9)}}
       m.get_or_create_control_behavior().parameters = {first_signal = {type = "virtual", name = "signal-each"}, second_constant = 0, operation = "+", output_signal = {type = "virtual", name = "signal-each"}}
       wire(belt, R, m, CI)
       wire(m, COG, m, CIG)

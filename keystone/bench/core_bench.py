@@ -39,7 +39,7 @@ if cmd == "setup":
         k = 43 if g == "fe" else 16 if g == "st" else 60
         words += [f"north:{item}:{x + i}:{k}" if y == 0 else f"west:{item}:{y + i}:{k}" for i in range(lanes)]
     words += [f"pipe:{fluid}:{y}" for _, fluid, _, (x, y), _ in G.PIPES]
-    words += [f"ports:212:270", f"study:{STUDY}"]
+    words += [f"ports:212:{G.BLOCKS['works'][2]}", f"study:{STUDY}"] + [f"port:{x}:{y}" for x, y in G.PORTS]
     words += [f"count:{n}:{x}:{y}" for n, (x, y) in counters().items()]
     print(lua("core_feed.lua", *words).strip()[-1200:])
 elif cmd == "run":
@@ -53,7 +53,7 @@ elif cmd in ("cut", "back"):
     x, y = next((x + 4, ty + 4) for g, u, ty, _ in G.TAPS for x in [G.GROUPS[g][1]] if (g, u) == ("co", "plastic"))
     print(lua("core_cut.lua", cmd, x, y).strip())
 elif cmd == "grow":
-    def stamp(): return set(l for l in fk("game", "--file", f"{H}/stamp.lua", "-2,-2", "480", "445", "--sim", "--folder", B).splitlines() if l.strip())
+    def stamp(): return set(l for l in fk("game", "--file", f"{H}/stamp.lua", "-2,-2", "480", str(G.HEIGHT + 5), "--sim", "--folder", B).splitlines() if l.strip())
     old = stamp()
     o = fk("paste", sys.argv[3], "@0,0", "--sim", "--folder", B, ok=False); print("\n".join(o.strip().split("\n")[-8:])[:1500])
     now = stamp()

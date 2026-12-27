@@ -6,17 +6,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, "keystone", "bench"))
 from fk.api import *
 import core_gen as G
-name, W = sys.argv[1], sys.argv[2]; standing = sys.argv[3] if len(sys.argv) > 3 else None
+name, W = sys.argv[1], sys.argv[2]; out = os.path.basename(name); standing = sys.argv[3] if len(sys.argv) > 3 else None
 os.makedirs(W, exist_ok=True)
 t0 = time.time()
 def say(*a): print(f"[{time.time() - t0:5.0f}s]", *a, flush=True)
 def box(x0, y0, x1, y1): return {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
-# kept free: second rows of circuits, plastic and red; acid, lubricant, batteries, robots
+# kept free: second rows of circuits, plastic and red; the growth of acid, lubricant and batteries
 ROOM = {"circuits row 2": box(212, 44, 280, 65), "plastic row 2": box(214, 111, 260, 122), "red row 2": box(212, 169, 350, 186),
-        "acid, lubricant, batteries, robots": box(212, 190, 460, 265)}
+        **{k: box(*v) for k, v in G.GROWTH.items()}}
 off = set().union(*ROOM.values())
 off |= box(-12, -12, G.WIDTH + 12, -1) | box(-12, 0, -1, G.HEIGHT + 12)     # the bench's ground, north and west
-off |= box(212, 308, 455, 318)          # the bench's ports and their poles, over the works
+wy = G.BLOCKS["works"][2]
+off |= box(212, wy + 38, 455, wy + 48)          # the bench's ports and their poles, over the works
+for px, py in G.PORTS: off |= box(px, py, px + 6, py + 3)   # ... its further ports, each with a pole east of it
 force(research="logistics")
 d = elaborate(os.path.join(ROOT, "keystone", name + ".fk")); t = asks(d)
 say("elaborated", len(d.findings), "findings")
@@ -39,7 +41,7 @@ if standing:    # growth: what stands stays where it is (S4)
     plan = plan_routes(d, start, t, units=units, options=opts); start = plan.layout; say("planned on what stands")
 r = route(d, start, t, units=units, progress=prog, options=opts, plan=plan)
 say("routed", len(r.layout.entities), "pieces")
-write_layout(r.layout, os.path.join(W, name + ".routed.fkp"))
+write_layout(r.layout, os.path.join(W, out + ".routed.fkp"))
 j = judge(d, r.layout, t, routed=r)
 say("VERDICT", j.verdict)
 for f in j.findings:
@@ -53,7 +55,7 @@ if standing:    # the cover's poles that stand stay: taken as lines of the stand
     old = open(standing).read().split("\n")
     poles = os.path.join(W, "standing_poles.fkp")
     ren = lambda l: l.replace("+power/p", "+power/kept")
-    keep = [f"fkp 3 {name}", old[1]] + [ren(l) for l in old if l.startswith("e +power/")]
+    keep = [f"fkp 3 {out}", old[1]] + [ren(l) for l in old if l.startswith("e +power/")]
     keep += [ren(l) for l in old if l.startswith("w ") and l.split()[3].startswith("+power/") and l.split()[4].startswith("+power/")]
     open(poles, "w").write("\n".join(keep) + "\n")
     lay = merge(lay, read_layout(poles))
@@ -69,6 +71,6 @@ if standing:    # the cover's poles that stand stay: taken as lines of the stand
 c = place_poles(lay, pole="medium-electric-pole", standing=[k for k, e in lay.entities.items() if e.name.endswith("electric-pole")], keep_off=frozenset(off))
 for x in c.findings[:20]: say("  pole", x.code, x.msg[:300])
 lay = merge(lay, c.layout)
-write_layout(lay, os.path.join(W, name + ".fkp"))
+write_layout(lay, os.path.join(W, out + ".fkp"))
 pos = [p for e in lay.entities.values() for p in lay.cells(cat, e)]
 say("footprint x", min(p[0] for p in pos), max(p[0] for p in pos), "y", min(p[1] for p in pos), max(p[1] for p in pos), "entities", len(lay.entities))

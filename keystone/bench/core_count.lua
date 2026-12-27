@@ -18,7 +18,7 @@ for _, w in ipairs(ARGS.words) do
       cb.read_contents_mode = defines.control_behavior.transport_belt.content_read_mode.pulse
       if not label:match("%.head") or cb.circuit_enable_disable ~= true then cb.circuit_enable_disable = false end
       n = n + 1
-      local m = ent{name = "arithmetic-combinator", position = {(n % 30) * 2 - 21.5, 420 + 3 * math.floor(n / 30)}}
+      local m = ent{name = "arithmetic-combinator", position = {(n % 9) * 2 - 21.5, 420 + 3 * math.floor(n / 9)}}
       m.get_or_create_control_behavior().parameters = {first_signal = {type = "virtual", name = "signal-each"}, second_constant = 0, operation = "+", output_signal = {type = "virtual", name = "signal-each"}}
       wire(belt, R, m, CI)
       wire(m, COG, m, CIG)
