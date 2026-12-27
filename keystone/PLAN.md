@@ -56,7 +56,8 @@ It runs south from y 20, its west edge at x 120. **One item to a group, four pla
 | sulfur | 1 | a tenth |
 | processing units | - | under 0.1 |
 | low density structures | - | under 0.1 |
-| two groups kept free | - | whatever we find out |
+| batteries | 1 | robots, accumulators, later equipment |
+| one group kept free | - | whatever we find out |
 
 Thirteen groups are 78 tiles, x 120..197. Users begin at x 204.
 
@@ -120,3 +121,5 @@ Power stands at the coal: the field at 393,-148 has 4.9M and the great lake fort
 Sulfur: one segment does for phase one, with 150 wanted.
 
 Labs have lanes for eight kinds and that is enough up to the planets. Four studies near the end take ten kinds at once and there are eleven in all. Those labs will be another block, of biolabs, which do more with each pack, laid beside these when Gleba has given them; it takes eleven kinds from the start, and packs that rot must be able to leave it. No more is spent on `Labs` for that.
+
+Robots want acid, lubricant and batteries, and processing units and faster belts want the first two again. So **acid and lubricant are shared supplies too, by pipe beside the bus, and batteries have a group on it**; the robot works is a small user like any other.
