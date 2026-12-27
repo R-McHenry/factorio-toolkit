@@ -5782,3 +5782,5 @@ Written on a copy of `15e7b46`, not committed. No game was needed but for the me
 - **N5, mended:** a run of pipes over 320 tiles was called complete (`keystone/blocks/oil.fk` at ten segments, 343 wide). The judge had
   the check, but tied a run to a net by the net names on its pipes, which a Literal's pipes do not have.
 - **Mended:** a file that imports a name it defines itself (`Refinery` importing `Refinery`) ended in a RecursionError; it is refused with both lines (M2).
+- The toolkit counts 60 water a second to a boiler; the game's boilers took 6 (`keystone/bench/steam_stat.lua`). Not mended yet.
+- A piece pasted from a file of its own beside a standing one is not wired to it; pasting a file that holds both is.

@@ -1,0 +1,79 @@
+# Steam power: boilers and engines on coal and water. A segment is 10 boilers and 20 engines, 18 MW, 4.5 coal a second
+# (burning), 35 wide and 14 tall. Coal and water come in at the west and go on east through the row.
+#   Steam<n>: 1 + 35n wide, 14 tall; grows east (<n+1> pasted at the same place).
+#       water in, west edge row 11: in the game a boiler takes 6 water a second, so one offshore pump (1200) feeds 20 segments.
+#             The port asks 600n because the toolkit counts 60 a boiler.
+#       Burner inserters restart by themselves; the coal mine, if electric, does not run in a blackout.
+#       coal  in, west edge row 13: a fast belt, 4.5n a second (30 a second: n = 6 is the most on one belt)
+import Boiler, SteamEngine from "power.fk"
+
+module SteamHead<pole = small-electric-pole> box (0, 0) (0, 13) {
+  b = Literal<file="ents/steam_head.ent", pole=$pole> @(0, 0)
+  port w_i: in water @(0, 11, w)
+  port w_o: out water @(0, 11, e)
+  port c_i: in coal @(0, 13, w)
+  port c_o: out coal @(0, 13, e)
+  net w: w_i -> w_o
+  net c: c_i -> c_o
+}
+
+module SteamSeg<pole = small-electric-pole> box (0, 0) (34, 13) {
+  b = Literal<file="ents/steam_seg.ent", pole=$pole> @(0, 0)
+  b0 = Boiler<fuel=coal> @(1, 11)
+  e0 = SteamEngine @(1, 7)
+  f0 = SteamEngine @(1, 2)
+  b1 = Boiler<fuel=coal> @(4, 11)
+  e1 = SteamEngine @(4, 7)
+  f1 = SteamEngine @(4, 2)
+  b2 = Boiler<fuel=coal> @(8, 11)
+  e2 = SteamEngine @(8, 7)
+  f2 = SteamEngine @(8, 2)
+  b3 = Boiler<fuel=coal> @(11, 11)
+  e3 = SteamEngine @(11, 7)
+  f3 = SteamEngine @(11, 2)
+  b4 = Boiler<fuel=coal> @(15, 11)
+  e4 = SteamEngine @(15, 7)
+  f4 = SteamEngine @(15, 2)
+  b5 = Boiler<fuel=coal> @(18, 11)
+  e5 = SteamEngine @(18, 7)
+  f5 = SteamEngine @(18, 2)
+  b6 = Boiler<fuel=coal> @(22, 11)
+  e6 = SteamEngine @(22, 7)
+  f6 = SteamEngine @(22, 2)
+  b7 = Boiler<fuel=coal> @(25, 11)
+  e7 = SteamEngine @(25, 7)
+  f7 = SteamEngine @(25, 2)
+  b8 = Boiler<fuel=coal> @(29, 11)
+  e8 = SteamEngine @(29, 7)
+  f8 = SteamEngine @(29, 2)
+  b9 = Boiler<fuel=coal> @(32, 11)
+  e9 = SteamEngine @(32, 7)
+  f9 = SteamEngine @(32, 2)
+  port w_i: in water @(0, 11, w)
+  port w_o: out water @(34, 11, e)
+  port c_i: in coal @(0, 13, w)
+  port c_o: out coal @(34, 13, e)
+  net w: w_i -> w_o, b0.water, b1.water, b2.water, b3.water, b4.water, b5.water, b6.water, b7.water, b8.water, b9.water
+  net c: c_i -> c_o, b0.fuel, b1.fuel, b2.fuel, b3.fuel, b4.fuel, b5.fuel, b6.fuel, b7.fuel, b8.fuel, b9.fuel
+  net s0: b0.steam -> e0.steam, f0.steam
+  net s1: b1.steam -> e1.steam, f1.steam
+  net s2: b2.steam -> e2.steam, f2.steam
+  net s3: b3.steam -> e3.steam, f3.steam
+  net s4: b4.steam -> e4.steam, f4.steam
+  net s5: b5.steam -> e5.steam, f5.steam
+  net s6: b6.steam -> e6.steam, f6.steam
+  net s7: b7.steam -> e7.steam, f7.steam
+  net s8: b8.steam -> e8.steam, f8.steam
+  net s9: b9.steam -> e9.steam, f9.steam
+}
+
+module Steam<n = 1, pole = small-electric-pole> box (0, 0) (35 * $n, 13) {
+  head = SteamHead<pole=$pole> @(0, 0)
+  row = Stack<cell=SteamSeg, pole=$pole, n=$n, along=c_o> @(1, 0)
+  port water: in water @(0, 11, w) rate=(600 * $n)/s
+  port coal: in coal @(0, 13, w) rate=(4.5 * $n)/s
+  net w: water -> head.w_i
+  net c: coal -> head.c_i
+  net wr: head.w_o -> row[0].w_i
+  net cr: head.c_o -> row[0].c_i
+}

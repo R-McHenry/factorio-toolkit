@@ -1,0 +1,9 @@
+# belt and pole for two electric drills each side; the pole stands in the column the drills leave free
+fast-transport-belt 0,3 W
+fast-transport-belt 1,3 W
+fast-transport-belt 2,3 W
+fast-transport-belt 3,3 W
+fast-transport-belt 4,3 W
+fast-transport-belt 5,3 W
+fast-transport-belt 6,3 W
+$pole 6,2

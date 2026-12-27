@@ -1,0 +1,62 @@
+# 10 boilers in pairs, a free column after each pair: a pipe there carries the water on, and two poles feed the engines.
+# Burner inserters at the boilers: they run on the coal they move and ask nothing of the grid.
+fast-transport-belt 0,13 E
+fast-transport-belt 1,13 E
+fast-transport-belt 2,13 E
+fast-transport-belt 3,13 E
+fast-transport-belt 4,13 E
+fast-transport-belt 5,13 E
+fast-transport-belt 6,13 E
+fast-transport-belt 7,13 E
+fast-transport-belt 8,13 E
+fast-transport-belt 9,13 E
+fast-transport-belt 10,13 E
+fast-transport-belt 11,13 E
+fast-transport-belt 12,13 E
+fast-transport-belt 13,13 E
+fast-transport-belt 14,13 E
+fast-transport-belt 15,13 E
+fast-transport-belt 16,13 E
+fast-transport-belt 17,13 E
+fast-transport-belt 18,13 E
+fast-transport-belt 19,13 E
+fast-transport-belt 20,13 E
+fast-transport-belt 21,13 E
+fast-transport-belt 22,13 E
+fast-transport-belt 23,13 E
+fast-transport-belt 24,13 E
+fast-transport-belt 25,13 E
+fast-transport-belt 26,13 E
+fast-transport-belt 27,13 E
+fast-transport-belt 28,13 E
+fast-transport-belt 29,13 E
+fast-transport-belt 30,13 E
+fast-transport-belt 31,13 E
+fast-transport-belt 32,13 E
+fast-transport-belt 33,13 E
+fast-transport-belt 34,13 E
+pipe 6,11
+$pole 6,2
+$pole 6,7
+burner-inserter 1,12 S
+burner-inserter 4,12 S
+pipe 13,11
+$pole 13,2
+$pole 13,7
+burner-inserter 8,12 S
+burner-inserter 11,12 S
+pipe 20,11
+$pole 20,2
+$pole 20,7
+burner-inserter 15,12 S
+burner-inserter 18,12 S
+pipe 27,11
+$pole 27,2
+$pole 27,7
+burner-inserter 22,12 S
+burner-inserter 25,12 S
+pipe 34,11
+$pole 34,2
+$pole 34,7
+burner-inserter 29,12 S
+burner-inserter 32,12 S

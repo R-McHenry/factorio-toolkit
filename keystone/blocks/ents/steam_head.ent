@@ -1,0 +1,5 @@
+# the west end of a steam row, rows 0..13 (engines 0..9, boilers 10..11, hands 12, coal 13): water and coal come in here.
+pipe 0,11
+fast-transport-belt 0,13 E
+$pole 0,2
+$pole 0,7

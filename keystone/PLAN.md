@@ -85,6 +85,8 @@ Phase one, as built: iron 8 + 8 + 7 segments, steel 8 + 3, copper 8 + 4.
 | `blocks/plastic.fk` `Plastic<n>` | plastic from shared gas and coal; 240 a minute a segment of 3 columns, 13 high, 7 to a fast belt | 240, 720, 1,680 at 1, 3, 7; 720 beside a refinery of 2 |
 | `blocks/lanes.fk` `Join<k>to<m>`, `TapE<m>`, `TapW<m>` | makers onto the lanes of a group, 9 x 22; a belt off a group and the rest spread again, 15 long | 2 to 1, 2 to 2 and 4 to 4 even on every lane and side, also with makers of unequal size; a maker and two lanes added while running, nothing standing touched; a tap beside a loaded copper group mixes nothing |
 | `blocks/science.fk` `Science<n>` | red, green and blue packs from the bus, each kind on its own row; a segment is 28 x 36, thirty of each a minute, 4.2 MW | 72 red, 60 green, 60 blue at 2 segments, drawing 11.1 iron, 1.2 copper, 1.0 green and 1.5 red circuits, 1.05 steel, 0.5 sulfur a second; one input cut stops only what needs it, and it recovers; extended while running, nothing standing touched |
+| `blocks/mine.fk` `Mine<ore, n>` | drills either side of a belt, 2 ore a second a segment of 7 x 7; three strips of five (60 drills) fill a fast belt, one below the other | into `Plates<8>` 1,800 plates and into `Steel<8>` 360 steel a minute, drill-fed; as a strip runs out the output stays full till a fifth of the drills are dry, then falls evenly; extended while running, nothing standing touched |
+| `blocks/steam.fk` `Steam<n>` | boilers and engines, 18 MW a segment of 35 x 14, 4.5 coal a second; one pump does for twenty | 36 and 72 MW at full and half load; coal cut till dark, back in two minutes; hands burn coal themselves |
 
 Red circuits, as built: two cells in phase one, six in phase three. Two cells take 720 green and 720 plastic a minute; the 1,130 green of phase one has that in it, so one row of `Circuits` (1,440) does.
 
@@ -93,3 +95,5 @@ Oil, as built: two segments in phase one, eight in phase two; plastic three segm
 Gas has nothing to crack into, so gas standing full stops the refineries, and light oil with it. So whatever makes rocket fuel takes gas for it first whenever the gas stands high, and light oil otherwise. While plastic is made that never comes up.
 
 When a supply is short the first user on the bus takes its belt whole and the last gets nothing; `Tap` cannot share out what is not there. So what must never stop (the works, that everything is mended and enlarged with) stands first on the bus, and science last. A block at half feed likewise stops from its far end.
+
+Power stands at the coal: the field at 393,-148 has 4.9M and the great lake forty tiles north of it. 72 MW burn 18 coal a second, 65,000 an hour. An electric coal mine stops in the dark and the plant then never starts again, so **the mine of the power plant hangs on a grid of its own**: two boilers and four engines beside it that carry its drills and nothing else (36 drills, 3.2 MW).

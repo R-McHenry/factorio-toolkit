@@ -1,0 +1,11 @@
+# the west end of a mine strip, rows 0..6 (the drills' belt is row 3): the strip's own ore (from the east on row 3) and the
+# strip below's (from the south edge, column 0) meet in a splitter and leave north by column 0. Lanes are kept.
+fast-transport-belt 1,3 N
+fast-transport-belt 0,6 N
+fast-transport-belt 0,5 N
+fast-transport-belt 0,4 N
+fast-transport-belt 0,3 N
+fast-splitter 1,2 N
+fast-transport-belt 0,1 N
+fast-transport-belt 0,0 N
+$pole 1,4
