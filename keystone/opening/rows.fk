@@ -1,3 +1,0 @@
-ports = Literal<file="ents/rowports.ent"> @(0, 0)
-r = Literal<file="ents/rows.ent"> @(0, 0)
-s = Literal<file="ents/rows2.ent"> @(0, 0)

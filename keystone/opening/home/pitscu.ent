@@ -1,0 +1,4 @@
+e1: stone-furnace -35,35
+e2: burner-mining-drill -35,37 N resource=copper-ore
+e3: stone-furnace -33,35
+e4: burner-mining-drill -33,37 N resource=copper-ore

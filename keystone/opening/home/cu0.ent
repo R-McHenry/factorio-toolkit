@@ -1,0 +1,112 @@
+e1: electric-mining-drill -51,23 E resource=copper-ore
+e2: electric-mining-drill -51,26 E resource=copper-ore
+e3: electric-mining-drill -51,29 E resource=copper-ore
+e4: electric-mining-drill -51,32 E resource=copper-ore
+e5: electric-mining-drill -51,35 E resource=copper-ore
+e6: electric-mining-drill -51,38 E resource=copper-ore
+e7: transport-belt -49,22 N
+e8: transport-belt -49,23 N
+e9: transport-belt -49,24 N
+e10: transport-belt -49,25 N
+e11: transport-belt -49,26 N
+e12: transport-belt -49,27 N
+e13: transport-belt -49,28 N
+e14: transport-belt -49,29 N
+e15: transport-belt -49,30 N
+e16: transport-belt -49,31 N
+e17: transport-belt -49,32 N
+e18: transport-belt -49,33 N
+e19: transport-belt -49,34 N
+e20: transport-belt -49,35 N
+e21: transport-belt -49,36 N
+e22: transport-belt -49,37 N
+e23: transport-belt -49,38 N
+e24: transport-belt -49,39 N
+e25: transport-belt -49,40 N
+e26: transport-belt -51,21 W
+e27: transport-belt -50,21 W
+e28: transport-belt -49,21 W
+e29: transport-belt -52,-2 N
+e30: transport-belt -52,-1 N
+e31: transport-belt -52,0 N
+e32: transport-belt -52,1 N
+e33: transport-belt -52,2 N
+e34: transport-belt -52,3 N
+e35: transport-belt -52,4 N
+e36: transport-belt -52,5 N
+e37: transport-belt -52,6 N
+e38: transport-belt -52,7 N
+e39: transport-belt -52,8 N
+e40: transport-belt -52,9 N
+e41: transport-belt -52,10 N
+e42: transport-belt -52,11 N
+e43: transport-belt -52,12 N
+e44: transport-belt -52,13 N
+e45: transport-belt -52,14 N
+e46: transport-belt -52,15 N
+e47: transport-belt -52,16 N
+e48: transport-belt -52,17 N
+e49: transport-belt -52,18 N
+e50: transport-belt -52,19 N
+e51: transport-belt -52,20 N
+e52: transport-belt -52,21 N
+e53: stone-furnace -49,-1
+e54: inserter -51,-1 W
+e55: inserter -48,-1 W
+e56: stone-furnace -49,1
+e57: inserter -51,1 W
+e58: inserter -48,1 W
+e59: medium-electric-pole -50,2
+e60: stone-furnace -49,4
+e61: inserter -51,3 W
+e62: inserter -48,3 W
+e63: stone-furnace -49,6
+e64: inserter -51,5 W
+e65: inserter -48,5 W
+e66: stone-furnace -49,8
+e67: inserter -51,8 W
+e68: inserter -48,8 W
+e69: stone-furnace -49,10
+e70: inserter -51,10 W
+e71: inserter -48,10 W
+e72: medium-electric-pole -50,11
+e73: stone-furnace -49,13
+e74: inserter -51,12 W
+e75: inserter -48,12 W
+e76: stone-furnace -49,15
+e77: inserter -51,14 W
+e78: inserter -48,14 W
+e79: stone-furnace -49,17
+e80: inserter -51,17 W
+e81: inserter -48,17 W
+e82: medium-electric-pole -50,18
+e83: stone-furnace -49,20
+e84: inserter -51,19 W
+e85: inserter -48,19 W
+e86: transport-belt -47,-3 N
+e87: transport-belt -47,-2 N
+e88: transport-belt -47,-1 N
+e89: transport-belt -47,0 N
+e90: transport-belt -47,1 N
+e91: transport-belt -47,2 N
+e92: transport-belt -47,3 N
+e93: transport-belt -47,4 N
+e94: transport-belt -47,5 N
+e95: transport-belt -47,6 N
+e96: transport-belt -47,7 N
+e97: transport-belt -47,8 N
+e98: transport-belt -47,9 N
+e99: transport-belt -47,10 N
+e100: transport-belt -47,11 N
+e101: transport-belt -47,12 N
+e102: transport-belt -47,13 N
+e103: transport-belt -47,14 N
+e104: transport-belt -47,15 N
+e105: transport-belt -47,16 N
+e106: transport-belt -47,17 N
+e107: transport-belt -47,18 N
+e108: transport-belt -47,19 N
+e109: transport-belt -47,20 N
+e110: medium-electric-pole -48,24
+e111: medium-electric-pole -48,31
+e112: medium-electric-pole -48,38

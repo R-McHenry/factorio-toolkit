@@ -1,6 +1,0 @@
-# a requester of red packs, a lab, and a hand passing packs on to a second lab
-req: requester-chest 0,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"automation-science-pack","quality":"normal"}],"index":1}]}'
-in: inserter 1,0 W
-l1: lab 3,0
-on: inserter 5,0 W
-l2: lab 7,0

@@ -1,0 +1,3 @@
+fkp 3 lim_gearfree
+inst lim_gearfree literal origin 0,0 rot 0
+e lim_gearfree/e1 inserter -7,28 S

@@ -1,0 +1,18 @@
+e1: burner-mining-drill 53,54 W resource=coal
+e2: burner-mining-drill 53,57 W resource=coal
+e3: transport-belt 51,45 N
+e4: transport-belt 51,46 N
+e5: transport-belt 51,47 N
+e6: transport-belt 51,48 N
+e7: transport-belt 51,49 N
+e8: transport-belt 51,50 N
+e9: transport-belt 51,51 N
+e10: transport-belt 51,52 N
+e11: transport-belt 51,53 N
+e12: transport-belt 51,54 N
+e13: transport-belt 51,55 N
+e14: transport-belt 51,56 N
+e15: transport-belt 51,57 N
+e16: inserter 51,44 S
+e17: passive-provider-chest 51,43
+e18: medium-electric-pole 52,43

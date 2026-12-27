@@ -1,0 +1,80 @@
+fkp 3 home
+inst bus0 literal origin 0,0 rot 0
+inst bus0b literal origin 0,0 rot 0
+inst bus1 literal origin 0,0 rot 0
+inst coaldrills literal origin 0,0 rot 0
+inst coaldrills2 literal origin 0,0 rot 0
+inst coalpit literal origin 0,0 rot 0
+inst cu0 literal origin 0,0 rot 0
+inst cu1 literal origin 0,0 rot 0
+inst fe0 literal origin 0,0 rot 0
+inst fe1 literal origin 0,0 rot 0
+inst fe2 literal origin 0,0 rot 0
+inst fe3 literal origin 0,0 rot 0
+inst fe4 literal origin 0,0 rot 0
+inst feed literal origin 0,0 rot 0
+inst feed_u1 literal origin 0,0 rot 0
+inst feed_u2 literal origin 0,0 rot 0
+inst feed_u3 literal origin 0,0 rot 0
+inst feed_u4 literal origin 0,0 rot 0
+inst feed_u5 literal origin 0,0 rot 0
+inst gearasm literal origin 0,0 rot 0
+inst gearout literal origin 0,0 rot 0
+inst grid literal origin 0,0 rot 0
+inst labs1 literal origin 0,0 rot 0
+inst labs2 literal origin 0,0 rot 0
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst port_coal literal origin 0,0 rot 0
+inst port_cu literal origin 0,0 rot 0
+inst port_mid literal origin 0,0 rot 0
+inst port_ne literal origin 0,0 rot 0
+inst port_w literal origin 0,0 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+inst red2 literal origin 0,0 rot 0
+inst redasm literal origin 0,0 rot 0
+inst redhand literal origin 0,0 rot 0
+inst sinkA literal origin 0,0 rot 0
+inst sinkB literal origin 0,0 rot 0
+inst sinkB2 literal origin 0,0 rot 0
+inst sinkC literal origin 0,0 rot 0
+inst stonepit literal origin 0,0 rot 0
+inst tie literal origin 0,0 rot 0
+inst trunkA0 literal origin 0,0 rot 0
+inst trunkA1 literal origin 0,0 rot 0
+inst trunkA2 literal origin 0,0 rot 0
+inst trunkB3 literal origin 0,0 rot 0
+inst trunkB4 literal origin 0,0 rot 0
+inst trunkC0 literal origin 0,0 rot 0
+inst trunkC1 literal origin 0,0 rot 0
+inst u1 literal origin 0,0 rot 0
+inst u1q literal origin 0,0 rot 0
+inst u2 literal origin 0,0 rot 0
+inst u2q literal origin 0,0 rot 0
+inst u3 literal origin 0,0 rot 0
+inst u3q literal origin 0,0 rot 0
+inst u4 literal origin 0,0 rot 0
+inst u4q literal origin 0,0 rot 0
+inst u5 literal origin 0,0 rot 0
+inst u5q literal origin 0,0 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+e port_w/e1 roboport -44,66

@@ -1,0 +1,92 @@
+e1: electric-mining-drill -22,71 E resource=iron-ore
+e2: electric-mining-drill -22,74 E resource=iron-ore
+e3: electric-mining-drill -22,77 E resource=iron-ore
+e4: electric-mining-drill -22,80 E resource=iron-ore
+e5: electric-mining-drill -22,83 E resource=iron-ore
+e6: transport-belt -20,70 N
+e7: transport-belt -20,71 N
+e8: transport-belt -20,72 N
+e9: transport-belt -20,73 N
+e10: transport-belt -20,74 N
+e11: transport-belt -20,75 N
+e12: transport-belt -20,76 N
+e13: transport-belt -20,77 N
+e14: transport-belt -20,78 N
+e15: transport-belt -20,79 N
+e16: transport-belt -20,80 N
+e17: transport-belt -20,81 N
+e18: transport-belt -20,82 N
+e19: transport-belt -20,83 N
+e20: transport-belt -20,84 N
+e21: transport-belt -20,85 N
+e22: transport-belt -22,69 W
+e23: transport-belt -21,69 W
+e24: transport-belt -20,69 W
+e25: transport-belt -23,51 N
+e26: transport-belt -23,52 N
+e27: transport-belt -23,53 N
+e28: transport-belt -23,54 N
+e29: transport-belt -23,55 N
+e30: transport-belt -23,56 N
+e31: transport-belt -23,57 N
+e32: transport-belt -23,58 N
+e33: transport-belt -23,59 N
+e34: transport-belt -23,60 N
+e35: transport-belt -23,61 N
+e36: transport-belt -23,62 N
+e37: transport-belt -23,63 N
+e38: transport-belt -23,64 N
+e39: transport-belt -23,65 N
+e40: transport-belt -23,66 N
+e41: transport-belt -23,67 N
+e42: transport-belt -23,68 N
+e43: transport-belt -23,69 N
+e44: stone-furnace -20,52
+e45: inserter -22,52 W
+e46: inserter -19,52 W
+e47: stone-furnace -20,54
+e48: inserter -22,54 W
+e49: inserter -19,54 W
+e50: medium-electric-pole -21,55
+e51: stone-furnace -20,57
+e52: inserter -22,56 W
+e53: inserter -19,56 W
+e54: stone-furnace -20,59
+e55: inserter -22,58 W
+e56: inserter -19,58 W
+e57: stone-furnace -20,61
+e58: inserter -22,61 W
+e59: inserter -19,61 W
+e60: stone-furnace -20,63
+e61: inserter -22,63 W
+e62: inserter -19,63 W
+e63: medium-electric-pole -21,64
+e64: stone-furnace -20,66
+e65: inserter -22,65 W
+e66: inserter -19,65 W
+e67: stone-furnace -20,68
+e68: inserter -22,67 W
+e69: inserter -19,67 W
+e70: transport-belt -18,50 N
+e71: transport-belt -18,51 N
+e72: transport-belt -18,52 N
+e73: transport-belt -18,53 N
+e74: transport-belt -18,54 N
+e75: transport-belt -18,55 N
+e76: transport-belt -18,56 N
+e77: transport-belt -18,57 N
+e78: transport-belt -18,58 N
+e79: transport-belt -18,59 N
+e80: transport-belt -18,60 N
+e81: transport-belt -18,61 N
+e82: transport-belt -18,62 N
+e83: transport-belt -18,63 N
+e84: transport-belt -18,64 N
+e85: transport-belt -18,65 N
+e86: transport-belt -18,66 N
+e87: transport-belt -18,67 N
+e88: transport-belt -18,68 N
+e89: medium-electric-pole -19,72
+e90: medium-electric-pole -19,79
+e91: transport-belt -18,48 N
+e92: transport-belt -18,49 N

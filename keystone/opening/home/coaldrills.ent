@@ -1,0 +1,4 @@
+e1: electric-mining-drill 44,49 W resource=coal
+e2: electric-mining-drill 44,52 W resource=coal
+e3: medium-electric-pole 46,50
+e4: medium-electric-pole 46,57

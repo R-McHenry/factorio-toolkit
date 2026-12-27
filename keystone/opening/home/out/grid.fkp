@@ -1,0 +1,147 @@
+fkp 3 home
+inst bus0 literal origin 0,0 rot 0
+inst bus0b literal origin 0,0 rot 0
+inst bus1 literal origin 0,0 rot 0
+inst coaldrills literal origin 0,0 rot 0
+inst coaldrills2 literal origin 0,0 rot 0
+inst coalpit literal origin 0,0 rot 0
+inst cu0 literal origin 0,0 rot 0
+inst cu1 literal origin 0,0 rot 0
+inst fe0 literal origin 0,0 rot 0
+inst fe1 literal origin 0,0 rot 0
+inst fe2 literal origin 0,0 rot 0
+inst fe3 literal origin 0,0 rot 0
+inst fe4 literal origin 0,0 rot 0
+inst feed literal origin 0,0 rot 0
+inst feed_u1 literal origin 0,0 rot 0
+inst feed_u2 literal origin 0,0 rot 0
+inst feed_u3 literal origin 0,0 rot 0
+inst feed_u4 literal origin 0,0 rot 0
+inst feed_u5 literal origin 0,0 rot 0
+inst gearasm literal origin 0,0 rot 0
+inst gearout literal origin 0,0 rot 0
+inst grid literal origin 0,0 rot 0
+inst labs1 literal origin 0,0 rot 0
+inst labs2 literal origin 0,0 rot 0
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst port_coal literal origin 0,0 rot 0
+inst port_cu literal origin 0,0 rot 0
+inst port_mid literal origin 0,0 rot 0
+inst port_ne literal origin 0,0 rot 0
+inst port_w literal origin 0,0 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+inst red2 literal origin 0,0 rot 0
+inst redasm literal origin 0,0 rot 0
+inst redhand literal origin 0,0 rot 0
+inst sinkA literal origin 0,0 rot 0
+inst sinkB literal origin 0,0 rot 0
+inst sinkB2 literal origin 0,0 rot 0
+inst sinkC literal origin 0,0 rot 0
+inst stonepit literal origin 0,0 rot 0
+inst tie literal origin 0,0 rot 0
+inst trunkA0 literal origin 0,0 rot 0
+inst trunkA1 literal origin 0,0 rot 0
+inst trunkA2 literal origin 0,0 rot 0
+inst trunkB3 literal origin 0,0 rot 0
+inst trunkB4 literal origin 0,0 rot 0
+inst trunkC0 literal origin 0,0 rot 0
+inst trunkC1 literal origin 0,0 rot 0
+inst u1 literal origin 0,0 rot 0
+inst u1q literal origin 0,0 rot 0
+inst u2 literal origin 0,0 rot 0
+inst u2q literal origin 0,0 rot 0
+inst u3 literal origin 0,0 rot 0
+inst u3q literal origin 0,0 rot 0
+inst u4 literal origin 0,0 rot 0
+inst u4q literal origin 0,0 rot 0
+inst u5 literal origin 0,0 rot 0
+inst u5q literal origin 0,0 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+w 0 copper +power/p4 grid/e7
+w 0 copper +power/p4 grid/e8
+w 0 copper +power/p7 +stands/p4
+w 0 copper +power/p8 +power/p14
+w 0 copper +power/p8 grid/e19
+w 0 copper +power/p11 grid/e26
+w 0 copper +power/p14 grid/e20
+w 0 copper +power/p14 grid/e21
+w 0 copper +stands/p1 +stands/p4
+w 0 copper +stands/p1 grid/e19
+w 0 copper +stands/p5 grid/e1
+w 0 copper +stands/p5 grid/e2
+w 0 copper grid/e1 grid/e5
+w 0 copper grid/e2 grid/e3
+w 0 copper grid/e3 grid/e4
+w 0 copper grid/e5 grid/e6
+w 0 copper grid/e6 grid/e7
+w 0 copper grid/e6 grid/e14
+w 0 copper grid/e8 grid/e9
+w 0 copper grid/e10 grid/e11
+w 0 copper grid/e11 grid/e12
+w 0 copper grid/e12 grid/e13
+w 0 copper grid/e13 grid/e28
+w 0 copper grid/e14 grid/e15
+w 0 copper grid/e15 grid/e16
+w 0 copper grid/e16 grid/e17
+w 0 copper grid/e17 grid/e18
+w 0 copper grid/e21 grid/e22
+w 0 copper grid/e21 grid/e23
+w 0 copper grid/e23 grid/e24
+w 0 copper grid/e24 grid/e25
+w 0 copper grid/e26 grid/e27
+e +power/p4 medium-electric-pole 5,48 power=0
+e +power/p7 medium-electric-pole 24,17 power=0
+e +power/p8 medium-electric-pole 24,9 power=0
+e +power/p11 medium-electric-pole -41,61 power=0
+e +power/p14 medium-electric-pole 27,3 power=0
+e +stands/p1 medium-electric-pole 21,13
+e +stands/p4 medium-electric-pole 21,17
+e +stands/p5 medium-electric-pole 10,18
+e grid/e1 medium-electric-pole 12,25
+e grid/e2 medium-electric-pole 5,23
+e grid/e3 medium-electric-pole -2,23
+e grid/e4 medium-electric-pole -5,24
+e grid/e5 medium-electric-pole 12,33
+e grid/e6 medium-electric-pole 11,41
+e grid/e7 medium-electric-pole 6,44
+e grid/e8 medium-electric-pole 0,46
+e grid/e9 medium-electric-pole -4,50
+e grid/e10 medium-electric-pole -20,-7
+e grid/e11 medium-electric-pole -28,-5
+e grid/e12 medium-electric-pole -34,1
+e grid/e13 medium-electric-pole -40,4
+e grid/e14 medium-electric-pole 16,42
+e grid/e15 medium-electric-pole 20,42
+e grid/e16 medium-electric-pole 27,46
+e grid/e17 medium-electric-pole 34,48
+e grid/e18 medium-electric-pole 41,47
+e grid/e19 medium-electric-pole 23,12
+e grid/e20 medium-electric-pole 31,8
+e grid/e21 medium-electric-pole 33,1
+e grid/e22 medium-electric-pole 33,-6
+e grid/e23 medium-electric-pole 40,-1
+e grid/e24 medium-electric-pole 47,-4
+e grid/e25 medium-electric-pole 54,-7
+e grid/e26 medium-electric-pole -37,62
+e grid/e27 medium-electric-pole -38,68
+e grid/e28 medium-electric-pole -39,12

@@ -1,0 +1,157 @@
+fkp 3 home
+inst bus0 literal origin 0,0 rot 0
+inst bus0b literal origin 0,0 rot 0
+inst bus1 literal origin 0,0 rot 0
+inst coaldrills literal origin 0,0 rot 0
+inst coaldrills2 literal origin 0,0 rot 0
+inst coalpit literal origin 0,0 rot 0
+inst cu0 literal origin 0,0 rot 0
+inst cu1 literal origin 0,0 rot 0
+inst fe0 literal origin 0,0 rot 0
+inst fe1 literal origin 0,0 rot 0
+inst fe2 literal origin 0,0 rot 0
+inst fe3 literal origin 0,0 rot 0
+inst fe4 literal origin 0,0 rot 0
+inst feed literal origin 0,0 rot 0
+inst feed_u1 literal origin 0,0 rot 0
+inst feed_u2 literal origin 0,0 rot 0
+inst feed_u3 literal origin 0,0 rot 0
+inst feed_u4 literal origin 0,0 rot 0
+inst feed_u5 literal origin 0,0 rot 0
+inst gearasm literal origin 0,0 rot 0
+inst gearout literal origin 0,0 rot 0
+inst grid literal origin 0,0 rot 0
+inst labs1 literal origin 0,0 rot 0
+inst labs2 literal origin 0,0 rot 0
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst port_coal literal origin 0,0 rot 0
+inst port_cu literal origin 0,0 rot 0
+inst port_mid literal origin 0,0 rot 0
+inst port_ne literal origin 0,0 rot 0
+inst port_w literal origin 0,0 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+inst red2 literal origin 0,0 rot 0
+inst redasm literal origin 0,0 rot 0
+inst redhand literal origin 0,0 rot 0
+inst sinkA literal origin 0,0 rot 0
+inst sinkB literal origin 0,0 rot 0
+inst sinkB2 literal origin 0,0 rot 0
+inst sinkC literal origin 0,0 rot 0
+inst stonepit literal origin 0,0 rot 0
+inst tie literal origin 0,0 rot 0
+inst trunkA0 literal origin 0,0 rot 0
+inst trunkA1 literal origin 0,0 rot 0
+inst trunkA2 literal origin 0,0 rot 0
+inst trunkB3 literal origin 0,0 rot 0
+inst trunkB4 literal origin 0,0 rot 0
+inst trunkC0 literal origin 0,0 rot 0
+inst trunkC1 literal origin 0,0 rot 0
+inst u1 literal origin 0,0 rot 0
+inst u1q literal origin 0,0 rot 0
+inst u2 literal origin 0,0 rot 0
+inst u2q literal origin 0,0 rot 0
+inst u3 literal origin 0,0 rot 0
+inst u3q literal origin 0,0 rot 0
+inst u4 literal origin 0,0 rot 0
+inst u4q literal origin 0,0 rot 0
+inst u5 literal origin 0,0 rot 0
+inst u5q literal origin 0,0 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+e feed/e1 transport-belt 10,49 E
+e feed/e2 transport-belt 11,49 E
+e feed/e3 transport-belt 12,49 E
+e feed/e4 transport-belt 13,49 E
+e feed/e5 transport-belt 14,49 E
+e feed/e6 transport-belt 15,49 E
+e feed/e7 transport-belt 16,49 E
+e feed/e8 transport-belt 17,49 E
+e feed/e9 transport-belt 18,49 E
+e feed/e10 transport-belt 19,49 E
+e feed/e11 transport-belt 20,49 E
+e feed/e12 transport-belt 21,49 E
+e feed/e13 transport-belt 22,-16
+e feed/e14 transport-belt 22,-15
+e feed/e15 transport-belt 22,-14
+e feed/e16 transport-belt 22,-13
+e feed/e17 transport-belt 22,-12
+e feed/e18 transport-belt 22,-11
+e feed/e19 transport-belt 22,-10
+e feed/e20 transport-belt 22,-9
+e feed/e21 transport-belt 22,-8
+e feed/e22 transport-belt 22,-7
+e feed/e23 transport-belt 22,-6
+e feed/e24 transport-belt 22,-5
+e feed/e25 transport-belt 22,-4
+e feed/e26 transport-belt 22,-3
+e feed/e27 transport-belt 22,-2
+e feed/e28 transport-belt 22,-1
+e feed/e29 transport-belt 22,0
+e feed/e30 transport-belt 22,1
+e feed/e31 transport-belt 22,2
+e feed/e32 transport-belt 22,3
+e feed/e33 transport-belt 22,4
+e feed/e34 transport-belt 22,5
+e feed/e35 transport-belt 22,6
+e feed/e36 transport-belt 22,7
+e feed/e37 transport-belt 22,8
+e feed/e38 transport-belt 22,9
+e feed/e39 transport-belt 22,10
+e feed/e40 transport-belt 22,11
+e feed/e41 transport-belt 22,12
+e feed/e42 transport-belt 22,13
+e feed/e43 transport-belt 22,14
+e feed/e44 transport-belt 22,15
+e feed/e45 transport-belt 22,16
+e feed/e46 transport-belt 22,17
+e feed/e47 transport-belt 22,18
+e feed/e48 transport-belt 22,19
+e feed/e49 transport-belt 22,20
+e feed/e50 transport-belt 22,21
+e feed/e51 transport-belt 22,22
+e feed/e52 transport-belt 22,23
+e feed/e53 transport-belt 22,24
+e feed/e54 transport-belt 22,25
+e feed/e55 transport-belt 22,26
+e feed/e56 transport-belt 22,27
+e feed/e57 transport-belt 22,28
+e feed/e58 transport-belt 22,29
+e feed/e59 transport-belt 22,30
+e feed/e60 transport-belt 22,31
+e feed/e61 transport-belt 22,32
+e feed/e62 transport-belt 22,33
+e feed/e63 transport-belt 22,34
+e feed/e64 transport-belt 22,35
+e feed/e65 transport-belt 22,36
+e feed/e66 transport-belt 22,37
+e feed/e67 transport-belt 22,38
+e feed/e68 transport-belt 22,39
+e feed/e69 transport-belt 22,40
+e feed/e70 transport-belt 22,41
+e feed/e71 transport-belt 22,42
+e feed/e72 transport-belt 22,43
+e feed/e73 transport-belt 22,44
+e feed/e74 transport-belt 22,45
+e feed/e75 transport-belt 22,46
+e feed/e76 transport-belt 22,47
+e feed/e77 transport-belt 22,48
+e feed/e78 transport-belt 22,49

@@ -1,0 +1,5 @@
+e1: assembling-machine-1 25,20 recipe=stone-furnace
+e2: passive-provider-chest 28,20
+e3: long-handed-inserter 24,18 N
+e4: fast-inserter 26,18 N
+e5: inserter 27,20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-furnace"},"comparator":"<","constant":16}'

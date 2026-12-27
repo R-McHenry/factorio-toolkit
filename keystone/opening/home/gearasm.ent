@@ -1,0 +1,4 @@
+e1: assembling-machine-1 -7,30 recipe=stone-furnace
+e2: requester-chest -10,30 trash_not_requested=true request_filters='{"sections":[{"filters":[{"comparator":"=","count":180,"index":1,"name":"stone","quality":"normal"}],"index":1}]}'
+e3: fast-inserter -9,30 W
+e4: medium-electric-pole -9,31

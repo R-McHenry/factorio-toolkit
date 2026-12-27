@@ -1,0 +1,10 @@
+fkp 3 orefe
+inst orefe literal origin 0,0 rot 0
+e orefe/e1 stone-furnace 24,23
+e orefe/e2 stone-furnace 26,23
+e orefe/e3 stone-furnace 28,23
+e orefe/e4 stone-furnace 30,23
+e orefe/e5 stone-furnace 24,26
+e orefe/e6 stone-furnace 26,26
+e orefe/e7 stone-furnace 28,26
+e orefe/e8 stone-furnace 30,26

@@ -1,0 +1,10 @@
+fkp 3 orecu
+inst orecu literal origin 0,0 rot 0
+e orecu/e1 stone-furnace 24,29
+e orecu/e2 stone-furnace 26,29
+e orecu/e3 stone-furnace 28,29
+e orecu/e4 stone-furnace 30,29
+e orecu/e5 stone-furnace 32,29
+e orecu/e6 stone-furnace 34,29
+e orecu/e7 stone-furnace 36,29
+e orecu/e8 stone-furnace 38,29

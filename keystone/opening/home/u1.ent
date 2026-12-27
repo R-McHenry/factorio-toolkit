@@ -1,0 +1,5 @@
+e1: requester-chest 24,0 trash_not_requested=true bar=9 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e2: assembling-machine-1 27,0 recipe=copper-cable
+e3: passive-provider-chest 30,0
+e4: fast-inserter 25,0 W
+e5: inserter 29,0 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-cable"},"comparator":"<","constant":100}'

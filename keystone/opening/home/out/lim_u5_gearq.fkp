@@ -1,0 +1,3 @@
+fkp 3 lim_u5_gearq
+inst lim_u5_gearq literal origin 0,0 rot 0
+e lim_u5_gearq/e1 inserter 27,20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-furnace"},"comparator":"<","constant":20}'

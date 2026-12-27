@@ -1,0 +1,6 @@
+fkp 3 pitscu
+inst pitscu literal origin 0,0 rot 0
+e pitscu/e1 stone-furnace -35,35
+e pitscu/e2 burner-mining-drill -35,37 resource=copper-ore
+e pitscu/e3 stone-furnace -33,35
+e pitscu/e4 burner-mining-drill -33,37 resource=copper-ore

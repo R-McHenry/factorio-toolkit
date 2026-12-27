@@ -1,213 +1,369 @@
-# HOME, stage 1 of the opening, from the kickoff save `start`: ghosts and the kit's own stock only. (make_plan.py writes this.)
+# written by make_plan.py: the third opening, from the kickoff save `start`; ghosts and the kit's stock only
 from start
-paste out/frame.fkp @0,0 ghosts
-paste out/pipes.fkp @0,0 ghosts
-coalpit: paste out/coalpit.fkp @0,0 ghosts
-paste out/pits.fkp @0,0 ghosts
-[ pw: paste out/power.fkp @0,0 ghosts
-  when built pw
-  request @-16,-14 requester-chest uranium-fuel-cell=5   # a reserve: a late cell darkens the grid for good
-  at +5m                                   # the reactor is warm: two more ports' chargers are too much for six panels
-  paste out/ports.fkp @0,0 ghosts
-]
-[ when built coalpit
-  carry coal 8 in @48,47 --name burner-mining-drill
-  carry coal 8 in @52,50 --name burner-mining-drill
-]
-on queue repeat 1m when alert no-research do research automation electric-mining-drill logistic-science-pack steel-processing logistics fast-inserter military stone-wall gun-turret radar lamp repair-pack heavy-armor physical-projectile-damage-1 weapon-shooting-speed-1
-decon -16,68,-11,71
-[ yd: paste out/yard.fkp @0,0 ghosts
-  when built yd
-  request @14,-6 requester-chest stone=200
-  recipe @17,-6 assembling-machine-1 stone-furnace
-  request @14,-2 requester-chest iron-plate=150
-  recipe @17,-2 assembling-machine-1 iron-gear-wheel
-  request @14,2 requester-chest iron-plate=40 copper-cable=120
-  recipe @17,2 assembling-machine-1 electronic-circuit
-  when made stone-furnace >= 38
-  request @14,-6 requester-chest copper-plate=60
-  decon 15,-6,15,-6
-  at +30s
-  recipe @17,-6 assembling-machine-1 copper-cable
-  paste out/hand1.fkp @0,0 ghosts
-  when made electronic-circuit >= 20 and made iron-gear-wheel >= 40
-  request @14,-2 requester-chest iron-gear-wheel=20 electronic-circuit=20 transport-belt=8
-  decon 15,-2,15,-2
-  at +30s
-  recipe @17,-2 assembling-machine-1 lab
-  paste out/hand2.fkp @0,0 ghosts
-  lb: paste out/labs.fkp @0,0 ghosts
-  when made lab >= 2
-  request @14,-6 requester-chest iron-plate=200
-  decon 15,-6,15,-6
-  at +30s
-  recipe @17,-6 assembling-machine-1 iron-gear-wheel
-  paste out/hand1.fkp @0,0 ghosts
-  request @14,-2 requester-chest copper-plate=30 iron-gear-wheel=30
-  decon 15,-2,15,-2
-  at +30s
-  recipe @17,-2 assembling-machine-1 automation-science-pack
-  paste out/hand2.fkp @0,0 ghosts
-  request @14,2 requester-chest copper-plate=30 iron-gear-wheel=30
-  decon 15,2,15,2
-  at +30s
-  recipe @17,2 assembling-machine-1 automation-science-pack
-  paste out/hand3.fkp @0,0 ghosts
-  when research automation
-  # the first assemblers, by the kit's three
-  request @14,-6 requester-chest copper-plate=120
-  decon 15,-6,15,-6
-  at +30s
-  recipe @17,-6 assembling-machine-1 copper-cable
-  paste out/hand1.fkp @0,0 ghosts
-  when research electric-mining-drill
-  request @14,-2 requester-chest iron-plate=60 copper-cable=120
-  decon 15,-2,15,-2
-  at +30s
-  recipe @17,-2 assembling-machine-1 electronic-circuit
-  paste out/hand2.fkp @0,0 ghosts
-  when have electronic-circuit >= 14 and have iron-gear-wheel >= 14
-  request @14,2 requester-chest iron-plate=30 iron-gear-wheel=20 electronic-circuit=20
-  decon 15,2,15,2
-  at +30s
-  recipe @17,2 assembling-machine-1 assembling-machine-1
-  paste out/hand3.fkp @0,0 ghosts
-  save lab
-  s_head: paste out/s_head.fkp @0,0 ghosts
-  when have assembling-machine-1 >= 4
-  s_asm: paste out/s_asm.fkp @0,0 ghosts
-  when built s_asm
-  # the Starter's own assemblers from here: the kit's benches make the last labs
-  when have assembling-machine-1 >= 2
-  s_belt: paste out/s_belt.fkp @0,0 ghosts
-  request @14,2 requester-chest iron-plate=20 iron-gear-wheel=70 electronic-circuit=70 transport-belt=30
-  decon 15,2,15,2
-  at +30s
-  recipe @17,2 assembling-machine-1 lab
-  paste out/hand3.fkp @0,0 ghosts
-  when have assembling-machine-1 >= 4
-  s_ins: paste out/s_ins.fkp @0,0 ghosts
-  when have assembling-machine-1 >= 4
-  s_drl: paste out/s_drl.fkp @0,0 ghosts
+on fd0 repeat 3m when time >= 8m do carry coal 6 in @-33,75
+on ff0 repeat 3m when time >= 8m do carry coal 4 in @-33,73
+on fd1 repeat 3m when time >= 8m do carry coal 6 in @-31,75
+on ff1 repeat 3m when time >= 8m do carry coal 4 in @-31,73
+on fd2 repeat 3m when time >= 8m do carry coal 6 in @-29,75
+on ff2 repeat 3m when time >= 8m do carry coal 4 in @-29,73
+on fd3 repeat 3m when time >= 8m do carry coal 6 in @-27,75
+on ff3 repeat 3m when time >= 8m do carry coal 4 in @-27,73
+on fd4 repeat 3m when time >= 8m do carry coal 6 in @-25,75
+on ff4 repeat 3m when time >= 8m do carry coal 4 in @-25,73
+on fd5 repeat 3m when time >= 8m do carry coal 6 in @-31,81
+on ff5 repeat 3m when time >= 8m do carry coal 4 in @-31,79
+on gd0 repeat 3m when time >= 8m do carry coal 6 in @-35,37
+on gf0 repeat 3m when time >= 8m do carry coal 4 in @-35,35
+on gd1 repeat 3m when time >= 8m do carry coal 6 in @-33,37
+on gf1 repeat 3m when time >= 8m do carry coal 4 in @-33,35
+on po0 repeat 100s when time >= 7m do carry iron-plate 25 out @-33,73
+on po1 repeat 100s when time >= 7m do carry iron-plate 25 out @-31,73
+on po2 repeat 100s when time >= 7m do carry iron-plate 25 out @-29,73
+on po3 repeat 100s when time >= 7m do carry iron-plate 25 out @-27,73
+on po4 repeat 100s when time >= 7m do carry iron-plate 25 out @-25,73
+on po5 repeat 100s when time >= 7m do carry iron-plate 25 out @-31,79
+on qo0 repeat 100s when time >= 7m do carry copper-plate 25 out @-35,35
+on qo1 repeat 100s when time >= 7m do carry copper-plate 25 out @-33,35
+on fc0 repeat 3m when time >= 8m do carry coal 8 in @53,54
+on fc1 repeat 3m when time >= 8m do carry coal 8 in @53,57
+on queue repeat 30s when built fe3 and alert no-research do research logistic-science-pack steel-processing logistics fast-inserter gun-turret
+[
+  game --file spider.lua trash unrequested=yes
+  tie: paste home/out/tie.fkp @0,0 ghosts
+  grid: paste home/out/grid.fkp @0,0 ghosts
+  power: paste home/out/power.fkp @0,0 ghosts
+  when built power
+  carry uranium-fuel-cell 3 in @-12,-14
+  at +60s
+  carry construction-robot 10 in @8,8
   (
   [
-  when have lab >= 6
-  # nothing of the kit's benches is wanted any more: three assemblers, requesters and chests come back
-  decon 20,-6,20,-6
-  decon 15,-6,15,-6
-  decon 17,-6,17,-6
-  decon 19,-6,19,-6
-  decon 14,-6,14,-6
-  decon 20,-2,20,-2
-  decon 15,-2,15,-2
-  decon 17,-2,17,-2
-  decon 19,-2,19,-2
-  decon 14,-2,14,-2
-  decon 20,2,20,2
-  decon 15,2,15,2
-  decon 17,2,17,2
-  decon 19,2,19,2
-  decon 14,2,14,2
+    gearasm: paste home/out/gearasm.fkp @0,0 ghosts
+    gearout: paste home/out/gearout.fkp @0,0 ghosts
+    u1: paste home/out/u1.fkp @0,0 ghosts
+    u1q: paste home/out/u1q.fkp @0,0 ghosts
+    when made stone-furnace >= 40
+    decon -9,30,-9,30
+    at +8s
+    paste home/out/gearasm.fkp @0,0 ghosts
+    recipe @-7,30 assembling-machine-1 iron-gear-wheel
+    request @-10,30 requester-chest iron-plate=30
   ]
   [
-  when have electric-mining-drill >= 8 and have inserter >= 6 and have transport-belt >= 60 and have requester-chest >= 2
-  decon -51,39,-51,39
-  decon -51,41,-51,41
-  decon -49,43,-49,43
-  decon -23,81,-23,81
-  decon -22,80,-22,80
-  decon -21,80,-21,80
-  decon -20,80,-20,80
-  decon -4,84,-4,84
-  decon -3,86,-3,86
-  decon 0,87,0,87
-  decon -23,78,-23,78
-  decon -23,79,-23,79
-  decon -20,78,-20,78
-  decon -20,79,-20,79
-  decon -22,79,-22,79
-  decon -21,78,-21,78
-  decon -21,79,-21,79
-  paste out/frame2.fkp @0,0 ghosts
-  paste out/rports.fkp @0,0 ghosts
-  cp: paste out/iron1.fkp @0,0 ghosts
-  at +6m
-  save rows1
-  # the burner pits give back their hands, furnaces, drills and requesters
-  decon -45,31,-45,31
-  decon -43,31,-43,31
-  decon -44,32,-44,32
-  decon -46,35,-46,35
-  decon -42,35,-42,35
-  decon -44,31,-44,31
-  decon -45,33,-45,33
-  decon -47,30,-47,30
-  decon -42,30,-42,30
-  decon -43,33,-43,33
-  decon -46,33,-46,33
-  decon -41,33,-41,33
-  decon -46,34,-46,34
-  decon -42,34,-42,34
-  decon -44,33,-44,33
-  decon -25,73,-25,73
-  decon -23,73,-23,73
-  decon -24,74,-24,74
-  decon -26,77,-26,77
-  decon -22,77,-22,77
-  decon -24,73,-24,73
-  decon -25,75,-25,75
-  decon -27,72,-27,72
-  decon -22,72,-22,72
-  decon -23,75,-23,75
-  decon -26,75,-26,75
-  decon -21,75,-21,75
-  decon -26,76,-26,76
-  decon -22,76,-22,76
-  decon -24,75,-24,75
-  decon -16,74,-16,74
-  decon -14,74,-14,74
-  decon -15,75,-15,75
-  decon -17,78,-17,78
-  decon -13,78,-13,78
-  decon -15,74,-15,74
-  decon -16,76,-16,76
-  decon -18,73,-18,73
-  decon -13,73,-13,73
-  decon -14,76,-14,76
-  decon -17,76,-17,76
-  decon -12,76,-12,76
-  decon -17,77,-17,77
-  decon -13,77,-13,77
-  decon -15,76,-15,76
-  decon -7,75,-7,75
-  decon -5,75,-5,75
-  decon -6,76,-6,76
-  decon -8,79,-8,79
-  decon -4,79,-4,79
-  decon -6,75,-6,75
-  decon -7,77,-7,77
-  decon -9,74,-9,74
-  decon -4,74,-4,74
-  decon -5,77,-5,77
-  decon -8,77,-8,77
-  decon -3,77,-3,77
-  decon -8,78,-8,78
-  decon -4,78,-4,78
-  decon -6,77,-6,77
-  decon -43,34,-43,34
-  decon -23,74,-23,74
-  decon -14,75,-14,75
-  decon -5,76,-5,76
-  when have transport-belt >= 120 and have inserter >= 8 and have lab >= 6
-  s_redfeed: paste out/s_redfeed.fkp @0,0 ghosts
-  s_red: paste out/s_red.fkp @0,0 ghosts
-  s_labs: paste out/s_labs.fkp @0,0 ghosts
-  when have electric-mining-drill >= 10 and have inserter >= 6 and have transport-belt >= 40
-  rw: paste out/iron2.fkp @0,0 ghosts
-  paste medium-electric-pole @-19,77
-  paste medium-electric-pole @-10,77
+    when made electronic-circuit >= 38 and made iron-gear-wheel >= 30
+    request @24,0 requester-chest copper-plate=30 iron-plate=20 iron-gear-wheel=20 transport-belt=8 electronic-circuit=20
+    decon 24,2,24,2
+    at +8s
+    paste home/out/u1q.fkp @0,0 ghosts
+    recipe @25,4 assembling-machine-1 lab
+    at +6s
+    request @24,0 requester-chest copper-plate=30 iron-plate=20
+    when have lab >= 2
+    labs1: paste home/out/labs1.fkp @0,0 ghosts
+    when built labs1
+    research automation electric-mining-drill
+    decon 25,4,25,4
+    redasm: paste home/out/redasm.fkp @0,0 ghosts
+    redhand: paste home/out/redhand.fkp @0,0 ghosts
+    when research automation
+    save auto
+    request @24,0 requester-chest iron-plate=20 iron-gear-wheel=20 electronic-circuit=12 copper-cable=30 copper-plate=20
+    decon 25,0,25,0
+    at +8s
+    paste home/out/u1.fkp @0,0 ghosts
+    recipe @27,0 assembling-machine-1 assembling-machine-1
+    request @24,0 requester-chest iron-plate=20 iron-gear-wheel=20 electronic-circuit=12 copper-cable=30 copper-plate=20
+    red2: paste home/out/red2.fkp @0,0 ghosts
+    when built red2
+    paste home/out/u1q.fkp @0,0 ghosts
+    when built u1q
+    u2: paste home/out/u2.fkp @0,0 ghosts
+    u2q: paste home/out/u2q.fkp @0,0 ghosts
+    when built u2q
+    u3: paste home/out/u3.fkp @0,0 ghosts
+    u3q: paste home/out/u3q.fkp @0,0 ghosts
+    when built u3q
+    u4: paste home/out/u4.fkp @0,0 ghosts
+    u4q: paste home/out/u4q.fkp @0,0 ghosts
+  ]
+  [
+    when built fe4 and built stonepit
+    decon -7,28,-7,28
+    recipe @-7,30 assembling-machine-1 stone-furnace
+    request @-10,30 requester-chest stone=100
+    at +8s
+    paste home/out/lim_gearfree.fkp @0,0 ghosts
+    when made stone-furnace >= 68
+    decon -7,28,-7,28
+    decon -9,30,-9,30
+    at +8s
+    paste home/out/gearasm.fkp @0,0 ghosts
+    recipe @-7,30 assembling-machine-1 iron-gear-wheel
+    request @-10,30 requester-chest iron-plate=30
+    paste home/out/gearout.fkp @0,0 ghosts
+  ]
+  [
+    when research automation
+    at +30s
+    when made assembling-machine-1 >= 8
+    decon 25,0,25,0
+    at +8s
+    paste home/out/u1.fkp @0,0 ghosts
+    recipe @27,0 assembling-machine-1 copper-cable
+    decon 24,2,24,2
+    decon 26,2,26,2
+    at +8s
+    paste home/out/u1q.fkp @0,0 ghosts
+  ]
+  [
+    at 4m10s
+    orefe: paste home/out/orefe.fkp @0,0 ghosts
+    orecu: paste home/out/orecu.fkp @0,0 ghosts
+    when built orefe and built orecu
+    carry iron-ore 50 in @24,23
+    carry iron-ore 50 in @26,23
+    carry iron-ore 50 in @28,23
+    carry iron-ore 50 in @30,23
+    carry iron-ore 50 in @24,26
+    carry iron-ore 50 in @26,26
+    carry iron-ore 50 in @28,26
+    carry iron-ore 50 in @30,26
+    carry coal 4 in @24,23
+    carry coal 4 in @26,23
+    carry coal 4 in @28,23
+    carry coal 4 in @30,23
+    carry coal 4 in @24,26
+    carry coal 4 in @26,26
+    carry coal 4 in @28,26
+    carry coal 4 in @30,26
+    carry copper-ore 50 in @24,29
+    carry copper-ore 50 in @26,29
+    carry copper-ore 50 in @28,29
+    carry copper-ore 50 in @30,29
+    carry copper-ore 50 in @32,29
+    carry copper-ore 50 in @34,29
+    carry copper-ore 50 in @36,29
+    carry copper-ore 50 in @38,29
+    carry coal 4 in @24,29
+    carry coal 4 in @26,29
+    carry coal 4 in @28,29
+    carry coal 4 in @30,29
+    carry coal 4 in @32,29
+    carry coal 4 in @34,29
+    carry coal 4 in @36,29
+    carry coal 4 in @38,29
+    at +60s
+    carry iron-plate 18 out @24,23
+    carry iron-plate 18 out @26,23
+    carry iron-plate 18 out @28,23
+    carry iron-plate 18 out @30,23
+    carry iron-plate 18 out @24,26
+    carry iron-plate 18 out @26,26
+    carry iron-plate 18 out @28,26
+    carry iron-plate 18 out @30,26
+    carry copper-plate 18 out @24,29
+    carry copper-plate 18 out @26,29
+    carry copper-plate 18 out @28,29
+    carry copper-plate 18 out @30,29
+    carry copper-plate 18 out @32,29
+    carry copper-plate 18 out @34,29
+    carry copper-plate 18 out @36,29
+    carry copper-plate 18 out @38,29
+    at +60s
+    carry iron-plate 18 out @24,23
+    carry iron-plate 18 out @26,23
+    carry iron-plate 18 out @28,23
+    carry iron-plate 18 out @30,23
+    carry iron-plate 18 out @24,26
+    carry iron-plate 18 out @26,26
+    carry iron-plate 18 out @28,26
+    carry iron-plate 18 out @30,26
+    carry copper-plate 18 out @24,29
+    carry copper-plate 18 out @26,29
+    carry copper-plate 18 out @28,29
+    carry copper-plate 18 out @30,29
+    carry copper-plate 18 out @32,29
+    carry copper-plate 18 out @34,29
+    carry copper-plate 18 out @36,29
+    carry copper-plate 18 out @38,29
+    at +55s
+    carry iron-plate 14 out @24,23
+    carry iron-plate 14 out @26,23
+    carry iron-plate 14 out @28,23
+    carry iron-plate 14 out @30,23
+    carry iron-plate 14 out @24,26
+    carry iron-plate 14 out @26,26
+    carry iron-plate 14 out @28,26
+    carry iron-plate 14 out @30,26
+    carry copper-plate 14 out @24,29
+    carry copper-plate 14 out @26,29
+    carry copper-plate 14 out @28,29
+    carry copper-plate 14 out @30,29
+    carry copper-plate 14 out @32,29
+    carry copper-plate 14 out @34,29
+    carry copper-plate 14 out @36,29
+    carry copper-plate 14 out @38,29
+    at +60s
+    decon 24,23,24,23
+    decon 26,23,26,23
+    decon 28,23,28,23
+    decon 30,23,30,23
+    decon 24,26,24,26
+    decon 26,26,26,26
+    decon 28,26,28,26
+    decon 30,26,30,26
+    decon 24,29,24,29
+    decon 26,29,26,29
+    decon 28,29,28,29
+    decon 30,29,30,29
+    decon 32,29,32,29
+    decon 34,29,34,29
+    decon 36,29,36,29
+    decon 38,29,38,29
+  ]
+  [
+    when research electric-mining-drill and built u3q
+    save drill
+    request @24,-8 requester-chest iron-plate=40 electronic-circuit=18
+    recipe @25,-4 assembling-machine-1 electric-mining-drill
+    decon 27,-4,27,-4
+    at +8s
+    paste home/out/lim_u3_drill.fkp @0,0 ghosts
+  ]
+  [
+    when research automation
+    feed: paste home/out/feed.fkp @0,0 ghosts
+    feed_u2: paste home/out/feed_u2.fkp @0,0 ghosts
+    feed_u3: paste home/out/feed_u3.fkp @0,0 ghosts
+    feed_u1: paste home/out/feed_u1.fkp @0,0 ghosts
+    feed_u4: paste home/out/feed_u4.fkp @0,0 ghosts
+    feed_u5: paste home/out/feed_u5.fkp @0,0 ghosts
+    fe4: paste home/out/fe4.fkp @0,0 ghosts
+    trunkB4: paste home/out/trunkB4.fkp @0,0 ghosts
+    stonepit: paste home/out/stonepit.fkp @0,0 ghosts
+    bus0: paste home/out/bus0.fkp @0,0 ghosts
+    coaldrills: paste home/out/coaldrills.fkp @0,0 ghosts
+    when built fe4 or time >= 24m
+    coaldrills2: paste home/out/coaldrills2.fkp @0,0 ghosts
+    cu1: paste home/out/cu1.fkp @0,0 ghosts
+    trunkC1: paste home/out/trunkC1.fkp @0,0 ghosts
+    sinkC: paste home/out/sinkC.fkp @0,0 ghosts
+    bus0b: paste home/out/bus0b.fkp @0,0 ghosts
+    bus1: paste home/out/bus1.fkp @0,0 ghosts
+    port_cu: paste home/out/port_cu.fkp @0,0 ghosts
+    port_w: paste home/out/port_w.fkp @0,0 ghosts
+    fe3: paste home/out/fe3.fkp @0,0 ghosts
+    trunkB3: paste home/out/trunkB3.fkp @0,0 ghosts
+    when built fe3 and built cu1 or time >= 29m
+    fe2: paste home/out/fe2.fkp @0,0 ghosts
+    trunkA2: paste home/out/trunkA2.fkp @0,0 ghosts
+    sinkA: paste home/out/sinkA.fkp @0,0 ghosts
+    cu0: paste home/out/cu0.fkp @0,0 ghosts
+    trunkC0: paste home/out/trunkC0.fkp @0,0 ghosts
+    when built fe2 or time >= 34m
+    save half
+    decon -33,75,-33,75
+    decon -33,73,-33,73
+    decon -31,75,-31,75
+    decon -31,73,-31,73
+    decon -29,75,-29,75
+    decon -29,73,-29,73
+    decon -27,75,-27,75
+    decon -27,73,-27,73
+    decon -25,75,-25,75
+    decon -25,73,-25,73
+    decon -31,81,-31,81
+    decon -31,79,-31,79
+    at +30s
+    fe1: paste home/out/fe1.fkp @0,0 ghosts
+    fe0: paste home/out/fe0.fkp @0,0 ghosts
+    trunkA0: paste home/out/trunkA0.fkp @0,0 ghosts
+    trunkA1: paste home/out/trunkA1.fkp @0,0 ghosts
+    when built fe0 or time >= 40m
+    sinkB: paste home/out/sinkB.fkp @0,0 ghosts
+    sinkB2: paste home/out/sinkB2.fkp @0,0 ghosts
+  ]
+  [
+    at 5m
+    port_mid: paste home/out/port_mid.fkp @0,0 ghosts
+    port_coal: paste home/out/port_coal.fkp @0,0 ghosts
+    coalpit: paste home/out/coalpit.fkp @0,0 ghosts
+    carry coal 14 in @53,54
+    carry coal 14 in @53,57
+    pits1: paste home/out/pits1.fkp @0,0 ghosts
+    pitscu: paste home/out/pitscu.fkp @0,0 ghosts
+    at +20s
+    decon -51,39,-51,39
+    decon -43,41,-43,41
+    decon -40,46,-40,46
+    decon -27,53,-27,53
+    decon -26,53,-26,53
+    decon -24,54,-24,54
+    decon -23,81,-23,81
+    decon -22,78,-22,78
+    decon -22,79,-22,79
+    decon -22,80,-22,80
+    decon -21,78,-21,78
+    decon -21,79,-21,79
+    decon -21,80,-21,80
+    decon -20,78,-20,78
+    decon -20,79,-20,79
+    decon -20,80,-20,80
+    decon -16,65,-16,65
+    decon -15,67,-15,67
+    decon -14,69,-14,69
+    decon -14,70,-14,70
+    decon -14,71,-14,71
+    decon -13,63,-13,63
+    decon -11,61,-11,61
+    decon -11,63,-11,63
+    decon -11,69,-11,69
+    decon -11,70,-11,70
+    decon -11,71,-11,71
+    decon -10,65,-10,65
+    decon -10,69,-10,69
+    decon -8,60,-8,60
+    decon -7,63,-7,63
+    decon -7,65,-7,65
+    decon -6,63,-6,63
+    decon -6,64,-6,64
+    decon -6,65,-6,65
+    decon -1,87,-1,87
+    decon 0,87,0,87
+    decon 5,87,5,87
+    decon 7,87,7,87
+    decon 8,87,8,87
+    decon 16,87,16,87
+    decon 24,87,24,87
+    decon 36,87,36,87
+    decon 38,87,38,87
+    decon 42,64,42,64
+    decon 42,65,42,65
+    decon 42,79,42,79
+    at +10s
+    carry coal 8 in @-33,75
+    carry coal 8 in @-31,75
+    carry coal 8 in @-29,75
+    carry coal 8 in @-27,75
+    carry coal 8 in @-25,75
+    carry coal 8 in @-31,81
+    carry coal 5 in @-33,73
+    carry coal 5 in @-31,73
+    carry coal 5 in @-29,73
+    carry coal 5 in @-27,73
+    carry coal 5 in @-25,73
+    carry coal 5 in @-31,79
+    carry coal 8 in @-35,37
+    carry coal 8 in @-33,37
+    carry coal 5 in @-35,35
+    carry coal 5 in @-33,35
+  ]
+  [
+    when built power
+    request @-16,-14 requester-chest uranium-fuel-cell=5
+    at 5m
+    port_ne: paste home/out/port_ne.fkp @0,0 ghosts
   ]
   )
-  save rows2
 ]
-end +90m
+end +75m

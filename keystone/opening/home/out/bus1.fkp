@@ -1,0 +1,143 @@
+fkp 3 home
+inst bus0 literal origin 0,0 rot 0
+inst bus0b literal origin 0,0 rot 0
+inst bus1 literal origin 0,0 rot 0
+inst coaldrills literal origin 0,0 rot 0
+inst coaldrills2 literal origin 0,0 rot 0
+inst coalpit literal origin 0,0 rot 0
+inst cu0 literal origin 0,0 rot 0
+inst cu1 literal origin 0,0 rot 0
+inst fe0 literal origin 0,0 rot 0
+inst fe1 literal origin 0,0 rot 0
+inst fe2 literal origin 0,0 rot 0
+inst fe3 literal origin 0,0 rot 0
+inst fe4 literal origin 0,0 rot 0
+inst feed literal origin 0,0 rot 0
+inst feed_u1 literal origin 0,0 rot 0
+inst feed_u2 literal origin 0,0 rot 0
+inst feed_u3 literal origin 0,0 rot 0
+inst feed_u4 literal origin 0,0 rot 0
+inst feed_u5 literal origin 0,0 rot 0
+inst gearasm literal origin 0,0 rot 0
+inst gearout literal origin 0,0 rot 0
+inst grid literal origin 0,0 rot 0
+inst labs1 literal origin 0,0 rot 0
+inst labs2 literal origin 0,0 rot 0
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst port_coal literal origin 0,0 rot 0
+inst port_cu literal origin 0,0 rot 0
+inst port_mid literal origin 0,0 rot 0
+inst port_ne literal origin 0,0 rot 0
+inst port_w literal origin 0,0 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+inst red2 literal origin 0,0 rot 0
+inst redasm literal origin 0,0 rot 0
+inst redhand literal origin 0,0 rot 0
+inst sinkA literal origin 0,0 rot 0
+inst sinkB literal origin 0,0 rot 0
+inst sinkB2 literal origin 0,0 rot 0
+inst sinkC literal origin 0,0 rot 0
+inst stonepit literal origin 0,0 rot 0
+inst tie literal origin 0,0 rot 0
+inst trunkA0 literal origin 0,0 rot 0
+inst trunkA1 literal origin 0,0 rot 0
+inst trunkA2 literal origin 0,0 rot 0
+inst trunkB3 literal origin 0,0 rot 0
+inst trunkB4 literal origin 0,0 rot 0
+inst trunkC0 literal origin 0,0 rot 0
+inst trunkC1 literal origin 0,0 rot 0
+inst u1 literal origin 0,0 rot 0
+inst u1q literal origin 0,0 rot 0
+inst u2 literal origin 0,0 rot 0
+inst u2q literal origin 0,0 rot 0
+inst u3 literal origin 0,0 rot 0
+inst u3q literal origin 0,0 rot 0
+inst u4 literal origin 0,0 rot 0
+inst u4q literal origin 0,0 rot 0
+inst u5 literal origin 0,0 rot 0
+inst u5q literal origin 0,0 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+e bus1/e1 transport-belt -39,87 W
+e bus1/e2 transport-belt -38,87 W
+e bus1/e3 transport-belt -37,87 W
+e bus1/e4 transport-belt -36,87 W
+e bus1/e5 transport-belt -40,43
+e bus1/e6 transport-belt -40,44
+e bus1/e7 transport-belt -40,45
+e bus1/e8 transport-belt -40,46
+e bus1/e9 transport-belt -40,47
+e bus1/e10 transport-belt -40,48
+e bus1/e11 transport-belt -40,49
+e bus1/e12 transport-belt -40,50
+e bus1/e13 transport-belt -40,51
+e bus1/e14 transport-belt -40,52
+e bus1/e15 transport-belt -40,53
+e bus1/e16 transport-belt -40,54
+e bus1/e17 transport-belt -40,55
+e bus1/e18 transport-belt -40,56
+e bus1/e19 transport-belt -40,57
+e bus1/e20 transport-belt -40,58
+e bus1/e21 transport-belt -40,59
+e bus1/e22 transport-belt -40,60
+e bus1/e23 transport-belt -40,61
+e bus1/e24 transport-belt -40,62
+e bus1/e25 transport-belt -40,63
+e bus1/e26 transport-belt -40,64
+e bus1/e27 transport-belt -40,65
+e bus1/e28 transport-belt -40,66
+e bus1/e29 transport-belt -40,67
+e bus1/e30 transport-belt -40,68
+e bus1/e31 transport-belt -40,69
+e bus1/e32 transport-belt -40,70
+e bus1/e33 transport-belt -40,71
+e bus1/e34 transport-belt -40,72
+e bus1/e35 transport-belt -40,73
+e bus1/e36 transport-belt -40,74
+e bus1/e37 transport-belt -40,75
+e bus1/e38 transport-belt -40,76
+e bus1/e39 transport-belt -40,77
+e bus1/e40 transport-belt -40,78
+e bus1/e41 transport-belt -40,79
+e bus1/e42 transport-belt -40,80
+e bus1/e43 transport-belt -40,81
+e bus1/e44 transport-belt -40,82
+e bus1/e45 transport-belt -40,83
+e bus1/e46 transport-belt -40,84
+e bus1/e47 transport-belt -40,85
+e bus1/e48 transport-belt -40,86
+e bus1/e49 transport-belt -40,87
+e bus1/e50 splitter -47,41 W
+e bus1/e51 transport-belt -48,41
+e bus1/e52 transport-belt -48,40 W
+e bus1/e53 transport-belt -49,41
+e bus1/e54 transport-belt -48,42 W
+e bus1/e55 splitter -41,41 W
+e bus1/e56 transport-belt -42,41
+e bus1/e57 transport-belt -42,40 W
+e bus1/e58 transport-belt -43,41
+e bus1/e59 transport-belt -42,42 W
+e bus1/e60 transport-belt -46,42 W
+e bus1/e61 transport-belt -45,42 W
+e bus1/e62 transport-belt -44,42 W
+e bus1/e63 transport-belt -43,42 W
+e bus1/e64 transport-belt -40,42 W

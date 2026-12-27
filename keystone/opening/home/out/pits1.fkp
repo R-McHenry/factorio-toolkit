@@ -1,0 +1,14 @@
+fkp 3 pits1
+inst pits1 literal origin 0,0 rot 0
+e pits1/e1 stone-furnace -33,73
+e pits1/e2 burner-mining-drill -33,75 resource=iron-ore
+e pits1/e3 stone-furnace -31,73
+e pits1/e4 burner-mining-drill -31,75 resource=iron-ore
+e pits1/e5 stone-furnace -29,73
+e pits1/e6 burner-mining-drill -29,75 resource=iron-ore
+e pits1/e7 stone-furnace -27,73
+e pits1/e8 burner-mining-drill -27,75 resource=iron-ore
+e pits1/e9 stone-furnace -25,73
+e pits1/e10 burner-mining-drill -25,75 resource=iron-ore
+e pits1/e11 stone-furnace -31,79
+e pits1/e12 burner-mining-drill -31,81 resource=iron-ore

@@ -1,0 +1,5 @@
+e1: assembling-machine-1 25,-12 recipe=inserter
+e2: passive-provider-chest 28,-12
+e3: long-handed-inserter 24,-14 N
+e4: inserter 26,-14 N
+e5: inserter 27,-12 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"inserter"},"comparator":"<","constant":16}'

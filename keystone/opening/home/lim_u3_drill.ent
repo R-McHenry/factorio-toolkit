@@ -1,0 +1,1 @@
+e1: inserter 27,-4 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-mining-drill"},"comparator":"<","constant":6}'

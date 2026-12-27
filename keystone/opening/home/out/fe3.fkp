@@ -1,0 +1,180 @@
+fkp 3 home
+inst bus0 literal origin 0,0 rot 0
+inst bus0b literal origin 0,0 rot 0
+inst bus1 literal origin 0,0 rot 0
+inst coaldrills literal origin 0,0 rot 0
+inst coaldrills2 literal origin 0,0 rot 0
+inst coalpit literal origin 0,0 rot 0
+inst cu0 literal origin 0,0 rot 0
+inst cu1 literal origin 0,0 rot 0
+inst fe0 literal origin 0,0 rot 0
+inst fe1 literal origin 0,0 rot 0
+inst fe2 literal origin 0,0 rot 0
+inst fe3 literal origin 0,0 rot 0
+inst fe4 literal origin 0,0 rot 0
+inst feed literal origin 0,0 rot 0
+inst feed_u1 literal origin 0,0 rot 0
+inst feed_u2 literal origin 0,0 rot 0
+inst feed_u3 literal origin 0,0 rot 0
+inst feed_u4 literal origin 0,0 rot 0
+inst feed_u5 literal origin 0,0 rot 0
+inst gearasm literal origin 0,0 rot 0
+inst gearout literal origin 0,0 rot 0
+inst grid literal origin 0,0 rot 0
+inst labs1 literal origin 0,0 rot 0
+inst labs2 literal origin 0,0 rot 0
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst port_coal literal origin 0,0 rot 0
+inst port_cu literal origin 0,0 rot 0
+inst port_mid literal origin 0,0 rot 0
+inst port_ne literal origin 0,0 rot 0
+inst port_w literal origin 0,0 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+inst red2 literal origin 0,0 rot 0
+inst redasm literal origin 0,0 rot 0
+inst redhand literal origin 0,0 rot 0
+inst sinkA literal origin 0,0 rot 0
+inst sinkB literal origin 0,0 rot 0
+inst sinkB2 literal origin 0,0 rot 0
+inst sinkC literal origin 0,0 rot 0
+inst stonepit literal origin 0,0 rot 0
+inst tie literal origin 0,0 rot 0
+inst trunkA0 literal origin 0,0 rot 0
+inst trunkA1 literal origin 0,0 rot 0
+inst trunkA2 literal origin 0,0 rot 0
+inst trunkB3 literal origin 0,0 rot 0
+inst trunkB4 literal origin 0,0 rot 0
+inst trunkC0 literal origin 0,0 rot 0
+inst trunkC1 literal origin 0,0 rot 0
+inst u1 literal origin 0,0 rot 0
+inst u1q literal origin 0,0 rot 0
+inst u2 literal origin 0,0 rot 0
+inst u2q literal origin 0,0 rot 0
+inst u3 literal origin 0,0 rot 0
+inst u3q literal origin 0,0 rot 0
+inst u4 literal origin 0,0 rot 0
+inst u4q literal origin 0,0 rot 0
+inst u5 literal origin 0,0 rot 0
+inst u5q literal origin 0,0 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+w 0 copper fe3/e50 fe3/e63
+w 0 copper fe3/e50 fe4/e50
+w 0 copper fe3/e63 fe3/e89
+w 0 copper fe3/e63 fe4/e63
+w 0 copper fe3/e89 fe3/e90
+w 0 copper fe3/e89 fe4/e89
+w 0 copper fe3/e90 fe4/e90
+e fe3/e1 electric-mining-drill -16,71 E resource=iron-ore
+e fe3/e2 electric-mining-drill -16,74 E resource=iron-ore
+e fe3/e3 electric-mining-drill -16,77 E resource=iron-ore
+e fe3/e4 electric-mining-drill -16,80 E resource=iron-ore
+e fe3/e5 electric-mining-drill -16,83 E resource=iron-ore
+e fe3/e6 transport-belt -14,70
+e fe3/e7 transport-belt -14,71
+e fe3/e8 transport-belt -14,72
+e fe3/e9 transport-belt -14,73
+e fe3/e10 transport-belt -14,74
+e fe3/e11 transport-belt -14,75
+e fe3/e12 transport-belt -14,76
+e fe3/e13 transport-belt -14,77
+e fe3/e14 transport-belt -14,78
+e fe3/e15 transport-belt -14,79
+e fe3/e16 transport-belt -14,80
+e fe3/e17 transport-belt -14,81
+e fe3/e18 transport-belt -14,82
+e fe3/e19 transport-belt -14,83
+e fe3/e20 transport-belt -14,84
+e fe3/e21 transport-belt -14,85
+e fe3/e22 transport-belt -16,69 W
+e fe3/e23 transport-belt -15,69 W
+e fe3/e24 transport-belt -14,69 W
+e fe3/e25 transport-belt -17,51
+e fe3/e26 transport-belt -17,52
+e fe3/e27 transport-belt -17,53
+e fe3/e28 transport-belt -17,54
+e fe3/e29 transport-belt -17,55
+e fe3/e30 transport-belt -17,56
+e fe3/e31 transport-belt -17,57
+e fe3/e32 transport-belt -17,58
+e fe3/e33 transport-belt -17,59
+e fe3/e34 transport-belt -17,60
+e fe3/e35 transport-belt -17,61
+e fe3/e36 transport-belt -17,62
+e fe3/e37 transport-belt -17,63
+e fe3/e38 transport-belt -17,64
+e fe3/e39 transport-belt -17,65
+e fe3/e40 transport-belt -17,66
+e fe3/e41 transport-belt -17,67
+e fe3/e42 transport-belt -17,68
+e fe3/e43 transport-belt -17,69
+e fe3/e44 stone-furnace -14,52
+e fe3/e45 inserter -16,52 W
+e fe3/e46 inserter -13,52 W
+e fe3/e47 stone-furnace -14,54
+e fe3/e48 inserter -16,54 W
+e fe3/e49 inserter -13,54 W
+e fe3/e50 medium-electric-pole -15,55
+e fe3/e51 stone-furnace -14,57
+e fe3/e52 inserter -16,56 W
+e fe3/e53 inserter -13,56 W
+e fe3/e54 stone-furnace -14,59
+e fe3/e55 inserter -16,58 W
+e fe3/e56 inserter -13,58 W
+e fe3/e57 stone-furnace -14,61
+e fe3/e58 inserter -16,61 W
+e fe3/e59 inserter -13,61 W
+e fe3/e60 stone-furnace -14,63
+e fe3/e61 inserter -16,63 W
+e fe3/e62 inserter -13,63 W
+e fe3/e63 medium-electric-pole -15,64
+e fe3/e64 stone-furnace -14,66
+e fe3/e65 inserter -16,65 W
+e fe3/e66 inserter -13,65 W
+e fe3/e67 stone-furnace -14,68
+e fe3/e68 inserter -16,67 W
+e fe3/e69 inserter -13,67 W
+e fe3/e70 transport-belt -12,50
+e fe3/e71 transport-belt -12,51
+e fe3/e72 transport-belt -12,52
+e fe3/e73 transport-belt -12,53
+e fe3/e74 transport-belt -12,54
+e fe3/e75 transport-belt -12,55
+e fe3/e76 transport-belt -12,56
+e fe3/e77 transport-belt -12,57
+e fe3/e78 transport-belt -12,58
+e fe3/e79 transport-belt -12,59
+e fe3/e80 transport-belt -12,60
+e fe3/e81 transport-belt -12,61
+e fe3/e82 transport-belt -12,62
+e fe3/e83 transport-belt -12,63
+e fe3/e84 transport-belt -12,64
+e fe3/e85 transport-belt -12,65
+e fe3/e86 transport-belt -12,66
+e fe3/e87 transport-belt -12,67
+e fe3/e88 transport-belt -12,68
+e fe3/e89 medium-electric-pole -13,72
+e fe3/e90 medium-electric-pole -13,79
+e fe4/e50 medium-electric-pole -9,55
+e fe4/e63 medium-electric-pole -9,64
+e fe4/e89 medium-electric-pole -7,72
+e fe4/e90 medium-electric-pole -7,79

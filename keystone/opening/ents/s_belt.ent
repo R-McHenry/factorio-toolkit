@@ -1,8 +1,0 @@
-# written by starter.py
-g: assembling-machine-1 26,48 recipe=iron-gear-wheel
-gi: long-handed-inserter 26,46 N
-a: assembling-machine-1 30,48 recipe=transport-belt
-ai: long-handed-inserter 30,46 N
-ga: inserter 28,48 W
-oh: inserter 30,50 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"transport-belt"},"comparator":"<","constant":300}'
-oc: passive-provider-chest 30,51

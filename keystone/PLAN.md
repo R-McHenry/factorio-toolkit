@@ -51,7 +51,7 @@ Set aside: the far east (828.., -208) has more ore, but fifty nests, no oil near
 
 **The second time it held.** With the lanes cut short, seventeen wells and six boiler segments (`fields/oil.fk`, `links.fk`, `bench/whole_*`): blue from minute 36, all three kinds from 54, all goods of the works at 38, robots full at 52, and from minute 70 on 60 packs of each kind and 60 units of research a minute for three hours, nothing given but fifteen coal. 64 MW at most. Blacked out for want of coal it came back alone in two minutes. While it fills copper binds: 2,600 a minute dug where 3,000 are asked, so red science comes last. Afterwards nothing does: it uses 1,640 iron, 720 copper and 43 crude a second, where the wells give 245. **So phase one as built has room for the launches before it needs anything larger.**
 
-**Coal is the tightest field.** It gives 48 a second at first and 31 after ten hours; the power plant at 72 MW takes 19, the smelters about 6, the core 6. That lasts phase one and nothing more. So **the second power supply is nuclear**: uranium lies at 431,107 (1.9M), beside the ground the first arm takes; by my sums four reactors make 480 MW on some three ore a second. It is asked for as soon as blue science runs, before the foundries, which want power more than coal.
+**Coal is the tightest field.** It gives 48 a second at first and 31 after ten hours; the power plant at 72 MW takes 19, the smelters about 6, the core 6. That lasts phase one and nothing more. So **the second power supply is nuclear**: uranium lies at 431,107 (1.9M), beside the ground the first arm takes; by my sums four reactors make 480 MW on some three ore a second. It is asked for as soon as blue science runs, before the foundries, which want power more than coal. It stands drawn on its ground, see the last page (`fields/nuclear_site.fk`).
 
 ## The bus
 
@@ -115,6 +115,18 @@ The works need new benches for this: concrete, electric engines, and what reacto
 
 All of phase one, 28,000 pieces as drawn, takes 358,000 iron plates, 12,800 green circuits, 4,300 steel, 2,900 stone brick and 470 red circuits. **Two thirds of the iron, 240,000, is in 20,900 fast belts**, and few of them carry more than the fifteen a second of a yellow one. A yellow belt costs an eighth of a fast one and is changed for it in place when the need comes. So a layout is drawn once, on fast belts, and first built as its cheap twin: yellow on the same cells wherever the flow of its phase allows.
 
+**The twins (`bench/twin.py`, `bench/bill.py`):** the same pieces on the same cells, and the whole of phase one but its power plant falls **from 350,000 iron plates to 121,000**, to 98,000 with the eastern trunks all in yellow, which then bring 1,800 iron and 1,800 copper a minute.
+
+| | drawn | twin |
+|---|---|---|
+| iron district | 23,300 | 13,500 |
+| copper district | 13,300 | 7,500 |
+| eastern trunks | 44,400 | 29,700, or 6,900 all yellow |
+| core | 262,700 | 71,500 |
+| links and oil | 6,800 | 2,500 |
+
+In the game the eastern twin gives what the drawn one gives (3,061 iron and 2,338 copper after an hour, by the helper's run), and the core twin holds 60 packs of each kind and 60 units (my run), reaching them some ten minutes later. The drawn iron district was laid over its running twin by robots: 832 pieces changed in four minutes, the yellow ones back in the chests.
+
 The order of building follows from the same sum. The power plant (7,700 iron) and the iron district (23,300, with 1,540 green circuits and 1,380 steel) come first, with the iron trunks in yellow; that much the opening has to make out of the small fields by the kit. From then on three thousand plates a minute pay for the rest.
 
 ## The opening
@@ -123,7 +135,8 @@ Everything phase one is built of hangs on 27 studies: some 2,000 red and 1,800 g
 
 1. *Home.* By the kit, on the small fields (iron -17,78; copper -46,31; coal 47,53; stone 66,-13): some 750 iron and 350 copper plates a minute, a small works for belts, hands, drills, furnaces, poles and pipes, and red and green packs at sixty a minute. The first attempt had 375 and 206 after 66 minutes and thirty packs a minute after 85; twice that is the aim, for both waits are the opening's length.
    The first play of it (`opening/`, enemies on, fair) stood at 375 iron and 281 copper after forty minutes with nine thousand plates idle: **iron does not hold the opening up, making does.** Three assemblers changed from recipe to recipe for half an hour. So the first study is automation and the first plates go into assemblers, a dozen and more, each with one recipe for good, fed by belt.
-   The second play had its works of single-recipe benches by minute twenty and was slower still, full plates at seventy: the works, its stock limits and the red packs ate the ninety iron a minute the rows were waiting for. On paper (`opening/reckon.py`) a furnace row of 150 plates costs some 230 iron, back in under two minutes, and the kit reaches 750 and 350 by minute seventeen. **Until the rows stand, every plate goes into the next row**: the works makes what the next ghosts ask for and stocks nothing, benches are only as many as the next row needs, and no order waits behind a count.
+   The second had its works of single-recipe benches by minute twenty and was slower still, full plates at seventy: the works, its stock limits and the red packs ate the ninety iron a minute the rows were waiting for. A furnace row of 150 plates costs some 230 iron, back in under two minutes. **Until the rows stand, every plate goes into the next row.**
+   The third play did so: **750 iron and 360 copper a minute from minute 33**, twice the first attempt's in half its time, played twice alike (`opening/home.plan`). What held it up was power for the first five minutes (a new port fills its buffer at 5 MW, so none goes in before the reactor is warm), then iron, then the robots' flights. From there nothing used the plates. The field by the kit holds 245,000 iron and the way to the first district asks for some 55,000, so the rows are doubled once more before the works and science take the plates.
 2. *Steel, the first oil* at the kit's three wells, red circuits by a handful of machines: roboports and mines hang on them.
 3. *The arm east.* Ports and mines out to x 580, the nests cleared while they are few and small. Then the power plant and the first iron row; from there the base builds itself, in the order power, iron, trunks, copper, core from its north end down, oil.
 

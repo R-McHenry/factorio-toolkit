@@ -1,0 +1,12 @@
+e1: stone-furnace -33,73
+e2: burner-mining-drill -33,75 N resource=iron-ore
+e3: stone-furnace -31,73
+e4: burner-mining-drill -31,75 N resource=iron-ore
+e5: stone-furnace -29,73
+e6: burner-mining-drill -29,75 N resource=iron-ore
+e7: stone-furnace -27,73
+e8: burner-mining-drill -27,75 N resource=iron-ore
+e9: stone-furnace -25,73
+e10: burner-mining-drill -25,75 N resource=iron-ore
+e11: stone-furnace -31,79
+e12: burner-mining-drill -31,81 N resource=iron-ore

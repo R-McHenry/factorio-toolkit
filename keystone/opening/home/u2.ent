@@ -1,0 +1,3 @@
+e1: requester-chest 24,8 trash_not_requested=true bar=3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e2: assembling-machine-1 27,8 recipe=iron-gear-wheel
+e3: fast-inserter 25,8 W

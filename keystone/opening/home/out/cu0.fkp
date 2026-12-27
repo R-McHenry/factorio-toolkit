@@ -1,0 +1,208 @@
+fkp 3 home
+inst bus0 literal origin 0,0 rot 0
+inst bus0b literal origin 0,0 rot 0
+inst bus1 literal origin 0,0 rot 0
+inst coaldrills literal origin 0,0 rot 0
+inst coaldrills2 literal origin 0,0 rot 0
+inst coalpit literal origin 0,0 rot 0
+inst cu0 literal origin 0,0 rot 0
+inst cu1 literal origin 0,0 rot 0
+inst fe0 literal origin 0,0 rot 0
+inst fe1 literal origin 0,0 rot 0
+inst fe2 literal origin 0,0 rot 0
+inst fe3 literal origin 0,0 rot 0
+inst fe4 literal origin 0,0 rot 0
+inst feed literal origin 0,0 rot 0
+inst feed_u1 literal origin 0,0 rot 0
+inst feed_u2 literal origin 0,0 rot 0
+inst feed_u3 literal origin 0,0 rot 0
+inst feed_u4 literal origin 0,0 rot 0
+inst feed_u5 literal origin 0,0 rot 0
+inst gearasm literal origin 0,0 rot 0
+inst gearout literal origin 0,0 rot 0
+inst grid literal origin 0,0 rot 0
+inst labs1 literal origin 0,0 rot 0
+inst labs2 literal origin 0,0 rot 0
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst port_coal literal origin 0,0 rot 0
+inst port_cu literal origin 0,0 rot 0
+inst port_mid literal origin 0,0 rot 0
+inst port_ne literal origin 0,0 rot 0
+inst port_w literal origin 0,0 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+inst red2 literal origin 0,0 rot 0
+inst redasm literal origin 0,0 rot 0
+inst redhand literal origin 0,0 rot 0
+inst sinkA literal origin 0,0 rot 0
+inst sinkB literal origin 0,0 rot 0
+inst sinkB2 literal origin 0,0 rot 0
+inst sinkC literal origin 0,0 rot 0
+inst stonepit literal origin 0,0 rot 0
+inst tie literal origin 0,0 rot 0
+inst trunkA0 literal origin 0,0 rot 0
+inst trunkA1 literal origin 0,0 rot 0
+inst trunkA2 literal origin 0,0 rot 0
+inst trunkB3 literal origin 0,0 rot 0
+inst trunkB4 literal origin 0,0 rot 0
+inst trunkC0 literal origin 0,0 rot 0
+inst trunkC1 literal origin 0,0 rot 0
+inst u1 literal origin 0,0 rot 0
+inst u1q literal origin 0,0 rot 0
+inst u2 literal origin 0,0 rot 0
+inst u2q literal origin 0,0 rot 0
+inst u3 literal origin 0,0 rot 0
+inst u3q literal origin 0,0 rot 0
+inst u4 literal origin 0,0 rot 0
+inst u4q literal origin 0,0 rot 0
+inst u5 literal origin 0,0 rot 0
+inst u5q literal origin 0,0 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+w 0 copper cu0/e59 cu0/e72
+w 0 copper cu0/e59 cu1/e59
+w 0 copper cu0/e72 cu0/e82
+w 0 copper cu0/e72 cu1/e72
+w 0 copper cu0/e82 cu0/e110
+w 0 copper cu0/e82 cu1/e82
+w 0 copper cu0/e110 cu0/e111
+w 0 copper cu0/e110 cu1/e110
+w 0 copper cu0/e111 cu0/e112
+w 0 copper cu0/e111 cu1/e111
+w 0 copper cu0/e112 cu1/e112
+e cu0/e1 electric-mining-drill -51,23 E resource=copper-ore
+e cu0/e2 electric-mining-drill -51,26 E resource=copper-ore
+e cu0/e3 electric-mining-drill -51,29 E resource=copper-ore
+e cu0/e4 electric-mining-drill -51,32 E resource=copper-ore
+e cu0/e5 electric-mining-drill -51,35 E resource=copper-ore
+e cu0/e6 electric-mining-drill -51,38 E resource=copper-ore
+e cu0/e7 transport-belt -49,22
+e cu0/e8 transport-belt -49,23
+e cu0/e9 transport-belt -49,24
+e cu0/e10 transport-belt -49,25
+e cu0/e11 transport-belt -49,26
+e cu0/e12 transport-belt -49,27
+e cu0/e13 transport-belt -49,28
+e cu0/e14 transport-belt -49,29
+e cu0/e15 transport-belt -49,30
+e cu0/e16 transport-belt -49,31
+e cu0/e17 transport-belt -49,32
+e cu0/e18 transport-belt -49,33
+e cu0/e19 transport-belt -49,34
+e cu0/e20 transport-belt -49,35
+e cu0/e21 transport-belt -49,36
+e cu0/e22 transport-belt -49,37
+e cu0/e23 transport-belt -49,38
+e cu0/e24 transport-belt -49,39
+e cu0/e25 transport-belt -49,40
+e cu0/e26 transport-belt -51,21 W
+e cu0/e27 transport-belt -50,21 W
+e cu0/e28 transport-belt -49,21 W
+e cu0/e29 transport-belt -52,-2
+e cu0/e30 transport-belt -52,-1
+e cu0/e31 transport-belt -52,0
+e cu0/e32 transport-belt -52,1
+e cu0/e33 transport-belt -52,2
+e cu0/e34 transport-belt -52,3
+e cu0/e35 transport-belt -52,4
+e cu0/e36 transport-belt -52,5
+e cu0/e37 transport-belt -52,6
+e cu0/e38 transport-belt -52,7
+e cu0/e39 transport-belt -52,8
+e cu0/e40 transport-belt -52,9
+e cu0/e41 transport-belt -52,10
+e cu0/e42 transport-belt -52,11
+e cu0/e43 transport-belt -52,12
+e cu0/e44 transport-belt -52,13
+e cu0/e45 transport-belt -52,14
+e cu0/e46 transport-belt -52,15
+e cu0/e47 transport-belt -52,16
+e cu0/e48 transport-belt -52,17
+e cu0/e49 transport-belt -52,18
+e cu0/e50 transport-belt -52,19
+e cu0/e51 transport-belt -52,20
+e cu0/e52 transport-belt -52,21
+e cu0/e53 stone-furnace -49,-1
+e cu0/e54 inserter -51,-1 W
+e cu0/e55 inserter -48,-1 W
+e cu0/e56 stone-furnace -49,1
+e cu0/e57 inserter -51,1 W
+e cu0/e58 inserter -48,1 W
+e cu0/e59 medium-electric-pole -50,2
+e cu0/e60 stone-furnace -49,4
+e cu0/e61 inserter -51,3 W
+e cu0/e62 inserter -48,3 W
+e cu0/e63 stone-furnace -49,6
+e cu0/e64 inserter -51,5 W
+e cu0/e65 inserter -48,5 W
+e cu0/e66 stone-furnace -49,8
+e cu0/e67 inserter -51,8 W
+e cu0/e68 inserter -48,8 W
+e cu0/e69 stone-furnace -49,10
+e cu0/e70 inserter -51,10 W
+e cu0/e71 inserter -48,10 W
+e cu0/e72 medium-electric-pole -50,11
+e cu0/e73 stone-furnace -49,13
+e cu0/e74 inserter -51,12 W
+e cu0/e75 inserter -48,12 W
+e cu0/e76 stone-furnace -49,15
+e cu0/e77 inserter -51,14 W
+e cu0/e78 inserter -48,14 W
+e cu0/e79 stone-furnace -49,17
+e cu0/e80 inserter -51,17 W
+e cu0/e81 inserter -48,17 W
+e cu0/e82 medium-electric-pole -50,18
+e cu0/e83 stone-furnace -49,20
+e cu0/e84 inserter -51,19 W
+e cu0/e85 inserter -48,19 W
+e cu0/e86 transport-belt -47,-3
+e cu0/e87 transport-belt -47,-2
+e cu0/e88 transport-belt -47,-1
+e cu0/e89 transport-belt -47,0
+e cu0/e90 transport-belt -47,1
+e cu0/e91 transport-belt -47,2
+e cu0/e92 transport-belt -47,3
+e cu0/e93 transport-belt -47,4
+e cu0/e94 transport-belt -47,5
+e cu0/e95 transport-belt -47,6
+e cu0/e96 transport-belt -47,7
+e cu0/e97 transport-belt -47,8
+e cu0/e98 transport-belt -47,9
+e cu0/e99 transport-belt -47,10
+e cu0/e100 transport-belt -47,11
+e cu0/e101 transport-belt -47,12
+e cu0/e102 transport-belt -47,13
+e cu0/e103 transport-belt -47,14
+e cu0/e104 transport-belt -47,15
+e cu0/e105 transport-belt -47,16
+e cu0/e106 transport-belt -47,17
+e cu0/e107 transport-belt -47,18
+e cu0/e108 transport-belt -47,19
+e cu0/e109 transport-belt -47,20
+e cu0/e110 medium-electric-pole -48,24
+e cu0/e111 medium-electric-pole -48,31
+e cu0/e112 medium-electric-pole -48,38
+e cu1/e59 medium-electric-pole -44,2
+e cu1/e72 medium-electric-pole -44,11
+e cu1/e82 medium-electric-pole -44,18
+e cu1/e110 medium-electric-pole -42,24
+e cu1/e111 medium-electric-pole -42,31
+e cu1/e112 medium-electric-pole -42,38

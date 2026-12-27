@@ -1,0 +1,5 @@
+e1: assembling-machine-1 25,12 recipe=transport-belt
+e2: passive-provider-chest 28,12
+e3: long-handed-inserter 24,10 N
+e4: fast-inserter 26,10 N
+e5: inserter 27,12 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"transport-belt"},"comparator":"<","constant":60}'
