@@ -1,0 +1,29 @@
+# Casting from the shared molten metal. Cast<n, recipe, fluid, item>: a segment is one foundry, 6 x 8; segments stand in a row, each at
+# the east end of the last; both ports are on the west edge and never move. A foundry gives 1.5 products a craft.
+#   in  molten metal 7 (pipe)          out  the product 0 (a fast belt, going west)
+#   A foundry a second: iron or copper plate 3.75 from 25 molten; steel 1.875 from 37.5; iron stick 7.2 (three hands bind, not the foundry).
+#   A fast belt takes 8 plate foundries or 16 steel ones; past that stand another row.
+module Press<recipe> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/crafter.ent", entity=foundry, recipe=$recipe> @(0, 0)
+  port take: out @cells box (-2, -2) (2, 2)
+  port in1: in @m.fluid1
+}
+
+module CastSeg<recipe, fluid, item, each> box (0, 0) (5, 7) {
+  b = Literal<file="ents/vulcw_cast.ent"> @(0, 0)
+  f = Press<recipe=$recipe> @(2, 4)
+  port o_i: in $item @(5, 0, e)
+  port o_o: out $item @(0, 0, w)
+  port m_i: in $fluid @(0, 7, w)
+  port m_o: out $fluid @(5, 7, e)
+  net o: o_i, f.take rate=($each)/s -> o_o
+  net m: m_i -> m_o, f.in1
+}
+
+module Cast<n = 1, recipe = casting-steel, fluid = molten-iron, item = steel-plate, each = 1.875> box (0, 0) (6 * $n - 1, 7) {
+  row = Stack<cell=CastSeg, recipe=$recipe, fluid=$fluid, item=$item, each=$each, n=$n, along=m_o> @(0, 0)
+  port metal: in $fluid @(0, 7, w)
+  port out: out $item @(0, 0, w)
+  net m: metal -> row[0].m_i
+  net o: row[0].o_o -> out
+}

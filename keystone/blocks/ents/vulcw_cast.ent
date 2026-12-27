@@ -1,0 +1,17 @@
+# one casting foundry (6 x 8): plates out west row 0, molten row 7
+fast-transport-belt 0,0 W
+fast-transport-belt 1,0 W
+fast-transport-belt 2,0 W
+fast-transport-belt 3,0 W
+fast-transport-belt 4,0 W
+fast-transport-belt 5,0 W
+fast-inserter 2,1 S
+fast-inserter 3,1 S
+fast-inserter 4,1 S
+pipe 0,7
+pipe 1,7
+pipe 2,7
+pipe 3,7
+pipe 4,7
+pipe 5,7
+medium-electric-pole 5,2

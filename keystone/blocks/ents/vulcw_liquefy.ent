@@ -1,0 +1,24 @@
+# one refinery on coal (6 x 10): heavy row 0, coal and calcite row 7 (a lane each), acid row 9
+pipe 0,0
+pipe 1,0
+pipe 2,0
+pipe 3,0
+pipe 4,0
+pipe 5,0
+fast-inserter 2,6 S
+fast-inserter 3,6 S
+pipe-to-ground 1,6 N
+fast-transport-belt 0,7 E
+fast-transport-belt 1,7 E
+fast-transport-belt 2,7 E
+fast-transport-belt 3,7 E
+fast-transport-belt 4,7 E
+fast-transport-belt 5,7 E
+pipe-to-ground 1,8 S
+pipe 0,9
+pipe 1,9
+pipe 2,9
+pipe 3,9
+pipe 4,9
+pipe 5,9
+medium-electric-pole 5,6

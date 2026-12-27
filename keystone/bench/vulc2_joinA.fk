@@ -1,0 +1,58 @@
+# The works of Vulcanus (A) joined end to end on the shared supplies: casting, green circuits, concrete, coal oil, the two makers.
+# Given at the west edge: molten iron and copper, stone, coal, calcite, acid, water, carbide, and from home red circuits, electric
+# engines and small drills. Power is free.
+import Cast from "../blocks/vulcw_cast.fk"
+import Brick, Concrete, Refined from "../blocks/vulcw_solid.fk"
+import Liquefy from "../blocks/vulcw_coal.fk"
+import Lube from "../blocks/acid.fk"
+import Circuits from "../blocks/circuits.fk"
+import FoundryWorks, DrillWorks from "../blocks/vulcw_works.fk"
+
+steel = Cast<n=1> @(12, 2)
+stick = Cast<n=1, recipe=casting-iron-stick, item=iron-stick, each=7.2> @(12, 16)
+fe = Cast<n=4, recipe=casting-iron, item=iron-plate, each=3.75> @(12, 30)
+cua = Cast<n=3, recipe=casting-copper, fluid=molten-copper, item=copper-plate, each=3.75> @(12, 44)
+cub = Cast<n=3, recipe=casting-copper, fluid=molten-copper, item=copper-plate, each=3.75> @(12, 58)
+green = Circuits<n=1> @(52, 40)
+brick = Brick<n=1> @(46, 2)
+conc = Concrete<n=1> @(58, 2)
+ref = Refined<n=1> @(72, 6)
+liq = Liquefy<n=1> @(46, 22)
+lube = Lube<n=1> @(62, 24)
+fw = FoundryWorks @(92, 16)
+dw = DrillWorks @(92, 38)
+
+port miron: in molten-iron @(0, 9, w)
+port mcopper: in molten-copper @(0, 51, w)
+port stone: in stone @(0, 4, w)
+port coal: in coal @(0, 22, w)
+port calcite: in calcite @(0, 26, w)
+port acid: in sulfuric-acid @(0, 34, w)
+port water: in water @(0, 39, w)
+port carbide: in tungsten-carbide @(108, 30, e)
+port red: in advanced-circuit @(108, 52, e)
+port engines: in electric-engine-unit @(108, 56, e)
+port drills: in electric-mining-drill @(108, 42, e)
+
+net mi: miron -> steel.metal, stick.metal, fe.metal, conc.iron, dw.wet
+net mc: mcopper -> cua.metal, cub.metal
+net cu1: cua.out -> green.copper
+net cu2: cub.out -> green.copper2
+net fep: fe.out -> green.iron
+net st: steel.out -> ref.sticks.r, fw.front.l
+net sk: stick.out -> ref.sticks.l
+net s: stone -> brick.stone
+net br: brick.out -> conc.brick
+net cc: conc.out -> ref.concrete
+net w: water -> conc.water, ref.water
+net co: coal -> liq.coal.l
+net ca: calcite -> liq.coal.r
+net ac: acid -> liq.acid
+net hv: liq.heavy -> lube.heavy
+net lu: lube.out -> fw.wet
+net rc: ref.out -> fw.back.r
+net gc: green.out -> fw.front.r
+net cb: carbide -> fw.back.l, dw.back.l
+net dr: drills -> dw.back.r
+net rd: red -> dw.front.l
+net ee: engines -> dw.front.r

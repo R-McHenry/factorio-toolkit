@@ -1,0 +1,17 @@
+# one cracking plant (4 x 8): oil row 0, water row 2, product row 7
+pipe 0,0
+pipe 1,0
+pipe 2,0
+pipe 3,0
+pipe-to-ground 2,1 N
+pipe 0,2
+pipe 1,2
+pipe 2,2
+pipe 3,2
+pipe-to-ground 2,3 S
+pipe 0,3
+pipe 0,7
+pipe 1,7
+pipe 2,7
+pipe 3,7
+medium-electric-pole 3,5

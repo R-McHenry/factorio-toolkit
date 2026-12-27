@@ -1,0 +1,119 @@
+# Stone brick, concrete, refined concrete, and low density structures by foundry. All ports on the west edge; grows east.
+# Brick<n>: an electric furnace, 4 x 7: 37.5 brick a minute from 75 stone.        in stone 0 (belt)       out brick 6 (belt)
+# Concrete<n>: a foundry, 6 x 12: 144 concrete a minute (two long hands bind; the foundry would give 360) from 48 brick, 96 molten
+#   iron, 480 water.       in brick 1 (belt), molten iron 9, water 11 (pipes)        out concrete 0 (belt)
+# Refined<n>: an assembler 2, 4 x 10: 30 refined concrete a minute from 60 concrete, 3 steel, 24 sticks, 300 water.
+#   in concrete 1 (belt), stick and steel 7 (belt, a lane each), water 9 (pipe)       out refined concrete 0 (belt)
+# Lds<n>: a foundry on casting-low-density-structure, 6 x 12: 24 a minute from 80 plastic, 1,280 molten iron, 4,000 molten copper.
+#   in plastic 1 (belt), molten iron 9, molten copper 11 (pipes)                     out structures 0 (belt)
+module BrickOven box (-1, -1) (1, 1) {
+  m = Literal<file="ents/single.ent", entity=electric-furnace> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+}
+
+module BrickSeg box (0, 0) (3, 6) {
+  b = Literal<file="ents/vulcw_brick.ent"> @(0, 0)
+  f = BrickOven @(1, 3)
+  port s_i: in stone @(0, 0, w)
+  port s_o: out stone @(3, 0, e)
+  port o_i: in stone-brick @(3, 6, e)
+  port o_o: out stone-brick @(0, 6, w)
+  net s: s_i -> s_o, f.feed rate=1.25/s
+  net o: o_i, f.take rate=0.625/s -> o_o
+}
+
+module Brick<n = 1> box (0, 0) (4 * $n - 1, 6) {
+  row = Stack<cell=BrickSeg, n=$n, along=s_o> @(0, 0)
+  port stone: in stone @(0, 0, w) rate=(1.25 * $n)/s
+  port out: out stone-brick @(0, 6, w) rate=(0.625 * $n)/s
+  net s: stone -> row[0].s_i
+  net o: row[0].o_o -> out
+}
+
+module TwoFluid<recipe> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/crafter.ent", entity=foundry, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-2, -2) (2, 2)
+  port take: out @cells box (-2, -2) (2, 2)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+}
+
+module TwoSeg<recipe, solid, a, b, item, each> box (0, 0) (5, 11) {
+  e = Literal<file="ents/vulcw_two.ent"> @(0, 0)
+  f = TwoFluid<recipe=$recipe> @(2, 5)
+  port o_i: in $item @(5, 0, e)
+  port o_o: out $item @(0, 0, w)
+  port s_i: in $solid @(0, 1, w)
+  port s_o: out $solid @(5, 1, e)
+  port a_i: in $a @(0, 9, w)
+  port a_o: out $a @(5, 9, e)
+  port b_i: in $b @(0, 11, w)
+  port b_o: out $b @(5, 11, e)
+  net o: o_i, f.take rate=($each)/s -> o_o
+  net s: s_i -> s_o, f.feed
+  net na: a_i -> a_o, f.in1
+  net nb: b_i -> b_o, f.in2
+}
+
+module Concrete<n = 1> box (0, 0) (6 * $n - 1, 11) {
+  row = Stack<cell=TwoSeg, recipe=concrete-from-molten-iron, solid=stone-brick, a=molten-iron, b=water, item=concrete, each=2.4, n=$n, along=s_o> @(0, 0)
+  port brick: in stone-brick @(0, 1, w)
+  port iron: in molten-iron @(0, 9, w)
+  port water: in water @(0, 11, w)
+  port out: out concrete @(0, 0, w) rate=(2.4 * $n)/s
+  net s: brick -> row[0].s_i
+  net na: iron -> row[0].a_i
+  net nb: water -> row[0].b_i
+  net o: row[0].o_o -> out
+}
+
+module Lds<n = 1> box (0, 0) (6 * $n - 1, 11) {
+  row = Stack<cell=TwoSeg, recipe=casting-low-density-structure, solid=plastic-bar, a=molten-iron, b=molten-copper, item=low-density-structure, each=0.4, n=$n, along=s_o> @(0, 0)
+  port plastic: in plastic-bar @(0, 1, w)
+  port iron: in molten-iron @(0, 9, w)
+  port copper: in molten-copper @(0, 11, w)
+  port out: out low-density-structure @(0, 0, w) rate=(0.4 * $n)/s
+  net s: plastic -> row[0].s_i
+  net na: iron -> row[0].a_i
+  net nb: copper -> row[0].b_i
+  net o: row[0].o_o -> out
+}
+
+module RefinedPress box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=refined-concrete> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+  port in1: in @m.fluid1
+}
+
+module RefinedSeg box (0, 0) (3, 9) {
+  e = Literal<file="ents/vulcw_refined.ent"> @(0, 0)
+  m = RefinedPress @(1, 4, rot 2)
+  port o_i: in refined-concrete @(3, 0, e)
+  port o_o: out refined-concrete @(0, 0, w)
+  port c_i: in concrete @(0, 1, w)
+  port c_o: out concrete @(3, 1, e)
+  port k_i: in iron-stick | steel-plate @(0, 7, w)
+  port k_o: out iron-stick | steel-plate @(3, 7, e)
+  port w_i: in water @(0, 9, w)
+  port w_o: out water @(3, 9, e)
+  net o: o_i, m.take -> o_o
+  net c: c_i -> c_o, m.feed rate=1/s
+  net st: k_i.l -> k_o.l, m.feed rate=0.4/s
+  net se: k_i.r -> k_o.r, m.feed rate=0.05/s
+  net w: w_i -> w_o, m.in1
+}
+
+module Refined<n = 1> box (0, 0) (4 * $n - 1, 9) {
+  row = Stack<cell=RefinedSeg, n=$n, along=c_o> @(0, 0)
+  port concrete: in concrete @(0, 1, w)
+  port sticks: in iron-stick | steel-plate @(0, 7, w)
+  port water: in water @(0, 9, w)
+  port out: out refined-concrete @(0, 0, w) rate=(0.5 * $n)/s
+  net c: concrete -> row[0].c_i
+  net st: sticks.l -> row[0].k_i.l
+  net se: sticks.r -> row[0].k_i.r
+  net w: water -> row[0].w_i
+  net o: row[0].o_o -> out
+}

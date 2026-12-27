@@ -1,0 +1,27 @@
+# one works foundry (6 x 11): belt B row 0, belt A row 1, fluid row 10, its chest at 3,9
+fast-transport-belt 0,0 E
+fast-transport-belt 1,0 E
+fast-transport-belt 2,0 E
+fast-transport-belt 3,0 E
+fast-transport-belt 4,0 E
+fast-transport-belt 5,0 E
+fast-transport-belt 0,1 E
+fast-transport-belt 1,1 E
+fast-transport-belt 2,1 E
+fast-transport-belt 3,1 E
+fast-transport-belt 4,1 E
+fast-transport-belt 5,1 E
+fast-inserter 1,2 N
+long-handed-inserter 2,2 N
+pipe 1,8
+pipe 1,9
+fast-inserter 3,8 N
+chest: passive-provider-chest 3,9
+pipe 0,10
+pipe 1,10
+pipe 2,10
+pipe 3,10
+pipe 4,10
+pipe 5,10
+medium-electric-pole 4,2
+medium-electric-pole 5,8

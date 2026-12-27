@@ -1,0 +1,39 @@
+# Vulcanus's works: foundries and big mining drills into provider chests, each held to a stock (the chest's bar). Each maker is one
+# foundry, 6 x 11 (made there, a foundry gives half as much again for the same goods). All ports on the west edge; a further maker
+# stands at the east end of the last.
+# FoundryWorks: in carbide and refined concrete 0 (belt, a lane each), steel and green circuits 1 (belt, a lane each), lubricant 10 (pipe)
+# DrillWorks:   in carbide and small drills 0 (belt, a lane each), red circuits and electric engines 1 (belt), molten iron 10 (pipe)
+module WorksPress<recipe> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/crafter.ent", entity=foundry, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-2, -2) (2, 2)
+  port take: out @cells box (-2, -2) (2, 2)
+  port in1: in @m.fluid1
+}
+
+module FoundryWorks<stacks = 2> box (0, 0) (5, 10) {
+  e = Literal<file="ents/vulcw_maker.ent"> @(0, 0)
+  set e/chest: bar = $stacks
+  f = WorksPress<recipe=foundry> @(2, 5)
+  port back: in tungsten-carbide | refined-concrete @(0, 0, w)
+  port front: in steel-plate | electronic-circuit @(0, 1, w)
+  port wet: in lubricant @(0, 10, w)
+  net k: back.l -> f.feed rate=1/s
+  net r: back.r -> f.feed rate=0.4/s
+  net s: front.l -> f.feed rate=1/s
+  net g: front.r -> f.feed rate=0.6/s
+  net l: wet -> f.in1
+}
+
+module DrillWorks<stacks = 2> box (0, 0) (5, 10) {
+  e = Literal<file="ents/vulcw_maker.ent"> @(0, 0)
+  set e/chest: bar = $stacks
+  f = WorksPress<recipe=big-mining-drill> @(2, 5)
+  port back: in tungsten-carbide | electric-mining-drill @(0, 0, w)
+  port front: in advanced-circuit | electric-engine-unit @(0, 1, w)
+  port wet: in molten-iron @(0, 10, w)
+  net k: back.l -> f.feed rate=1/s
+  net r: back.r -> f.feed rate=0.05/s
+  net s: front.l -> f.feed rate=0.5/s
+  net g: front.r -> f.feed rate=0.5/s
+  net l: wet -> f.in1
+}

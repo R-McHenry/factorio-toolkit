@@ -1,0 +1,71 @@
+# Coal made into oil on Vulcanus, and cracked. One product, heavy oil; light and gas are cracked from it only while their pipe takes
+# more, so nothing has to be balanced: when a user stops, its pipe fills, the cracking behind it stops, then the refineries.
+# All ports on the west edge; segments stand in a row, each at the east end of the last.
+# Liquefy<n>: a segment is one refinery on simple coal liquefaction, 6 x 10: 10 heavy a second from 2 coal, 0.4 calcite, 5 acid.
+#   in  coal and calcite 7 (a belt, coal left lane), acid 9 (pipe)     out  heavy oil 0 (pipe).  7 to a row (the coal lane).
+# Crack<n, recipe, from, to>: a segment is one chemical plant, 4 x 8.
+#   in  oil 0 (pipe), water 2 (pipe)          out  product 7 (pipe)
+#   heavy-oil-cracking takes 20 heavy and 15 water a second and gives 15 light; light-oil-cracking 15 light, 15 water, gives 10 gas.
+module Kettle box (-2, -2) (2, 2) {
+  m = Literal<file="ents/crafter.ent", entity=oil-refinery, recipe=simple-coal-liquefaction> @(0, 0)
+  port feed: in @cells box (-2, -2) (2, 2)
+  port in1: in @m.fluid1
+  port out1: out @m.fluid3
+}
+
+module LiquefySeg box (0, 0) (5, 9) {
+  b = Literal<file="ents/vulcw_liquefy.ent"> @(0, 0)
+  r = Kettle @(2, 3)
+  port h_i: in heavy-oil @(5, 0, e)
+  port h_o: out heavy-oil @(0, 0, w)
+  port c_i: in coal | calcite @(0, 7, w)
+  port c_o: out coal | calcite @(5, 7, e)
+  port a_i: in sulfuric-acid @(0, 9, w)
+  port a_o: out sulfuric-acid @(5, 9, e)
+  net h: h_i, r.out1 -> h_o
+  net co: c_i.l -> c_o.l, r.feed rate=2/s
+  net ca: c_i.r -> c_o.r, r.feed rate=0.4/s
+  net a: a_i -> a_o, r.in1
+}
+
+module Liquefy<n = 1> box (0, 0) (6 * $n - 1, 9) {
+  row = Stack<cell=LiquefySeg, n=$n, along=a_o> @(0, 0)
+  port coal: in coal | calcite @(0, 7, w)
+  port acid: in sulfuric-acid @(0, 9, w) rate=(5 * $n)/s
+  port heavy: out heavy-oil @(0, 0, w) rate=(10 * $n)/s
+  net co: coal.l -> row[0].c_i.l
+  net ca: coal.r -> row[0].c_i.r
+  net a: acid -> row[0].a_i
+  net h: row[0].h_o -> heavy
+}
+
+module CrackPlant<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=chemical-plant, recipe=$recipe> @(0, 0)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port out1: out @m.fluid3
+}
+
+module CrackSeg<recipe, from, to> box (0, 0) (3, 7) {
+  b = Literal<file="ents/vulcw_crack.ent"> @(0, 0)
+  p = CrackPlant<recipe=$recipe> @(1, 5)
+  port f_i: in $from @(0, 0, w)
+  port f_o: out $from @(3, 0, e)
+  port w_i: in water @(0, 2, w)
+  port w_o: out water @(3, 2, e)
+  port p_i: in $to @(3, 7, e)
+  port p_o: out $to @(0, 7, w)
+  net f: f_i -> f_o, p.in2
+  net w: w_i -> w_o, p.in1
+  net t: p_i, p.out1 -> p_o
+}
+
+module Crack<n = 1, recipe = heavy-oil-cracking, from = heavy-oil, to = light-oil> box (0, 0) (4 * $n - 1, 7) {
+  row = Stack<cell=CrackSeg, recipe=$recipe, from=$from, to=$to, n=$n, along=w_o> @(0, 0)
+  port oil: in $from @(0, 0, w)
+  port water: in water @(0, 2, w)
+  port out: out $to @(0, 7, w)
+  net f: oil -> row[0].f_i
+  net w: water -> row[0].w_i
+  net t: row[0].p_o -> out
+}

@@ -1,0 +1,23 @@
+# refined concrete (4 x 10): out west row 0, concrete row 1, stick and steel row 7 (a lane each), water row 9
+fast-transport-belt 0,0 W
+fast-transport-belt 1,0 W
+fast-transport-belt 2,0 W
+fast-transport-belt 3,0 W
+fast-transport-belt 0,1 E
+fast-transport-belt 1,1 E
+fast-transport-belt 2,1 E
+fast-transport-belt 3,1 E
+fast-inserter 0,2 N
+long-handed-inserter 2,2 S
+fast-inserter 0,6 S
+pipe-to-ground 1,6 N
+fast-transport-belt 0,7 E
+fast-transport-belt 1,7 E
+fast-transport-belt 2,7 E
+fast-transport-belt 3,7 E
+pipe-to-ground 1,8 S
+pipe 0,9
+pipe 1,9
+pipe 2,9
+pipe 3,9
+medium-electric-pole 3,4

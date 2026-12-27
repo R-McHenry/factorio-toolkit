@@ -118,7 +118,7 @@ Seven studies stand between phase one and the silo: 2,450 red and green and 2,15
 
 Phase two at home, melted and cast, digs 188 ore a second. That is 30 foundries to melt and up to 100 to cast, 325 MW, and some 100 large drills: one reactor cluster carries them.
 
-**Foundries and large drills can only be made on Vulcanus**: both recipes ask for its air pressure. (I had planned to fly carbide home and make them there; the game does not allow it.) So the machines themselves fly, five foundries or twenty drills to a rocket: 26 + 5 rockets for all of phase two. And Vulcanus makes them, so it has works of its own. For 130 foundries and 100 drills: 8,500 carbide, 6,500 steel, 3,900 green circuits, 2,600 refined concrete and 2,600 lubricant, all of which its own metal, stone and coal can give, and from home 1,000 electric engines, 1,000 red circuits and 100 small drills, a handful of rockets.
+**Foundries and large drills can only be made on Vulcanus**: both recipes ask for its air pressure. (I had planned to fly carbide home and make them there; the game does not allow it.) So the machines themselves fly, five foundries or twenty drills to a rocket: 26 + 5 rockets for all of phase two. And Vulcanus makes them, so it has works of its own. Made in foundries, three come out for two paid. For 130 foundries and 100 drills that is 5,700 carbide, 4,400 steel, 2,600 green circuits, 1,750 refined concrete and 1,750 lubricant, all of which its own metal, stone and coal can give, and from home 670 electric engines, 670 red circuits and 67 small drills, a handful of rockets.
 
 So Vulcanus is a small place with four things to do: machines, packs, calcite, and the rockets for them.
 
@@ -148,6 +148,14 @@ All three at once would be 39, and a yard like home's sends up 33. They do not f
 | `blocks/vulc_mine.fk` `BigMine` tungsten; calcite or coal | 60; 300 | 2: 120; 600 |
 
 All were extended while running with nothing standing touched, and came back within two minutes from a cut or a full output (the helper's run for the outputs). The dark steam grid starts itself again from six solar panels. Not tried yet: the real ground, ports and robots, pumpjacks and lava pumps, one block feeding the other.
+
+**The machine works and the launch yard** (`bench/vulc2_joinA.fk`, `vulc2_joinB.fk`), each joined end to end on flat ground there, fed free with molten metal, coal, calcite, acid, water and power:
+
+- **Works**, 49 MW: from metal, stone, carbide and the three goods from home it had 42 foundries and 42 large drills lying ready, its stock limit, within half an hour (my run). New blocks: `vulcw_cast.fk` `Cast<n>` (steel, iron, copper, sticks from molten metal), `vulcw_solid.fk` (structures, brick, concrete), `vulcw_works.fk` (the two makers).
+- **Yard**, some 75 MW: green and red circuits, plastic, processing units, rocket fuel and silos are home's own blocks unchanged. The helper's stood two hours at 24 to 28 parts a minute for want of oil. With two refineries and one cracker more it gave its full 30 a minute within twenty minutes and **sent 36 rockets an hour** from three silos over the next hour and a half (my run). It takes 12,400 molten copper, 6,100 molten iron, 2,000 coal on two belts, 350 calcite, 4,900 acid and 9,000 water a minute. That copper is more than one row of `Melt`.
+- **Oil from coal by the simple way** (`vulcw_coal.fk`): known from landing, gives only heavy oil, and light oil and gas are cracked from it just as they are used, so nothing has to be balanced and nothing starts it but coal, calcite and acid.
+
+No ground there takes them whole: works 110 x 66, yard 206 x 136. On the site they go in as blocks with the nets between.
 
 The home mines need not wait for all of it. A row of furnaces is changed for foundries where it stands closest to running short: iron first, the eastern trio falling fastest.
 
