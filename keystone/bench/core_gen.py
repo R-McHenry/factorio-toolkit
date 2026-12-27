@@ -71,7 +71,9 @@ def end_row(g):
     a long belt is a store that fills before anybody is served)"""
     for x in os.environ.get("EXTEND", "").split(","):     # a lane laid on further: EXTEND=su=270
         if x.startswith(g + "="): return int(x.split("=")[1])
-    return max(t[2] for t in TAPS if t[0] == g) + 15
+    mine = [t[2] for t in TAPS if t[0] == g]
+    if not mine and GROUPS[g][3] == "join": return GROUPS[g][4] + 22     # a group with no user yet ends with its join
+    return max(mine) + 15
 
 def works(path):
     """module GroundWorks: blocks/works.fk's Works with its benches at WORKS_AT"""
@@ -86,7 +88,7 @@ def write(out, red=2, green=1, only=None, imports="blocks/"):  # only: a part of
     have = lambda ports: only is None or all(p.split(".")[0] in only for p in ports.replace(" ", "").split(","))
     o = ["# The joined core: the bus of PLAN.md and its users, one design. Written by keystone/bench/core_gen.py; change it there."]
     o += [f'import {m} from "{imports}{f}"' for f, m in IMPORTS.items()]
-    o += ['import TapE1, TapE2, TapE4, JoinE2to1, JoinE2to2 from "' + imports + 'lanes.fk"', 'import Pump from "' + imports.replace("blocks/", "") + 'power.fk"', f"box ({WEST}, {NORTH}) ({EAST}, {SOUTH})", ""]
+    o += ['import TapE1, TapE2, TapE4, JoinE2to1, JoinE2to2 from "' + imports + 'lanes.fk"', 'import Pump from "power.fk"', f"box ({WEST}, {NORTH}) ({EAST}, {SOUTH})", ""]
     for name, (inst, x, y) in BLOCKS.items():
         if only is None or name in only: o.append(f"{name} = {inst.replace('$RED', str(red))} @({x}, {y})")
     o.insert(o.index(""), "\n" + works(os.path.join(KS, "blocks", "works.fk")).rstrip())
@@ -129,6 +131,109 @@ def write(out, red=2, green=1, only=None, imports="blocks/"):  # only: a part of
         o.append(f"port {n}: in {fluid} @({x}, {y}, {side}) rate={rate}/s")
     nets += [f"net {n}: {body}" for n, body, _ in PIPE_NETS]
     open(out, "w").write("\n".join(o + [""] + nets) + "\n")
+
+# ---- core3, phase one and a half: the standing core grown into one that launches. Grown in four stages, each laid on the last:
+# a processing units, b the second works, c low density structures, d rocket fuel and the yard, e a third segment in the refinery's row. All of it lies south of the
+# core's users, for a new tap stands only past the end of a standing lane; the box grows south, the heads stay where they are.
+SOUTH3 = 420
+STAGES = "abcde"
+JOINS3 = {"pu": ("processing-unit", 138, 1, "join", 292, None),     # the table's batteries' place: ba stands on the units'
+          "ld": ("low-density-structure", 132, 1, "join", 262, None)}
+# name: stage, module, file, x, y, width, height
+BLOCKS3 = {"proc": ("a", "Processors<n=6>", "processors.fk", 185, 288, 18, 9),
+           "w2": ("b", "Works2", "works2.fk", 157, 356, 201, 52),
+           "lds": ("c", "Structures<n=9>", "structures.fk", 170, 261, 29, 9),
+           "rf": ("d", "RocketFuel<n=5>", "rocketfuel.fk", 169, 335, 80, 10),
+           "yard": ("d", "Yard<n=2>", "yard.fk", 205, 289, 31, 17)}
+# group, user (the tap's name), north row, {stage: the ports its taken belt feeds from that stage on}
+TAPS3 = [("fe", "works2", 282, {"b": "w2.p_iron_plate"}), ("br", "works2", 298, {"b": "w2.p_stone_brick"}),
+         ("cu", "works2", 314, {"b": "w2.p_copper_plate", "c": "lds.copper"}),
+         ("gc", "works2", 330, {"a": "proc.green", "b": "w2.p_electronic_circuit"}),
+         ("rc", "works2", 346, {"a": "proc.red", "b": "w2.p_advanced_circuit"}),
+         ("st", "works2", 362, {"b": "w2.p_steel_plate", "c": "lds.steel"}),
+         ("pu", "works2", 320, {"b": "w2.p_processing_unit", "d": "yard.units"}),
+         ("pl", "lds", 266, {"c": "lds.plastic"}), ("ld", "yard", 284, {"d": "yard.structures"})]
+# name: stage, fluid, cell, rot
+PUMPS3 = {"acid_pump": ("a", "sulfuric-acid", 160, 100, 2), "water_pump2": ("b", "water", 147, 196, 2),
+          "lube_pump": ("b", "lubricant", 148, 120, 2), "light_pump": ("d", "light-oil", 154, 80, 2),
+          "gas_pump": ("d", "petroleum-gas", 151, 80, 2)}
+NETS3 = {"a": ["units_made: proc.out -> pu_join.a0", "acid_south: acid.out -> acid_pump.back", "acid_proc: acid_pump.front -> proc.acid"],
+         "b": ["water_w2b: water_pump2.front -> w2.p_water",
+               "lube_w2: lube_pump.front -> w2.p_lubricant", "ore_w2: ore.out -> w2.p_iron_ore"],
+         "c": ["structures_made: lds.out -> ld_join.a0"],
+         "d": ["light_south: refinery.light_oil -> light_pump.back", "light_fuel: light_pump.front -> rf.light",
+               "gas_south: refinery.gas -> gas_gauge.fill, gas_pump.back", "gas_fuel: gas_pump.front -> rf.petroleum", "fuel_made: rf.out -> yard.fuel",
+               "space: yard.space -> space_out"],
+         "e": []}             # the refinery's own row grown by a segment (write3): its gas goes where sulfur and plastic want it
+GAUGE = (151, 75)            # the tank that reads the northern gas, beside the pump that lets it south
+ORE_HAND = (150, 402)        # the requester chest and hand that put robots' iron ore on a belt for the works' concrete
+SPACE_OUT = (192, 313)
+# roboports, north-west cells: a chain from the works' ports down the growth's west side, five under the second works
+PORTS3 = {"a": ((184, 276), (184, 227), (184, 324)), "b": ((179, 372), (167, 412), (207, 414), (247, 414), (287, 414), (327, 414)),
+          "c": ((236, 276),), "d": ((236, 324),), "e": ()}
+
+def rooms3():
+    """every box the growth will stand in, all stages: no route of an earlier stage runs through them"""
+    out = [(x, y, x + w - 1, y + h - 1) for _, _, _, x, y, w, h in BLOCKS3.values()]
+    out += [(x, y, x + 3, y + 3) for v in PORTS3.values() for x, y in v]
+    out += [(GAUGE[0] - 1, GAUGE[1] - 1, GAUGE[0] + 1, GAUGE[1] + 1)]
+    out += [(ORE_HAND[0], ORE_HAND[1] - 2, ORE_HAND[0], ORE_HAND[1])]
+    return out
+
+def use3(stage):
+    """the tables as stage `stage` has them"""
+    upto = STAGES[:STAGES.index(stage) + 1]
+    have = {n for n, b in BLOCKS3.items() if b[0] in upto}
+    if "c" in upto: GROUPS["ld"] = JOINS3["ld"]
+    GROUPS["pu"] = JOINS3["pu"]
+    for g, user, y, ports in TAPS3:
+        port = ", ".join(v for s, v in sorted(ports.items()) if s in upto)
+        if port: TAPS.append((g, user, y, port))
+    return have, upto
+
+def write3(out, stage, imports="blocks/"):
+    """core3 as stage `stage` stands. Changes the module's tables: once a process"""
+    have, upto = use3(stage)
+    if "e" in upto:
+        BLOCKS["refinery"] = ("Refinery<n=3>",) + BLOCKS["refinery"][1:]
+        PIPES[1] = PIPES[1][:4] + (240,)
+        PIPE_NETS[:] = [(n, b.replace("rate=160/s", "rate=240/s"), u) for n, b, u in PIPE_NETS]
+    write(out, red=2, green=1, imports=imports)
+    head, nets = open(out).read().split("\nnet ", 1)
+    head = head.split("\n"); nets = ["net " + nets.strip("\n")]
+    at = next(i for i, l in enumerate(head) if l.startswith("box "))
+    head[at] = f"box ({WEST}, {NORTH}) ({EAST}, {SOUTH3})"
+    mods = {}
+    for n in sorted(have): mods.setdefault(BLOCKS3[n][2], []).append(BLOCKS3[n][1].split("<")[0])
+    imp = [f'import {", ".join(sorted(m))} from "{imports}{f}"' for f, m in sorted(mods.items())]
+    imp += ['import NetTaker from "stock.fk"'] if "b" in upto else []
+    head[1:1] = imp
+    body = [f"{n} = {BLOCKS3[n][1]} @({BLOCKS3[n][3]}, {BLOCKS3[n][4]})" for n in BLOCKS3 if n in have]
+    body += [f"{n} = Pump<fluid={f}> @({x}, {y}, rot {r})" for n, (s, f, x, y, r) in PUMPS3.items() if s in upto]
+    if "b" in upto: body.append(f"ore = NetTaker<item=iron-ore, count=100, belt=fast-transport-belt> @({ORE_HAND[0]}, {ORE_HAND[1]})")
+    body += [f"port{s}{i} = Literal<file=\"{imports.replace('blocks/', '')}fields/roboport.ent\"> @({x + 2}, {y + 2})"
+             for s in upto for i, (x, y) in enumerate(PORTS3[s])]
+    if "d" in upto: body.append(f"port space_out: out space-science-pack @({SPACE_OUT[0]}, {SPACE_OUT[1]}, w) rate=0/s")
+    if "d" in upto:     # gas goes south to rocket fuel only while it stands high in the north: a pump lets nothing back, and
+        # without the gate it takes the gas that plastic and sulfur are waiting for into the southern pipes first
+        at = next(i for i, l in enumerate(head) if l.startswith("import Pump "))
+        head[at] = 'import Pump, Tank from "power.fk"'
+        rel = imports.replace("blocks/", "")
+        gate = ["", "module GasGate box (0, -1) (0, 0) {", f'  m = Literal<file="{rel}fields/gas_pump.ent"> @(0, 0)',
+                "  set m: circuit_enabled = true",
+                '  set m: circuit_condition = {first_signal: {type: fluid, name: petroleum-gas}, comparator: ">", constant: 20000}',
+                "  port back: in petroleum-gas @cells box (0, -1) (0, 0)", "  port front: out petroleum-gas @cells box (0, -1) (0, 0)",
+                "  port gate: wire m.circuit", "}"]
+        body = [l for l in body if not l.startswith("gas_pump =")]
+        body += [f"gas_pump = GasGate @({PUMPS3['gas_pump'][2]}, {PUMPS3['gas_pump'][3]}, rot 2)",
+                 f"gas_gauge = Tank<fluid=petroleum-gas> @({GAUGE[0]}, {GAUGE[1]})", "wire spare red: gas_gauge.read -> gas_pump.gate"]
+        head += gate
+    extra = [f"net {n}" for s in upto for n in NETS3[s]]
+    if "b" in upto:     # works2's water and lubricant are further takers of the standing nets, each through a pump of its own
+        for name, taker in (("water_works", "water_pump2.back"), ("lubricant", "lube_pump.back")):
+            assert f"net {name}: " in nets[0]
+            nets[0] = re.sub(rf"(?m)^(net {name}: .*)$", rf"\1, {taker}", nets[0])
+    open(out, "w").write("\n".join(head + body + [""] + nets + extra) + "\n")
 
 if __name__ == "__main__":
     write(os.path.join(KS, "core.fk"))

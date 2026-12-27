@@ -1,2 +1,6 @@
 - (opening) A plan cannot wait for a `decon` to be done: a paste of the same cell right after finds the entity still standing and builds nothing. Used `at +30s`. Expected a condition such as `when gone X,Y`.
 - (opening) A lone reactor's fuel request of one cell, served by busy logistic robots, can arrive late; the grid then dies for good (robots cannot charge). Worked round by a request of five.
+- (core3) A held line (`HOLD=st0_end`) that has to grow by a tap past its old end finds no route: "its route would SPILL ... were placed before this route step". Its own old tail stands in the way and may not be moved. Left out of the hold.
+- (core3) An open port no net reaches (the accumulators' bench) is judged complete.
+- (vulcanus) The library's OffshorePump says water though it stands in lava; the judge then finds two fluids in one pipe.
+- (vulcanus) `write_layout` joins two power grids meant to stay apart; the site script writes its own text.
