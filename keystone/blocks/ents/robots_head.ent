@@ -1,0 +1,200 @@
+# the west head of the robot supply (24 x 17): makes gears and pipes, shares the frames two to one between construction and logistic robots, and puts steel beside the batteries
+fast-transport-belt 0,0 E
+fast-splitter 1,1 E
+fast-transport-belt 2,0 E
+fast-transport-belt 3,0 E
+fast-transport-belt 4,0 E
+fast-transport-belt 5,0 E
+fast-transport-belt 6,0 E
+fast-transport-belt 7,0 E
+fast-transport-belt 8,0 E
+fast-transport-belt 9,0 E
+fast-transport-belt 10,0 E
+fast-transport-belt 11,0 E
+fast-transport-belt 12,0 E
+fast-transport-belt 13,0 E
+fast-transport-belt 14,0 E
+fast-transport-belt 15,0 E
+fast-transport-belt 16,0 E
+fast-transport-belt 17,0 E
+fast-transport-belt 18,0 E
+fast-transport-belt 19,0 E
+fast-transport-belt 20,0 E
+fast-transport-belt 21,0 E
+fast-transport-belt 22,0 E
+fast-transport-belt 23,0 E
+fast-transport-belt 2,1 S
+fast-transport-belt 2,2 S
+fast-transport-belt 2,3 S
+fast-underground-belt 2,4 S ug=in
+fast-underground-belt 2,8 S ug=out
+fast-underground-belt 2,9 S ug=in
+fast-underground-belt 2,13 S ug=out
+fast-transport-belt 2,14 S
+fast-transport-belt 0,16 E
+fast-transport-belt 1,16 E
+fast-transport-belt 2,16 N
+fast-transport-belt 1,15 E
+fast-transport-belt 2,15 E
+fast-transport-belt 3,15 E
+fast-transport-belt 4,15 E
+fast-transport-belt 5,15 E
+fast-transport-belt 6,15 E
+fast-transport-belt 7,15 E
+fast-transport-belt 8,15 E
+fast-transport-belt 9,15 E
+fast-transport-belt 10,15 E
+fast-transport-belt 11,15 E
+fast-transport-belt 12,15 E
+fast-transport-belt 13,15 E
+fast-transport-belt 14,15 E
+fast-transport-belt 15,15 E
+fast-transport-belt 16,15 E
+fast-transport-belt 17,15 E
+fast-transport-belt 18,15 E
+fast-transport-belt 19,15 E
+fast-transport-belt 20,15 E
+fast-transport-belt 21,15 E
+fast-transport-belt 22,15 N
+fast-transport-belt 22,14 N
+fast-transport-belt 22,13 E
+fast-transport-belt 23,13 E
+fast-transport-belt 0,12 E
+fast-transport-belt 1,12 E
+fast-transport-belt 2,12 E
+fast-transport-belt 3,12 E
+fast-transport-belt 4,12 E
+fast-transport-belt 5,12 E
+fast-transport-belt 6,12 E
+fast-transport-belt 7,12 E
+fast-transport-belt 8,12 E
+fast-transport-belt 9,12 E
+fast-transport-belt 10,12 E
+fast-transport-belt 11,12 E
+fast-transport-belt 12,12 E
+fast-transport-belt 13,12 E
+fast-transport-belt 14,12 E
+fast-transport-belt 15,12 E
+fast-transport-belt 16,12 E
+fast-transport-belt 17,12 E
+fast-transport-belt 18,12 E
+fast-transport-belt 19,12 E
+fast-transport-belt 20,12 E
+fast-transport-belt 21,12 E
+fast-transport-belt 22,12 E
+fast-transport-belt 23,12 E
+pipe 0,6
+pipe 1,6
+pipe 2,6
+pipe 3,6
+pipe 4,6
+pipe 5,6
+pipe 6,6
+pipe 10,6
+pipe 11,6
+pipe 12,6
+pipe 13,6
+pipe 14,6
+pipe 15,6
+pipe 16,6
+pipe 17,6
+pipe 18,6
+pipe 22,6
+pipe 23,6
+pipe-to-ground 7,6 W
+pipe-to-ground 9,6 E
+pipe-to-ground 19,6 W
+pipe-to-ground 21,6 E
+fast-transport-belt 0,7 E
+fast-transport-belt 1,7 E
+fast-transport-belt 2,7 E
+fast-transport-belt 3,7 E
+fast-transport-belt 4,7 E
+fast-transport-belt 5,7 E
+fast-transport-belt 6,7 E
+fast-transport-belt 7,7 E
+fast-transport-belt 8,7 N
+fast-transport-belt 8,6 N
+fast-transport-belt 8,5 N
+fast-transport-belt 8,4 N
+fast-inserter 7,4 E
+fast-inserter 9,4 W
+fast-inserter 5,2 S
+fast-transport-belt 5,1 E
+fast-transport-belt 6,1 E
+fast-transport-belt 7,1 E
+fast-transport-belt 8,1 E
+fast-transport-belt 9,1 E
+fast-transport-belt 10,1 E
+fast-transport-belt 11,1 E
+fast-transport-belt 12,1 E
+fast-transport-belt 13,1 E
+fast-transport-belt 14,1 E
+fast-transport-belt 15,1 E
+fast-transport-belt 16,1 E
+fast-transport-belt 17,1 E
+fast-transport-belt 18,1 E
+fast-transport-belt 19,1 E
+fast-transport-belt 20,1 E
+fast-transport-belt 21,1 E
+fast-transport-belt 22,1 E
+fast-transport-belt 23,1 E
+fast-inserter 13,4 W
+fast-transport-belt 14,4 N
+fast-transport-belt 14,3 N
+fast-transport-belt 14,2 W
+fast-transport-belt 13,2 N
+fast-transport-belt 21,5 W
+fast-transport-belt 22,5 W
+fast-transport-belt 23,5 W
+fast-transport-belt 20,5 S
+fast-transport-belt 20,6 S
+fast-transport-belt 20,7 S
+fast-splitter 20,8 S
+fast-transport-belt 20,9 W
+fast-transport-belt 18,9 W
+fast-transport-belt 19,9 W
+fast-transport-belt 21,9 S
+fast-splitter 21,10 S
+fast-transport-belt 21,11 W
+fast-transport-belt 17,11 W
+fast-transport-belt 18,11 W
+fast-transport-belt 19,11 W
+fast-transport-belt 20,11 W
+fast-underground-belt 16,11 W ug=in
+fast-underground-belt 14,11 W ug=out
+fast-transport-belt 12,11 W
+fast-transport-belt 13,11 W
+fast-transport-belt 11,11 N
+fast-transport-belt 11,10 N
+fast-transport-belt 11,9 N
+fast-transport-belt 22,11 E
+fast-transport-belt 23,11 N
+fast-transport-belt 23,10 N
+fast-transport-belt 23,9 N
+fast-transport-belt 23,8 N
+fast-transport-belt 23,7 W
+fast-transport-belt 22,7 W
+fast-transport-belt 21,7 S
+fast-transport-belt 0,10 E
+fast-transport-belt 1,10 E
+fast-transport-belt 2,10 E
+fast-transport-belt 3,10 E
+fast-transport-belt 4,10 N
+fast-transport-belt 4,9 N
+fast-transport-belt 4,8 E
+fast-transport-belt 5,8 E
+fast-inserter 6,8 W
+fast-inserter 10,9 E
+fast-inserter 17,9 E
+fast-inserter 15,11 S
+l: fast-inserter 6,10 E
+passive-provider-chest 5,10
+c: fast-inserter 13,9 E
+passive-provider-chest 12,9
+medium-electric-pole 7,2
+medium-electric-pole 12,2
+medium-electric-pole 6,9
+medium-electric-pole 10,8
+medium-electric-pole 18,10
+medium-electric-pole 21,2

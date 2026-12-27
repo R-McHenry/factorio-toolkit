@@ -1,0 +1,57 @@
+# The shared acid and lubricant supplies. Each segment is one chemical plant; segments stand in a row, each at the east end of
+# the last, and all ports are on the west edge and never move (rows).
+# Acid<n>, a segment 6 x 11: 50 acid a second (3,000 a minute) from 5 sulfur, 1 iron and 100 water a second.
+#   in  water 0, sulfur 2 (a fast belt), iron 8 (a fast belt)          out  acid 10 (a pipe)
+#   At most 6 segments: a fast belt carries the sulfur of 6.
+# Lube<n>, a segment 6 x 7: 10 lubricant a second (600 a minute) from 10 heavy oil a second.
+#   in  heavy oil 0                                                    out  lubricant 6
+# Pipes: each of the four runs spans 6n cells here; what is left of the game's 320 is for the way to it and from it.
+import ChemPlant from "machines.fk"
+
+module AcidSeg box (0, 0) (5, 10) {
+  b = Literal<file="ents/acid_seg.ent"> @(0, 0)
+  p = ChemPlant<recipe=sulfuric-acid> @(2, 5, rot 1)
+  port w_i: in water @(0, 0, w)
+  port w_o: out water @(5, 0, e)
+  port su_i: in sulfur @(0, 2, w)
+  port su_o: out sulfur @(5, 2, e)
+  port fe_i: in iron-plate @(0, 8, w)
+  port fe_o: out iron-plate @(5, 8, e)
+  port ac_i: in sulfuric-acid @(5, 10, e)
+  port ac_o: out sulfuric-acid @(0, 10, w)
+  net w: w_i -> w_o, p.in1
+  net su: su_i -> su_o, p.feed
+  net fe: fe_i -> fe_o, p.feed
+  net ac: ac_i, p.out1 -> ac_o
+}
+
+module Acid<n = 1> box (0, 0) (6 * $n - 1, 10) {
+  row = Stack<cell=AcidSeg, n=$n, along=w_o> @(0, 0)
+  port water: in water @(0, 0, w) rate=(100 * $n)/s
+  port sulfur: in sulfur @(0, 2, w) rate=(5 * $n)/s
+  port iron: in iron-plate @(0, 8, w) rate=(1 * $n)/s
+  port out: out sulfuric-acid @(0, 10, w) rate=(50 * $n)/s
+  net w: water -> row[0].w_i
+  net su: sulfur -> row[0].su_i
+  net fe: iron -> row[0].fe_i
+  net ac: row[0].ac_o -> out
+}
+
+module LubeSeg box (0, 0) (5, 6) {
+  b = Literal<file="ents/acid_lube.ent"> @(0, 0)
+  p = ChemPlant<recipe=lubricant> @(2, 3, rot 1)
+  port h_i: in heavy-oil @(0, 0, w)
+  port h_o: out heavy-oil @(5, 0, e)
+  port l_i: in lubricant @(5, 6, e)
+  port l_o: out lubricant @(0, 6, w)
+  net h: h_i -> h_o, p.in1
+  net l: l_i, p.out1 -> l_o
+}
+
+module Lube<n = 1> box (0, 0) (6 * $n - 1, 6) {
+  row = Stack<cell=LubeSeg, n=$n, along=h_o> @(0, 0)
+  port heavy: in heavy-oil @(0, 0, w) rate=(10 * $n)/s
+  port out: out lubricant @(0, 6, w) rate=(10 * $n)/s
+  net h: heavy -> row[0].h_i
+  net l: row[0].l_o -> out
+}

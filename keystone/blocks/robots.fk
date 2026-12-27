@@ -1,0 +1,109 @@
+# The robot works: construction and logistic robots into chests, each to a stock limit read from the robots' network. A segment
+# is 11 x 14 and makes 4.5 flying frames a minute (and the electric engines and engines for them); the head makes the gears and
+# pipes and the robots themselves. Segments stand in a row east of the head; all ports are on the west edge and never move (rows):
+#   in  steel 0, lubricant 6 (pipe), iron 7, red circuits 10, green circuits 12, batteries 16      (belts but the pipe)
+# A segment takes, a second: batteries 0.15, steel 0.15, green 0.48, iron 0.30, lubricant 1.13, and red 0.05 for its share of
+# logistic robots. Frames go two to construction and one to logistic robots while both chests want them; a full one leaves all
+# to the other. Three segments are 9 + 4.5 a minute. At most 10 (one pipe maker does for 10). The lubricant pipe spans
+# 24 + 11n cells of the game's 320.
+
+module Machine<recipe, entity = assembling-machine-2> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/robots_machine.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+}
+# the same with its pipe connection on the north
+module WetMachine<recipe, entity = assembling-machine-2> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/robots_machine.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+  port wet: in @m.fluid1
+}
+
+module RobotSeg box (0, 0) (10, 13) {
+  b = Literal<file="ents/robots_seg.ent"> @(0, 0)
+  en = Machine<recipe=engine-unit> @(5, 4)
+  el = WetMachine<recipe=electric-engine-unit> @(5, 9)
+  f1 = Machine<recipe=flying-robot-frame> @(1, 9)
+  f2 = Machine<recipe=flying-robot-frame> @(9, 9)
+  port st_i: in steel-plate @(0, 0, w)
+  port st_o: out steel-plate @(10, 0, e)
+  port gp_i: in iron-gear-wheel | pipe @(0, 1, w)
+  port gp_o: out iron-gear-wheel | pipe @(10, 1, e)
+  port fr_i: in flying-robot-frame @(10, 5, e)
+  port fr_o: out flying-robot-frame @(0, 5, w)
+  port lu_i: in lubricant @(0, 6, w)
+  port lu_o: out lubricant @(10, 6, e)
+  port gc_i: in electronic-circuit @(0, 12, w)
+  port gc_o: out electronic-circuit @(10, 12, e)
+  port sb_i: in steel-plate | battery @(0, 13, w)
+  port sb_o: out steel-plate | battery @(10, 13, e)
+  net st: st_i -> st_o, en.feed
+  net gw: gp_i.l -> gp_o.l, en.feed
+  net pi: gp_i.r -> gp_o.r, en.feed
+  net fr: fr_i, f1.take, f2.take -> fr_o
+  net lu: lu_i -> lu_o, el.wet
+  net gc: gc_i -> gc_o, el.feed, f1.feed, f2.feed
+  net s2: sb_i.l -> sb_o.l, f1.feed, f2.feed
+  net ba: sb_i.r -> sb_o.r, f1.feed, f2.feed
+  net a: en.take -> el.feed
+  net c: el.take -> f1.feed, f2.feed
+}
+
+module RobotHead<construction, logistic> box (0, 0) (23, 16) {
+  b = Literal<file="ents/robots_head.ent"> @(0, 0)
+  gears = Machine<recipe=iron-gear-wheel> @(5, 4)
+  pipes = Machine<recipe=pipe> @(11, 4)
+  lg = Machine<recipe=logistic-robot> @(8, 9)
+  cn = Machine<recipe=construction-robot> @(15, 9)
+  set b/l: connect_to_logistic_network = true
+  set b/l: logistic_condition = {first_signal: {type: item, name: logistic-robot}, comparator: "<", constant: $logistic}
+  set b/c: connect_to_logistic_network = true
+  set b/c: logistic_condition = {first_signal: {type: item, name: construction-robot}, comparator: "<", constant: $construction}
+  port steel: in steel-plate @(0, 0, w)
+  port lube: in lubricant @(0, 6, w)
+  port iron: in iron-plate @(0, 7, w)
+  port red: in advanced-circuit @(0, 10, w)
+  port green: in electronic-circuit @(0, 12, w)
+  port battery: in battery @(0, 16, w)
+  port st_e: out steel-plate @(23, 0, e)
+  port gp_e: out iron-gear-wheel | pipe @(23, 1, e)
+  port fr_e: in flying-robot-frame @(23, 5, e)
+  port lu_e: out lubricant @(23, 6, e)
+  port gc_e: out electronic-circuit @(23, 12, e)
+  port sb_e: out steel-plate | battery @(23, 13, e)
+  net st: steel -> st_e, sb_e.l
+  net ba: battery -> sb_e.r
+  net lu: lube -> lu_e
+  net fe: iron -> gears.feed, pipes.feed
+  net gw: gears.take -> gp_e.l
+  net pi: pipes.take -> gp_e.r
+  net gc: green -> gc_e, cn.feed
+  net rd: red -> lg.feed
+  net fr: fr_e -> cn.feed, lg.feed
+}
+
+module Robots<n = 1, construction = 200, logistic = 100> box (0, 0) (23 + 11 * $n, 16) {
+  head = RobotHead<construction=$construction, logistic=$logistic> @(0, 0)
+  row = Stack<cell=RobotSeg, n=$n, along=st_o> @(24, 0)
+  port steel: in steel-plate @(0, 0, w) rate=(0.15 * $n)/s
+  port lube: in lubricant @(0, 6, w) rate=(1.13 * $n)/s
+  port iron: in iron-plate @(0, 7, w) rate=(0.3 * $n)/s
+  port red: in advanced-circuit @(0, 10, w) rate=(0.05 * $n)/s
+  port green: in electronic-circuit @(0, 12, w) rate=(0.48 * $n)/s
+  port battery: in battery @(0, 16, w) rate=(0.15 * $n)/s
+  net s: steel -> head.steel
+  net l: lube -> head.lube
+  net i: iron -> head.iron
+  net r: red -> head.red
+  net g: green -> head.green
+  net b: battery -> head.battery
+  net a: head.st_e -> row[0].st_i
+  net cl: head.gp_e.l -> row[0].gp_i.l
+  net cr: head.gp_e.r -> row[0].gp_i.r
+  net d: head.lu_e -> row[0].lu_i
+  net e: head.gc_e -> row[0].gc_i
+  net fl: head.sb_e.l -> row[0].sb_i.l
+  net fr: head.sb_e.r -> row[0].sb_i.r
+  net h: row[0].fr_o -> head.fr_e
+}

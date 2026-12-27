@@ -1,0 +1,20 @@
+# the west head of the battery supply (2 x 16): the lower plants' belt comes up and joins the upper's from the south, one lane each
+pipe 0,0
+pipe 1,0
+fast-transport-belt 0,2 W
+fast-transport-belt 1,2 W
+fast-transport-belt 0,8 E
+fast-transport-belt 1,8 E
+fast-transport-belt 0,9 E
+fast-transport-belt 1,9 E
+fast-transport-belt 1,15 N
+fast-transport-belt 1,14 N
+fast-transport-belt 1,13 N
+fast-transport-belt 1,12 N
+fast-transport-belt 1,11 N
+fast-underground-belt 1,10 N ug=in
+fast-underground-belt 1,7 N ug=out
+fast-transport-belt 1,6 N
+fast-transport-belt 1,5 N
+fast-transport-belt 1,4 N
+fast-transport-belt 1,3 N

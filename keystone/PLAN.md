@@ -107,6 +107,9 @@ Phase one, as built: iron 8 + 8 + 7 segments, steel 8 + 3, copper 8 + 8.
 | `blocks/works.fk` `Works`, `Bench<good>` | what the base builds itself of, each good to a stock limit in chests for the robots: ports, poles, mines, belts, hands, machines, drills, furnaces, pipes, turrets, rounds; 240 x 38 | all 17 at their limits in 34 minutes, 15 ports in six; at the rates of `SUPPLIES.md` all kept up, drawing 22 iron, 3.3 steel, 2.4 green and 1.6 red circuits a second; without red circuits only ports stop; a bench added while running, nothing standing touched |
 | `blocks/sulfur.fk` `Sulfur<n>` | sulfur from gas and water; 240 a minute a segment of 3 columns, 17 high, 7 to a fast belt | 240 and 720 at 1 and 3; full for ten minutes and back at once; extended while running, nothing standing touched |
 | `blocks/labs.fk` `Labs<n>` | labs in pairs on four belts, a lane to each of eight kinds; a further kind is only packs on an empty lane | 10 and 60 labs use 10 and 60 of three kinds a minute; a fourth kind added while running, full rate in six minutes; none holds more than two of a kind |
+| `blocks/acid.fk` `Acid<n>`, `Lube<n>` | acid from sulfur, iron and water, lubricant from heavy oil, each by pipe; a segment is 6 wide, 11 and 7 high | 3,000 and 6,000 acid, 600 and 1,200 lubricant a minute at 1 and 2 |
+| `blocks/battery.fk` `Battery<n>` | batteries from iron, copper and acid; 30 a minute a segment of 4 x 16 | 30 and 150 at 1 and 5 |
+| `blocks/robots.fk` `Robots<n>` | construction and logistic robots from shared batteries, circuits, steel, iron and lubricant, each kind to a stock limit; 4.5 frames a minute a segment of 11 x 17 | at 3 segments, joined to acid and batteries, 9.0 construction and 4.4 logistic a minute; without red circuits only logistic ones stop; all four blocks extended while running, nothing standing touched |
 
 Red circuits, as built: two cells in phase one, six in phase three. Two cells take 720 green and 720 plastic a minute; the 1,130 green of phase one has that in it, so one row of `Circuits` (1,440) does.
 
@@ -123,3 +126,5 @@ Sulfur: one segment does for phase one, with 150 wanted.
 Labs have lanes for eight kinds and that is enough up to the planets. Four studies near the end take ten kinds at once and there are eleven in all. Those labs will be another block, of biolabs, which do more with each pack, laid beside these when Gleba has given them; it takes eleven kinds from the start, and packs that rot must be able to leave it. No more is spent on `Labs` for that.
 
 Robots want acid, lubricant and batteries, and processing units and faster belts want the first two again. So **acid and lubricant are shared supplies too, by pipe beside the bus, and batteries have a group on it**; the robot works is a small user like any other.
+
+Acid, lubricant and batteries: one segment of each in phase one, 2, 2 and 5 in phase two. Robots: three segments, 13 a minute against 12 wanted. The hand at a stock chest reads the robots' network and **stops altogether where the network has no power**: ports over the works and the robots belong to what must never go dark.

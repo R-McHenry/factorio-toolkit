@@ -1,0 +1,62 @@
+# The shared battery supply. A segment is 4 x 16: two chemical plants, 0.5 batteries a second (30 a minute) from 0.5 iron,
+# 0.5 copper and 10 acid. Segments stand in a row, each at the east end of the last; all ports are on the west edge and never
+# move (rows):
+#   in  acid 0 (pipe), copper 8, iron 9 (belts)                        out  batteries 2 (a fast belt)
+# The upper plants fill one lane of the out belt and the lower the other. The acid pipe spans 2 + 4n cells of the game's 320.
+import ChemPlant from "machines.fk"
+
+module BatterySeg box (0, 0) (3, 15) {
+  b = Literal<file="ents/battery_seg.ent"> @(0, 0)
+  u = ChemPlant<recipe=battery> @(1, 5, rot 1)
+  d = ChemPlant<recipe=battery> @(1, 12, rot 1)
+  port ac_i: in sulfuric-acid @(0, 0, w)
+  port ac_o: out sulfuric-acid @(3, 0, e)
+  port cu_i: in copper-plate @(0, 8, w)
+  port cu_o: out copper-plate @(3, 8, e)
+  port fe_i: in iron-plate @(0, 9, w)
+  port fe_o: out iron-plate @(3, 9, e)
+  port ba_i: in battery @(3, 2, e)
+  port ba_o: out battery @(0, 2, w)
+  port bb_i: in battery @(3, 15, e)
+  port bb_o: out battery @(0, 15, w)
+  net ac: ac_i -> ac_o, u.in1, d.in1
+  net cu: cu_i -> cu_o, u.feed, d.feed
+  net fe: fe_i -> fe_o, u.feed, d.feed
+  net ba: ba_i, u.take -> ba_o
+  net bb: bb_i, d.take -> bb_o
+}
+
+module BatteryHead box (0, 0) (1, 15) {
+  b = Literal<file="ents/battery_head.ent"> @(0, 0)
+  port acid: in sulfuric-acid @(0, 0, w)
+  port ac_e: out sulfuric-acid @(1, 0, e)
+  port copper: in copper-plate @(0, 8, w)
+  port cu_e: out copper-plate @(1, 8, e)
+  port iron: in iron-plate @(0, 9, w)
+  port fe_e: out iron-plate @(1, 9, e)
+  port out: out battery @(0, 2, w)
+  port ba_e: in battery @(1, 2, e)
+  port bb_e: in battery @(1, 15, e)
+  net ac: acid -> ac_e
+  net cu: copper -> cu_e
+  net fe: iron -> fe_e
+  net ba: ba_e, bb_e -> out
+}
+
+module Battery<n = 1> box (0, 0) (1 + 4 * $n, 15) {
+  head = BatteryHead @(0, 0)
+  row = Stack<cell=BatterySeg, n=$n, along=cu_o> @(2, 0)
+  port acid: in sulfuric-acid @(0, 0, w) rate=(10 * $n)/s
+  port copper: in copper-plate @(0, 8, w) rate=(0.5 * $n)/s
+  port iron: in iron-plate @(0, 9, w) rate=(0.5 * $n)/s
+  port out: out battery @(0, 2, w) rate=(0.5 * $n)/s
+  net ac: acid -> head.acid
+  net cu: copper -> head.copper
+  net fe: iron -> head.iron
+  net ba: head.out -> out
+  net a: head.ac_e -> row[0].ac_i
+  net c: head.cu_e -> row[0].cu_i
+  net f: head.fe_e -> row[0].fe_i
+  net u: row[0].ba_o -> head.ba_e
+  net d: row[0].bb_o -> head.bb_e
+}
