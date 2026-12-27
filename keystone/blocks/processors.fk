@@ -1,0 +1,42 @@
+# The processing unit supply. A segment is 3 x 9: one assembling-machine-2, 4.5 units a minute from 1.5 green and 0.15 red circuits
+# and 0.375 acid a second. Segments stand in a row, each at the east end of the last; all ports are on the west edge and never move (rows):
+#   in  red circuits 0, green circuits 1 (belts), acid 7 (a pipe)          out  processing units 8 (a belt)
+# Six segments make 27 a minute, above the 25 that thirty launches an hour take. Twenty fill their fast belt of green circuits.
+# Units are a group of the bus (their places are kept): yellow packs take them later.
+
+module ProcMaker<entity = assembling-machine-2> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/robots_machine.ent", entity=$entity, recipe=processing-unit> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+  port wet: in @m.fluid1
+}
+
+module ProcSeg<belt = fast-transport-belt, hand = fast-inserter, pole = medium-electric-pole> box (0, 0) (2, 8) {
+  b = Literal<file="ents/launch_proc.ent", belt=$belt, hand=$hand, pole=$pole> @(0, 0)
+  m = ProcMaker @(1, 4, rot 2)
+  port r_i: in advanced-circuit @(0, 0, w)
+  port r_o: out advanced-circuit @(2, 0, e)
+  port g_i: in electronic-circuit @(0, 1, w)
+  port g_o: out electronic-circuit @(2, 1, e)
+  port a_i: in sulfuric-acid @(0, 7, w)
+  port a_o: out sulfuric-acid @(2, 7, e)
+  port o_i: in processing-unit @(2, 8, e)
+  port o_o: out processing-unit @(0, 8, w)
+  net r: r_i -> r_o, m.feed rate=0.15/s
+  net g: g_i -> g_o, m.feed rate=1.5/s
+  net a: a_i -> a_o, m.wet rate=0.375/s
+  net o: o_i, m.take -> o_o
+}
+
+# n segments. Growing is Processors<n+1> pasted at the same place.
+module Processors<n = 1> box (0, 0) (3 * $n - 1, 8) {
+  row = Stack<cell=ProcSeg, n=$n, along=g_o> @(0, 0)
+  port red: in advanced-circuit @(0, 0, w) rate=(0.15 * $n)/s
+  port green: in electronic-circuit @(0, 1, w) rate=(1.5 * $n)/s
+  port acid: in sulfuric-acid @(0, 7, w) rate=(0.375 * $n)/s
+  port out: out processing-unit @(0, 8, w) rate=(0.075 * $n)/s
+  net r: red -> row[0].r_i
+  net g: green -> row[0].g_i
+  net a: acid -> row[0].a_i
+  net o: row[0].o_o -> out
+}

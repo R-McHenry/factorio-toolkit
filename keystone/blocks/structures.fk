@@ -1,0 +1,54 @@
+# The low density structure supply. A segment is 3 x 9: one assembling-machine-2, 3 structures a minute from 1 copper, 0.25 plastic and
+# 0.1 steel a second. Segments stand in a row east of the head, each at the end of the last; all ports are on the west edge and never
+# move (rows):   in  plastic 0, copper 2, steel 3 (belts)          out  low density structures 8 (a belt)
+# Nine segments make 27 a minute, above the 25 that thirty launches an hour take. Plastic and steel share a belt, a lane each.
+# A group of the bus (its places are kept): yellow packs take structures later.
+import Assembler from "machines.fk"
+
+module LdsSeg<belt = fast-transport-belt, hand = fast-inserter, pole = medium-electric-pole> box (0, 0) (2, 8) {
+  b = Literal<file="ents/launch_lds_seg.ent", belt=$belt, hand=$hand, pole=$pole> @(0, 0)
+  m = Assembler<entity=assembling-machine-2, recipe=low-density-structure> @(1, 5)
+  port ps_i: in plastic-bar | steel-plate @(0, 1, w)
+  port ps_o: out plastic-bar | steel-plate @(2, 1, e)
+  port cu_i: in copper-plate @(0, 2, w)
+  port cu_o: out copper-plate @(2, 2, e)
+  port o_i: in low-density-structure @(2, 8, e)
+  port o_o: out low-density-structure @(0, 8, w)
+  net pl: ps_i.l -> ps_o.l, m.feed rate=0.25/s
+  net st: ps_i.r -> ps_o.r, m.feed rate=0.1/s
+  net cu: cu_i -> cu_o, m.feed rate=1/s
+  net o: o_i, m.take -> o_o
+}
+
+module LdsHead<belt = fast-transport-belt, under = fast-underground-belt> box (0, 0) (2, 8) {
+  b = Literal<file="ents/launch_lds_head.ent", belt=$belt, under=$under> @(0, 0)
+  port plastic: in plastic-bar @(0, 0, w)
+  port copper: in copper-plate @(0, 2, w)
+  port steel: in steel-plate @(0, 3, w)
+  port ps_e: out plastic-bar | steel-plate @(2, 1, e)
+  port cu_e: out copper-plate @(2, 2, e)
+  port o_e: in low-density-structure @(2, 8, e)
+  port out: out low-density-structure @(0, 8, w)
+  net pl: plastic -> ps_e.l
+  net st: steel -> ps_e.r
+  net cu: copper -> cu_e
+  net o: o_e -> out
+}
+
+# n segments. Growing is Structures<n+1> pasted at the same place.
+module Structures<n = 1> box (0, 0) (2 + 3 * $n, 8) {
+  head = LdsHead @(0, 0)
+  row = Stack<cell=LdsSeg, n=$n, along=cu_o> @(3, 0)
+  port plastic: in plastic-bar @(0, 0, w) rate=(0.25 * $n)/s
+  port copper: in copper-plate @(0, 2, w) rate=(1 * $n)/s
+  port steel: in steel-plate @(0, 3, w) rate=(0.1 * $n)/s
+  port out: out low-density-structure @(0, 8, w) rate=(0.05 * $n)/s
+  net pl: plastic -> head.plastic
+  net cu: copper -> head.copper
+  net st: steel -> head.steel
+  net pl1: head.ps_e.l -> row[0].ps_i.l
+  net st1: head.ps_e.r -> row[0].ps_i.r
+  net c2: head.cu_e -> row[0].cu_i
+  net o: row[0].o_o -> head.o_e
+  net oo: head.out -> out
+}

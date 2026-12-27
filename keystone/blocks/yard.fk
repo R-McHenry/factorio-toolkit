@@ -1,0 +1,65 @@
+# The launch yard. The head is 12 x 17: the west ports, the cargo landing pad (one to a planet) and the belt that unloads it, storage chests and
+# a roboport. A silo's cell is 10 x 17: the silo, fed its parts by two hands from belts that run on east, a roboport and storage chests below.
+# Cells stand in a row, each at the east end of the last; all ports are on the west edge and never move (rows):
+#   in  processing units 0, structures 3, rocket fuel 2 (belts)          out  from the landing pad 13 (space science, later)
+# Measured: a silo with every part given sends 24 rockets an hour, two send 48: two silos cover thirty and more.
+# Cargo: a silo asks the robots' network itself for what a platform wants (requests from space platforms, on), from storage and provider chests
+# anywhere the network reaches. Requester and buffer chests come only with space science, so the chests here are storage: fill them by hand or
+# by robot and the silo takes from them.
+
+
+module SiloMaker box (-4, -4) (4, 4) {
+  m = Literal<file="ents/launch_silo_one.ent"> @(0, 0)
+  port feed: in @cells box (-4, -4) (4, 4)
+}
+
+module SiloCell<belt = fast-transport-belt, hand = fast-inserter, pole = medium-electric-pole> box (0, 0) (9, 16) {
+  b = Literal<file="ents/launch_silo.ent", belt=$belt, hand=$hand, pole=$pole> @(0, 0)
+  s = SiloMaker @(4, 8)
+  r = Literal<file="ents/launch_port.ent"> @(2, 15)
+  port ul_i: in processing-unit | low-density-structure @(0, 1, w)
+  port ul_o: out processing-unit | low-density-structure @(9, 1, e)
+  port f_i: in rocket-fuel @(0, 2, w)
+  port f_o: out rocket-fuel @(9, 2, e)
+  net pu: ul_i.l -> ul_o.l, s.feed rate=0.3333/s
+  net ld: ul_i.r -> ul_o.r, s.feed rate=0.3333/s
+  net f: f_i -> f_o, s.feed rate=0.3333/s
+}
+
+module Pad box (-4, -4) (3, 3) {
+  m = Literal<file="ents/launch_pad.ent"> @(0, 0)
+  port take: out space-science-pack @cells box (-4, -4) (3, 3)
+}
+
+module YardHead<belt = fast-transport-belt, under = fast-underground-belt, hand = fast-inserter, pole = medium-electric-pole> box (0, 0) (11, 16) {
+  b = Literal<file="ents/launch_yard_head.ent", belt=$belt, under=$under, hand=$hand, pole=$pole> @(0, 0)
+  pd = Pad @(7, 8)
+  r = Literal<file="ents/launch_port.ent"> @(10, 15)
+  port units: in processing-unit @(0, 0, w)
+  port fuel: in rocket-fuel @(0, 2, w)
+  port structures: in low-density-structure @(0, 3, w)
+  port ul_e: out processing-unit | low-density-structure @(11, 1, e)
+  port f_e: out rocket-fuel @(11, 2, e)
+  port space: out space-science-pack @(0, 13, w)
+  net pu: units -> ul_e.l
+  net ld: structures -> ul_e.r
+  net f: fuel -> f_e
+  net sp: pd.take -> space rate=1/s
+}
+
+# n silos. Growing is Yard<n+1> pasted at the same place.
+module Yard<n = 1> box (0, 0) (11 + 10 * $n, 16) {
+  head = YardHead @(0, 0)
+  row = Stack<cell=SiloCell, n=$n, along=f_o> @(12, 0)
+  port units: in processing-unit @(0, 0, w) rate=(0.3333 * $n)/s
+  port fuel: in rocket-fuel @(0, 2, w) rate=(0.3333 * $n)/s
+  port structures: in low-density-structure @(0, 3, w) rate=(0.3333 * $n)/s
+  port space: out space-science-pack @(0, 13, w) rate=1/s
+  net pu: units -> head.units
+  net ld: structures -> head.structures
+  net f: fuel -> head.fuel
+  net ul: head.ul_e.l -> row[0].ul_i.l
+  net ur: head.ul_e.r -> row[0].ul_i.r
+  net ff: head.f_e -> row[0].f_i
+  net sp: head.space -> space
+}

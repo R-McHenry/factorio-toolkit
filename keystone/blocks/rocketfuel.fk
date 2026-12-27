@@ -1,0 +1,57 @@
+# The rocket fuel block. A segment is 16 x 10: two assembling-machine-2 (3 rocket fuel a minute each), a solid fuel plant on petroleum gas
+# and one on light oil, and a tank on the gas pipe. Either plant alone feeds both machines. A wire from the tank runs the gas plant while the
+# tank holds $gas or more (of 25,000) and the light plant while it holds less: gas is taken first whenever it stands high (gas standing full
+# stops the refineries), light oil otherwise. A segment takes, a second: light oil 1 for the recipe, and 1 solid fuel = 20 gas or 10 light.
+# Segments stand in a row, each at the east end of the last; all ports are on the west edge and never move (rows):
+#   in  light oil 0 (pipe), gas 9 (pipe)          out  rocket fuel 7 (a belt)
+# Five segments make 30 a minute, above the 25 that thirty launches an hour take. Rocket fuel goes straight to the yard: no one else wants it.
+# While the yard takes no fuel nothing here takes gas either, and with no other taker the gas stands full and the refineries stop.
+import Assembler from "machines.fk"
+import Tank from "power.fk"
+
+module FuelMaker<entity = assembling-machine-2> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/robots_machine.ent", entity=$entity, recipe=rocket-fuel> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+  port wet: in @m.fluid1
+}
+
+module SolidPlant<recipe, op, level> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/robots_machine.ent", entity=chemical-plant, recipe=$recipe> @(0, 0)
+  set m: circuit_enabled = true
+  set m: circuit_condition = {first_signal: {type: fluid, name: petroleum-gas}, comparator: $op, constant: $level}
+  port take: out @cells box (-1, -1) (1, 1)
+  port wet: in @m.fluid1
+  port gate: wire m.circuit
+}
+
+module FuelSeg<gas = 20000, belt = fast-transport-belt, hand = fast-inserter, pole = medium-electric-pole> box (0, 0) (15, 9) {
+  b = Literal<file="ents/launch_fuel.ent", belt=$belt, hand=$hand, pole=$pole> @(0, 0)
+  gp = SolidPlant<recipe=solid-fuel-from-petroleum-gas, op=">=", level=$gas> @(1, 3, rot 2)
+  lp = SolidPlant<recipe=solid-fuel-from-light-oil, op="<", level=$gas> @(5, 3)
+  tk = Tank<fluid=petroleum-gas> @(8, 3)
+  a1 = FuelMaker @(11, 3)
+  a2 = FuelMaker @(14, 3)
+  wire gw red: tk.read -> gp.gate, lp.gate
+  port l_i: in light-oil @(0, 0, w)
+  port l_o: out light-oil @(15, 0, e)
+  port o_i: in rocket-fuel @(15, 7, e)
+  port o_o: out rocket-fuel @(0, 7, w)
+  port g_i: in petroleum-gas @(0, 9, w)
+  port g_o: out petroleum-gas @(15, 9, e)
+  net l: l_i -> l_o, lp.wet rate=10/s, a1.wet rate=0.5/s, a2.wet rate=0.5/s
+  net g: g_i -> g_o, gp.wet rate=20/s, tk.fill
+  net s: gp.take, lp.take -> a1.feed rate=0.5/s, a2.feed rate=0.5/s
+  net o: o_i, a1.take, a2.take -> o_o
+}
+
+# n segments. Growing is RocketFuel<n+1> pasted at the same place.
+module RocketFuel<n = 1, gas = 20000> box (0, 0) (16 * $n - 1, 9) {
+  row = Stack<cell=FuelSeg, gas=$gas, n=$n, along=l_o> @(0, 0)
+  port light: in light-oil @(0, 0, w) rate=(11 * $n)/s
+  port petroleum: in petroleum-gas @(0, 9, w) rate=(20 * $n)/s
+  port out: out rocket-fuel @(0, 7, w) rate=(0.1 * $n)/s
+  net l: light -> row[0].l_i
+  net g: petroleum -> row[0].g_i
+  net o: row[0].o_o -> out
+}

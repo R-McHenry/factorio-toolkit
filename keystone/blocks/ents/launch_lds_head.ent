@@ -1,0 +1,13 @@
+# the west head of the structures: plastic onto the north lane of row 1, steel onto its south lane, copper under the steel
+$belt 0,0 E
+$belt 1,0 S
+$belt 1,1 E
+$belt 2,1 E
+$under 0,2 E ug=in
+$belt 1,2 N
+$under 2,2 E ug=out
+$belt 0,3 E
+$belt 1,3 N
+$belt 0,8 W
+$belt 1,8 W
+$belt 2,8 W

@@ -1,0 +1,16 @@
+# the bench only: one refinery segment whose gas and light oil only the rocket fuel block takes: both regimes on a real tank
+import Refinery from "../blocks/oil.fk"
+import RocketFuel from "../blocks/rocketfuel.fk"
+
+module Phase box (0, 0) (100, 50) {
+  rg = Refinery<n=1> @(10, 0)
+  rf = RocketFuel<n=5> @(10, 30)
+  port water: in water @(0, 18, w)
+  port crude: in crude-oil @(0, 20, w)
+  port fuel: out rocket-fuel @(0, 37, w)
+  net w: water -> rg.water
+  net c: crude -> rg.crude
+  net g: rg.gas -> rf.petroleum
+  net l: rg.light_oil -> rf.light
+  net f: rf.out -> fuel
+}

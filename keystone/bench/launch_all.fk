@@ -1,0 +1,33 @@
+# the bench only: processing units, structures and rocket fuel made from shared supplies and carried into the yard, one design
+import Processors from "../blocks/processors.fk"
+import Structures from "../blocks/structures.fk"
+import RocketFuel from "../blocks/rocketfuel.fk"
+import Yard from "../blocks/yard.fk"
+
+module Phase box (0, 0) (100, 70) {
+  pu = Processors<n=6> @(16, 15)
+  ld = Structures<n=9> @(16, 30)
+  rf = RocketFuel<n=5> @(16, 0)
+  yd = Yard<n=2> @(16, 46)
+  port red: in advanced-circuit @(0, 15, w)
+  port green: in electronic-circuit @(0, 16, w)
+  port acid: in sulfuric-acid @(0, 22, w)
+  port plastic: in plastic-bar @(0, 30, w)
+  port copper: in copper-plate @(0, 32, w)
+  port steel: in steel-plate @(0, 33, w)
+  port light: in light-oil @(0, 0, w)
+  port gas: in petroleum-gas @(0, 9, w)
+  port space: out space-science-pack @(0, 59, w)
+  net r: red -> pu.red
+  net g: green -> pu.green
+  net a: acid -> pu.acid
+  net p: plastic -> ld.plastic
+  net c: copper -> ld.copper
+  net s: steel -> ld.steel
+  net l: light -> rf.light
+  net q: gas -> rf.petroleum
+  net units: pu.out -> yd.units
+  net structures: ld.out -> yd.structures
+  net fuel: rf.out -> yd.fuel
+  net sp: yd.space -> space
+}

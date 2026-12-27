@@ -1,0 +1,2 @@
+# the silo: it asks the network itself for what a platform wants, and sends the rocket when the load is in
+m: rocket-silo 0,0 use_transitional_requests=true launch_to_orbit_automatically=true

@@ -1,0 +1,19 @@
+# one processing unit segment, 3 x 9: red 0, green 1, acid pipe 7, units out 8 (west)
+$belt 0,0 E
+$belt 1,0 E
+$belt 2,0 E
+$belt 0,1 E
+$belt 1,1 E
+$belt 2,1 E
+long-handed-inserter 0,2 N
+$hand 1,2 N
+$pole 2,2
+long-handed-inserter 0,6 N
+pipe 1,6
+$pole 2,6
+pipe 0,7
+pipe 1,7
+pipe 2,7
+$belt 0,8 W
+$belt 1,8 W
+$belt 2,8 W

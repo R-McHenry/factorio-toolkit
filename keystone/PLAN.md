@@ -98,6 +98,19 @@ Copper is therefore smelted at a full belt more than the sums ask: 8 + 8 segment
 
 The plan and what a block has to do are written here, by me. Building the blocks and running the tests goes to helpers, who bring back numbers and whatever surprised them, mend nothing on the way, and measure in the toolkit's own games by its own rules. The game answers one question at a time, on whatever ground suits the question, and the answer changes this plan; then the save is done with. Whole bases now and then, on free items, to see if the plan holds together. The full run comes last.
 
+## From sixty packs to rockets
+
+The four launch blocks (`processors.fk`, `structures.fk`, `rocketfuel.fk`, `yard.fk`) are ordinary users of the bus: joined on a bench they sent up 30 to 36 rockets an hour from two silos. Processing units and structures get their groups on the bus, for yellow packs want both; rocket fuel goes straight to the yard. Rocket fuel burns spare gas first and light oil otherwise, so the refineries never stand still for want of a taker, unless the yard itself stops for a long time.
+
+What thirty launches an hour ask of the shared supplies, a minute: 1,500 copper, 600 iron, 50 steel, 600 green and 50 red circuits, 225 plastic, 73 crude a second, and some 500 coal and 15 MW with all that lies upstream. Iron, circuits, plastic and acid are there. So these grow, in this order, and all before the first silo:
+
+1. **Power, by nuclear.** Coal is spoken for. The reactors also give the coal back to the smelters.
+2. **Copper, from the west** (-405,217): the eastern field falls to 1,440 a minute after ten hours where 2,200 are then asked. This arm of land is taken with the first ones.
+3. **Steel and iron**, from the second eastern field, when the first sinks below its need, some seven hours on.
+4. **Refining by one segment more**, in its second place.
+
+The works need new benches for this: concrete, electric engines, and what reactors are made of (heat pipes, exchangers, turbines, centrifuges). Seven studies stand between phase one and the silo: 2,450 red and green and 2,150 blue packs, forty minutes at sixty.
+
 ## What it costs to build
 
 All of phase one, 28,000 pieces as drawn, takes 358,000 iron plates, 12,800 green circuits, 4,300 steel, 2,900 stone brick and 470 red circuits. **Two thirds of the iron, 240,000, is in 20,900 fast belts**, and few of them carry more than the fifteen a second of a yellow one. A yellow belt costs an eighth of a fast one and is changed for it in place when the need comes. So a layout is drawn once, on fast belts, and first built as its cheap twin: yellow on the same cells wherever the flow of its phase allows.

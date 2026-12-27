@@ -1,0 +1,79 @@
+# one rocket fuel segment, 16 x 10: light oil 0, solid fuel 6, fuel out 7 (west), gas 9. Gas plant, light plant, tank, two fuel makers.
+pipe 0,0
+pipe 1,0
+pipe 2,0
+pipe 3,0
+pipe 4,0
+pipe 5,0
+pipe 6,0
+pipe 7,0
+pipe 8,0
+pipe 9,0
+pipe 10,0
+pipe 11,0
+pipe 12,0
+pipe 13,0
+pipe 14,0
+pipe 15,0
+pipe 4,1
+pipe 11,1
+pipe 14,1
+$hand 1,5 N
+pipe-to-ground 2,5 N
+$pole 3,5
+$hand 5,5 N
+$pole 8,5
+pipe-to-ground 9,5 N
+long-handed-inserter 10,5 N
+$hand 11,5 S
+$pole 12,5
+long-handed-inserter 13,5 N
+$hand 14,5 S
+$belt 1,6 E
+$belt 2,6 E
+$belt 3,6 E
+$belt 4,6 E
+$belt 5,6 E
+$belt 6,6 E
+$belt 7,6 E
+$belt 8,6 E
+$belt 9,6 E
+$belt 10,6 E
+$belt 11,6 E
+$belt 12,6 E
+$belt 13,6 E
+$belt 14,6 E
+$belt 0,7 W
+$belt 1,7 W
+$belt 2,7 W
+$belt 3,7 W
+$belt 4,7 W
+$belt 5,7 W
+$belt 6,7 W
+$belt 7,7 W
+$belt 8,7 W
+$belt 9,7 W
+$belt 10,7 W
+$belt 11,7 W
+$belt 12,7 W
+$belt 13,7 W
+$belt 14,7 W
+$belt 15,7 W
+pipe-to-ground 2,8 S
+pipe-to-ground 9,8 S
+pipe 0,9
+pipe 1,9
+pipe 2,9
+pipe 3,9
+pipe 4,9
+pipe 5,9
+pipe 6,9
+pipe 7,9
+pipe 8,9
+pipe 9,9
+pipe 10,9
+pipe 11,9
+pipe 12,9
+pipe 13,9
+pipe 14,9
+pipe 15,9
