@@ -1,0 +1,18 @@
+# step 4: robots build the works from ghosts, going on from the tungsten line's end (vtung)
+from vtung
+on probe repeat 1m when time >= 1s do game --file vulc_works_probe.lua
+[
+  game --file vulc_works_build_give.lua
+  request @-99,22 cargo-landing-pad fast-transport-belt=1233 fast-inserter=96 medium-electric-pole=78 electric-furnace=1 big-mining-drill=2 long-handed-inserter=23 pipe=338 pipe-to-ground=246 foundry=16 chemical-plant=3 requester-chest=3 passive-provider-chest=2 assembling-machine-2=21 pumpjack=4 oil-refinery=1 steam-turbine=8 fast-splitter=3 fast-underground-belt=48 roboport=2 big-electric-pole=5 logistic-robot=50 advanced-circuit=2000 electric-engine-unit=2000 electric-mining-drill=200 on vulcanus
+  game --file vulc_works_start_off.lua
+  game --file vulc_works_limit.lua
+  game --file vulc_works_rocks.lua
+  at +3m
+  works: paste ../../.game/mod/vulc_works.fkp @0,0 ghosts on vulcanus
+  carry logistic-robot 50 in @-46,96 on vulcanus
+  when built works
+  warn "WORKS BUILT"
+  at 178m
+  save vwbuilt
+]
+end +61m

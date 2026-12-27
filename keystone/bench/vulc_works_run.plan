@@ -1,0 +1,20 @@
+# step 2 (the starter makers taken away first): the works pasted over the running base (at once, not by robots: the bench), three hours, fed only the three goods
+from vtung
+on probe repeat 10m when time >= 1s do game --file vulc_works_probe.lua
+on drain repeat 30m when time >= 140m do game --file vulc_works_drain.lua
+[
+  game --file vulc_works_give.lua
+  game --file vulc_works_start_off.lua
+  game --file vulc_works_limit.lua
+  request @-99,22 cargo-landing-pad advanced-circuit=6000 electric-engine-unit=4000 electric-mining-drill=400 logistic-robot=200 on vulcanus
+  game --file vulc_works_clear.lua
+  paste ../../.game/mod/vulc_works.fkp @0,0 on vulcanus
+  at +60s
+  carry logistic-robot 50 in @-90,24 on vulcanus
+  carry logistic-robot 50 in @0,56 on vulcanus
+  carry logistic-robot 50 in @-46,96 on vulcanus
+  carry logistic-robot 50 in @46,96 on vulcanus
+  at 300m
+  save vworks
+]
+end +181m

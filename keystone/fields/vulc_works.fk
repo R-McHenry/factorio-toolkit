@@ -1,0 +1,83 @@
+# The machine works of Vulcanus on the real ground, joined to the base that stands (world cells: paste at @0,0).
+# The blocks of bench/vulc2_joinA.fk, moved south of the coal (x -20..50, y 82..138: casting overlaps the east of the coal field), fed from the base's open ends, with
+# the shared supplies enlarged where the base has not enough: one more iron melt (its stone is the works' brick), one more
+# coal drill pair, two turbine columns on the steam grid, a condenser, four pumpjacks.
+# Compiled by bench/vulc_works_make.py.
+import Cast from "../blocks/vulcw_cast.fk"
+import Brick, Concrete, Refined from "../blocks/vulcw_solid.fk"
+import Liquefy from "../blocks/vulcw_coal.fk"
+import Lube from "../blocks/acid.fk"
+import Circuits from "../blocks/circuits.fk"
+import FoundryWorks, DrillWorks from "../blocks/vulcw_works.fk"
+import Melt from "../blocks/vulc_melt.fk"
+import TurbineSeg, Condense from "../blocks/vulc_steam.fk"
+import BigMine from "../blocks/vulc_mine.fk"
+import Jack from "vulc_base.fk"
+import Requester from "machines.fk"
+
+box (-112, -80) (110, 215)
+
+steel = Cast<n=1> @(-20, 82)
+stick = Cast<n=1, recipe=casting-iron-stick, item=iron-stick, each=7.2> @(-20, 96)
+fe = Cast<n=4, recipe=casting-iron, item=iron-plate, each=3.75> @(-22, 110)
+cua = Cast<n=3, recipe=casting-copper, fluid=molten-copper, item=copper-plate, each=3.75> @(-20, 124)
+cub = Cast<n=3, recipe=casting-copper, fluid=molten-copper, item=copper-plate, each=3.75> @(-20, 138)
+green = Circuits<n=1> @(14, 109)
+brick = Brick<n=1> @(12, 80)
+conc = Concrete<n=1> @(22, 80)
+ref = Refined<n=1> @(38, 80)
+liq = Liquefy<n=1> @(12, 94)
+lube = Lube<n=1> @(26, 96)
+fw = FoundryWorks<stacks=40> @(41, 99)
+dw = DrillWorks<stacks=1> @(40, 120)
+
+# -- the shared supplies, enlarged
+melt = Melt<n=1, recipe=molten-iron-from-lava, fluid=molten-iron, stone_rate=3.75> @(-92, 96)
+coalw = BigMine<ore=coal, n=1> @(-60, 92)
+t1 = TurbineSeg @(45, -67)
+t2 = TurbineSeg @(49, -67)
+cond = Condense<n=1> @(54, -54)
+j5 = Jack @(89, -27, rot 3)
+j6 = Jack @(94, -33, rot 3)
+j7 = Jack @(100, -34, rot 3)
+j8 = Jack @(104, -41, rot 3)
+# -- the three goods from home: the pad holds them, robots bring them to these
+red_r = Requester<item=advanced-circuit, count=100> @(52, 127)
+ee_r = Requester<item=electric-engine-unit, count=100> @(53, 130)
+drill_r = Requester<item=electric-mining-drill, count=10> @(53, 102)
+
+# -- the base's open ends
+port miron: in molten-iron @(-7, -44, w)
+port mcopper: in molten-copper @(-7, -42, w)
+port acid_src: in sulfuric-acid @(19, -14, w)
+port carbide: in tungsten-carbide @(-69, 4, e)
+port lava: in lava @(-36, -62, w)
+port calcite: in calcite @(-36, -60, w)
+port steam: in steam @(50, -39, w)
+
+net st1: steam -> t1.s_i
+net st2: t1.s_o -> t2.s_i
+net st3: t2.s_o -> cond.steam
+net lv: lava -> melt.lava
+net ca: calcite -> melt.calcite, liq.coal.r
+net co: coalw.out -> liq.coal.l
+net mi: miron, melt.out -> steel.metal, stick.metal, fe.metal, conc.iron, dw.wet
+net mc: mcopper -> cua.metal, cub.metal
+net cu1: cua.out -> green.copper
+net cu2: cub.out -> green.copper2
+net fep: fe.out -> green.iron
+net rc: ref.out -> fw.back.r
+net st: steel.out -> ref.sticks.r, fw.front.l
+net sk: stick.out -> ref.sticks.l
+net s: melt.stone -> brick.stone
+net br: brick.out -> conc.brick
+net cc: conc.out -> ref.concrete
+net w: cond.out -> conc.water, ref.water
+net ac: acid_src, j5.out, j6.out, j7.out, j8.out -> liq.acid
+net hv: liq.heavy -> lube.heavy
+net lu: lube.out -> fw.wet
+net gc: green.out -> fw.front.r
+net cb: carbide -> fw.back.l, dw.back.l
+net dr: drill_r.take -> dw.back.r
+net rd: red_r.take -> dw.front.l
+net ee: ee_r.take -> dw.front.r

@@ -180,7 +180,14 @@ All were extended while running with nothing standing touched, and came back wit
 
 So **from the first pod to sixty packs a minute is an hour and a half**, and 46 + 14 + 8 rockets.
 
-Not tried yet: the freight in real trips.
+**The machine works on their ground** (`fields/vulc_works.fk`, `bench/vulc_works_*`): 2,120 pieces round the lava at x -20..50, y 82..138, on the base's own supplies, which grew for it by one row segment of iron, one of coal, 46 MW, a condenser and four pumpjacks. Robots build it from ghosts in sixteen minutes beside the running base, and packs stay at 72 (the helper's run).
+- **The carbide the packs leave over is what binds: 1,730 an hour.** Spent on foundries alone it gave 52 an hour (my run, the small drills from home having failed to arrive), on both makers unchecked 26 foundries and 65 large drills (the helper's), which is the same carbide. So drills are capped at a stock of twenty; at 25 an hour 42 foundries come beside them, and home's 130 in some three hours.
+- 26 rockets to build it; to run it one an hour, the goods for the drills.
+- The base's carbide chest has to be held to one stack, or it keeps what the works wait for.
+
+**The yard begins at half size:** two silos, some sixteen rockets an hour. Thirty-three are asked only when all foundries stand at home and eat calcite.
+
+Not tried yet: the yard on its ground, the freight in real trips.
 
 **The machine works and the launch yard** (`bench/vulc2_joinA.fk`, `vulc2_joinB.fk`), each joined end to end on flat ground there, fed free with molten metal, coal, calcite, acid, water and power:
 
