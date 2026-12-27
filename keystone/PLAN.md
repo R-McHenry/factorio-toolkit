@@ -79,4 +79,4 @@ Each is one shared supply, or a small user of them; each grows at its open end. 
 Phase one, as built: iron 8 + 8 + 7 segments, steel 8 + 3, copper 8 + 4.
 | `blocks/red.fk` `RedCircuits<n>` | red circuits from shared green circuits, plastic and copper; a cell is 45 x 18, 180 a minute, 4.9 MW; five to a row of fast belts, more rows below | 180, 360 and 899 at 1, 2 and 5; on half of one input half comes out, the far cells stopping first, and all recovers; extended while running, nothing standing touched |
 
-Red circuits, as built: two cells in phase one, six in phase three. They take 720 green and 720 plastic a minute at two cells: more green than one row of `Circuits` leaves over once other users come, so phase one lays **two** rows of it.
+Red circuits, as built: two cells in phase one, six in phase three. Two cells take 720 green and 720 plastic a minute; the 1,130 green of phase one has that in it, so one row of `Circuits` (1,440) does.
