@@ -1,0 +1,117 @@
+# Red, green and blue science from the shared supplies. A segment makes 36 red, 30 green and 30 blue packs a minute on assembling-machine-2;
+# the three kinds are rows of their own, each growing east by segments, with nothing standing moved. Gears, belts, inserters,
+# pipes and engines are made in the segment that uses them. One fast belt of iron carries five segments of all three. A segment takes a second:
+#   red    15 x 9    1.2 iron, 0.6 copper
+#   green  24 x 10   2.25 iron, 0.5 green circuits
+#   blue   28 x 16   2 iron, 0.53 steel, 0.75 red circuits, 0.25 sulfur
+#   in, west:  copper row 0, green circuits row 9, iron row 18, steel row 20, sulfur row 27, red circuits row 35
+#   out, west: row 1 (red packs on the north lane, green on the south), row 34 (blue packs)
+# Drawn by bench/science_gen.py, which writes this file and the four .ent files.
+import Assembler from "machines.fk"
+
+module RedSeg<m = assembling-machine-2, hand = fast-inserter, belt = fast-transport-belt, pole = medium-electric-pole> box (0, 0) (14, 8) {
+  d = Literal<file="ents/science_red.ent", hand=$hand, belt=$belt, pole=$pole> @(0, 0)
+  g = Assembler<entity=$m, recipe=iron-gear-wheel> @(1, 4)
+  p1 = Assembler<entity=$m, recipe=automation-science-pack> @(4, 4)
+  p2 = Assembler<entity=$m, recipe=automation-science-pack> @(7, 4)
+  p3 = Assembler<entity=$m, recipe=automation-science-pack> @(10, 4)
+  p4 = Assembler<entity=$m, recipe=automation-science-pack> @(13, 4)
+  port cu_i: in copper-plate @(0, 0, w)
+  port cu_o: out copper-plate @(14, 0, e)
+  port fe_i: in iron-plate @(0, 8, w)
+  port fe_o: out iron-plate @(14, 8, e)
+  port s_i: in automation-science-pack @(14, 1, eR)
+  port s_o: out automation-science-pack @(0, 1, wR)
+  net cu: cu_i -> cu_o, p1.feed, p2.feed, p3.feed, p4.feed
+  net fe: fe_i -> fe_o, g.feed rate=1/s
+  net gr: g.take -> p1.feed, p2.feed, p3.feed, p4.feed
+  net s: s_i, p1.take, p2.take, p3.take, p4.take -> s_o
+}
+
+module GreenSeg<m = assembling-machine-2, hand = fast-inserter, belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, pole = medium-electric-pole> box (0, 0) (23, 9) {
+  d = Literal<file="ents/science_green.ent", hand=$hand, belt=$belt, split=$split, pole=$pole> @(0, 0)
+  ins = Assembler<entity=$m, recipe=inserter> @(2, 5)
+  g = Assembler<entity=$m, recipe=iron-gear-wheel> @(6, 5)
+  bt = Assembler<entity=$m, recipe=transport-belt> @(10, 5)
+  p1 = Assembler<entity=$m, recipe=logistic-science-pack> @(13, 5)
+  p2 = Assembler<entity=$m, recipe=logistic-science-pack> @(16, 5)
+  p3 = Assembler<entity=$m, recipe=logistic-science-pack> @(19, 5)
+  p4 = Assembler<entity=$m, recipe=logistic-science-pack> @(22, 5)
+  port gc_i: in electronic-circuit @(0, 0, w)
+  port gc_o: out electronic-circuit @(23, 0, e)
+  port fe_i: in iron-plate @(0, 9, w)
+  port fe_o: out iron-plate @(23, 9, e)
+  port s_i: in logistic-science-pack @(23, 2, eR)
+  port s_o: out logistic-science-pack @(0, 2, wR)
+  net gc: gc_i -> gc_o, ins.feed rate=0.5/s
+  net fe: fe_i -> fe_o, ins.feed rate=0.5/s, g.feed rate=1.5/s, bt.feed rate=0.25/s
+  net gr: g.take -> ins.feed, bt.feed
+  net i: ins.take -> p1.feed, p2.feed, p3.feed, p4.feed
+  net b: bt.take -> p1.feed, p2.feed, p3.feed, p4.feed
+  net s: s_i, p1.take, p2.take, p3.take, p4.take -> s_o
+}
+
+module BlueSeg<m = assembling-machine-2, hand = fast-inserter, belt = fast-transport-belt, under = fast-underground-belt, pole = medium-electric-pole> box (0, 0) (27, 15) {
+  d = Literal<file="ents/science_blue.ent", hand=$hand, belt=$belt, under=$under, pole=$pole> @(0, 0)
+  e1 = Assembler<entity=$m, recipe=engine-unit> @(1, 4)
+  e2 = Assembler<entity=$m, recipe=engine-unit> @(4, 4)
+  e3 = Assembler<entity=$m, recipe=engine-unit> @(7, 4)
+  e4 = Assembler<entity=$m, recipe=engine-unit> @(10, 4)
+  e5 = Assembler<entity=$m, recipe=engine-unit> @(13, 4)
+  e6 = Assembler<entity=$m, recipe=engine-unit> @(16, 4)
+  e7 = Assembler<entity=$m, recipe=engine-unit> @(19, 4)
+  g = Assembler<entity=$m, recipe=iron-gear-wheel> @(22, 4)
+  pi = Assembler<entity=$m, recipe=pipe> @(25, 4)
+  q1 = Assembler<entity=$m, recipe=chemical-science-pack> @(4, 11)
+  q2 = Assembler<entity=$m, recipe=chemical-science-pack> @(7, 11)
+  q3 = Assembler<entity=$m, recipe=chemical-science-pack> @(10, 11)
+  q4 = Assembler<entity=$m, recipe=chemical-science-pack> @(13, 11)
+  q5 = Assembler<entity=$m, recipe=chemical-science-pack> @(16, 11)
+  q6 = Assembler<entity=$m, recipe=chemical-science-pack> @(19, 11)
+  q7 = Assembler<entity=$m, recipe=chemical-science-pack> @(22, 11)
+  q8 = Assembler<entity=$m, recipe=chemical-science-pack> @(25, 11)
+  port st_i: in steel-plate @(0, 0, w)
+  port st_o: out steel-plate @(27, 0, e)
+  port fe_i: in iron-plate @(0, 7, w)
+  port fe_o: out iron-plate @(27, 7, e)
+  port su_i, en_i: in sulfur | engine-unit @(0, 8, w)
+  port su_o, en_o: out sulfur | engine-unit @(27, 8, e)
+  port rc_i: in advanced-circuit @(0, 15, w)
+  port rc_o: out advanced-circuit @(27, 15, e)
+  port s_i: in chemical-science-pack @(27, 14, e)
+  port s_o: out chemical-science-pack @(0, 14, w)
+  net st: st_i -> st_o, e1.feed, e2.feed, e3.feed, e4.feed, e5.feed, e6.feed, e7.feed
+  net fe: fe_i -> fe_o, g.feed rate=1/s, pi.feed rate=1/s
+  net gr: g.take -> e1.feed, e2.feed, e3.feed, e4.feed, e5.feed, e6.feed, e7.feed
+  net pp: pi.take -> e1.feed, e2.feed, e3.feed, e4.feed, e5.feed, e6.feed, e7.feed
+  net su: su_i -> su_o, q1.feed, q2.feed, q3.feed, q4.feed, q5.feed, q6.feed, q7.feed, q8.feed
+  net en any: en_i, e1.take, e2.take, e3.take, e4.take, e5.take, e6.take, e7.take -> en_o, q1.feed, q2.feed, q3.feed, q4.feed, q5.feed, q6.feed, q7.feed, q8.feed
+  net rc: rc_i -> rc_o, q1.feed, q2.feed, q3.feed, q4.feed, q5.feed, q6.feed, q7.feed, q8.feed
+  net s: s_i, q1.take, q2.take, q3.take, q4.take, q5.take, q6.take, q7.take, q8.take -> s_o
+}
+
+# n segments of each; r, g and b give a kind its own count. Growing is the same block with a larger count pasted at the same
+# place: what stands is unchanged.
+module Science<n = 1, r = $n, g = $n, b = $n, belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter> box (0, 0) (28 * $n + 6, 35) {
+  west = Literal<file="ents/science_west.ent", belt=$belt, under=$under, split=$split> @(0, 0)
+  reds = Stack<cell=RedSeg, belt=$belt, n=$r, along=cu_o> @(7, 0)
+  greens = Stack<cell=GreenSeg, belt=$belt, under=$under, split=$split, n=$g, along=gc_o> @(7, 9)
+  blues = Stack<cell=BlueSeg, belt=$belt, under=$under, n=$b, along=st_o> @(7, 20)
+  port copper: in copper-plate @(0, 0, w) rate=(0.6 * $r)/s
+  port green: in electronic-circuit @(0, 9, w) rate=(0.5 * $g)/s
+  port iron: in iron-plate @(0, 18, w) rate=(1.2 * $r + 2.25 * $g + 2 * $b)/s
+  port steel: in steel-plate @(0, 20, w) rate=(0.5 * $b)/s
+  port sulfur: in sulfur @(0, 27, w) rate=(0.25 * $b)/s
+  port red: in advanced-circuit @(0, 35, w) rate=(0.75 * $b)/s
+  port gp, rp: out logistic-science-pack | automation-science-pack @(0, 1, w)
+  port bp: out chemical-science-pack @(0, 34, w) rate=(0.5 * $b)/s
+  net cu: copper -> reds[0].cu_i
+  net gc: green -> greens[0].gc_i
+  net fe: iron -> reds[0].fe_i, greens[0].fe_i, blues[0].fe_i
+  net st: steel -> blues[0].st_i
+  net su: sulfur -> blues[0].su_i
+  net rc: red -> blues[0].rc_i
+  net r: reds[0].s_o -> rp
+  net gr: greens[0].s_o -> gp
+  net b: blues[0].s_o -> bp
+}

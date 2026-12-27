@@ -1,0 +1,80 @@
+# red science, one segment, 15 x 9
+$belt 0,0 E
+$belt 1,0 E
+$belt 2,0 E
+$belt 3,0 E
+$belt 4,0 E
+$belt 5,0 E
+$belt 6,0 E
+$belt 7,0 E
+$belt 8,0 E
+$belt 9,0 E
+$belt 10,0 E
+$belt 11,0 E
+$belt 12,0 E
+$belt 13,0 E
+$belt 14,0 E
+$belt 0,1 W
+$belt 1,1 W
+$belt 2,1 W
+$belt 3,1 W
+$belt 4,1 W
+$belt 5,1 W
+$belt 6,1 W
+$belt 7,1 W
+$belt 8,1 W
+$belt 9,1 W
+$belt 10,1 W
+$belt 11,1 W
+$belt 12,1 W
+$belt 13,1 W
+$belt 14,1 W
+$belt 1,7 E
+$belt 2,7 E
+$belt 3,7 E
+$belt 4,7 E
+$belt 5,7 E
+$belt 6,7 E
+$belt 7,7 E
+$belt 8,7 E
+$belt 9,7 E
+$belt 10,7 E
+$belt 11,7 E
+$belt 12,7 E
+$belt 13,7 E
+$belt 0,8 E
+$belt 1,8 E
+$belt 2,8 E
+$belt 3,8 E
+$belt 4,8 E
+$belt 5,8 E
+$belt 6,8 E
+$belt 7,8 E
+$belt 8,8 E
+$belt 9,8 E
+$belt 10,8 E
+$belt 11,8 E
+$belt 12,8 E
+$belt 13,8 E
+$belt 14,8 E
+long-handed-inserter 0,6 S
+$hand 1,6 N
+long-handed-inserter 2,6 S
+long-handed-inserter 3,2 N
+$hand 4,2 S
+$hand 4,6 S
+long-handed-inserter 6,2 N
+$hand 7,2 S
+$hand 7,6 S
+long-handed-inserter 9,2 N
+$hand 10,2 S
+$hand 10,6 S
+long-handed-inserter 12,2 N
+$hand 13,2 S
+$hand 13,6 S
+$pole 1,2
+$pole 8,2
+$pole 14,2
+$pole 3,6
+$pole 5,6
+$pole 11,6
