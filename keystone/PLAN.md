@@ -287,8 +287,14 @@ Everything phase one is built of hangs on 27 studies: some 2,000 red and 1,800 g
    - *A works of standing benches, not benches that change.* 33,000 plates lay idle at home at minute 100 while five benches changed their recipes by the clock, and nearly every change moved the shortage elsewhere. Iron is plenty from minute 40; so from then on a small `Works`, a bench for each good up to its limit, all from one shared supply.
    - *Ports before pieces.* One spider with twenty robots carried and built it all. A chain of ports along the way lets the hundred robots at home build. That wants some 500 red circuits, so the first oil comes before the arm and not beside it.
    - *Guns before pieces too.* The ground is cleared and held first, all five groups while they are small, and every piece has its guard standing when its first machine starts.
-2. *The first oil* at the kit's three wells, red circuits by a handful of machines: roboports and mines hang on them. So it comes before the arm.
-3. *The arm east.* Ports and mines out to x 580, the nests cleared while they are few and small. Then the power plant and the first iron row; from there the base builds itself, in the order power, iron, trunks, copper, core from its north end down, oil.
+   **Then the nests alone** (`opening/guns_early.plan`): two benches of turrets and rounds from minute 50, the spider thirty tiles off every worm, a block of 18 turrets put down and put down again: all five groups gone by minute 84. It cost 38 turrets and **23 of the kit's sixty building robots, and no more can be made before blue science**. That is too dear.
+
+**So the order is turned round: home first, whole, then the arm at one stroke.** Two things I had not seen. Ports cannot be built before construction robotics, which asks 350 blue packs; red circuits alone do not give them. And iron holds nothing up: 900 plates a minute are more than home can use. The studies are the same either way, for phase one wants them all, so nothing is lost by doing them first, on the small fields, that hold 245,000 iron.
+
+2. *Oil at home*, from minute 60. The three wells stand ten tiles north of the kit's port and give thirty crude a second, one and a half refineries: gas for some thirty red circuits a minute beside sulfur. The nine studies of the pieces are 605 red and 395 green packs; red circuits ask 690 of both on top, blue packs 225, robots and ports 500 with 350 blue, rockets 490 with 120 military. At thirty a minute that is an hour, so red and green go to sixty.
+3. *The works at home.* No more network chests than the kit's thirty can stand until robotics, so one provider chest serves three or four benches round it, each hand held by what the network has of its good. Every bench keeps its recipe. It makes the pieces of the arm, turrets and rounds, then ports and robots.
+4. *Rockets for the spider*, from the same oil. A rocket reaches past every small and middle worm, so the nests fall with no builder in reach. All five groups, before the first piece goes east.
+5. *The arm east at one stroke:* a chain of some ten ports with new robots in them, guns at each place first, then power plant and iron district out of the stock. From there the base builds itself, in the order power, iron, trunks, copper, core from its north end down, oil.
 
 ## What I do not know yet
 

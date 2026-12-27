@@ -1,0 +1,2 @@
+fkp 3 b_c2
+e b_c2/e0 requester-chest 24,8 trash_not_requested=true request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"copper-plate","quality":"normal"}],"index":1}]}'

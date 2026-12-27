@@ -1,0 +1,3 @@
+fkp 3 b_ga
+e b_ga/e0 fast-inserter -9,30 W
+e b_ga/e1 inserter -7,28 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":1400}'

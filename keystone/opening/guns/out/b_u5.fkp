@@ -1,0 +1,3 @@
+fkp 3 b_u5
+e b_u5/e0 long-handed-inserter 24,18 N
+e b_u5/e1 inserter 27,20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":1400}'
