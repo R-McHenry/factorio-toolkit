@@ -1,0 +1,73 @@
+# The eastern trunks on real ground (PLAN.md, "The bus"): iron, steel and copper from the eastern districts and coal from
+# the field 393,-148 to the heads of the bus at y -255, and coal to both districts. World cells: paste at @0,0. Ground:
+# keystone/fields/middle.ground. Compiled by keystone/bench/trunks_east_make.py, which keeps the router off the core
+# (x 66..312, and to 410 south of y 130), the districts and the
+# power plant.
+#   in, from the districts (iron_east.fk, copper_east.fk), their west ports met at x 445
+#   out, south at y -256, onto the bus heads: iron x 72..75, copper 78, 79, steel 90, coal 114
+#   coal: the mine here, 42 drills (21 a second at first) south and east of the power plant's strips, to the iron and
+#         copper districts and on to the bus
+#   joins: iron 2 of 4 places fed, copper 2 of 4. Free, each a belt into the join from the east: iron at (80, -299) and
+#         (80, -290), copper at (86, -271) and (86, -268). A second copper supply from the west comes north over the join
+#         and enters it from the east like the rest.
+import MineSegPart from "../blocks/mine.fk"
+import JoinE4to4, JoinE4to2 from "../blocks/lanes.fk"
+
+box (64, -320) (579, -36)
+
+fe_join = JoinE4to4<item=iron-plate> @(68, -300)
+cu_join = JoinE4to2<item=copper-plate> @(74, -278)
+
+# the coal mine
+co_e0s0 = MineSegPart<ore=coal, c=0> @(402, -164)
+co_e1s0 = MineSegPart<ore=coal> @(402, -157)
+co_e2s0 = MineSegPart<ore=coal> @(402, -150)
+co_e2s1 = MineSegPart<ore=coal, c=0, e=0> @(409, -150)
+co_s0s0 = MineSegPart<ore=coal> @(383, -143)
+co_s0s1 = MineSegPart<ore=coal> @(390, -143)
+co_s0s2 = MineSegPart<ore=coal> @(397, -143)
+co_s0s3 = MineSegPart<ore=coal> @(404, -143)
+co_s1s0 = MineSegPart<ore=coal, d=0> @(383, -136)
+co_s1s1 = MineSegPart<ore=coal> @(390, -136)
+co_s1s2 = MineSegPart<ore=coal> @(397, -136)
+co_s1s3 = MineSegPart<ore=coal, d=0, e=0> @(404, -136)
+
+net ce2: co_e2s1.o -> co_e2s0.i
+net cs0a: co_s0s3.o -> co_s0s2.i
+net cs0b: co_s0s2.o -> co_s0s1.i
+net cs0c: co_s0s1.o -> co_s0s0.i
+net cs1a: co_s1s3.o -> co_s1s2.i
+net cs1b: co_s1s2.o -> co_s1s1.i
+net cs1c: co_s1s1.o -> co_s1s0.i
+
+# ports at the districts
+port fe_a: in iron-plate @(445, -88, e) rate=30/s
+port fe_b: in iron-plate @(445, -73, e) rate=30/s
+port st: in steel-plate @(445, -53, e) rate=6/s
+port cu_a: in copper-plate @(445, -177, e) rate=26/s
+port cu_b: in copper-plate @(445, -157, e) rate=26/s
+port coal_iron: out coal @(445, -84, e) rate=4.4/s
+port coal_cu: out coal @(445, -166, e) rate=1.9/s
+
+# the bus heads
+port h_fe0: out iron-plate @(72, -256, s) rate=15/s
+port h_fe1: out iron-plate @(73, -256, s) rate=15/s
+port h_fe2: out iron-plate @(74, -256, s) rate=15/s
+port h_fe3: out iron-plate @(75, -256, s) rate=15/s
+port h_cu0: out copper-plate @(78, -256, s) rate=26/s
+port h_cu1: out copper-plate @(79, -256, s) rate=26/s
+port h_st: out steel-plate @(90, -256, s) rate=6/s
+port h_coal: out coal @(114, -256, s) rate=14/s
+
+net steel: st -> h_st
+net fe1: fe_a -> fe_join.a0
+net fe2: fe_b -> fe_join.a2
+net cu1: cu_a -> cu_join.a0
+net cu2: cu_b -> cu_join.a1
+net lane0: fe_join.p0 -> h_fe0
+net lane1: fe_join.p1 -> h_fe1
+net lane2: fe_join.p2 -> h_fe2
+net lane3: fe_join.p3 -> h_fe3
+net clane0: cu_join.p0 -> h_cu0
+net clane1: cu_join.p1 -> h_cu1
+net coal: co_e0s0.o, co_e1s0.o, co_e2s0.o, co_s0s0.o, co_s1s0.o -> coal_iron, coal_cu, h_coal

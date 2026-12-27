@@ -131,6 +131,21 @@ module JoinE3to4<item = iron-plate, belt = fast-transport-belt> box (4, 0) (11, 
   net n: a0, a1, a2 -> p0, p1, p2, p3
 }
 
+module JoinE4to2<item = iron-plate, belt = fast-transport-belt> box (4, 0) (11, 21) {
+  bal = Literal<file="ents/lanes_balance4.ent", belt=$belt> @(4, 11)
+  k0 = Literal<file="ents/lanes_maker_e0.ent", belt=$belt> @(0, 0)
+  k1 = Literal<file="ents/lanes_maker_e1.ent", belt=$belt> @(0, 0)
+  k2 = Literal<file="ents/lanes_maker_e2.ent", belt=$belt> @(0, 0)
+  k3 = Literal<file="ents/lanes_maker_e3.ent", belt=$belt> @(0, 0)
+  port a0: in $item @(11, 1, e) rate=30/s
+  port a1: in $item @(11, 4, e) rate=30/s
+  port a2: in $item @(11, 7, e) rate=30/s
+  port a3: in $item @(11, 10, e) rate=30/s
+  port p0: out $item @(4, 21, s) rate=30/s
+  port p1: out $item @(5, 21, s) rate=30/s
+  net n: a0, a1, a2, a3 -> p0, p1
+}
+
 module JoinE4to4<item = iron-plate, belt = fast-transport-belt> box (4, 0) (11, 21) {
   bal = Literal<file="ents/lanes_balance4.ent", belt=$belt> @(4, 11)
   k0 = Literal<file="ents/lanes_maker_e0.ent", belt=$belt> @(0, 0)

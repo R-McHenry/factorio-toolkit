@@ -8,7 +8,7 @@ force(research="logistics")
 T = time.time()
 def say(*a): print(f"[{time.time() - T:5.1f}]", *a, flush=True)
 g = read_terrain(os.path.join(ROOT, "keystone", "fields", "east.ground"))
-def rock(name, x, y):  # the ground file has a rock's centre cell alone
+def rock(name, x, y):  # a margin round each rock, more than read_terrain now needs; kept so the layout stays as measured
     rx, ry = (2, 1) if name == "huge-rock" else (1, 1)
     return {(x + i, y + j) for i in range(-rx, rx + 1) for j in range(-ry, ry + 1)}
 off = frozenset(set(g.blocking()) | g.cliffs | {c for n, cells in g.rocks.items() for x, y in cells for c in rock(n, x, y)})

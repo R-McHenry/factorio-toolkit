@@ -40,6 +40,10 @@ So the first ground to take is **one arm, eastward**: x 370..570, y -230..-40 ho
 
 Set aside: the far east (828.., -208) has more ore, but fifty nests, no oil near, and the kit is not there.
 
+**The east joined (`fields/iron_east.fk`, `copper_east.fk`, `trunks_east.fk`):** mined, smelted and carried some five to six hundred tiles to the heads of the bus, on its own coal, power given free. After twenty minutes 3,210 iron on four even lanes, 2,670 copper on two, 330 to 360 steel and 650 to 760 coal a minute; after an hour 3,060, 2,340, 312 and 775. The first iron is there four minutes after the paste. 3,190 fast belts. Two more iron makers and two more copper makers have their places at the joins, all entering from the east. The lake leaves no way north of the core, so the trunks cross its north-east corner.
+
+**Coal is the tightest field.** It gives 48 a second at first and 31 after ten hours; the power plant at 72 MW takes 19, the smelters about 6, the core 6. That lasts phase one and nothing more. So **the second power supply is nuclear**: uranium lies at 431,107 (1.9M), beside the ground the first arm takes; by my sums four reactors make 480 MW on some three ore a second. It is asked for as soon as blue science runs, before the foundries, which want power more than coal.
+
 ## The bus
 
 It runs south from y -255, its west edge at x 72 (120 in the cells of `core.fk`). **One item to a group, four places to every group**, two free between: a supply is then made larger by laying its next lanes, and a tap finds the same ground everywhere. Belts are fast ones (30 a second) at first and express (45) where a lane fills up. A group is laid with one, two or four lanes, never three: three do not balance with plain splitters.
@@ -127,7 +131,7 @@ When a supply is short the first user on the bus takes its belt whole and the la
 
 Power stands at the coal: the field at 393,-148 has 4.9M and the great lake is forty tiles north of it. An electric coal mine stops in the dark and the plant then never starts again, so the plant's mine hangs on a grid of its own: three boilers and six engines (5.4 MW) beside it that carry its 48 drills and nothing else.
 
-**Built on its ground (`fields/power_plant.fk`):** 72 MW from 19.3 coal a second. Its robots had it up in four minutes and it gave full power within nine, lit by fifteen coal. Asked for 110 it held 72 and its mine did not slow. With the coal cut for ten minutes all was dark; given back, it stood at 72 within two minutes, unaided. Grown to 90 MW while running, nothing standing changed. What phase one draws as measured is about 40 for the core and 16 for the iron district, some 10 more for copper by my guess and the ports besides: seventy, so 72 is no surplus. **We build six segments, 108 MW**, which is also what one belt of coal can feed, and the second row when the planets begin.
+**Built on its ground (`fields/power_plant.fk`):** 72 MW from 19.3 coal a second. Its robots had it up in four minutes and it gave full power within nine, lit by fifteen coal. Asked for 110 it held 72 and its mine did not slow. With the coal cut for ten minutes all was dark; given back, it stood at 72 within two minutes, unaided. Grown to 90 MW while running, nothing standing changed. What phase one draws as measured is about 40 for the core and 16 for the iron district, some 10 more for copper by my guess and the ports besides: seventy, so 72 is no surplus. **We build six segments, 108 MW**, which is also what one belt of coal can feed. The plant's own strips can dig for some 85 MW without a break and its belts carry the peaks; past that comes nuclear power and no second row.
 
 Sulfur: one segment does for phase one, with 150 wanted.
 
