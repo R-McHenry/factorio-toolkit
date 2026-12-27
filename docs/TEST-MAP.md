@@ -8,8 +8,8 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 218 |
-| Tests | 2309 |
+| Test files | 219 |
+| Tests | 2313 |
 | Of them xfail | 1 |
 | Tests naming no id | 57 |
 | Promises in SPEC.md | 300 |
@@ -25,7 +25,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 3. Who decides what | 7 | 6 | 1 | 24 |
 | 4. Nets | 14 | 14 | 0 | 118 |
 | 5. Asks | 9 | 9 | 0 | 75 |
-| 6. Judging and the verdict | 10 | 10 | 0 | 129 |
+| 6. Judging and the verdict | 10 | 10 | 0 | 133 |
 | 7. What stands | 7 | 7 | 0 | 68 |
 | 8. Sharing a belt | 4 | 4 | 0 | 50 |
 | 9. Reuse | 6 | 6 | 0 | 45 |
@@ -141,7 +141,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | J6 | 5 | test_compile_context.py (3), test_design_elaborate.py (1), test_judge_core.py (1) |
 | J7 | 29 | test_design_elaborate.py (3), test_design_p29_seeds_add_net.py (1), test_design_stack.py (1), test_judge_bare_ports.py (1), test_judge_core.py (3), test_judge_p32_overdelivery.py (2), test_judge_p46_scope.py (4), test_judge_pass18_shared_end.py (2), test_merge_p39_kiss.py (2), test_merge_p39_merge.py (3), test_planner_p34_rate_plan.py (1), test_router_calls.py (1), test_router_p38_two_partners.py (1), test_router_p44_hierarchy.py (1), test_router_pass18_stone_reason.py (2), test_router_sushi_edge.py (1) |
 | J8 | 1 | test_sushi.py (1) |
-| J9 | 16 | test_judge_offnet.py (16) |
+| J9 | 20 | test_judge_loose_pipe.py (4), test_judge_offnet.py (16) |
 | J10 | 4 | test_judge_ports.py (4) |
 
 ### 7. What stands
@@ -535,6 +535,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_judge_core.py | 40 | 0 | A4 A5 A6 A7 A8 B3 B9 C5 J1 J2 J3 J4 J5 J6 J7 N3 N5 | A4 A5 A6 A7 A8 F1 J1 J2 J3 J4 J5 J6 J7 N3 |
 | test_judge_fluid_mix.py | 3 | 0 | J1 | J1 |
 | test_judge_lanes.py | 15 | 0 | E1 F1 G12 J1 N2 N5 N8 N10 Q9 | E1 F1 J1 N5 N8 N10 Q9 |
+| test_judge_loose_pipe.py | 4 | 0 | J9 | J9 |
 | test_judge_moving_lane.py | 2 | 0 | C5 F1 | C5 F1 |
 | test_judge_offnet.py | 17 | 0 | A8 J5 J9 | J5 J9 |
 | test_judge_open_end.py | 2 | 0 | - | P1 |

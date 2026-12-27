@@ -14,9 +14,11 @@ from __future__ import annotations
 from collections import deque
 from types import SimpleNamespace
 
+from ..layout.record import owner_kind
+from ..report import Finding
 from . import lanes as lanesmod
 
-__all__ = ["mixed"]
+__all__ = ["mixed", "one_sided"]
 
 
 def _segments(graph):
@@ -137,3 +139,61 @@ def mixed(graph, flat, catalog) -> list:
         who = sorted(set().union(*(nets.get(nid, set()) for nid in seg)))
         out.append((f"two fluids in one pipe segment: {got[0]}", got[1], tuple(who)))
     return out
+
+
+#: warnings given one by one, the longest runs first; the rest are counted in one more
+RUNS = 8
+
+
+def one_sided(design, graph, flat, catalog) -> tuple:
+    """Warnings (J9): the runs of the design's own pipe that no net is in and that nothing gives
+    fluid to, or nothing takes it from. A drawn line with a pipe missing is two such runs. A run
+    with a tank or a pump on it is not read: either may give or take."""
+    pipes = [nid for nid in graph.boxes if graph.nodes[nid[0]].kind in ("pipe", "pipe-to-ground")]
+    if not any(_own(design, flat, graph.nodes[nid[0]]) for nid in pipes):
+        return ()
+    segments, _adj = _segments(graph)
+    _said, nets = _evidence(graph, flat, catalog)
+    laid, runs = set(pipes), []
+    for seg in segments:
+        mine = sorted({nid[0] for nid in seg if nid in laid
+                       and _own(design, flat, graph.nodes[nid[0]])},
+                      key=lambda k: (graph.nodes[k].cell[1], graph.nodes[k].cell[0]))
+        if not mine or any(nets.get(nid) for nid in seg):
+            continue
+        ends = [nid for nid in seg if graph.nodes[nid[0]].kind not in ("pipe", "pipe-to-ground")]
+        if any(graph.nodes[nid[0]].kind in ("pump", "storage-tank") for nid in ends):
+            continue
+        gives = [n for n in ends if graph.boxes[n].production == "output"
+                 or graph.nodes[n[0]].kind == "offshore-pump"]
+        takes = [n for n in ends if n not in gives]
+        if not (gives and takes):
+            runs.append((mine, gives or takes, bool(gives)))
+    runs.sort(key=lambda r: (-len(r[0]), r[0][0]))
+    out = []
+    for mine, ends, gives in runs[:RUNS]:
+        x, y = graph.nodes[mine[0]].cell
+        many = len(mine) != 1
+        what = f"{len(mine)} pipe{'s' if many else ''} from {x},{y} on no net"
+        if ends:
+            node = graph.nodes[ends[0][0]]
+            what += (f" {'join' if many else 'joins'} {ends[0][0]} ({node.name}) at "
+                     f"{node.cell[0]},{node.cell[1]}"
+                     + (f" and {len(ends) - 1} more" if len(ends) > 1 else "")
+                     + (", and nothing takes from the run" if gives else ", and nothing feeds the run"))
+        else:
+            what += f" {'join' if many else 'joins'} no machine"
+        out.append(Finding("loose-pipe", graph.nodes[mine[0]].owner, what, step="judge",
+                           advice="a pipe may be missing on the way; where another layout goes on "
+                                  "from it, write a port there and name it in a net",
+                           warning=True))
+    if runs[RUNS:]:
+        out.append(Finding("loose-pipe", f"{len(runs) - RUNS} more runs",
+                           "of pipe on no net with one side only, besides those named",
+                           step="judge", warning=True))
+    return tuple(out)
+
+
+def _own(design, flat, node) -> bool:
+    return owner_kind(node.owner) == "instance" and node.owner in design.instances \
+        and node.owner not in flat.shut

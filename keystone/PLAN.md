@@ -154,7 +154,14 @@ Measured (`bench/chunks_*`; five of the cases asked again by me and alike within
 - Calcite, once it may, is a gift by the way: 44 a minute landed, not the 90 of my sum.
 - It takes 88 rockets to build and 28 to stock. Deck is half of that, 48,000 steel.
 
-**The first ship to build is therefore a plain freighter**: this one with ice crushed the plain way and no reprocessing, with a hold for calcite, more rounds and guns on the flanks. What it learns, the great ship is made of.
+**The first ship is therefore a plain freighter: `blocks/freighter.fk`.** Thirty wide, 92 long, 1,807 tiles of deck, 16 gun turrets with three down each flank, 24 electric furnaces, 24 solar panels, a hold of 139 slots. It needs red, green, blue and space packs only. Two copies flew twenty round trips each with nothing brought to them, landed **4,500 calcite a trip of 17.4 minutes**, 258 a minute where phase two asks 225, and lost one tile of wall each (the helper's runs; I read the records). It makes 209 magazines a minute and uses 140, up to 250 at the worst; 870 lie on its belts for that. It takes 66 rockets, some 52 if they are loaded mixed (not tried). For five trips it is given 20 walls, 20 tiles of deck, two collectors, two turrets and ten belts, and neither rounds nor fuel.
+
+- **It cruises at 30 km/s, and one wire does that**: the hub's speed read by the two fuel plants. The toolkit cannot draw the wire yet, the bench sets it.
+- **At 60 km/s it dies.** One trip at that speed looked safe to the helper; mine lost four pieces on the first, left again with 502 magazines on its belts, had turrets dry halfway through the second, then drifted backwards for want of fuel and never came home. A ship that has run low must not leave: its schedule should hold it in port until the belts stand full again (a condition to wire; not tried).
+- It waits over Nauvis until its belts are full of rounds; the catch there is small, so that takes many minutes.
+- Damage levels one and two cost 310 red and 200 green and save a third of the rounds. No military packs.
+- What feeds back onto its own lane must be held well below what the lane holds, or it locks.
+- For Fulgora it wants some 25 panels more, for Gleba six; not flown there.
 
 ## What it costs to build
 

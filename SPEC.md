@@ -352,7 +352,9 @@ Rails are left out.
   belts already carry that net nothing is placed for it (S2). A unit judged alone takes its own
   `in` ports as places items come from (A8). Belts in a layout that are no part of the design
   are not counted, nor are hands and pipes on no net, nor the belts of a Literal behind ports
-  (J10).
+  (J10). A run of the design's own pipe that no net is in and that nothing gives to, or nothing
+  takes from (a tank or a pump may do either), is a warning, `loose-pipe`: a drawn line with a
+  pipe missing is two of them.
 - **J10.** A Literal behind ports is read at the ports alone (M14). It is one whose module has
   ports and writes no net of its own. What a net brings to an `in` port of it is judged there, as
   at any port, and followed no further; what an `out` port says it gives is taken as given. The

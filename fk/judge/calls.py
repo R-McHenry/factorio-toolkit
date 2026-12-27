@@ -143,6 +143,8 @@ def judge(design, layout, table, *, routed=None, options=None, catalog=None,
                             cls=UNRESOLVED)
                 stray.append(f)
                 found.append(f)
+        # J9: the design's own pipe on no net with only one side to it
+        found += fluidsmod.one_sided(design, g, flat, cat)
     unchecked = 0
     if only is None and offnetmod.owned(design, flat, g):
         # J9: the design's own belts no net's items come to: nothing above read them
