@@ -1,0 +1,41 @@
+# The power plant at the coal field 393,-148. World cells: paste at @0,0. Written by keystone/bench/power_make.py
+# (N=4 Steam segments, M=4 segments a coal strip); ground: keystone/fields/east.ground.
+#   Steam<4>: 72 MW on the main grid, x 200..340, y -190..-177, growing west.
+#   pilot: 3 SteamCells (5.4 MW) at x 358..367, the plant's own grid: they and the drills, nothing else.
+#   coal: three Mine strips at 371,-164 (y -164..-144), out north, west along y -190: pilot first, then the plant.
+#   water: three offshore pumps on the south shore of the lake at y -224, one line along y -188.
+import OffshorePump, SteamCell from "power.fk"
+import Mine from "../blocks/mine.fk"
+import Steam from "../blocks/steam.fk"
+
+# one pole of the plant's own grid, each a module of its one cell so the coal may pass between them
+module PilotPole box (0, 0) (0, 0) {
+  b = Literal<file="pole.ent"> @(0, 0)
+}
+
+s = Steam<n=4> @(340, -177, rot 2)
+
+pilot = Stack<cell=SteamCell, n=2, fuel=coal, boiler=boiler, engine=steam-engine, belt=fast-transport-belt, hand=burner-inserter, along=fuel_out> @(366, -188, rot 2)
+third = SteamCell<fuel=coal, boiler=boiler, engine=steam-engine, belt=fast-transport-belt, hand=burner-inserter> @(359, -188, rot 2)
+# east of pilot cell 0 and between cells 1 and 2, then two down to the mine's head pole at 372,-160
+pp0 = PilotPole @(368, -183)
+pp1 = PilotPole @(368, -178)
+pp2 = PilotPole @(361, -183)
+pp3 = PilotPole @(361, -178)
+pp4 = PilotPole @(370, -171)
+pp5 = PilotPole @(372, -165)
+
+m0 = Mine<ore=coal, n=4> @(371, -164)
+m1 = Mine<ore=coal, n=4> @(371, -157)
+m2 = Mine<ore=coal, n=4> @(371, -150)
+
+p0 = OffshorePump @(370, -224)
+p1 = OffshorePump @(372, -224)
+p2 = OffshorePump @(374, -224)
+
+net j1: m1.out -> m0.more
+net j2: m2.out -> m1.more
+net coal: m0.out -> pilot[0].fuel_in
+net on: pilot[-1].fuel_out -> third.fuel_in
+net main: third.fuel_out -> s.coal
+net water: p0.out, p1.out, p2.out -> pilot[*].water, third.water, s.water

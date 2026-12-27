@@ -24,26 +24,25 @@ Land is the first of them. Within five hundred tiles of the kit stand 29 spawner
 
 ## Where it stands
 
-From `GROUND.md`. The kit lies in the cleanest large ground there is (-336..336, -320..304: water 0.8 %, cliffs 0.3 %), with room on to y 528, and the fields for the whole run are on either side of it:
+From `GROUND.md` and, cell by cell, `fields/*.ground` (`bench/site.py`, `bench/fields.py`). The first site, with the bus from y 20 at x 120, does not hold the core: the oil wells and two bands of cliffs lie under it and a lake at its end. **The core stands at core cells + (-48,-255)**: the bus begins at x 72, y -255 and runs south; circuits, refinery, red circuits, works and science lie on clean ground to its east, the labs 32 tiles further east than drawn, clear of the wells. It costs a few columns of the small stone field by the kit. The kit's own corner (-60..70, -24..92) stays free for the opening. Users to come have the clean ground west of the bus and the bus's way on south, x 64..128 down to y 480.
 
-| supply | field | amount | way to the middle |
+| supply | field | electric drills, a second at first / after 10 hours | |
 |---|---|---|---|
-| iron and steel | 542,-68 and 484,-205, east | 16.0M | 400 |
-| copper | -405,217, west | 8.7M | 500 |
-| more copper | 541,-143, beside the iron | 3.1M | 400 |
-| coal | 393,-148, on the way to the iron | 4.9M | 260 |
-| oil | 180,239, seven wells, 98 a second at first; then -191,-607, 153 | | 200 |
-| stone | 391,328, and 162,588 | 2.1M, 4.6M | 300 |
+| iron and steel | 542,-68 | 86 / 60 (measured) | first district, `fields/iron_east.fk`: 3,190 plates and 319 steel a minute at first, 2,465 and 221 after ten hours; above the known need of phase one (2,560 and 241) for some seven hours alone |
+| more iron | 484,-205; 290,-55 | 60 / 38; 36 / 19 | second district, for the spare |
+| copper | 541,-143, beside the iron | 48 / 24 | first: known need 21 |
+| more copper | -405,217, west, 8.7M | 76 / 52 | when launches begin |
+| coal | 393,-148 | 48 / 31 | power, smelters, plastic |
+| oil | 180,239, seven wells, 98 a second at first; then -191,-607, 153 | | just south of the labs |
+| stone | 391,328, and 162,588 | | by the kit first |
 
-Iron comes in from the east and copper from the west, smelted at the fields, steel too. **They meet at x 60..220, y 20, and the bus runs south from there**, open at its end: three hundred tiles in the clean ground, five hundred in all. Green circuits stand at its head, where both metals arrive; that is "beside the smelting" as nearly as this map allows, for no iron and copper large enough lie together near the kit but the 3.1M in the east. Users hang on both sides.
+So the first ground to take is **one arm, eastward**: x 370..570, y -230..-40 holds iron, steel, copper, coal and the lake's water for power. Everything comes to the head of the bus from the north-east. The western copper is a second arm, taken early too, for early is when it is cheap, but not waited for. In its first trial, with the nests outside the first chunks left standing and smoke on, the iron district lost a strip of mines and part of its smelters within a quarter of an hour. The ground has to be ours before a district runs.
 
-So the ground to take first is a band from the western copper to the eastern iron, -450..580 by -230..320, some half a million cells; at generation about eight groups of nests lie in it or lean on it. Then south along the bus.
-
-Set aside: the east (528..1008, -272..288) has more ore, but fifty nests, no oil near, and the kit is not there.
+Set aside: the far east (828.., -208) has more ore, but fifty nests, no oil near, and the kit is not there.
 
 ## The bus
 
-It runs south from y 20, its west edge at x 120. **One item to a group, four places to every group**, two free between: a supply is then made larger by laying its next lanes, and a tap finds the same ground everywhere. Belts are fast ones (30 a second) at first and express (45) where a lane fills up. A group is laid with one, two or four lanes, never three: three do not balance with plain splitters.
+It runs south from y -255, its west edge at x 72 (120 in the cells of `core.fk`). **One item to a group, four places to every group**, two free between: a supply is then made larger by laying its next lanes, and a tap finds the same ground everywhere. Belts are fast ones (30 a second) at first and express (45) where a lane fills up. A group is laid with one, two or four lanes, never three: three do not balance with plain splitters.
 
 | group, from the west | laid first | as built in phase two, express belts |
 |---|---|---|
