@@ -49,5 +49,8 @@ while True:
     while c is not None:
         if c not in own: own.add(c); extra += 1
         c = prev[c]
+# all of the hull is laid, but for the holes: the hub lays a lost tile only where the foundation round it is one piece,
+# so a way of tiles between two empty stretches, once broken, is never laid again (keystone/bench/aqship_tiles_rule.lua)
+own = allowed
 json.dump(sorted(own), open(os.path.join(ROOT, ".game", "aqship", "cells.json"), "w"))
 print("cells", len(own), "of them only to join", extra, "; of a hull of", len(allowed))

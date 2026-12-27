@@ -8,8 +8,11 @@
 #   rows 76..100  coal and explosives, fuel and oxidizer (advanced), 2 ice melters
 #   rows 104..113 hub and five cargo bays: 159 slots
 #   rows 116..130 1 reactor, 2 heat exchangers, 2 turbines
-#   rows 132..146 fuel and oxidizer tanks, pumps, 3 thrusters; 36 solar panels (which start it from dark)
+#   rows 132..146 fuel and oxidizer tanks, two pumps to each, 3 thrusters; 36 solar panels (which start it from dark)
 #   flanks        2 collectors, 3 gun turrets and 2 rocket turrets a side
+# The deck is solid (34 x 147 but five holes): the hub lays a lost tile only where the foundation round it, the eight
+# cells, is one piece (aqship_tiles_rule.lua). A thin way of tiles between two empty stretches is never laid again, and
+# neither a fresh paste nor another ghost mends it. Spares and the hub's requests: aqship_spares.json.
 # Wires the toolkit does not draw, set by aqship_wire.lua as a player would (the hub has no circuit connector in its
 # catalog): the hub's speed V to the two pumps behind the tanks (V < 33); four belts of rounds and rockets and the
 # two tanks to the hub: it leaves no port until magazines >= 600, rockets >= 200 and both fluids >= 20000.
@@ -47,10 +50,12 @@ module AquiloShip box (-1, -1) (34, 146) {
   tb13 = SteamTurbine @(13, 128, rot 2)
   hx17 = HeatExchanger @(17, 124, rot 2)
   tb17 = SteamTurbine @(17, 128, rot 2)
-  tfuel = Tank<fluid=thruster-fuel> @(24, 133)
-  tox = Tank<fluid=thruster-oxidizer> @(29, 133)
-  pfuel = Pump<fluid=thruster-fuel> @(22, 134, rot 2)
-  pox = Pump<fluid=thruster-oxidizer> @(30, 137, rot 2)
+  tfuel = Tank<fluid=thruster-fuel> @(22, 133)
+  tox = Tank<fluid=thruster-oxidizer> @(28, 133)
+  pfuel = Pump<fluid=thruster-fuel> @(20, 134, rot 2)
+  pfuel2 = Pump<fluid=thruster-fuel> @(19, 134, rot 2)
+  pox = Pump<fluid=thruster-oxidizer> @(29, 136, rot 2)
+  pox2 = Pump<fluid=thruster-oxidizer> @(28, 136, rot 2)
   th10 = Thruster @(10, 144)
   th17 = Thruster @(17, 144)
   th24 = Thruster @(24, 144)
@@ -109,9 +114,9 @@ module AquiloShip box (-1, -1) (34, 146) {
   net water: ch_9_98.out1, ch_13_98.out1 -> ch_9_79.in1, ch_13_79.in1, ch_17_79.in1, fuelp.in1, oxp.in1, hx13.water, hx17.water
   net steam13: hx13.steam -> tb13.steam
   net steam17: hx17.steam -> tb17.steam
-  net fuel: fuelp.out1 -> tfuel.fill, pfuel.back rate=18/s
-  net ox: oxp.out1 -> tox.fill, pox.back rate=18/s
-  net engfuel: pfuel.front -> th10.fuel, th17.fuel, th24.fuel
-  net engox: pox.front -> th10.ox, th17.ox, th24.ox
+  net fuel: fuelp.out1 -> tfuel.fill, pfuel.back, pfuel2.back rate=18/s
+  net ox: oxp.out1 -> tox.fill, pox.back, pox2.back rate=18/s
+  net engfuel: pfuel.front, pfuel2.front -> th10.fuel, th17.fuel, th24.fuel
+  net engox: pox.front, pox2.front -> th10.ox, th17.ox, th24.ox
 }
 s = AquiloShip @(0, 0)

@@ -283,10 +283,12 @@ hand(14, 112, S, "inserter")                                    # and into it
 
 # ---- tanks, pumps and engines at the stern
 YS = 142
-piece("tfuel", "Tank<fluid=thruster-fuel>", "storage-tank", 24, 133)
-piece("tox", "Tank<fluid=thruster-oxidizer>", "storage-tank", 29, 133)
-piece_at("pfuel", "Pump<fluid=thruster-fuel>", [(22, 134), (22, 135)], 22, 134, 2)
-piece_at("pox", "Pump<fluid=thruster-oxidizer>", [(30, 137), (30, 138)], 30, 137, 2)
+piece("tfuel", "Tank<fluid=thruster-fuel>", "storage-tank", 22, 133)
+piece("tox", "Tank<fluid=thruster-oxidizer>", "storage-tank", 28, 133)
+for name, x in (("pfuel", 20), ("pfuel2", 19)):                  # two pumps to each fluid: one alone is enough
+    piece_at(name, "Pump<fluid=thruster-fuel>", [(x, 134), (x, 135)], x, 134, 2)
+for name, x in (("pox", 29), ("pox2", 28)):
+    piece_at(name, "Pump<fluid=thruster-oxidizer>", [(x, 136), (x, 137)], x, 136, 2)
 for x in (10, 17, 24):
     piece("th%d" % x, "Thruster", "thruster", x, YS + 2)
 
@@ -366,12 +368,17 @@ for x in (8, 12, 16):
 pipes((8, 86), (24, 86))
 pipes((7, 101), (7, 132), (15, 132), (15, 124))
 # fuel and oxidizer down to the tanks, pumps and the engines
-pipes((18, 90), (18, 101), (26, 101), (26, 134))
-pipes((22, 90), (22, 103), (28, 103), (28, 131))
-pipes((22, 132), (22, 133))
-pipes((22, 136), (22, 138), (7, 138))
-pipes((30, 135), (30, 136))
-pipes((30, 139), (30, 140), (12, 140))
+pipes((18, 90), (18, 101), (24, 101), (24, 134))
+pipes((22, 90), (22, 103), (28, 103), (28, 131), (27, 131))
+pipes((19, 132), (20, 132))                                     # out of the fuel tank to its two pumps
+pipes((19, 133), (20, 133))
+for x in (19, 20):
+    pipes((x, 136), (x, 137))
+pipes((7, 138), (21, 138))
+pipes((28, 135), (29, 135))                                     # out of the oxidizer tank to its two
+pipes((28, 138), (28, 139))
+pipes((29, 138), (29, 139))
+pipes((29, 140), (12, 140))
 for c in (7, 14, 21):
     if c != 22:
         put("pipe-to-ground", c, YS - 3, N)
@@ -460,10 +467,10 @@ PNETS.append("  net molten: melt.out1 -> " + ", ".join(c + ".in1" for c in CAST_
 PNETS.append("  net water: ch_9_98.out1, ch_13_98.out1 -> ch_9_79.in1, ch_13_79.in1, ch_17_79.in1, fuelp.in1, oxp.in1, hx13.water, hx17.water")
 for x in (13, 17):
     PNETS.append("  net steam%d: hx%d.steam -> tb%d.steam" % (x, x, x))
-PNETS.append("  net fuel: fuelp.out1 -> tfuel.fill, pfuel.back rate=18/s")
-PNETS.append("  net ox: oxp.out1 -> tox.fill, pox.back rate=18/s")
-PNETS.append("  net engfuel: pfuel.front -> th10.fuel, th17.fuel, th24.fuel")
-PNETS.append("  net engox: pox.front -> th10.ox, th17.ox, th24.ox")
+PNETS.append("  net fuel: fuelp.out1 -> tfuel.fill, pfuel.back, pfuel2.back rate=18/s")
+PNETS.append("  net ox: oxp.out1 -> tox.fill, pox.back, pox2.back rate=18/s")
+PNETS.append("  net engfuel: pfuel.front, pfuel2.front -> th10.fuel, th17.fuel, th24.fuel")
+PNETS.append("  net engox: pox.front, pox2.front -> th10.ox, th17.ox, th24.ox")
 HEAD = """# The Aquilo ship: Nauvis - Gleba - Aquilo and back on what it makes itself. Written by keystone/bench/aqship_gen.py:
 # change it there. Compiled by aqship_make.py, measured by aqship_bench.py. Cells: x 0..33 (walls on 0 and 33).
 #   rows 0..14    4 collectors on the bow; 12 gun turrets fed from both ways of the rounds; 8 rocket turrets behind
@@ -474,8 +481,11 @@ HEAD = """# The Aquilo ship: Nauvis - Gleba - Aquilo and back on what it makes i
 #   rows 76..100  coal and explosives, fuel and oxidizer (advanced), 2 ice melters
 #   rows 104..113 hub and five cargo bays: 159 slots
 #   rows 116..130 1 reactor, 2 heat exchangers, 2 turbines
-#   rows 132..146 fuel and oxidizer tanks, pumps, 3 thrusters; 36 solar panels (which start it from dark)
+#   rows 132..146 fuel and oxidizer tanks, two pumps to each, 3 thrusters; 36 solar panels (which start it from dark)
 #   flanks        2 collectors, 3 gun turrets and 2 rocket turrets a side
+# The deck is solid (34 x 147 but five holes): the hub lays a lost tile only where the foundation round it, the eight
+# cells, is one piece (aqship_tiles_rule.lua). A thin way of tiles between two empty stretches is never laid again, and
+# neither a fresh paste nor another ghost mends it. Spares and the hub's requests: aqship_spares.json.
 # Wires the toolkit does not draw, set by aqship_wire.lua as a player would (the hub has no circuit connector in its
 # catalog): the hub's speed V to the two pumps behind the tanks (V < 33); four belts of rounds and rockets and the
 # two tanks to the hub: it leaves no port until magazines >= 600, rockets >= 200 and both fluids >= 20000.

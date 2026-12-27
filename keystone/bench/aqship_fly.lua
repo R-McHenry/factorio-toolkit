@@ -26,5 +26,12 @@ for _,b in pairs(s.find_entities_filtered{type={"transport-belt","underground-be
 o.crafts={} o.stat={}
 for _,e in pairs(s.find_entities_filtered{type="assembling-machine"}) do local r=e.get_recipe() if r then local key=r.name o.crafts[key]=(o.crafts[key] or 0)+e.products_finished
   local sn="?" for k,v in pairs(defines.entity_status) do if v==e.status then sn=k end end o.stat[key..":"..sn]=(o.stat[key..":"..sn] or 0)+1 end end
+-- what has gone since the last reading, by place: a piece rebuilt in between has another unit number
+storage.aq=storage.aq or {}
+local was=storage.aq[s.index] or {}
+local now={}
+for _,e in pairs(s.find_entities_filtered{force=F}) do if e.is_entity_with_health and e.type~="entity-ghost" and e.unit_number and e.name~="cargo-pod" then now[e.unit_number]={math.floor(e.position.x+13),math.floor(e.position.y+108),e.name} end end
+o.gone={} for u,v in pairs(was) do if not now[u] then o.gone[#o.gone+1]=v end end
+storage.aq[s.index]=now
 local kills={} for n,v in pairs(F.get_kill_count_statistics(s).input_counts) do if n:find("asteroid") then kills[n]=v end end o.kills=kills
 rcon.print(helpers.table_to_json(o))

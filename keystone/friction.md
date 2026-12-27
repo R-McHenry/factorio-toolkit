@@ -7,3 +7,4 @@
 - (vulcanus) `fk decon` orders out nothing over a dead worm's 41 pieces (corpses are skipped); a planner in the game takes them. `bench/vulc_tung_rocks.lua` orders them out meanwhile.
 - (vulcanus) A paste over ground not yet generated is refused whole; the spider walked there first.
 - (gleba) `ratio("agricultural-science-pack", 1)` leaves out the biochamber's own +50 % and goes round by iron bacteria for spoilage, with rows that make no sense.
+- (ships) A paste over a standing platform clears settings the file does not hold (belt reading, pump conditions, turret targets), and lays a second tile ghost where one stands. `fk` has no paste of bare foundation.

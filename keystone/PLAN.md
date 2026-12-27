@@ -94,6 +94,8 @@ The first joined base is this core alone: iron, copper, steel, coal, stone brick
 
 Copper is therefore smelted at a full belt more than the sums ask: 8 + 8 segments, 60 a second.
 
+**A row stops at its head when its end is full.** Left to itself a full belt stops the last furnace first, and every one before it goes on until it holds a hundred plates of its own: a row of 48 steel furnaces takes some 24,000 iron before the head feels it. So the belt that leaves the row is read near its end, and a wire from there closes the feed at the head: nothing passes there, shut here. What tells a full belt that stands from a full belt that runs is being tried in three ways: an overflow lane between two splitters, which gets something only when the main lane is backed up and needs no logic at all; pulses, which count what passes; and the plain contents. A row that is only empty must never be shut. It is a small piece of its own, with no counting of stocks, one for every kind of factory. It belongs wherever much is laid up between feed and outlet: steel first, then plate rows, circuits, the long rows on the planets. The reading stands far enough before the end that the belt behind it bridges the time until the first new plate arrives. (`blocks/backstop.fk`, being built.)
+
 ## How we work
 
 The plan and what a block has to do are written here, by me. Building the blocks and running the tests goes to helpers, who bring back numbers and whatever surprised them, mend nothing on the way, and measure in the toolkit's own games by its own rules. The game answers one question at a time, on whatever ground suits the question, and the answer changes this plan; then the save is done with. Whole bases now and then, on free items, to see if the plan holds together. The full run comes last.
@@ -227,13 +229,14 @@ Scrap is one part in a hundred holmium, so sixty packs a minute want some 7,000 
 - Lightning broke an inserter 17 tiles from the nearest rod: rods stand no more than fourteen apart.
 - 3,744 accumulators would be the greatest freight of all, 75 rockets; the scrap's own batteries and iron make them on the spot.
 
-**The half-size base on its ground** (`fields/fulg_base.fk`, `bench/fulg_site_*`; 10,456 pieces, one grid, no piece farther than ten tiles from a rod). Pasted cold with nothing fed it ran five hours without a stop: at first nineteen packs a minute, 4,200 processing units and 2,100 structures an hour and 26 plants, for the plants' works eat its holmium; **from the eightieth plant on, at three and a half hours, 31 packs a minute.** 6,484 packs in all, 29 MW at most, nothing lost. Holmium cut for ten minutes stopped the packs, and ten minutes after it came back all was well.
-- **Its scrap wants a third pair of mines.** One of the two was dry after 220 minutes and at 300 the intake was falling. The path to the edge takes 8,500 packs: some two hours more than the patches in the drawing hold.
-- Rockets come to 15 or 16 an hour, for there is no more to load than that; the silos wait.
-- It is some 145 rockets to build, 27 of them before anything runs (estimated); belts are half of it.
+**The half-size base on its ground** (`fields/fulg_base.fk`, `bench/fulg_site_*`; 10,673 pieces, one grid, no piece farther than ten tiles from a rod). **Pasted cold with nothing fed it made the 8,500 packs of the whole path in 5 hours 50 minutes**: nineteen a minute until eighty plants for home lay ready, at three and a half hours, then 34; beside them 4,400 processing units and 2,000 structures an hour and 18 rockets, on 32 MW at most (the helper's run). Holmium cut for ten minutes stopped the packs, and ten minutes after it came back all was well. My run took all freight away from it after forty minutes: for five hours and twenty minutes more it took its full 3,600 scrap a minute, filled every chest to its limit and stood ready, nothing lost.
+- **Full, it goes on grinding the field to nothing**, 430,000 scrap in the last two of those hours. When packs, units and structures all stand at their limits, the scrap's feed is shut: the same thought as the row that stops at its head.
+- **Four mines, 22 large drills, the reserves waiting behind the first ones at priority splitters**, so nothing is swapped by hand; when the packs were made half again as much scrap was left.
+- Two thirds of its belts are yellow now; that saves iron and no rocket, for they weigh the same. It is 153 rockets as drawn, 57 of them yellow belts and 37 accumulators; most of both is made there out of the scrap once the first segment runs.
+- Lightning took two poles without a rod and the whole base went dark. Rods are set after the last pole, and the grid has more than one way round.
 - **The spidertron walks over the oil.** It went to the rich island and its robots mined the vault, which gives the recycling study. The landing pad stands in the west; a pod can be dropped there from the ship.
 
-Not made yet: the further mines, the start by robots.
+Not made yet: the start by robots.
 
 ## Gleba, and what comes home from it
 
@@ -278,13 +281,15 @@ Measured (`bench/chunks_*`; five of the cases asked again by me and alike within
 
 ## The ship to Aquilo
 
-**Drawn and flown (`blocks/aquilo_ship.fk`, `bench/aqship_*`): two copies each made four round trips from Nauvis by Gleba to Aquilo and home, 43 minutes a trip at some 40 km/s, on magazines, rockets, plates, power and fuel wholly their own, and no turret ran dry** (the helper's runs; not yet flown by me). On the fifth both lay still, not for want of rounds but from wear: one had used up its 150 spare walls and lost the pipes to its engines, the other lost the pump of its oxidizer and the tile beneath, and the hub never laid that tile again though it had 364.
+**It is drawn and it lasts (`blocks/aquilo_ship.fk`, `bench/aqship_*`): two copies flew ten round trips each, Nauvis by Gleba to Aquilo and home, 43 minutes a trip at 38 km/s, with 100 slots of freight out, on magazines, rockets, plates, power and fuel wholly their own.** No turret ran dry, nothing lay unmended, none to eight pieces a trip were lost and put back (the helper's runs). My own copy flew five trips with the small load of spares below: two pieces lost a trip at most and put back, no turret dry, 70 walls and 90 tiles left over, three fuel cells burnt.
 
-- 34 wide, 147 long, 3,020 tiles, 159 slots; eight collectors on the bow, 18 gun and 12 rocket turrets, five foundries, one reactor and 36 panels to start it. 92 rockets to build and 22 to stock.
-- Parked it makes 180 magazines and 56 to 60 rockets a minute; in flight its belts are always full.
-- It wears 40 to 80 walls and as many tiles a trip. So what it cannot live without stands twice or deep inside, and it carries four hundred of each for five trips.
+- 34 wide, 147 long, 159 slots; eight collectors on the bow, 18 gun and 12 rocket turrets, five foundries, one reactor and 36 panels to start it. Parked it makes 180 magazines and 56 to 60 rockets a minute; in flight its belts are always full.
+- **The two before it stranded on their fifth trip, on a rule of the game: the hub lays a lost tile only where the deck round it hangs together, never one that joins two parts.** So a narrow way that is broken stays broken, and no paste mends it. The deck is solid now, the pumps stand twice, the pipes run inside.
+- That costs: 4,993 tiles in place of 3,023, 132 rockets to build, 100 tonnes of them deck. To fill only the narrow ways would do the same for less; not tried.
+- For five trips it takes 9.3 tonnes of spares, ten rockets: 130 walls, 140 tiles, a few of each piece. The list stands as a request in `bench/aqship_requests.plan`.
+- **A fresh paste at home wipes what was set by hand**, the belts' reading, the pumps' condition, the turrets' targets: both ships then sat in port for a hundred minutes with full belts the hub could not see. Whatever pastes sets them again.
+- At 63 km/s both copies came through seven trips too, 28 minutes each. Rockets ran short first, and one ship had empty turrets at times: there is the edge.
 - From empty its belts want a hundred minutes over Nauvis before the gate lets it go.
-- Still to show: freight aboard, ten trips on end, the lost tile.
 
 What was measured before, on a bare hull thirty wide with its turrets fed for nothing:
 

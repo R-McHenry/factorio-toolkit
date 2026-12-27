@@ -8,7 +8,7 @@
                                                               the ship (and surface2, put with put()) flown round and round;
                                                               with PRIME=1 chunks are fed until its first departure
     python3.12 keystone/bench/aqship_bench.py trips|rounds OUT.json   a line for each leg or each round trip
-Given free: the ship itself (pasted built), the hub's load (aqship_arm.lua: spares and 40 fuel cells), the chunks of a
+Given free: the ship itself (pasted built), the hub's load (aqship_spares.json), the chunks of a
 parked test. No power, rounds, rockets or fluid: it starts from dark."""
 import json, os, subprocess, sys, time
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -16,6 +16,7 @@ B = os.path.join(ROOT, "keystone", "bench")
 G = os.path.join(ROOT, ".game", "aqship")
 SURF = os.path.join(G, "surface")
 HUB = (13, 108)
+SPARES = json.dumps(json.load(open(os.path.join(B, "aqship_spares.json"))), separators=(",", ":"))
 TECH = ("efficiency-module bulk-inserter inserter-capacity-bonus-2 construction-robotics stone-wall planet-discovery-vulcanus "
         "planet-discovery-gleba planet-discovery-aquilo rocket-turret advanced-asteroid-processing asteroid-reprocessing "
         "foundry explosives rocketry bioflux-processing nuclear-power logistics-2 space-platform-thruster military "
@@ -46,24 +47,25 @@ def surface():
     return open(SURF).read().strip()
 
 
-def setup(name="aqship", fuel="40"):
+def setup(name="aqship"):
     for n in ("gen", "make", "deck"):
         c, out, err = sh(os.path.join(B, "aqship_%s.py" % n))
         print("\n".join(l[:200] for l in out.splitlines() if not l.startswith("(P")))
         if c:
             raise SystemExit(err)
     print(lua("setup", *TECH))
-    put(name, SURF, fuel)
+    put(name, SURF)
 
 
-def put(name, path, fuel="40"):
+def put(name, path):
     surf = lua("new", name).splitlines()[-1]
     open(path, "w").write(surf)
     cells = ["%d,%d" % (x - HUB[0], y - HUB[1]) for x, y in json.load(open(os.path.join(G, "cells.json")))]
     for i in range(0, len(cells), 300):
         lua("tiles", surf, *cells[i:i + 300])
     print(fk("paste", os.path.join(G, "aqship.fkp"), "@-%d,-%d" % HUB, "--sim", "--folder", G, "on", surf)[-600:])
-    print(lua("arm", surf, fuel))
+    print(lua("arm", surf, SPARES))
+    print(lua("aim", surf))
 
 
 def parked(minutes, out, *flags):
@@ -77,6 +79,13 @@ def parked(minutes, out, *flags):
     json.dump(rows, open(out, "w"))
 
 
+def resettle(surf, v, mags, rkts, fluid):
+    """What a player sets by hand and a paste over the standing ship clears: turret targets, the belts' reading, the
+    pumps' speed condition (the wires stay)."""
+    lua("aim", surf)
+    lua("wire", surf, v, mags, rkts, fluid)
+
+
 def fly(out, minutes, v="33", mags="600", rkts="200", fluid="20000", *ships):
     """Fly one or two ships (surface, surface2) Nauvis - Gleba - Aquilo - Gleba - Nauvis for MINUTES of wall time: a reading
     each 20 game seconds into OUT (OUT2 for the second)."""
@@ -86,6 +95,7 @@ def fly(out, minutes, v="33", mags="600", rkts="200", fluid="20000", *ships):
             print(lua("wire", open(ship).read().strip(), v, mags, rkts, fluid))
             open(path, "w").close()
     t0 = time.time()
+    state = {ship: {"trips": 0, "at": "start"} for ship, _ in ships}
     gone = set()                                  # ships that have left Nauvis once
     while ships and time.time() - t0 < 60 * float(minutes):
         for ship, _ in ships:                     # given free: chunks, while the empty ship fills for its first departure
@@ -96,8 +106,27 @@ def fly(out, minutes, v="33", mags="600", rkts="200", fluid="20000", *ships):
             o = json.loads(lua("fly", open(ship).read().strip()).splitlines()[-1])
             with open(path, "a") as f:
                 f.write(json.dumps(o) + "\n")
+            st = state[ship]
             if o.get("way"):
                 gone.add(ship)
+            port = o.get("at")
+            if port and port != st["at"]:                       # arrived: freight changes hands
+                what = {"nauvis": "home", "aquilo": "back"}.get(port)
+                if port == "nauvis" and st["at"] != "start":
+                    st["trips"] += 1
+                if what:
+                    surf = open(ship).read().strip()
+                    top = [SPARES] if port == "nauvis" and st["trips"] and st["trips"] % 5 == 0 else []
+                    o["freight"] = json.loads(lua("freight", surf, what, *top).splitlines()[-1])
+                    if port == "nauvis":
+                        if top:
+                            o["paste"] = fk("paste", os.path.join(G, "aqship.fkp"), "@-%d,-%d" % HUB, "ghosts", "--sim",
+                                            "--folder", G, "on", surf)[-300:]
+                            resettle(surf, v, mags, rkts, fluid)     # a paste clears every setting the file lacks
+                        o["loaded"] = json.loads(lua("freight", surf, "out").splitlines()[-1])
+                    with open(path + ".freight", "a") as f:
+                        f.write(json.dumps({"trip": st["trips"], "at": port, **{k: o[k] for k in ("freight", "loaded", "paste") if k in o}}) + "\n")
+                st["at"] = port
             if o.get("lost"):
                 print("LOST", ship, o["tick"], flush=True)
                 ships.remove((ship, path))
@@ -163,6 +192,20 @@ def rounds(path):
             b["spare"].get("stone-wall", 0), b["spare"].get("space-platform-foundation", 0), b["cells"]))
 
 
+def places(path, width=34, height=147, band=12):
+    """A map of what was destroyed and where: rows in bands, the walls of each flank and the rest of each third."""
+    r = [json.loads(l) for l in open(path)]
+    m = {}
+    for o in r:
+        for x, y, name in o.get("gone") or []:
+            col = "W wall" if x == 0 else "E wall" if x == width - 1 else "west" if x < 11 else "middle" if x < 23 else "east"
+            m[(y // band, col)] = m.get((y // band, col), 0) + 1
+    cols = ["W wall", "west", "middle", "east", "E wall"]
+    print("rows      " + "".join("%8s" % c for c in cols))
+    for b in range((height + band - 1) // band):
+        print("%3d-%3d   " % (b * band, min(height, (b + 1) * band) - 1) + "".join("%8d" % m.get((b, c), 0) for c in cols))
+
+
 def show(path, every="6"):
     r = json.load(open(path))
     keys = ["iron-ore", "iron-plate", "firearm-magazine", "rocket", "explosives", "coal", "carbon", "sulfur", "ice", "calcite",
@@ -181,4 +224,4 @@ def show(path, every="6"):
 
 if __name__ == "__main__":
     cmd, args = sys.argv[1], sys.argv[2:]
-    {"setup": setup, "parked": parked, "show": show, "fly": fly, "trips": trips, "rounds": rounds}[cmd](*args)
+    {"setup": setup, "parked": parked, "show": show, "fly": fly, "trips": trips, "rounds": rounds, "places": places}[cmd](*args)
