@@ -168,6 +168,7 @@ def passes(kind):
     return [r for r in o if has or TRUNK[r] != MADE[k]], o
 W = sum(w for *_, w in row)
 o = ["# The whole works of phase one, west to east. It grows at its east end: a further bench is one more instance there and nine nets.",
+     "# The trunk's east end is open for that bench and nothing takes from it: rate=0/s, else its port is owed all the belt carries (P1).",
      f"module Works box (0, 0) ({W - 1}, {T + 10}) {{"]
 x = 0
 for n, kind, w in row: o.append(f"  {n} = {kind} @({x}, 0)"); x += w
@@ -182,7 +183,7 @@ for r, t in enumerate(TRUNK):
         ins, outs = passes(kind)
         if r in ins and prev: o.append(f"  net n{r}_{n}: {prev} -> {n}.i{r}")
         if r in outs: prev = f"{n}.o{r}"
-    o.append(f"  net n{r}_end: {prev} -> o{r}" + (" rate=0.5/s" if t in ("iron-stick", "copper-cable") else ""))
+    o.append(f"  net n{r}_end: {prev} -> o{r}" + (" rate=0.5/s" if t in ("iron-stick", "copper-cable") else " rate=0/s"))
 o += ["}", ""]
 intro = """# The works that make what the base builds itself and its land out of. Written by keystone/bench/works_gen.py; change it there.
 # A trunk of nine belts runs east (a belt every third row: iron, gears, green, steel, copper, red, brick, sticks, cable);

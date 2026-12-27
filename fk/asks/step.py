@@ -141,7 +141,24 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
         out a supply; inside, its in ports are supply."""
         return design.buffer_of(c.port) is not None
 
+    def open_place(np, c):
+        """N6: an ``in`` port of ``c``'s module that no net outside feeds, on a net of that
+        module's own: a place for a driver that may come later."""
+        port = design.ports.get(c.port)
+        return bool(port is not None and port.kind == "edge" and port.instance
+                    and design.nets[np].scope == port.instance and c.rate is None
+                    and not any(m != np for m in as_consumer.get(c.port, ())))
+
+    def waiting(np, c):
+        """N6: an open place beside a driver that is fed brings nothing, whatever rate its port
+        states: that rate is what it takes once fed."""
+        return c.role == DRIVER and open_place(np, c) \
+            and any(not open_place(np, d) for d in design.nets[np].drivers())
+
     def out_of(np, c, seen=(), items=None):
+        # TEST: N6 tests/test_router_join_place.py
+        if waiting(np, c):
+            return 0.0
         ok, v = stated(np, c, items)
         if ok:
             return v
@@ -185,7 +202,7 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
         own, from_port = {}, set()
         for c in net.connections:
             only = narrow(path, c)
-            ok, v = stated(path, c, only)
+            ok, v = (True, 0.0) if waiting(path, c) else stated(path, c, only)
             if ok:
                 own[c.port] = v
                 port = design.ports.get(c.port)

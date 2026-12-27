@@ -78,6 +78,8 @@ that stores items is a module `buffer` with an @cells port on the loop's belts: 
 take from it as from a chest, each its own item.
 A Literal stands entities from an .ent file (one per line: `[key:] entity x,y [DIR] [k=v]`).
 Every entity must stay inside the module's box.
+A belt run on to an `out` port that nothing outside takes from is owed all it can carry there, and
+a splitter on the way shares with it. An end left open for later: `net end: last.o -> o rate=0/s`.
 Belts of your own are checked through nets. Say what they carry with a port at each end and a net
 between them, and the judge follows it belt by belt; a net they already carry has nothing placed:
     feed = Literal<file="ents/feed.ent"> @(90, 34)

@@ -227,6 +227,9 @@ Rails are left out.
   cells.
 - **N6.** A player can add a driver or a consumer to a net that already stands. A bus is a net a
   player builds this way: a net with inputs and outputs, to which inputs and outputs are added.
+  An `in` port of a module that no net outside feeds, on a net of that module's own with another
+  driver that is fed, is a place for a driver that comes later: it brings nothing (A5: the rate
+  its port states is what it takes once fed) and owes joining only.
 - **N7.** A sushi net is a net with more than one item: more than one item goes onto it (N13).
   It is written by listing the items with commas on its connections (`in gear, plate`). Whatever
   carries it, its items travel mixed. A belt's two lanes are two ports (G14), so nets on the two
@@ -380,7 +383,11 @@ Rails are left out.
   stands, nothing placed there and nothing taken up, and the part outside ends at the module's
   port edge and lane (M16) and meets it there; the net stays one joined net (J7). Where it does not
   reach its port or is not carried, a finding names the module and what is missing, and that
-  part is placed as any other.
+  part is placed as any other. In a net that is to be grown, a leg of it outside the modules whose
+  standing pieces still carry it (they reach its ports and no other part's, and the judge, reading
+  the leg with them alone, finds it connected, leaking nothing and meeting its asks) is kept the
+  same way: a bus grown by a lane or a consumer keeps the legs it had, and only what is new or no
+  longer serves is placed (N6). A leg or an inside part that no longer serves is placed again.
 - **S3.** The player's pieces are never moved, changed or removed by the toolkit. If a net
   falls short because of them, that is judged and reported. A hand of the player's that takes from a belt
   line of another net is no way into its machine for a net the router places: the router places a
@@ -588,6 +595,11 @@ Rails are left out.
   - There is no fixed split between consumers or between drivers.
   - So a consumer with no need of its own that is alone on its net, such as an end-of-line
     chest, is owed the net's supply, and a source with no rate supplies the net's need.
+  - An `out` port that nothing outside takes from is such a consumer of its net inside: the
+    toolkit does not guess that it is left for later, so a belt run on to the port is owed all
+    it can bring there, and what a splitter gives it is lost to the takers on the way. A port
+    left open for a later taker is written `rate=0/s` on the connection into it (A6): joining
+    only, and a taker added outside states its own figure (A5).
   - A port where two nets meet passes figures through: to the net on one side it supplies
     what the net on its other side supplies, and needs what that net needs.
   - So at a merge (a module whose one net names its `in` ports and its `out` port), the nets

@@ -191,6 +191,67 @@ def _inside_standing(design, table, layout, cat, g0, parts, joint, own, cellsets
     return out
 
 
+def _outside_standing(design, table, layout, cat, g0, parts, inside_keys, own, cellsets):
+    """The other parts of cut group ``g0`` whose own pieces still carry them (N6, S2), in the
+    form of ``_inside_standing`` with no module: the run of the group's standing pieces, outside
+    the inside parts, that reaches the part's ports and no other part's, where the judge,
+    reading the part with that run alone, finds it connected, leaking nothing and meeting its own
+    asks. So a bus grown by a lane or a consumer keeps every leg that still serves, whatever
+    number the part has now."""
+    from ..judge import carriers as carriersmod
+    from ..judge import flat as fl
+    from .readings import part_carried
+    free = set(own) - set(inside_keys)
+    if not free:
+        return []
+    ends = {}                                   # part -> the cells its own side ends on
+    for base, gp in parts:
+        if any(c.inner and c.edge is not None and layout.entities.get(c.machine) is None
+               and design.ports[c.port].instance for c in gp.conns):
+            continue                            # an inside part (``_inside_standing``)
+        if gp.conns and all(c.edge is not None for c in gp.conns):
+            ends[base] = [tuple(c.edge[0]) if c.inner else tuple(fl.across(c.edge))
+                          for c in gp.conns]
+    graph = carriersmod.graph(layout, cat)
+    near = {}
+    for a, to in graph.succ.items():
+        for b, _via in to:
+            near.setdefault(a, set()).add(b)
+            near.setdefault(b, set()).add(a)
+    for a, b, _via in graph.joins:
+        near.setdefault(a[0], set()).add(b[0])
+        near.setdefault(b[0], set()).add(a[0])
+    at = {c: k for k in free for c in layout.cells(cat, layout.entities[k])}
+    out = []
+    for base, gp in parts:
+        cells = ends.get(base)
+        if not cells or not all(c in at for c in cells):
+            continue
+        run, todo = set(), [at[c] for c in cells]
+        while todo:
+            k = todo.pop()
+            if k not in run:
+                run.add(k)
+                todo.extend(x for x in near.get(k, ()) if x in free)
+        others = {c for b, cs in ends.items() if b != base for c in cs} - set(cells)
+        if any(at.get(c) in run for c in others):
+            continue
+        alone = layout.with_entities(remove=[k for k, e in layout.entities.items()
+                                             if owner_kind(e.owner) == "net" and k not in run
+                                             and e.owned_by != "player"])
+        _loose, met, text = part_carried(design, alone, table, "", gp.parts, catalog=cat)
+        if met:
+            out.append((g0.name, base, "", tuple(sorted(run)), (True, text)))
+    return out
+
+
+def _standing_parts(design, table, layout, cat, g0, parts, joint, own, cellsets):
+    """Every part of cut group ``g0`` that its standing pieces may still carry (S2, N6)."""
+    inside = _inside_standing(design, table, layout, cat, g0, parts, joint, own, cellsets)
+    held = {k for _g, _b, _m, keys, _r in inside for k in keys}
+    return inside + _outside_standing(design, table, layout, cat, g0, parts, held, own, cellsets)
+
+
 def _kept_inside(cands, gs, out) -> dict:
     """{(group, part name): keys} of the standing inside parts kept (B9, S2, pass 44), and the
     notes and findings of the rest in ``out``. A piece two groups share (a lane pair's belt) is
@@ -221,7 +282,8 @@ def _kept_inside(cands, gs, out) -> dict:
             out.kept_inside.setdefault(g, {}).update({k: m for k in keys})
             out.inside_notes.setdefault(g, []).append(
                 f"its part inside {m} stands and is kept ({len(keys)} pieces, nothing placed or "
-                "taken up there): the outside part ends at the module's ports (B9, S2)")
+                "taken up there): the outside part ends at the module's ports (B9, S2)" if m else
+                f"a leg outside the modules stands and is kept ({len(keys)} pieces, N6)")
         else:
             out.inside_notes.setdefault(g, []).append(
                 f"its part inside {m} is placed again: {text}")
@@ -483,8 +545,8 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
                     q for q in seen_at if design.ports.get(q) is not None
                     and design.ports[q].kind == "edge"}}
                 if own:
-                    inside_cands.extend(_inside_standing(design, table, layout, cat, g0, parts,
-                                                         joint, own, cellsets))
+                    inside_cands.extend(_standing_parts(design, table, layout, cat, g0, parts,
+                                                        joint, own, cellsets))
                 if nest:
                     nested_by[g0.name] = (g0, nest, [], before)
         elif len(parts) == 1 and parts[0][1] is g0:
@@ -505,8 +567,8 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
                         seen_at.setdefault(c.port, set()).add(_b)
                 joint = {p for p, bs in seen_at.items() if len(bs) > 1}
                 if own:
-                    inside_cands.extend(_inside_standing(design, table, layout, cat, g0, parts,
-                                                         joint, own, cellsets))
+                    inside_cands.extend(_standing_parts(design, table, layout, cat, g0, parts,
+                                                        joint, own, cellsets))
         if len(parts) > 1 or parts[0][1] is not g0:
             patch.pop(g0.name, None)
             out_stale.pop(g0.name, None)

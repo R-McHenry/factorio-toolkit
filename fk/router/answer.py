@@ -94,6 +94,8 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
     # replaced, silently, by a toolkit belt of the same key on another cell)
     held = {e.key for es in car.originals.values() for e in es} | {
         e.key for e in src.entities.values() if e.owned_by == "player"}
+    # N6: nor a key a kept part holds: a new leg's pieces are numbered as an old one's may be
+    held |= {k for ks in car.kept_inside.values() for k in ks}
     taken = set(src.entities) | set(new_rows)
     entities, by_net = {}, {}
     for k, e in sorted(new_rows.items()):

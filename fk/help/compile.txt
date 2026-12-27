@@ -82,10 +82,18 @@ Beside what stands (a layout pasted where things are built already)
   It adds the sources of power that stand too (steam engines, solar panels), so
   check_power_budget weighs the layout against them.
 
-Growing a layout
-- standing_layout(d, "x.fkp") starts the route from what the last compile placed, so routes that
-  still serve stay where they stand and only what changed is placed. Change the design (more
-  cells: n=7 -> n=12; a new net), compile again, paste the new x.fkp over the old one: robots
-  construct only what is new.
+Growing a layout (this stands; add only what is new)
+- Keep the .fkp you pasted. Change the design (more cells: n=7 -> n=12; a lane; a new net), then
+      start = standing_layout(d, "x.fkp")                   # the routes of the last compile
+      p = plan_routes(d, start, t, options=opts)            # each net: kept, grown, fresh, ...
+      r = route(d, p.layout, t, options=opts, plan=p)
+  Without plan=, route() places every route of the toolkit's afresh (S2). Kept: a net still met,
+  and in a net that is grown each leg between modules, and each module's inside, that still serves.
+  A leg that no longer serves is placed again; hold(d, net) lets one gain pieces and lose none.
+- standing_layout carries routes, not covers. To keep poles and their wires, take the lines of the
+  old file that place_poles wrote (keys under +power/), merge them in under other keys, and give
+  their keys as place_poles(standing=...). keystone/bench/core_make.py does it.
+- Compare the old file's `e ` and `w ` lines with the new one's before pasting: a line gone is a
+  standing piece that moved. Pasted over the old one, robots construct only what is new.
 - A layout in several parts (pasted at different times): filter its lines by key and write
   them to separate files.

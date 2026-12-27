@@ -29,8 +29,8 @@ IMPORTS = {"circuits.fk": "Circuits", "oil.fk": "Refinery", "plastic.fk": "Plast
            "works.fk": "Works", "science.fk": "Science", "labs.fk": "Labs"}
 WIDTH, HEIGHT = 470, 440
 
-# routed by itself before the links (SPEC M15): the refinery, whose gas pipe does not route otherwise
-UNITS = ("refinery",)
+# module instances routed by themselves before the links (SPEC M15): none needed
+UNITS = ()
 
 def write(out, red=2, green=1, only=None, imports="blocks/"):  # only: a part of the core, for finding a fault
     have = lambda user: only is None or user.rstrip("2") in only

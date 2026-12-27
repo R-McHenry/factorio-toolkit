@@ -57,6 +57,15 @@ if standing:    # the cover's poles that stand stay: taken as lines of the stand
     keep += [ren(l) for l in old if l.startswith("w ") and l.split()[3].startswith("+power/") and l.split()[4].startswith("+power/")]
     open(poles, "w").write("\n".join(keep) + "\n")
     lay = merge(lay, read_layout(poles))
+    # every copper wire that stands is kept, those to a design's own poles too: place_poles
+    # alone joins poles its own way, and dropped one wire of the standing layout
+    pairs = {frozenset((w.a, w.b)) for w in lay.wires if w.colour == "copper"}
+    stood = []
+    for w in read_layout(standing).wires:
+        a, b = (k.replace("+power/p", "+power/kept") for k in (w.a, w.b))
+        if w.colour == "copper" and frozenset((a, b)) not in pairs and a in lay.entities and b in lay.entities:
+            stood.append(type(w)(w.net, w.colour, a, b))
+    lay = lay._replace(wires=tuple(lay.wires) + tuple(stood))
 c = place_poles(lay, pole="medium-electric-pole", standing=[k for k, e in lay.entities.items() if e.name.endswith("electric-pole")], keep_off=frozenset(off))
 for x in c.findings[:20]: say("  pole", x.code, x.msg[:300])
 lay = merge(lay, c.layout)

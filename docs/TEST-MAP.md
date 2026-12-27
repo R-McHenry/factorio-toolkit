@@ -8,10 +8,10 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 206 |
-| Tests | 2267 |
+| Test files | 210 |
+| Tests | 2272 |
 | Of them xfail | 1 |
-| Tests naming no id | 51 |
+| Tests naming no id | 56 |
 | Promises in SPEC.md | 300 |
 | Promises a test names | 287 |
 | Promises no test names | 13 |
@@ -533,6 +533,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_judge_lanes.py | 15 | 0 | E1 F1 G12 J1 N2 N5 N8 N10 Q9 | E1 F1 J1 N5 N8 N10 Q9 |
 | test_judge_moving_lane.py | 2 | 0 | C5 F1 | C5 F1 |
 | test_judge_offnet.py | 17 | 0 | A8 J5 J9 | J5 J9 |
+| test_judge_open_end.py | 2 | 0 | - | P1 |
 | test_judge_p32_overdelivery.py | 6 | 0 | A4 J7 P1 | A4 J7 P1 |
 | test_judge_p46_scope.py | 4 | 0 | J7 | J7 |
 | test_judge_p56_mirror.py | 1 | 0 | A4 G26 | A4 G26 |
@@ -603,10 +604,13 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_router_box.py | 1 | 0 | I1 M13 | I1 M13 M14 |
 | test_router_busy_lane.py | 1 | 0 | F1 P2 | F1 P2 |
 | test_router_calls.py | 39 | 0 | B8 B9 B19 F1 G14 G26 J1 J2 J3 J4 J7 M17 N1 N2 N6 P2 R2 S1 S2 S3 S4 S5 S6 U1 U2 Z5 | B9 G26 N6 P2 S2 S3 S4 S5 U2 Z5 |
+| test_router_carried_fluid.py | 1 | 0 | - | N1 S3 |
 | test_router_end_lanes.py | 5 | 0 | F1 H1 N2 | F1 H1 N2 |
 | test_router_fluid_merged.py | 2 | 0 | G12 J1 | G12 J1 |
 | test_router_fluid_player.py | 4 | 0 | N5 S3 | M17 N5 S3 |
+| test_router_grow_bus.py | 1 | 0 | - | N6 S2 |
 | test_router_hand_line.py | 1 | 0 | M17 S3 | M17 N1 S3 |
+| test_router_join_place.py | 1 | 0 | - | N6 |
 | test_router_obstacles.py | 3 | 0 | - | - |
 | test_router_open_exit.py | 1 | 0 | A9 | A9 |
 | test_router_p26_balance_lane.py | 5 | 0 | C2 G1 N3 | C2 N2 N3 N4 |
@@ -674,8 +678,12 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 - test_design_p52_remove.py: `QualityFacts.test_the_roll_is_cores`, `QualityFacts.test_qualities_lowest_first_with_the_chain`, `QualityFacts.test_module_effects_at_a_quality`
 - test_facts_p48_core.py: `TechCost.test_lab_trigger_infinite`, `TechCost.test_force_unchanged`, `Platform.test_conditions`, `Platform.test_edge_rules`, `Platform.test_ground_round_trip`, `Platform.test_check`, `DataSet.test_fallback`
 - test_hindsight.py: `TestAccount.test_a_thought_comes_once_and_again_when_twice_as_bad`, `TestAccount.test_work_on_the_hand_plan_begins_the_count_anew`, `TestAccount.test_a_fresh_play_is_another_tree`, `TestAccount.test_items_the_changes_name`, `TestAccount.test_a_play_whose_process_died_is_closed`, `TestFacts.test_makers_counts_blocks_and_those_that_take_them`, `TestFacts.test_ground`, `TestFacts.test_a_plan_with_no_question_is_asked_once`, `TestQuiet.test_off_keeps_the_account_and_the_player_hears_it_later`, `TestQuiet.test_no_file_and_a_broken_account_say_nothing`, `TestQuiet.test_what_does_not_read_is_named`, `TestCommand.test_the_list`, `TestCommand.test_the_seeded_file_reads`
+- test_judge_open_end.py: `OpenEnd.test_an_open_out_port_is_owed_what_comes_and_rate_0_owes_joining`, `OpenEnd.test_the_works_trunk_is_open_at_its_east_end`
 - test_oracle_fluid_amount.py: `FluidAmount.test_carry_drops_residue`, `FluidAmount.test_fluid_amount_floor`, `FluidAmount.test_meter_sends_no_residue`, `FluidAmount.test_lua_refuses_small_amounts`
 - test_planner_play_items.py: `Defence.test_the_defence_modules_lay_their_turrets_and_mines`
+- test_router_carried_fluid.py: `CarriedFluid.test_a_refinery_rows_gas_routes_to_a_port_away_from_it`
+- test_router_grow_bus.py: `GrowBus.test_a_lane_and_a_cell_more_leave_what_stands_and_are_judged_whole`
+- test_router_join_place.py: `JoinPlace.test_one_maker_of_two_places_routes_and_the_empty_place_brings_nothing`
 - test_router_obstacles.py: `RouterObstacles.test_blocked_allows_underground_tunnel`, `RouterObstacles.test_no_underground_blocks_tunnel_through_tile`, `RouterObstacles.test_ug_ends_avoids_combining_with_existing_underground`
 - test_scripts_p50_recipes.py: `NetEdit.test_card0035_the_undos_and_rename_leave_nothing`, `Bill.test_capital_values_are_the_prototypes`, `Bill.test_bill_added_and_filters`, `Bill.test_card0036_the_default_rules_are_todays_figures_and_are_printed`, `Bill.test_card0036_a_passed_rule_changes_the_figure_and_the_line`, `Bill.test_tech_total_leaves_out_what_is_researched`, `Quality.test_the_loop_is_the_prototypes`, `Quality.test_card0035_the_loop_runs_on_the_apis_quality_facts`
 - test_server_state.py: `StateFile.test_a_pid_another_program_now_runs_is_no_server`, `StateFile.test_an_old_state_file_with_no_exe_counts_only_a_factorio`, `StateFile.test_the_pid_counts_while_its_own_executable_runs_it`, `StateFile.test_a_dead_pid_is_no_server`, `StateFile.test_a_child_that_ended_is_gone_before_it_is_waited_for`, `StateFile.test_the_image_of_this_process_is_its_executable`

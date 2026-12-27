@@ -583,7 +583,11 @@ def _carried(graph, layout, cat, cellsets, conns, belts):
         if c.edge is not None:
             # an open end owed joining only: carried where a belt of the player's stands at it
             # TEST: N1 S3 tests/test_judge_bare_ports.py an open end with nothing at it is routed
-            if c.figure <= 0 and (tuple(c.edge[0]) if c.inner else _across(c.edge)) in cellsets:
+            # the player's own piece there (``graph`` holds no route of the toolkit's): a leg to
+            # an end owed joining that stood at the last compile is placed, not read as carried
+            # TEST: N6 S2 tests/test_router_grow_bus.py
+            at = cellsets.get(tuple(c.edge[0]) if c.inner else _across(c.edge))
+            if c.figure <= 0 and at is not None and at.key in graph.nodes:
                 continue
             return False
         mine = _hand_belts(graph, layout, cat, cellsets, c)
@@ -627,8 +631,11 @@ def _carried_fluid(graph, layout, cat, cellsets, conns, belts):
     def ok(nid):
         return graph.nodes[nid[0]].carrier or nid in own
 
-    reach = graph.fluid_reach(come, ok) if come else set()
-    for c in conns:
+    reach = set(graph.fluid_reach(come, ok)) if come else set()
+    # drivers first: the fluid a part's own machines give reaches its consumers as what comes in
+    # does (a refinery segment whose tank and port are fed by its own refineries alone)
+    # TEST: N1 S3 tests/test_router_carried_fluid.py
+    for c in sorted(conns, key=lambda c: c.role != DRIVER):
         ent = machine(c)
         if ent is None:
             if c.edge is not None and c.figure <= 0:
@@ -638,11 +645,13 @@ def _carried_fluid(graph, layout, cat, cellsets, conns, belts):
         if not mine:
             return False
         if c.role == DRIVER:
-            if not (graph.fluid_reach(mine, ok) & leave):
+            line = graph.fluid_reach(mine, ok)
+            if not (line & leave):
                 return False
+            reach |= set(line)
         elif not (mine & reach):
             return False
-    return all(b in reach for b in leave) if come else True
+    return all(b in reach for b in leave)
 
 
 def _unjoined(design, g, graph, layout, cat, cellsets) -> list:
