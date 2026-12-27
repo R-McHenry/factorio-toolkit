@@ -8,8 +8,8 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 215 |
-| Tests | 2298 |
+| Test files | 216 |
+| Tests | 2301 |
 | Of them xfail | 1 |
 | Tests naming no id | 56 |
 | Promises in SPEC.md | 300 |
@@ -30,7 +30,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 8. Sharing a belt | 4 | 4 | 0 | 50 |
 | 9. Reuse | 6 | 6 | 0 | 43 |
 | 10. The make script | 33 | 30 | 3 | 249 |
-| 11. Default policies | 2 | 2 | 0 | 56 |
+| 11. Default policies | 2 | 2 | 0 | 59 |
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 11 | 10 | 1 | 205 |
 | 14. Pictures | 9 | 9 | 0 | 24 |
@@ -218,7 +218,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 
 | Promise | Tests | Files |
 |---|---|---|
-| P1 | 24 | test_asks.py (12), test_asks_pair.py (6), test_judge_p32_overdelivery.py (3), test_judge_pass24_split_share.py (1), test_merge_p39_merge.py (2) |
+| P1 | 27 | test_asks.py (12), test_asks_pair.py (6), test_judge_open_head_supply.py (3), test_judge_p32_overdelivery.py (3), test_judge_pass24_split_share.py (1), test_merge_p39_merge.py (2) |
 | P2 | 32 | test_judge_busy_lane.py (1), test_router_busy_lane.py (1), test_router_calls.py (9), test_router_p2_link_kinds.py (2), test_router_p40_bus_parts.py (2), test_router_p40_tier_floor.py (4), test_router_p43_standing_tier.py (1), test_router_p44_named_tier.py (4), test_router_p61_named_lane.py (3), test_router_pass18_lane_merge.py (3), test_router_pass25_pair_two_feeds.py (1), test_router_width_tier.py (1) |
 
 ### 12. The corpus
@@ -538,6 +538,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_judge_moving_lane.py | 2 | 0 | C5 F1 | C5 F1 |
 | test_judge_offnet.py | 17 | 0 | A8 J5 J9 | J5 J9 |
 | test_judge_open_end.py | 2 | 0 | - | P1 |
+| test_judge_open_head_supply.py | 3 | 0 | P1 | A5 N6 P1 |
 | test_judge_p32_overdelivery.py | 6 | 0 | A4 J7 P1 | A4 J7 P1 |
 | test_judge_p46_scope.py | 4 | 0 | J7 | J7 |
 | test_judge_p56_mirror.py | 1 | 0 | A4 G26 | A4 G26 |

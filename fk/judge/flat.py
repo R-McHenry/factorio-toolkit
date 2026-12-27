@@ -454,9 +454,12 @@ def _total(table, members, conns):
     # TEST: A4 P1 a module port written above the outer consumer's draw leaves the net complete
     steady = [c for c in conns if not c.intermittent]
     need = [c.figure for c in steady if c.role == CONSUMER]
-    supply = [c.figure for c in steady if c.role == DRIVER]
+    from .flow import open_head
+    drivers = [c for c in steady if c.role == DRIVER]
+    # an open head beside drivers that state what they give brings nothing (N6, P1; flow._ends)
+    supply = [c.figure for c in [d for d in drivers if not open_head(d)] or drivers]
     if any(f > 0 for f in need):
         total = min(total, sum(need))
-    if supply and all(f > 0 for f in supply):      # a driver of 0 is unbounded (an open head)
+    if supply and all(f > 0 for f in supply):      # a driver of 0 is unbounded
         total = min(total, sum(supply))
     return total

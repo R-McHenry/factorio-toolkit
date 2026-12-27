@@ -299,7 +299,9 @@ def _solve(lg, ok, sources, sinks, reserved, caps):
 
 def _ends(lg, flat_net):
     """[(conn, nodes)] of the net's solid connections; an open head (``open_head``) stands only on
-    the lanes of its belt the net's own hands fill downstream of it (``_head_lanes``)."""
+    the lanes of its belt the net's own hands fill downstream of it (``_head_lanes``), and not at
+    all where each of the net's other drivers states what it gives: nothing comes in by it, and
+    counted as a source it hid a mine strip cut off from its drills."""
     out = []
     drivers = [c for c in flat_net.connections if c.role == DRIVER and not c.fluid]
     heads = [c for c in drivers if open_head(c)]
@@ -308,7 +310,10 @@ def _ends(lg, flat_net):
             continue
         nodes = lanesmod.nodes_of(lg, c)
         if c in heads and len(heads) < len(drivers):
-            nodes = _head_lanes(lg, nodes, [d for d in drivers if d not in heads])
+            own = [d for d in drivers if d not in heads]
+            if all(d.figure > 0 for d in own):
+                continue
+            nodes = _head_lanes(lg, nodes, own)
             if not nodes:
                 continue
         out.append((c, nodes))

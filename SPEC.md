@@ -599,6 +599,8 @@ Rails are left out.
   - A consumer's figure is the lesser of its own need and the net's supply.
   - A driver's figure is the lesser of its own output and the net's need.
   - There is no fixed split between consumers or between drivers.
+  - A module's open belt end that nothing outside feeds supplies nothing beside drivers that
+    state what they give.
   - So a consumer with no need of its own that is alone on its net, such as an end-of-line
     chest, is owed the net's supply, and a source with no rate supplies the net's need.
   - An `out` port that nothing outside takes from is such a consumer of its net inside: the
