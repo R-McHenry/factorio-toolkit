@@ -51,7 +51,8 @@ It runs south from y 20, its west edge at x 120. Groups of four places with two 
 | 2 + 2 | steel, plastic | 1, 1 | 0.9, 1.0 |
 | 2 + 1 + 1 | red circuits, processing units, structures | 1, -, - | 0.4, under 0.1 each |
 | 2 + 2 | stone and brick, coal | 1, 1 | 0.8, 0.6 |
-| 8 | nothing: kept free, on the east side | - | whatever we find out |
+| 1 | sulfur | 1 | a tenth |
+| 7 | nothing: kept free, on the east side | - | whatever we find out |
 
 Every supply joins its own lanes at the head, from however many places it is made in, and is balanced there, so that no user hangs on one maker. Circuits stand east of the bus from x 175 in rows of two cells, growing south; they take their iron and copper before the bus begins.
 
@@ -76,3 +77,6 @@ Each is one shared supply, or a small user of them; each grows at its open end. 
 | `blocks/smelter.fk` `Steel<n>` | the same, each ore furnace handing to a steel furnace, no plate travels; 45 a minute a segment, 21 high, 8 at most | 45, 135 and 360 at 1, 3 and 8; the same tests |
 
 Phase one, as built: iron 8 + 8 + 7 segments, steel 8 + 3, copper 8 + 4.
+| `blocks/red.fk` `RedCircuits<n>` | red circuits from shared green circuits, plastic and copper; a cell is 45 x 18, 180 a minute, 4.9 MW; five to a row of fast belts, more rows below | 180, 360 and 899 at 1, 2 and 5; on half of one input half comes out, the far cells stopping first, and all recovers; extended while running, nothing standing touched |
+
+Red circuits, as built: two cells in phase one, six in phase three. They take 720 green and 720 plastic a minute at two cells: more green than one row of `Circuits` leaves over once other users come, so phase one lays **two** rows of it.

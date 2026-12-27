@@ -1,0 +1,70 @@
+# The shared red circuit supply. One cell, 45 x 18: 24 red circuit makers, 4 cable makers, 3 red circuits a second (180 a minute)
+# on assembling-machine-2 from 6 green circuits, 6 plastic and 6 copper plates a second. Green circuits and plastic are not made
+# here: their belts run straight through, and so does the copper one, each cell splitting off what it uses. Cells stand in a row,
+# each at the east end of the last; the four ports are on the west edge and never move.
+#   in, west:  copper row 0, green row 9, plastic row 10 (6 a second a cell each)      out, west: row 2 (3 a second a cell)
+# One row of fast belts (30 a second) feeds 5 cells, 900 a minute; a second row of cells goes below, with belts of its own.
+import Assembler from "machines.fk"
+
+module RedCell<m = assembling-machine-2, hand = fast-inserter, belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, pole = medium-electric-pole> box (0, 0) (44, 17) {
+  l = Literal<file="ents/red_cell.ent", hand=$hand, belt=$belt, under=$under, split=$split, pole=$pole> @(0, 0)
+  c1 = Assembler<entity=$m, recipe=copper-cable> @(5, 4)
+  c2 = Assembler<entity=$m, recipe=copper-cable> @(5, 7)
+  c3 = Assembler<entity=$m, recipe=copper-cable> @(5, 12)
+  c4 = Assembler<entity=$m, recipe=copper-cable> @(5, 15)
+  a1 = Assembler<entity=$m, recipe=advanced-circuit> @(10, 6)
+  a2 = Assembler<entity=$m, recipe=advanced-circuit> @(13, 6)
+  a3 = Assembler<entity=$m, recipe=advanced-circuit> @(16, 6)
+  a4 = Assembler<entity=$m, recipe=advanced-circuit> @(19, 6)
+  a5 = Assembler<entity=$m, recipe=advanced-circuit> @(22, 6)
+  a6 = Assembler<entity=$m, recipe=advanced-circuit> @(25, 6)
+  a7 = Assembler<entity=$m, recipe=advanced-circuit> @(28, 6)
+  a8 = Assembler<entity=$m, recipe=advanced-circuit> @(31, 6)
+  a9 = Assembler<entity=$m, recipe=advanced-circuit> @(34, 6)
+  a10 = Assembler<entity=$m, recipe=advanced-circuit> @(37, 6)
+  a11 = Assembler<entity=$m, recipe=advanced-circuit> @(40, 6)
+  a12 = Assembler<entity=$m, recipe=advanced-circuit> @(43, 6)
+  b1 = Assembler<entity=$m, recipe=advanced-circuit> @(10, 13)
+  b2 = Assembler<entity=$m, recipe=advanced-circuit> @(13, 13)
+  b3 = Assembler<entity=$m, recipe=advanced-circuit> @(16, 13)
+  b4 = Assembler<entity=$m, recipe=advanced-circuit> @(19, 13)
+  b5 = Assembler<entity=$m, recipe=advanced-circuit> @(22, 13)
+  b6 = Assembler<entity=$m, recipe=advanced-circuit> @(25, 13)
+  b7 = Assembler<entity=$m, recipe=advanced-circuit> @(28, 13)
+  b8 = Assembler<entity=$m, recipe=advanced-circuit> @(31, 13)
+  b9 = Assembler<entity=$m, recipe=advanced-circuit> @(34, 13)
+  b10 = Assembler<entity=$m, recipe=advanced-circuit> @(37, 13)
+  b11 = Assembler<entity=$m, recipe=advanced-circuit> @(40, 13)
+  b12 = Assembler<entity=$m, recipe=advanced-circuit> @(43, 13)
+  port cu_i: in copper-plate @(0, 0, w)
+  port cu_o: out copper-plate @(44, 0, e)
+  port gc_i: in electronic-circuit @(0, 9, w)
+  port gc_o: out electronic-circuit @(44, 9, e)
+  port pl_i: in plastic-bar @(0, 10, w)
+  port pl_o: out plastic-bar @(44, 10, e)
+  port ra_i: in advanced-circuit @(44, 2, e)
+  port ra_o: out advanced-circuit @(0, 2, w)
+  port rb_i: in advanced-circuit @(44, 17, e)
+  port rb_o: out advanced-circuit @(0, 17, w)
+  net cu: cu_i -> cu_o, c1.feed, c2.feed, c3.feed, c4.feed
+  net gc: gc_i -> gc_o, a1.feed, a2.feed, a3.feed, a4.feed, a5.feed, a6.feed, a7.feed, a8.feed, a9.feed, a10.feed, a11.feed, a12.feed, b1.feed, b2.feed, b3.feed, b4.feed, b5.feed, b6.feed, b7.feed, b8.feed, b9.feed, b10.feed, b11.feed, b12.feed
+  net pl: pl_i -> pl_o, a1.feed, a2.feed, a3.feed, a4.feed, a5.feed, a6.feed, a7.feed, a8.feed, a9.feed, a10.feed, a11.feed, a12.feed, b1.feed, b2.feed, b3.feed, b4.feed, b5.feed, b6.feed, b7.feed, b8.feed, b9.feed, b10.feed, b11.feed, b12.feed
+  net ka any: c1.take, c2.take -> a1.feed, a2.feed, a3.feed, a4.feed, a5.feed, a6.feed, a7.feed, a8.feed, a9.feed, a10.feed, a11.feed, a12.feed
+  net kb any: c3.take, c4.take -> b1.feed, b2.feed, b3.feed, b4.feed, b5.feed, b6.feed, b7.feed, b8.feed, b9.feed, b10.feed, b11.feed, b12.feed
+  net ra: ra_i, a1.take, a2.take, a3.take, a4.take, a5.take, a6.take, a7.take, a8.take, a9.take, a10.take, a11.take, a12.take -> ra_o
+  net rb: rb_i, b1.take, b2.take, b3.take, b4.take, b5.take, b6.take, b7.take, b8.take, b9.take, b10.take, b11.take, b12.take -> rb_o
+}
+
+# n cells in a row. Growing is RedCircuits<n+1> pasted at the same place: what stands is cells 1..n, unchanged. The two output
+# belts of the row join in the three columns west of cell 1.
+module RedCircuits<n = 1, belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter> box (0, 0) (45 * $n + 2, 17) {
+  row = Stack<cell=RedCell, belt=$belt, under=$under, split=$split, n=$n, along=cu_o> @(3, 0)
+  port copper: in copper-plate @(0, 0, w) rate=(6 * $n)/s
+  port green: in electronic-circuit @(0, 9, w) rate=(6 * $n)/s
+  port plastic: in plastic-bar @(0, 10, w) rate=(6 * $n)/s
+  port out: out advanced-circuit @(0, 2, w) rate=(3 * $n)/s
+  net a: copper -> row[0].cu_i
+  net b: green -> row[0].gc_i
+  net c: plastic -> row[0].pl_i
+  net d: row[0].ra_o, row[0].rb_o -> out
+}
