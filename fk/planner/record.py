@@ -19,7 +19,7 @@ from ..report import Result
 
 __all__ = ["throughput", "ActionRow", "IntervalRow", "ViewRow", "PlayRecord", "Comparison", "INTERVAL_TICKS",
            "ALERTS", "ALERT_TOTALS", "SHOWN",
-           "SAMPLE_LUA", "sample", "sample_places", "probe", "compare", "table", "load", "save",
+           "SAMPLE_LUA", "sample", "sample_on", "sample_places", "probe", "compare", "table", "load", "save",
            "keep", "to_rows", "from_rows", "found_lines", "view_lines", "columns_from"]
 
 INTERVAL_TICKS = 3600       # K19: one row a game minute
@@ -369,6 +369,16 @@ def _sample(game, where: int = 0) -> tuple:
 def sample(game) -> IntervalRow:
     """Read one interval row from a game: every item and entity it has (K20)."""
     return _sample(game)[0]
+
+
+def sample_on(game) -> IntervalRow | None:
+    """``sample``, or None where the game has not made ``game``'s surface yet."""
+    try:
+        return sample(game)
+    except RuntimeError as exc:
+        if "no force or surface" in str(exc):
+            return None
+        raise
 
 
 def sample_places(game, most: int) -> tuple:

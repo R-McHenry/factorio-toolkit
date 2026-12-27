@@ -1,0 +1,888 @@
+fkp 3 vulc_tungsten
+area box -470,-60,-122,60
+cover +power
+inst a module origin -430,-16 rot 2 box 0,0,23,10
+inst a/row stack origin -430,-16 rot 2
+inst a/row/0 module origin -430,-16 rot 2 box 0,0,5,10
+inst a/row/0/b literal origin -430,-16 rot 2
+inst a/row/0/n module origin -432,-18 rot 0 box -2,-2,2,2
+inst a/row/0/n/m literal origin -432,-18 rot 0
+inst a/row/0/s module origin -432,-24 rot 2 box -2,-2,2,2
+inst a/row/0/s/m literal origin -432,-24 rot 2
+inst a/row/1 module origin -436,-16 rot 2 box 0,0,5,10
+inst a/row/1/b literal origin -436,-16 rot 2
+inst a/row/1/n module origin -438,-18 rot 0 box -2,-2,2,2
+inst a/row/1/n/m literal origin -438,-18 rot 0
+inst a/row/1/s module origin -438,-24 rot 2 box -2,-2,2,2
+inst a/row/1/s/m literal origin -438,-24 rot 2
+inst a/row/2 module origin -442,-16 rot 2 box 0,0,5,10
+inst a/row/2/b literal origin -442,-16 rot 2
+inst a/row/2/n module origin -444,-18 rot 0 box -2,-2,2,2
+inst a/row/2/n/m literal origin -444,-18 rot 0
+inst a/row/2/s module origin -444,-24 rot 2 box -2,-2,2,2
+inst a/row/2/s/m literal origin -444,-24 rot 2
+inst a/row/3 module origin -448,-16 rot 2 box 0,0,5,10
+inst a/row/3/b literal origin -448,-16 rot 2
+inst a/row/3/n module origin -450,-18 rot 0 box -2,-2,2,2
+inst a/row/3/n/m literal origin -450,-18 rot 0
+inst a/row/3/s module origin -450,-24 rot 2 box -2,-2,2,2
+inst a/row/3/s/m literal origin -450,-24 rot 2
+inst b module origin -429,0 rot 2 box 0,0,23,10
+inst b/row stack origin -429,0 rot 2
+inst b/row/0 module origin -429,0 rot 2 box 0,0,5,10
+inst b/row/0/b literal origin -429,0 rot 2
+inst b/row/0/n module origin -431,-2 rot 0 box -2,-2,2,2
+inst b/row/0/n/m literal origin -431,-2 rot 0
+inst b/row/0/s module origin -431,-8 rot 2 box -2,-2,2,2
+inst b/row/0/s/m literal origin -431,-8 rot 2
+inst b/row/1 module origin -435,0 rot 2 box 0,0,5,10
+inst b/row/1/b literal origin -435,0 rot 2
+inst b/row/1/n module origin -437,-2 rot 0 box -2,-2,2,2
+inst b/row/1/n/m literal origin -437,-2 rot 0
+inst b/row/1/s module origin -437,-8 rot 2 box -2,-2,2,2
+inst b/row/1/s/m literal origin -437,-8 rot 2
+inst b/row/2 module origin -441,0 rot 2 box 0,0,5,10
+inst b/row/2/b literal origin -441,0 rot 2
+inst b/row/2/n module origin -443,-2 rot 0 box -2,-2,2,2
+inst b/row/2/n/m literal origin -443,-2 rot 0
+inst b/row/2/s module origin -443,-8 rot 2 box -2,-2,2,2
+inst b/row/2/s/m literal origin -443,-8 rot 2
+inst b/row/3 module origin -447,0 rot 2 box 0,0,5,10
+inst b/row/3/b literal origin -447,0 rot 2
+inst b/row/3/n module origin -449,-2 rot 0 box -2,-2,2,2
+inst b/row/3/n/m literal origin -449,-2 rot 0
+inst b/row/3/s module origin -449,-8 rot 2 box -2,-2,2,2
+inst b/row/3/s/m literal origin -449,-8 rot 2
+inst c module origin -437,-27 rot 2 box 0,0,5,10
+inst c/row stack origin -437,-27 rot 2
+inst c/row/0 module origin -437,-27 rot 2 box 0,0,5,10
+inst c/row/0/b literal origin -437,-27 rot 2
+inst c/row/0/n module origin -439,-29 rot 0 box -2,-2,2,2
+inst c/row/0/n/m literal origin -439,-29 rot 0
+inst c/row/0/s module origin -439,-35 rot 2 box -2,-2,2,2
+inst c/row/0/s/m literal origin -439,-35 rot 2
+inst d module origin -433,22 rot 2 box 0,0,11,10
+inst d/row stack origin -433,22 rot 2
+inst d/row/0 module origin -433,22 rot 2 box 0,0,5,10
+inst d/row/0/b literal origin -433,22 rot 2
+inst d/row/0/n module origin -435,20 rot 0 box -2,-2,2,2
+inst d/row/0/n/m literal origin -435,20 rot 0
+inst d/row/0/s module origin -435,14 rot 2 box -2,-2,2,2
+inst d/row/0/s/m literal origin -435,14 rot 2
+inst d/row/1 module origin -439,22 rot 2 box 0,0,5,10
+inst d/row/1/b literal origin -439,22 rot 2
+inst d/row/1/n module origin -441,20 rot 0 box -2,-2,2,2
+inst d/row/1/n/m literal origin -441,20 rot 0
+inst d/row/1/s module origin -441,14 rot 2 box -2,-2,2,2
+inst d/row/1/s/m literal origin -441,14 rot 2
+inst r0 module origin -408,-46 rot 0 box 0,0,1,0
+inst r0/b literal origin -408,-46 rot 0
+inst r1 module origin -378,-8 rot 0 box 0,0,1,0
+inst r1/b literal origin -378,-8 rot 0
+inst r2 module origin -334,3 rot 0 box 0,0,1,0
+inst r2/b literal origin -334,3 rot 0
+inst r3 module origin -263,13 rot 0 box 0,0,1,0
+inst r3/b literal origin -263,13 rot 0
+inst r4 module origin -208,13 rot 0 box 0,0,1,0
+inst r4/b literal origin -208,13 rot 0
+inst r5 module origin -153,13 rot 0 box 0,0,1,0
+inst r5/b literal origin -153,13 rot 0
+inst rs module origin -395,27 rot 0 box 0,0,1,0
+inst rs/b literal origin -395,27 rot 0
+net a/m
+net a/row/0/m
+net a/row/1/m
+net a/row/2/m
+net a/row/3/m
+net a/row/mate0.0
+net a/row/mate0.1
+net a/row/mate0.2
+net b/m
+net b/row/0/m
+net b/row/1/m
+net b/row/2/m
+net b/row/3/m
+net b/row/mate0.0
+net b/row/mate0.1
+net b/row/mate0.2
+net c/m
+net c/row/0/m
+net d/m
+net d/row/0/m
+net d/row/1/m
+net d/row/mate0.0
+net north
+net ore0
+net ore1
+net ore2
+net ore3
+net ore4
+net ore5
+net south
+cover power
+cover robots
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p0 +power/p6
+w 0 copper +power/p0_pw_ a/row/1/b/7
+w 0 copper +power/p1 +power/p7
+w 0 copper +power/p1_pw_ +power/p7_pw_
+w 0 copper +power/p1_pw_ d/row/0/b/7
+w 0 copper +power/p2 +power/p4
+w 0 copper +power/p2_pw_ +power/p4_pw_
+w 0 copper +power/p2_pw_ a/row/0/b/7
+w 0 copper +power/p3 +power/p9
+w 0 copper +power/p3_pw_ +power/p9_pw_
+w 0 copper +power/p3_pw_ a/row/0/b/7
+w 0 copper +power/p4 +power/p8
+w 0 copper +power/p4_pw_ b/row/0/b/7
+w 0 copper +power/p5 +power/p8
+w 0 copper +power/p5_pw_ b/row/2/b/7
+w 0 copper +power/p6_pw_ a/row/2/b/7
+w 0 copper +power/p7 +power/p8
+w 0 copper +power/p7_pw_ +power/p8_pw_
+w 0 copper +power/p8_pw_ b/row/1/b/7
+w 0 copper +power/p9_pw_ c/row/0/b/7
+w 0 copper a/row/0/b/7 a/row/1/b/7
+w 0 copper a/row/1/b/7 a/row/2/b/7
+w 0 copper a/row/2/b/7 a/row/3/b/7
+w 0 copper b/row/0/b/7 b/row/1/b/7
+w 0 copper b/row/1/b/7 b/row/2/b/7
+w 0 copper b/row/2/b/7 b/row/3/b/7
+w 0 copper d/row/0/b/7 d/row/1/b/7
+e +power/p0_pw_ medium-electric-pole -441,-19 power=0
+e +power/p1_pw_ medium-electric-pole -438,15 power=0
+e +power/p2_pw_ medium-electric-pole -436,-13 power=0
+e +power/p3_pw_ medium-electric-pole -435,-24 power=0
+e +power/p4_pw_ medium-electric-pole -434,-7 power=0
+e +power/p5_pw_ medium-electric-pole -446,-7 power=0
+e +power/p6_pw_ medium-electric-pole -447,-19 power=0
+e +power/p7_pw_ medium-electric-pole -438,6 power=0
+e +power/p8_pw_ medium-electric-pole -440,-2 power=0
+e +power/p9_pw_ medium-electric-pole -435,-33 power=0
+e +robots/r0_rp1_ roboport -399,-16
+e +robots/r1_rp1_ roboport -252,-3
+e +robots/r2_rp1_ roboport -176,-3
+e +robots/r3_rp1_ roboport -353,1
+e +robots/r4_rp1_ roboport -303,1
+e +robots/r5_rp1_ roboport -253,1
+e +robots/r6_rp1_ roboport -202,2
+e a/row/0/b/1 fast-transport-belt -430,-21 E
+e a/row/0/b/2 fast-transport-belt -431,-21 E
+e a/row/0/b/3 fast-transport-belt -432,-21 E
+e a/row/0/b/4 fast-transport-belt -433,-21 E
+e a/row/0/b/5 fast-transport-belt -434,-21 E
+e a/row/0/b/6 fast-transport-belt -435,-21 E
+e a/row/0/b/7 medium-electric-pole -435,-20 S
+e a/row/0/n/m/m big-mining-drill -432,-18 resource=tungsten-ore
+e a/row/0/s/m/m big-mining-drill -432,-24 S resource=tungsten-ore
+e a/row/1/b/1 fast-transport-belt -436,-21 E
+e a/row/1/b/2 fast-transport-belt -437,-21 E
+e a/row/1/b/3 fast-transport-belt -438,-21 E
+e a/row/1/b/4 fast-transport-belt -439,-21 E
+e a/row/1/b/5 fast-transport-belt -440,-21 E
+e a/row/1/b/6 fast-transport-belt -441,-21 E
+e a/row/1/b/7 medium-electric-pole -441,-20 S
+e a/row/1/n/m/m big-mining-drill -438,-18 resource=tungsten-ore
+e a/row/1/s/m/m big-mining-drill -438,-24 S resource=tungsten-ore
+e a/row/2/b/1 fast-transport-belt -442,-21 E
+e a/row/2/b/2 fast-transport-belt -443,-21 E
+e a/row/2/b/3 fast-transport-belt -444,-21 E
+e a/row/2/b/4 fast-transport-belt -445,-21 E
+e a/row/2/b/5 fast-transport-belt -446,-21 E
+e a/row/2/b/6 fast-transport-belt -447,-21 E
+e a/row/2/b/7 medium-electric-pole -447,-20 S
+e a/row/2/n/m/m big-mining-drill -444,-18 resource=tungsten-ore
+e a/row/2/s/m/m big-mining-drill -444,-24 S resource=tungsten-ore
+e a/row/3/b/1 fast-transport-belt -448,-21 E
+e a/row/3/b/2 fast-transport-belt -449,-21 E
+e a/row/3/b/3 fast-transport-belt -450,-21 E
+e a/row/3/b/4 fast-transport-belt -451,-21 E
+e a/row/3/b/5 fast-transport-belt -452,-21 E
+e a/row/3/b/6 fast-transport-belt -453,-21 E
+e a/row/3/b/7 medium-electric-pole -453,-20 S
+e a/row/3/n/m/m big-mining-drill -450,-18 resource=tungsten-ore
+e a/row/3/s/m/m big-mining-drill -450,-24 S resource=tungsten-ore
+e b/row/0/b/1 fast-transport-belt -429,-5 E
+e b/row/0/b/2 fast-transport-belt -430,-5 E
+e b/row/0/b/3 fast-transport-belt -431,-5 E
+e b/row/0/b/4 fast-transport-belt -432,-5 E
+e b/row/0/b/5 fast-transport-belt -433,-5 E
+e b/row/0/b/6 fast-transport-belt -434,-5 E
+e b/row/0/b/7 medium-electric-pole -434,-4 S
+e b/row/0/n/m/m big-mining-drill -431,-2 resource=tungsten-ore
+e b/row/0/s/m/m big-mining-drill -431,-8 S resource=tungsten-ore
+e b/row/1/b/1 fast-transport-belt -435,-5 E
+e b/row/1/b/2 fast-transport-belt -436,-5 E
+e b/row/1/b/3 fast-transport-belt -437,-5 E
+e b/row/1/b/4 fast-transport-belt -438,-5 E
+e b/row/1/b/5 fast-transport-belt -439,-5 E
+e b/row/1/b/6 fast-transport-belt -440,-5 E
+e b/row/1/b/7 medium-electric-pole -440,-4 S
+e b/row/1/n/m/m big-mining-drill -437,-2 resource=tungsten-ore
+e b/row/1/s/m/m big-mining-drill -437,-8 S resource=tungsten-ore
+e b/row/2/b/1 fast-transport-belt -441,-5 E
+e b/row/2/b/2 fast-transport-belt -442,-5 E
+e b/row/2/b/3 fast-transport-belt -443,-5 E
+e b/row/2/b/4 fast-transport-belt -444,-5 E
+e b/row/2/b/5 fast-transport-belt -445,-5 E
+e b/row/2/b/6 fast-transport-belt -446,-5 E
+e b/row/2/b/7 medium-electric-pole -446,-4 S
+e b/row/2/n/m/m big-mining-drill -443,-2 resource=tungsten-ore
+e b/row/2/s/m/m big-mining-drill -443,-8 S resource=tungsten-ore
+e b/row/3/b/1 fast-transport-belt -447,-5 E
+e b/row/3/b/2 fast-transport-belt -448,-5 E
+e b/row/3/b/3 fast-transport-belt -449,-5 E
+e b/row/3/b/4 fast-transport-belt -450,-5 E
+e b/row/3/b/5 fast-transport-belt -451,-5 E
+e b/row/3/b/6 fast-transport-belt -452,-5 E
+e b/row/3/b/7 medium-electric-pole -452,-4 S
+e b/row/3/n/m/m big-mining-drill -449,-2 resource=tungsten-ore
+e b/row/3/s/m/m big-mining-drill -449,-8 S resource=tungsten-ore
+e c/row/0/b/1 fast-transport-belt -437,-32 E
+e c/row/0/b/2 fast-transport-belt -438,-32 E
+e c/row/0/b/3 fast-transport-belt -439,-32 E
+e c/row/0/b/4 fast-transport-belt -440,-32 E
+e c/row/0/b/5 fast-transport-belt -441,-32 E
+e c/row/0/b/6 fast-transport-belt -442,-32 E
+e c/row/0/b/7 medium-electric-pole -442,-31 S
+e c/row/0/n/m/m big-mining-drill -439,-29 resource=tungsten-ore
+e c/row/0/s/m/m big-mining-drill -439,-35 S resource=tungsten-ore
+e d/row/0/b/1 fast-transport-belt -433,17 E
+e d/row/0/b/2 fast-transport-belt -434,17 E
+e d/row/0/b/3 fast-transport-belt -435,17 E
+e d/row/0/b/4 fast-transport-belt -436,17 E
+e d/row/0/b/5 fast-transport-belt -437,17 E
+e d/row/0/b/6 fast-transport-belt -438,17 E
+e d/row/0/b/7 medium-electric-pole -438,18 S
+e d/row/0/n/m/m big-mining-drill -435,20 resource=tungsten-ore
+e d/row/0/s/m/m big-mining-drill -435,14 S resource=tungsten-ore
+e d/row/1/b/1 fast-transport-belt -439,17 E
+e d/row/1/b/2 fast-transport-belt -440,17 E
+e d/row/1/b/3 fast-transport-belt -441,17 E
+e d/row/1/b/4 fast-transport-belt -442,17 E
+e d/row/1/b/5 fast-transport-belt -443,17 E
+e d/row/1/b/6 fast-transport-belt -444,17 E
+e d/row/1/b/7 medium-electric-pole -444,18 S
+e d/row/1/n/m/m big-mining-drill -441,20 resource=tungsten-ore
+e d/row/1/s/m/m big-mining-drill -441,14 S resource=tungsten-ore
+e r0/b/1 fast-transport-belt -408,-46 E
+e r0/b/2 fast-transport-belt -407,-46 E
+e r1/b/1 fast-transport-belt -378,-8 E
+e r1/b/2 fast-transport-belt -377,-8 E
+e r2/b/1 fast-transport-belt -334,3 E
+e r2/b/2 fast-transport-belt -333,3 E
+e r3/b/1 fast-transport-belt -263,13 E
+e r3/b/2 fast-transport-belt -262,13 E
+e r4/b/1 fast-transport-belt -208,13 E
+e r4/b/2 fast-transport-belt -207,13 E
+e r5/b/1 fast-transport-belt -153,13 E
+e r5/b/2 fast-transport-belt -152,13 E
+e rs/b/1 fast-transport-belt -395,27 E
+e rs/b/2 fast-transport-belt -394,27 E
+e ~north/b0 fast-transport-belt -429,-21 S net=north
+e ~north/b1 fast-transport-belt -429,-20 S net=north
+e ~north/b2 fast-transport-belt -429,-19 S net=north
+e ~north/b3 fast-transport-belt -429,-18 S net=north
+e ~north/b4 fast-transport-belt -429,-17 S net=north
+e ~north/b5 fast-transport-belt -429,-16 S net=north
+e ~north/b6 fast-transport-belt -429,-15 W net=north
+e ~north/b7 fast-transport-belt -430,-15 W net=north
+e ~north/b8 fast-transport-belt -431,-15 W net=north
+e ~north/b9 fast-transport-belt -432,-15 W net=north
+e ~north/b10 fast-transport-belt -433,-15 W net=north
+e ~north/b11 fast-transport-belt -434,-15 W net=north
+e ~north/b12 fast-transport-belt -435,-15 W net=north
+e ~north/b13 fast-transport-belt -436,-15 W net=north
+e ~north/b14 fast-transport-belt -437,-15 W net=north
+e ~north/b15 fast-transport-belt -438,-15 W net=north
+e ~north/b16 fast-transport-belt -439,-15 W net=north
+e ~north/b17 fast-transport-belt -440,-15 W net=north
+e ~north/b18 fast-transport-belt -441,-15 W net=north
+e ~north/b19 fast-transport-belt -442,-15 W net=north
+e ~north/b20 fast-transport-belt -443,-15 W net=north
+e ~north/b21 fast-transport-belt -444,-15 W net=north
+e ~north/b22 fast-transport-belt -445,-15 W net=north
+e ~north/b23 fast-transport-belt -446,-15 W net=north
+e ~north/b24 fast-transport-belt -447,-15 W net=north
+e ~north/b25 fast-transport-belt -448,-15 W net=north
+e ~north/b26 fast-transport-belt -449,-15 W net=north
+e ~north/b27 fast-transport-belt -450,-15 W net=north
+e ~north/b28 fast-transport-belt -451,-15 W net=north
+e ~north/b29 fast-transport-belt -452,-15 W net=north
+e ~north/b30 fast-transport-belt -453,-15 W net=north
+e ~north/b31 fast-transport-belt -454,-15 net=north
+e ~north/b32 fast-transport-belt -454,-16 net=north
+e ~north/b33 fast-transport-belt -454,-17 net=north
+e ~north/b34 fast-transport-belt -454,-18 net=north
+e ~north/b35 fast-transport-belt -454,-19 net=north
+e ~north/b36 fast-transport-belt -454,-20 net=north
+e ~north/b37 fast-transport-belt -454,-21 net=north
+e ~north/b38 fast-transport-belt -454,-22 net=north
+e ~north/b39 fast-transport-belt -454,-23 net=north
+e ~north/b40 fast-transport-belt -454,-24 net=north
+e ~north/b41 fast-transport-belt -454,-25 net=north
+e ~north/b42 fast-transport-belt -454,-26 net=north
+e ~north/b43 fast-transport-belt -454,-27 net=north
+e ~north/b44 fast-transport-belt -454,-28 E net=north
+e ~north/b45 fast-transport-belt -453,-28 E net=north
+e ~north/b46 fast-transport-belt -452,-28 E net=north
+e ~north/b47 fast-transport-belt -451,-28 E net=north
+e ~north/b48 fast-transport-belt -450,-28 E net=north
+e ~north/b49 fast-transport-belt -449,-28 E net=north
+e ~north/b50 fast-transport-belt -448,-28 E net=north
+e ~north/b51 fast-transport-belt -447,-28 E net=north
+e ~north/b52 fast-transport-belt -446,-28 E net=north
+e ~north/b53 fast-transport-belt -445,-28 E net=north
+e ~north/b54 fast-transport-belt -444,-28 E net=north
+e ~north/b55 fast-transport-belt -443,-28 net=north
+e ~north/b56 fast-transport-belt -443,-29 net=north
+e ~north/b57 fast-transport-belt -443,-30 net=north
+e ~north/b58 fast-transport-belt -443,-31 net=north
+e ~north/b59 fast-transport-belt -443,-32 net=north
+e ~north/b60 fast-transport-belt -443,-33 net=north
+e ~north/b61 fast-transport-belt -443,-34 net=north
+e ~north/b62 fast-transport-belt -443,-35 net=north
+e ~north/b63 fast-transport-belt -443,-36 net=north
+e ~north/b64 fast-transport-belt -443,-37 net=north
+e ~north/b65 fast-transport-belt -443,-38 net=north
+e ~north/b66 fast-transport-belt -443,-39 net=north
+e ~north/b67 fast-transport-belt -443,-40 net=north
+e ~north/b68 fast-transport-belt -443,-41 E net=north
+e ~north/b69 fast-transport-belt -442,-41 E net=north
+e ~north/b70 fast-transport-belt -441,-41 E net=north
+e ~north/b71 fast-transport-belt -440,-41 E net=north
+e ~north/b72 fast-transport-belt -439,-41 E net=north
+e ~north/b73 fast-transport-belt -438,-41 E net=north
+e ~north/b74 fast-transport-belt -437,-41 E net=north
+e ~north/b75 fast-transport-belt -436,-41 E net=north
+e ~north/b76 fast-transport-belt -435,-41 E net=north
+e ~north/b77 fast-transport-belt -434,-41 net=north
+e ~north/b78 fast-transport-belt -434,-42 net=north
+e ~north/b79 fast-transport-belt -434,-43 net=north
+e ~north/b80 fast-transport-belt -434,-44 net=north
+e ~north/b81 fast-transport-belt -434,-45 E net=north
+e ~north/b82 fast-transport-belt -433,-45 E net=north
+e ~north/b83 fast-transport-belt -432,-45 E net=north
+e ~north/b84 fast-transport-belt -431,-45 E net=north
+e ~north/b85 fast-transport-belt -430,-45 E net=north
+e ~north/b86 fast-transport-belt -429,-45 E net=north
+e ~north/b87 fast-transport-belt -428,-45 E net=north
+e ~north/b88 fast-transport-belt -427,-45 net=north
+e ~north/b89 fast-transport-belt -427,-46 E net=north
+e ~north/b90 fast-transport-belt -426,-46 E net=north
+e ~north/b91 fast-transport-belt -425,-46 E net=north
+e ~north/b92 fast-transport-belt -424,-46 E net=north
+e ~north/b93 fast-transport-belt -423,-46 E net=north
+e ~north/b94 fast-transport-belt -422,-46 E net=north
+e ~north/b95 fast-transport-belt -421,-46 E net=north
+e ~north/b96 fast-transport-belt -420,-46 E net=north
+e ~north/b97 fast-transport-belt -419,-46 E net=north
+e ~north/b98 fast-transport-belt -418,-46 E net=north
+e ~north/b99 fast-transport-belt -417,-46 E net=north
+e ~north/b100 fast-transport-belt -416,-46 E net=north
+e ~north/b101 fast-transport-belt -415,-46 E net=north
+e ~north/b102 fast-transport-belt -414,-46 E net=north
+e ~north/b103 fast-transport-belt -413,-46 E net=north
+e ~north/b104 fast-transport-belt -412,-46 E net=north
+e ~north/b105 fast-transport-belt -411,-46 E net=north
+e ~north/b106 fast-transport-belt -410,-46 E net=north
+e ~north/b107 fast-transport-belt -409,-46 E net=north
+e ~north/b108 fast-transport-belt -436,-32 net=north
+e ~north/b109 fast-transport-belt -436,-33 net=north
+e ~north/b110 fast-transport-belt -436,-34 net=north
+e ~north/b111 fast-transport-belt -436,-35 net=north
+e ~north/b112 fast-transport-belt -436,-36 net=north
+e ~north/b113 fast-transport-belt -436,-37 net=north
+e ~north/b114 fast-transport-belt -436,-38 net=north
+e ~north/b115 fast-transport-belt -436,-39 net=north
+e ~north/b116 fast-transport-belt -436,-40 net=north
+e ~ore0/b0 fast-transport-belt -393,27 E net=ore0
+e ~ore0/b1 fast-transport-belt -392,27 E net=ore0
+e ~ore0/b2 fast-transport-belt -391,27 E net=ore0
+e ~ore0/b3 fast-transport-belt -390,27 E net=ore0
+e ~ore0/b4 fast-transport-belt -389,27 E net=ore0
+e ~ore0/b5 fast-transport-belt -388,27 E net=ore0
+e ~ore0/b6 fast-transport-belt -387,27 E net=ore0
+e ~ore0/b7 fast-transport-belt -386,27 E net=ore0
+e ~ore0/b8 fast-transport-belt -385,27 E net=ore0
+e ~ore0/b9 fast-transport-belt -384,27 E net=ore0
+e ~ore0/b10 fast-transport-belt -383,27 E net=ore0
+e ~ore0/b11 fast-transport-belt -382,27 E net=ore0
+e ~ore0/b12 fast-transport-belt -381,27 E net=ore0
+e ~ore0/b13 fast-transport-belt -380,27 E net=ore0
+e ~ore0/b14 fast-transport-belt -379,27 E net=ore0
+e ~ore0/b15 fast-transport-belt -378,27 E net=ore0
+e ~ore0/b16 fast-transport-belt -377,27 net=ore0
+e ~ore0/b17 fast-transport-belt -377,26 net=ore0
+e ~ore0/b18 fast-transport-belt -377,25 net=ore0
+e ~ore0/b19 fast-transport-belt -377,24 net=ore0
+e ~ore0/b20 fast-transport-belt -377,23 net=ore0
+e ~ore0/b21 fast-transport-belt -377,22 net=ore0
+e ~ore0/b22 fast-transport-belt -377,21 net=ore0
+e ~ore0/b23 fast-transport-belt -377,20 net=ore0
+e ~ore0/b24 fast-transport-belt -377,19 net=ore0
+e ~ore0/b25 fast-transport-belt -377,18 net=ore0
+e ~ore0/b26 fast-transport-belt -377,17 net=ore0
+e ~ore0/b27 fast-transport-belt -377,16 net=ore0
+e ~ore0/b28 fast-transport-belt -377,15 net=ore0
+e ~ore0/b29 fast-transport-belt -377,14 net=ore0
+e ~ore0/b30 fast-transport-belt -377,13 net=ore0
+e ~ore0/b31 fast-transport-belt -377,12 net=ore0
+e ~ore0/b32 fast-transport-belt -377,11 net=ore0
+e ~ore0/b33 fast-transport-belt -377,10 net=ore0
+e ~ore0/b34 fast-transport-belt -377,9 net=ore0
+e ~ore0/b35 fast-transport-belt -377,8 net=ore0
+e ~ore0/b36 fast-transport-belt -377,7 net=ore0
+e ~ore0/b37 fast-transport-belt -377,6 net=ore0
+e ~ore0/b38 fast-transport-belt -377,5 net=ore0
+e ~ore0/b39 fast-transport-belt -377,4 net=ore0
+e ~ore0/b40 fast-transport-belt -377,3 net=ore0
+e ~ore0/b41 fast-transport-belt -377,2 net=ore0
+e ~ore0/b42 fast-transport-belt -377,1 net=ore0
+e ~ore0/b43 fast-transport-belt -377,-6 net=ore0
+e ~ore0/b44 fast-transport-belt -377,-7 W net=ore0
+e ~ore0/b45 fast-transport-belt -378,-7 W net=ore0
+e ~ore0/b46 fast-transport-belt -379,-7 net=ore0
+e ~ore0/b47 fast-transport-belt -379,-8 E net=ore0
+e ~ore0/b48 fast-transport-belt -406,-46 E net=ore0
+e ~ore0/b49 fast-transport-belt -405,-46 E net=ore0
+e ~ore0/b50 fast-transport-belt -404,-46 E net=ore0
+e ~ore0/b51 fast-transport-belt -403,-46 E net=ore0
+e ~ore0/b52 fast-transport-belt -402,-46 S net=ore0
+e ~ore0/b53 fast-transport-belt -402,-45 S net=ore0
+e ~ore0/b54 fast-transport-belt -402,-44 S net=ore0
+e ~ore0/b55 fast-transport-belt -402,-43 S net=ore0
+e ~ore0/b56 fast-transport-belt -402,-42 S net=ore0
+e ~ore0/b57 fast-transport-belt -402,-41 S net=ore0
+e ~ore0/b58 fast-transport-belt -402,-40 S net=ore0
+e ~ore0/b59 fast-transport-belt -402,-39 S net=ore0
+e ~ore0/b60 fast-transport-belt -402,-38 S net=ore0
+e ~ore0/b61 fast-transport-belt -402,-37 S net=ore0
+e ~ore0/b62 fast-transport-belt -402,-36 E net=ore0
+e ~ore0/b63 fast-transport-belt -401,-36 E net=ore0
+e ~ore0/b64 fast-transport-belt -400,-36 E net=ore0
+e ~ore0/b65 fast-transport-belt -399,-36 E net=ore0
+e ~ore0/b66 fast-transport-belt -398,-36 E net=ore0
+e ~ore0/b67 fast-transport-belt -397,-36 E net=ore0
+e ~ore0/b68 fast-transport-belt -396,-36 E net=ore0
+e ~ore0/b69 fast-transport-belt -395,-36 E net=ore0
+e ~ore0/b70 fast-transport-belt -394,-36 E net=ore0
+e ~ore0/b71 fast-transport-belt -393,-36 E net=ore0
+e ~ore0/b72 fast-transport-belt -392,-36 E net=ore0
+e ~ore0/b73 fast-transport-belt -391,-36 E net=ore0
+e ~ore0/b74 fast-transport-belt -390,-36 E net=ore0
+e ~ore0/b75 fast-transport-belt -389,-36 E net=ore0
+e ~ore0/b76 fast-transport-belt -388,-36 E net=ore0
+e ~ore0/b77 fast-transport-belt -387,-36 E net=ore0
+e ~ore0/b78 fast-transport-belt -386,-36 E net=ore0
+e ~ore0/b79 fast-transport-belt -385,-36 E net=ore0
+e ~ore0/b80 fast-transport-belt -384,-36 E net=ore0
+e ~ore0/b81 fast-transport-belt -383,-36 E net=ore0
+e ~ore0/b82 fast-transport-belt -382,-36 E net=ore0
+e ~ore0/b83 fast-transport-belt -381,-36 E net=ore0
+e ~ore0/b84 fast-transport-belt -380,-36 E net=ore0
+e ~ore0/b85 fast-transport-belt -379,-36 S net=ore0
+e ~ore0/b86 fast-transport-belt -379,-35 S net=ore0
+e ~ore0/b87 fast-transport-belt -379,-28 S net=ore0
+e ~ore0/b88 fast-transport-belt -379,-27 S net=ore0
+e ~ore0/b89 fast-transport-belt -379,-26 S net=ore0
+e ~ore0/b90 fast-transport-belt -379,-25 S net=ore0
+e ~ore0/b91 fast-transport-belt -379,-24 S net=ore0
+e ~ore0/b92 fast-transport-belt -379,-23 S net=ore0
+e ~ore0/b93 fast-transport-belt -379,-22 S net=ore0
+e ~ore0/b94 fast-transport-belt -379,-21 S net=ore0
+e ~ore0/b95 fast-transport-belt -379,-20 S net=ore0
+e ~ore0/b96 fast-transport-belt -379,-19 S net=ore0
+e ~ore0/b97 fast-transport-belt -379,-18 S net=ore0
+e ~ore0/b98 fast-transport-belt -379,-17 S net=ore0
+e ~ore0/b99 fast-transport-belt -379,-16 S net=ore0
+e ~ore0/b100 fast-transport-belt -379,-15 S net=ore0
+e ~ore0/b101 fast-transport-belt -379,-14 S net=ore0
+e ~ore0/b102 fast-transport-belt -379,-13 S net=ore0
+e ~ore0/b103 fast-transport-belt -379,-12 S net=ore0
+e ~ore0/b104 fast-transport-belt -379,-11 S net=ore0
+e ~ore0/b105 fast-transport-belt -379,-10 S net=ore0
+e ~ore0/b106 fast-transport-belt -379,-9 S net=ore0
+e ~ore0/u0 fast-underground-belt -377,0 net=ore0 ug=in
+e ~ore0/u1 fast-underground-belt -377,-5 net=ore0 ug=out
+e ~ore0/u2 fast-underground-belt -379,-34 S net=ore0 ug=in
+e ~ore0/u3 fast-underground-belt -379,-29 S net=ore0 ug=out
+e ~ore1/b0 fast-transport-belt -376,-8 E net=ore1
+e ~ore1/b1 fast-transport-belt -375,-8 E net=ore1
+e ~ore1/b2 fast-transport-belt -374,-8 E net=ore1
+e ~ore1/b3 fast-transport-belt -373,-8 E net=ore1
+e ~ore1/b4 fast-transport-belt -372,-8 E net=ore1
+e ~ore1/b5 fast-transport-belt -371,-8 E net=ore1
+e ~ore1/b6 fast-transport-belt -370,-8 E net=ore1
+e ~ore1/b7 fast-transport-belt -369,-8 E net=ore1
+e ~ore1/b8 fast-transport-belt -368,-8 E net=ore1
+e ~ore1/b9 fast-transport-belt -367,-8 E net=ore1
+e ~ore1/b10 fast-transport-belt -366,-8 E net=ore1
+e ~ore1/b11 fast-transport-belt -365,-8 E net=ore1
+e ~ore1/b12 fast-transport-belt -364,-8 S net=ore1
+e ~ore1/b13 fast-transport-belt -364,-7 S net=ore1
+e ~ore1/b14 fast-transport-belt -364,-6 S net=ore1
+e ~ore1/b15 fast-transport-belt -364,-5 S net=ore1
+e ~ore1/b16 fast-transport-belt -364,-4 S net=ore1
+e ~ore1/b17 fast-transport-belt -364,-3 S net=ore1
+e ~ore1/b18 fast-transport-belt -364,-2 S net=ore1
+e ~ore1/b19 fast-transport-belt -364,-1 S net=ore1
+e ~ore1/b20 fast-transport-belt -364,0 S net=ore1
+e ~ore1/b21 fast-transport-belt -364,1 S net=ore1
+e ~ore1/b22 fast-transport-belt -364,2 S net=ore1
+e ~ore1/b23 fast-transport-belt -364,3 E net=ore1
+e ~ore1/b24 fast-transport-belt -363,3 E net=ore1
+e ~ore1/b25 fast-transport-belt -362,3 E net=ore1
+e ~ore1/b26 fast-transport-belt -361,3 E net=ore1
+e ~ore1/b27 fast-transport-belt -360,3 E net=ore1
+e ~ore1/b28 fast-transport-belt -359,3 E net=ore1
+e ~ore1/b29 fast-transport-belt -358,3 E net=ore1
+e ~ore1/b30 fast-transport-belt -357,3 E net=ore1
+e ~ore1/b31 fast-transport-belt -356,3 E net=ore1
+e ~ore1/b32 fast-transport-belt -355,3 E net=ore1
+e ~ore1/b33 fast-transport-belt -354,3 E net=ore1
+e ~ore1/b34 fast-transport-belt -353,3 E net=ore1
+e ~ore1/b35 fast-transport-belt -352,3 E net=ore1
+e ~ore1/b36 fast-transport-belt -351,3 E net=ore1
+e ~ore1/b37 fast-transport-belt -350,3 E net=ore1
+e ~ore1/b38 fast-transport-belt -349,3 E net=ore1
+e ~ore1/b39 fast-transport-belt -348,3 E net=ore1
+e ~ore1/b40 fast-transport-belt -347,3 E net=ore1
+e ~ore1/b41 fast-transport-belt -346,3 E net=ore1
+e ~ore1/b42 fast-transport-belt -345,3 E net=ore1
+e ~ore1/b43 fast-transport-belt -344,3 E net=ore1
+e ~ore1/b44 fast-transport-belt -343,3 E net=ore1
+e ~ore1/b45 fast-transport-belt -342,3 E net=ore1
+e ~ore1/b46 fast-transport-belt -341,3 E net=ore1
+e ~ore1/b47 fast-transport-belt -340,3 E net=ore1
+e ~ore1/b48 fast-transport-belt -339,3 E net=ore1
+e ~ore1/b49 fast-transport-belt -338,3 E net=ore1
+e ~ore1/b50 fast-transport-belt -337,3 E net=ore1
+e ~ore1/b51 fast-transport-belt -336,3 E net=ore1
+e ~ore1/b52 fast-transport-belt -335,3 E net=ore1
+e ~ore2/b0 fast-transport-belt -332,3 E net=ore2
+e ~ore2/b1 fast-transport-belt -331,3 E net=ore2
+e ~ore2/b2 fast-transport-belt -330,3 E net=ore2
+e ~ore2/b3 fast-transport-belt -329,3 E net=ore2
+e ~ore2/b4 fast-transport-belt -328,3 E net=ore2
+e ~ore2/b5 fast-transport-belt -327,3 E net=ore2
+e ~ore2/b6 fast-transport-belt -326,3 E net=ore2
+e ~ore2/b7 fast-transport-belt -325,3 E net=ore2
+e ~ore2/b8 fast-transport-belt -324,3 E net=ore2
+e ~ore2/b9 fast-transport-belt -323,3 E net=ore2
+e ~ore2/b10 fast-transport-belt -322,3 E net=ore2
+e ~ore2/b11 fast-transport-belt -321,3 E net=ore2
+e ~ore2/b12 fast-transport-belt -320,3 E net=ore2
+e ~ore2/b13 fast-transport-belt -319,3 E net=ore2
+e ~ore2/b14 fast-transport-belt -318,3 E net=ore2
+e ~ore2/b15 fast-transport-belt -317,3 E net=ore2
+e ~ore2/b16 fast-transport-belt -316,3 E net=ore2
+e ~ore2/b17 fast-transport-belt -315,3 E net=ore2
+e ~ore2/b18 fast-transport-belt -314,3 E net=ore2
+e ~ore2/b19 fast-transport-belt -313,3 E net=ore2
+e ~ore2/b20 fast-transport-belt -306,3 E net=ore2
+e ~ore2/b21 fast-transport-belt -305,3 E net=ore2
+e ~ore2/b22 fast-transport-belt -304,3 E net=ore2
+e ~ore2/b23 fast-transport-belt -303,3 E net=ore2
+e ~ore2/b24 fast-transport-belt -302,3 E net=ore2
+e ~ore2/b25 fast-transport-belt -301,3 E net=ore2
+e ~ore2/b26 fast-transport-belt -300,3 E net=ore2
+e ~ore2/b27 fast-transport-belt -299,3 E net=ore2
+e ~ore2/b28 fast-transport-belt -298,3 E net=ore2
+e ~ore2/b29 fast-transport-belt -297,3 E net=ore2
+e ~ore2/b30 fast-transport-belt -296,3 E net=ore2
+e ~ore2/b31 fast-transport-belt -295,3 E net=ore2
+e ~ore2/b32 fast-transport-belt -294,3 E net=ore2
+e ~ore2/b33 fast-transport-belt -293,3 S net=ore2
+e ~ore2/b34 fast-transport-belt -293,4 S net=ore2
+e ~ore2/b35 fast-transport-belt -293,5 S net=ore2
+e ~ore2/b36 fast-transport-belt -293,6 S net=ore2
+e ~ore2/b37 fast-transport-belt -293,7 S net=ore2
+e ~ore2/b38 fast-transport-belt -293,8 S net=ore2
+e ~ore2/b39 fast-transport-belt -293,9 S net=ore2
+e ~ore2/b40 fast-transport-belt -293,10 S net=ore2
+e ~ore2/b41 fast-transport-belt -293,11 S net=ore2
+e ~ore2/b42 fast-transport-belt -293,12 S net=ore2
+e ~ore2/b43 fast-transport-belt -293,13 E net=ore2
+e ~ore2/b44 fast-transport-belt -292,13 E net=ore2
+e ~ore2/b45 fast-transport-belt -291,13 E net=ore2
+e ~ore2/b46 fast-transport-belt -290,13 E net=ore2
+e ~ore2/b47 fast-transport-belt -289,13 E net=ore2
+e ~ore2/b48 fast-transport-belt -288,13 E net=ore2
+e ~ore2/b49 fast-transport-belt -287,13 E net=ore2
+e ~ore2/b50 fast-transport-belt -286,13 E net=ore2
+e ~ore2/b51 fast-transport-belt -285,13 E net=ore2
+e ~ore2/b52 fast-transport-belt -284,13 E net=ore2
+e ~ore2/b53 fast-transport-belt -283,13 E net=ore2
+e ~ore2/b54 fast-transport-belt -282,13 E net=ore2
+e ~ore2/b55 fast-transport-belt -281,13 E net=ore2
+e ~ore2/b56 fast-transport-belt -280,13 E net=ore2
+e ~ore2/b57 fast-transport-belt -279,13 E net=ore2
+e ~ore2/b58 fast-transport-belt -278,13 E net=ore2
+e ~ore2/b59 fast-transport-belt -277,13 E net=ore2
+e ~ore2/b60 fast-transport-belt -276,13 E net=ore2
+e ~ore2/b61 fast-transport-belt -275,13 E net=ore2
+e ~ore2/b62 fast-transport-belt -274,13 E net=ore2
+e ~ore2/b63 fast-transport-belt -273,13 E net=ore2
+e ~ore2/b64 fast-transport-belt -272,13 E net=ore2
+e ~ore2/b65 fast-transport-belt -271,13 E net=ore2
+e ~ore2/b66 fast-transport-belt -270,13 E net=ore2
+e ~ore2/b67 fast-transport-belt -269,13 E net=ore2
+e ~ore2/b68 fast-transport-belt -268,13 E net=ore2
+e ~ore2/b69 fast-transport-belt -267,13 E net=ore2
+e ~ore2/b70 fast-transport-belt -266,13 E net=ore2
+e ~ore2/b71 fast-transport-belt -265,13 E net=ore2
+e ~ore2/b72 fast-transport-belt -264,13 E net=ore2
+e ~ore2/u0 fast-underground-belt -312,3 E net=ore2 ug=in
+e ~ore2/u1 fast-underground-belt -307,3 E net=ore2 ug=out
+e ~ore3/b0 fast-transport-belt -261,13 E net=ore3
+e ~ore3/b1 fast-transport-belt -260,13 E net=ore3
+e ~ore3/b2 fast-transport-belt -259,13 E net=ore3
+e ~ore3/b3 fast-transport-belt -258,13 E net=ore3
+e ~ore3/b4 fast-transport-belt -257,13 E net=ore3
+e ~ore3/b5 fast-transport-belt -256,13 E net=ore3
+e ~ore3/b6 fast-transport-belt -255,13 E net=ore3
+e ~ore3/b7 fast-transport-belt -254,13 E net=ore3
+e ~ore3/b8 fast-transport-belt -253,13 E net=ore3
+e ~ore3/b9 fast-transport-belt -252,13 E net=ore3
+e ~ore3/b10 fast-transport-belt -251,13 E net=ore3
+e ~ore3/b11 fast-transport-belt -250,13 E net=ore3
+e ~ore3/b12 fast-transport-belt -249,13 E net=ore3
+e ~ore3/b13 fast-transport-belt -248,13 E net=ore3
+e ~ore3/b14 fast-transport-belt -247,13 E net=ore3
+e ~ore3/b15 fast-transport-belt -246,13 E net=ore3
+e ~ore3/b16 fast-transport-belt -245,13 E net=ore3
+e ~ore3/b17 fast-transport-belt -244,13 E net=ore3
+e ~ore3/b18 fast-transport-belt -243,13 E net=ore3
+e ~ore3/b19 fast-transport-belt -242,13 E net=ore3
+e ~ore3/b20 fast-transport-belt -241,13 E net=ore3
+e ~ore3/b21 fast-transport-belt -240,13 E net=ore3
+e ~ore3/b22 fast-transport-belt -239,13 E net=ore3
+e ~ore3/b23 fast-transport-belt -238,13 E net=ore3
+e ~ore3/b24 fast-transport-belt -237,13 E net=ore3
+e ~ore3/b25 fast-transport-belt -236,13 E net=ore3
+e ~ore3/b26 fast-transport-belt -235,13 E net=ore3
+e ~ore3/b27 fast-transport-belt -234,13 E net=ore3
+e ~ore3/b28 fast-transport-belt -233,13 E net=ore3
+e ~ore3/b29 fast-transport-belt -232,13 E net=ore3
+e ~ore3/b30 fast-transport-belt -231,13 E net=ore3
+e ~ore3/b31 fast-transport-belt -230,13 E net=ore3
+e ~ore3/b32 fast-transport-belt -229,13 E net=ore3
+e ~ore3/b33 fast-transport-belt -228,13 E net=ore3
+e ~ore3/b34 fast-transport-belt -227,13 E net=ore3
+e ~ore3/b35 fast-transport-belt -226,13 E net=ore3
+e ~ore3/b36 fast-transport-belt -225,13 E net=ore3
+e ~ore3/b37 fast-transport-belt -224,13 E net=ore3
+e ~ore3/b38 fast-transport-belt -223,13 E net=ore3
+e ~ore3/b39 fast-transport-belt -222,13 E net=ore3
+e ~ore3/b40 fast-transport-belt -221,13 E net=ore3
+e ~ore3/b41 fast-transport-belt -220,13 E net=ore3
+e ~ore3/b42 fast-transport-belt -219,13 E net=ore3
+e ~ore3/b43 fast-transport-belt -218,13 E net=ore3
+e ~ore3/b44 fast-transport-belt -217,13 E net=ore3
+e ~ore3/b45 fast-transport-belt -216,13 E net=ore3
+e ~ore3/b46 fast-transport-belt -215,13 E net=ore3
+e ~ore3/b47 fast-transport-belt -214,13 E net=ore3
+e ~ore3/b48 fast-transport-belt -213,13 E net=ore3
+e ~ore3/b49 fast-transport-belt -212,13 E net=ore3
+e ~ore3/b50 fast-transport-belt -211,13 E net=ore3
+e ~ore3/b51 fast-transport-belt -210,13 E net=ore3
+e ~ore3/b52 fast-transport-belt -209,13 E net=ore3
+e ~ore4/b0 fast-transport-belt -206,13 E net=ore4
+e ~ore4/b1 fast-transport-belt -205,13 E net=ore4
+e ~ore4/b2 fast-transport-belt -204,13 E net=ore4
+e ~ore4/b3 fast-transport-belt -203,13 E net=ore4
+e ~ore4/b4 fast-transport-belt -202,13 E net=ore4
+e ~ore4/b5 fast-transport-belt -201,13 E net=ore4
+e ~ore4/b6 fast-transport-belt -200,13 E net=ore4
+e ~ore4/b7 fast-transport-belt -199,13 E net=ore4
+e ~ore4/b8 fast-transport-belt -198,13 E net=ore4
+e ~ore4/b9 fast-transport-belt -197,13 E net=ore4
+e ~ore4/b10 fast-transport-belt -196,13 E net=ore4
+e ~ore4/b11 fast-transport-belt -195,13 E net=ore4
+e ~ore4/b12 fast-transport-belt -194,13 E net=ore4
+e ~ore4/b13 fast-transport-belt -193,13 E net=ore4
+e ~ore4/b14 fast-transport-belt -192,13 E net=ore4
+e ~ore4/b15 fast-transport-belt -191,13 E net=ore4
+e ~ore4/b16 fast-transport-belt -190,13 E net=ore4
+e ~ore4/b17 fast-transport-belt -189,13 E net=ore4
+e ~ore4/b18 fast-transport-belt -188,13 E net=ore4
+e ~ore4/b19 fast-transport-belt -187,13 E net=ore4
+e ~ore4/b20 fast-transport-belt -186,13 E net=ore4
+e ~ore4/b21 fast-transport-belt -185,13 E net=ore4
+e ~ore4/b22 fast-transport-belt -184,13 E net=ore4
+e ~ore4/b23 fast-transport-belt -183,13 E net=ore4
+e ~ore4/b24 fast-transport-belt -182,13 E net=ore4
+e ~ore4/b25 fast-transport-belt -181,13 E net=ore4
+e ~ore4/b26 fast-transport-belt -180,13 E net=ore4
+e ~ore4/b27 fast-transport-belt -179,13 E net=ore4
+e ~ore4/b28 fast-transport-belt -178,13 E net=ore4
+e ~ore4/b29 fast-transport-belt -177,13 E net=ore4
+e ~ore4/b30 fast-transport-belt -176,13 E net=ore4
+e ~ore4/b31 fast-transport-belt -175,13 E net=ore4
+e ~ore4/b32 fast-transport-belt -174,13 E net=ore4
+e ~ore4/b33 fast-transport-belt -173,13 E net=ore4
+e ~ore4/b34 fast-transport-belt -172,13 E net=ore4
+e ~ore4/b35 fast-transport-belt -171,13 E net=ore4
+e ~ore4/b36 fast-transport-belt -170,13 E net=ore4
+e ~ore4/b37 fast-transport-belt -169,13 E net=ore4
+e ~ore4/b38 fast-transport-belt -168,13 E net=ore4
+e ~ore4/b39 fast-transport-belt -167,13 E net=ore4
+e ~ore4/b40 fast-transport-belt -166,13 E net=ore4
+e ~ore4/b41 fast-transport-belt -165,13 E net=ore4
+e ~ore4/b42 fast-transport-belt -164,13 E net=ore4
+e ~ore4/b43 fast-transport-belt -163,13 E net=ore4
+e ~ore4/b44 fast-transport-belt -162,13 E net=ore4
+e ~ore4/b45 fast-transport-belt -161,13 E net=ore4
+e ~ore4/b46 fast-transport-belt -160,13 E net=ore4
+e ~ore4/b47 fast-transport-belt -159,13 E net=ore4
+e ~ore4/b48 fast-transport-belt -158,13 E net=ore4
+e ~ore4/b49 fast-transport-belt -157,13 E net=ore4
+e ~ore4/b50 fast-transport-belt -156,13 E net=ore4
+e ~ore4/b51 fast-transport-belt -155,13 E net=ore4
+e ~ore4/b52 fast-transport-belt -154,13 E net=ore4
+e ~ore5/b0 fast-transport-belt -151,13 E net=ore5
+e ~ore5/b1 fast-transport-belt -150,13 E net=ore5
+e ~ore5/b2 fast-transport-belt -149,13 E net=ore5
+e ~ore5/b3 fast-transport-belt -148,13 E net=ore5
+e ~ore5/b4 fast-transport-belt -147,13 E net=ore5
+e ~ore5/b5 fast-transport-belt -146,13 E net=ore5
+e ~ore5/b6 fast-transport-belt -145,13 E net=ore5
+e ~ore5/b7 fast-transport-belt -144,13 E net=ore5
+e ~ore5/b8 fast-transport-belt -143,13 E net=ore5
+e ~ore5/b9 fast-transport-belt -142,13 E net=ore5
+e ~ore5/b10 fast-transport-belt -141,13 E net=ore5
+e ~ore5/b11 fast-transport-belt -140,13 E net=ore5
+e ~ore5/b12 fast-transport-belt -139,13 E net=ore5
+e ~ore5/b13 fast-transport-belt -138,13 E net=ore5
+e ~ore5/b14 fast-transport-belt -137,13 E net=ore5
+e ~ore5/b15 fast-transport-belt -136,13 E net=ore5
+e ~ore5/b16 fast-transport-belt -135,13 E net=ore5
+e ~ore5/b17 fast-transport-belt -134,13 E net=ore5
+e ~ore5/b18 fast-transport-belt -133,13 E net=ore5
+e ~ore5/b19 fast-transport-belt -132,13 E net=ore5
+e ~ore5/b20 fast-transport-belt -131,13 E net=ore5
+e ~ore5/b21 fast-transport-belt -130,13 E net=ore5
+e ~ore5/b22 fast-transport-belt -129,13 E net=ore5
+e ~ore5/b23 fast-transport-belt -128,13 E net=ore5
+e ~ore5/b24 fast-transport-belt -127,13 E net=ore5
+e ~ore5/b25 fast-transport-belt -126,13 E net=ore5
+e ~ore5/b26 fast-transport-belt -125,13 E net=ore5
+e ~ore5/b27 fast-transport-belt -124,13 E net=ore5
+e ~ore5/b28 fast-transport-belt -123,13 E net=ore5
+e ~ore5/b29 fast-transport-belt -122,13 net=ore5
+e ~ore5/b30 fast-transport-belt -122,12 E net=ore5
+e ~south/b0 fast-transport-belt -428,-5 E net=south
+e ~south/b1 fast-transport-belt -427,-5 E net=south
+e ~south/b2 fast-transport-belt -426,-5 E net=south
+e ~south/b3 fast-transport-belt -425,-5 E net=south
+e ~south/b4 fast-transport-belt -424,-5 E net=south
+e ~south/b5 fast-transport-belt -423,-5 E net=south
+e ~south/b6 fast-transport-belt -422,-5 S net=south
+e ~south/b7 fast-transport-belt -422,-4 S net=south
+e ~south/b8 fast-transport-belt -422,-3 S net=south
+e ~south/b9 fast-transport-belt -422,-2 S net=south
+e ~south/b10 fast-transport-belt -422,-1 S net=south
+e ~south/b11 fast-transport-belt -422,0 S net=south
+e ~south/b12 fast-transport-belt -422,1 S net=south
+e ~south/b13 fast-transport-belt -422,2 S net=south
+e ~south/b14 fast-transport-belt -422,3 S net=south
+e ~south/b15 fast-transport-belt -422,4 E net=south
+e ~south/b16 fast-transport-belt -421,4 E net=south
+e ~south/b17 fast-transport-belt -420,4 E net=south
+e ~south/b18 fast-transport-belt -419,4 E net=south
+e ~south/b19 fast-transport-belt -418,4 E net=south
+e ~south/b20 fast-transport-belt -417,4 S net=south
+e ~south/b21 fast-transport-belt -417,5 S net=south
+e ~south/b22 fast-transport-belt -417,6 S net=south
+e ~south/b23 fast-transport-belt -417,7 S net=south
+e ~south/b24 fast-transport-belt -417,8 S net=south
+e ~south/b25 fast-transport-belt -417,9 S net=south
+e ~south/b26 fast-transport-belt -417,10 S net=south
+e ~south/b27 fast-transport-belt -417,11 S net=south
+e ~south/b28 fast-transport-belt -417,12 S net=south
+e ~south/b29 fast-transport-belt -417,13 S net=south
+e ~south/b30 fast-transport-belt -417,14 S net=south
+e ~south/b31 fast-transport-belt -417,15 S net=south
+e ~south/b32 fast-transport-belt -417,16 S net=south
+e ~south/b33 fast-transport-belt -417,17 S net=south
+e ~south/b34 fast-transport-belt -417,18 S net=south
+e ~south/b35 fast-transport-belt -417,19 S net=south
+e ~south/b36 fast-transport-belt -417,20 S net=south
+e ~south/b37 fast-transport-belt -417,21 S net=south
+e ~south/b38 fast-transport-belt -417,22 S net=south
+e ~south/b39 fast-transport-belt -417,23 S net=south
+e ~south/b40 fast-transport-belt -417,24 S net=south
+e ~south/b41 fast-transport-belt -417,25 S net=south
+e ~south/b42 fast-transport-belt -417,26 S net=south
+e ~south/b43 fast-transport-belt -417,27 E net=south
+e ~south/b44 fast-transport-belt -416,27 E net=south
+e ~south/b45 fast-transport-belt -415,27 E net=south
+e ~south/b46 fast-transport-belt -414,27 E net=south
+e ~south/b47 fast-transport-belt -413,27 E net=south
+e ~south/b48 fast-transport-belt -412,27 E net=south
+e ~south/b49 fast-transport-belt -411,27 E net=south
+e ~south/b50 fast-transport-belt -410,27 E net=south
+e ~south/b51 fast-transport-belt -409,27 E net=south
+e ~south/b52 fast-transport-belt -408,27 E net=south
+e ~south/b53 fast-transport-belt -407,27 E net=south
+e ~south/b54 fast-transport-belt -406,27 E net=south
+e ~south/b55 fast-transport-belt -405,27 E net=south
+e ~south/b56 fast-transport-belt -404,27 E net=south
+e ~south/b57 fast-transport-belt -403,27 E net=south
+e ~south/b58 fast-transport-belt -402,27 E net=south
+e ~south/b59 fast-transport-belt -401,27 E net=south
+e ~south/b60 fast-transport-belt -400,27 E net=south
+e ~south/b61 fast-transport-belt -399,27 E net=south
+e ~south/b62 fast-transport-belt -398,27 E net=south
+e ~south/b63 fast-transport-belt -397,27 E net=south
+e ~south/b64 fast-transport-belt -396,27 E net=south
+e ~south/b65 fast-transport-belt -432,17 E net=south
+e ~south/b66 fast-transport-belt -431,17 E net=south
+e ~south/b67 fast-transport-belt -430,17 E net=south
+e ~south/b68 fast-transport-belt -429,17 E net=south
+e ~south/b69 fast-transport-belt -428,17 E net=south
+e ~south/b70 fast-transport-belt -427,17 E net=south
+e ~south/b71 fast-transport-belt -426,17 E net=south
+e ~south/b72 fast-transport-belt -425,17 E net=south
+e ~south/b73 fast-transport-belt -424,17 E net=south
+e ~south/b74 fast-transport-belt -423,17 E net=south
+e ~south/b75 fast-transport-belt -422,17 E net=south
+e ~south/b76 fast-transport-belt -421,17 E net=south
+e ~south/b77 fast-transport-belt -420,17 E net=south
+e ~south/b78 fast-transport-belt -419,17 E net=south
+e ~south/b79 fast-transport-belt -418,17 E net=south
+e +power/seam big-electric-pole -118,9
+e +power/b1 big-electric-pole -179,-3
+e +power/b2 big-electric-pole -146,3
+e +power/b3 big-electric-pole -175,0
+e +power/b4 big-electric-pole -205,2
+e +power/b5 big-electric-pole -255,-3
+e +power/b6 big-electric-pole -233,0
+e +power/b7 big-electric-pole -256,1
+e +power/b8 big-electric-pole -304,-2
+e +power/b9 big-electric-pole -285,0
+e +power/b10 big-electric-pole -356,1
+e +power/b11 big-electric-pole -332,0
+e +power/b12 big-electric-pole -402,-16
+e +power/b13 big-electric-pole -383,-9
+e +power/b14 big-electric-pole -427,-19
+w 0 copper +power/seam +power/b2
+w 0 copper +power/b2 +power/b3
+w 0 copper +power/b3 +power/b1
+w 0 copper +power/b1 +power/b4
+w 0 copper +power/b4 +power/b6
+w 0 copper +power/b6 +power/b5
+w 0 copper +power/b5 +power/b7
+w 0 copper +power/b7 +power/b9
+w 0 copper +power/b9 +power/b8
+w 0 copper +power/b8 +power/b11
+w 0 copper +power/b11 +power/b10
+w 0 copper +power/b10 +power/b13
+w 0 copper +power/b13 +power/b12
+w 0 copper +power/b12 +power/b14
+w 0 copper +power/b14 a/row/0/b/7
+e +power/join_rp roboport -134,-2
+e +power/join_bp big-electric-pole -137,-1
+w 0 copper +power/b2 +power/join_bp

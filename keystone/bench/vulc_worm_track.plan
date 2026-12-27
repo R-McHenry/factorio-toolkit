@@ -1,0 +1,3 @@
+from vend
+on look repeat 30s when time > 0 do game --file vulc_worm_track.lua
+end +1h50m

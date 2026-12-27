@@ -989,6 +989,9 @@ commands on the live game (K17).
     hold while no spidertron has the name.
 
   With no comparison a count holds at 1 or more.
+  A test reads the play's surface, or the one it names at its end: `stands foundry >= 5 on
+  vulcanus`. A surface the game has not made yet has none of anything. `research`, `done`,
+  `built`, `arrived` and `time` are of no one surface and take none.
 - **K35.** `research` skips a name already researched: a line says which, and it is no
   finding. A technology may be named without its level (`mining-productivity`): it is the
   first of its levels not researched yet, and K31 takes the name as one the game has. A

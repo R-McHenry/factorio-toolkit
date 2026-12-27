@@ -59,6 +59,7 @@ class FakePlanner(FakeGame):
         self.capitals = []          # the tick of every capital read
         # the probe's raw reply (fk/game/lua/probe.lua), a function of the tick: a test sets it
         self.probe_of = lambda t: {}
+        self.made_on = {}           # {surface: what is made there at a tick, None: not made yet}
         self.runs = []              # every tick run_to was asked for
         self.samples = []           # the tick of every sample
         self.speeds = []
@@ -82,6 +83,11 @@ class FakePlanner(FakeGame):
             return json.dumps(got)
         if SAMPLE_MARK in code:
             t = self.now
+            for name, made in self.made_on.items():     # another surface's sample (K34)
+                if f'game.get_surface("{name}")' in code:
+                    got = made(t)
+                    return "no force or surface" if got is None else json.dumps(
+                        {"tick": t, "made": got})
             self.samples.append(t)
             res = self.research_of(t)
             return json.dumps({"tick": t, "made": self.made(t) or [], "used": self.used(t) or [],

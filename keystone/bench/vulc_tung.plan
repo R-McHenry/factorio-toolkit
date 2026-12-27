@@ -1,0 +1,22 @@
+# written by vulc_tung_gen.py: from the worm's plan's end save, the tungsten line by robots
+from vkill
+on probe repeat 10s when time >= 1s do game --file vulc_tung_probe.lua
+[
+  game --file vulc_tung_give.lua
+  request @-99,22 cargo-landing-pad fast-transport-belt=647 fast-underground-belt=6 advanced-circuit=140 electric-engine-unit=140 electric-mining-drill=14 on vulcanus
+  decon -149,-58,-117,-1 on vulcanus
+  game --file vulc_tung_rocks.lua
+  request @-4,24 requester-chest tungsten-ore=200 carbon=60 on vulcanus
+  request @2,24 requester-chest tungsten-ore=200 carbon=60 on vulcanus
+  request @15,35 requester-chest advanced-circuit=140 electric-engine-unit=140 tungsten-carbide=280 electric-mining-drill=14 on vulcanus
+  game --file spider.lua go -200,20 -300,10 -400,0 unit=vspider
+  when arrived vspider
+  line: paste vulc_tung_line.fkp @0,0 ghosts on vulcanus
+  when built line
+  warn "LINE BUILT"
+  when research metallurgic-science-pack
+  warn "PACK STUDY"
+  at 120m
+  save vtung
+]
+end +51m

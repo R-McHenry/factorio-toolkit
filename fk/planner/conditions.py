@@ -46,24 +46,32 @@ Each test keeps what the game read at its last look, for the line a statement ne
                           since it was built; 0 where none stands
     arrived NAME          the spidertron of that name stands with no destination left
 
+A test but ``research``, ``done``, ``built``, ``arrived`` and ``time`` reads the play's surface, or
+the one it names at its end: ``made tungsten-plate >= 1 on vulcanus`` (K34). A surface that is not
+made yet has none of anything.
+
 ``OP`` is one of ``>= <= > < == !=``; a test may be written without spaces (``ghosts<=0``) or
 with a colon after its first word (``made:iron-plate>=100``). No name is built in: an item or an
 entity no one listed is counted all the same (K20).
 """
 from __future__ import annotations
 
+import dataclasses
 import re
 from dataclasses import dataclass, field
 from functools import cached_property
 
 from .record import ALERTS as ALERT_KINDS       # the alerts a test may read (K25, K32)
 
-__all__ = ["Look", "Test", "Cond", "parse_cond", "holds", "cond_text", "tests_of", "asks_of"]
+__all__ = ["Look", "Test", "Cond", "parse_cond", "holds", "cond_text", "tests_of", "asks_of",
+           "surfaces_of"]
 
 _OPS = (">=", "<=", "==", "!=", ">", "<")
 _SPLIT = re.compile(r"(>=|<=|==|!=|>|<|=)")
 _KINDS = ("made", "used", "have", "stands", "ghosts", "research", "done", "built", "time",
           "flow", "alert", "free", "robots", "finished", "arrived")
+#: the tests that read no one surface
+_EVERYWHERE = frozenset({"research", "done", "built", "arrived", "time"})
 #: the robots a test may count (K34), and the part of them
 ROBOT_KINDS = ("construction", "logistic")
 ROBOT_PARTS = ("idle", "busy")
@@ -99,6 +107,8 @@ class Look:
     finished: dict = field(default_factory=dict)    # {(x, y): crafts finished by the machine on
                                                     # that cell}, for the cells the plan names
     arrived: dict = field(default_factory=dict)     # {spidertron name: no destination left}
+    surfaces: dict = field(default_factory=dict)    # {surface: Look} of the surfaces the plan's
+                                                    # conditions name
 
     @cached_property
     def facing(self) -> dict:
@@ -112,8 +122,12 @@ class Test:
                                     # "done NAME", "built NAME", "ghosts", "time"
     op: str = ">="
     value: float = 1
+    on: str | None = None           # the surface it reads; None: the play's
 
     def text(self) -> str:
+        return self._text() + (f" on {self.on}" if self.on else "")
+
+    def _text(self) -> str:
         if self.subject.split(" ")[0] in ("research", "done", "built", "arrived"):
             return self.subject
         if self.subject.startswith("flow "):
@@ -214,7 +228,16 @@ def parse_cond(tokens, pos: int = 0):
             if take() != ")":
                 raise ValueError("a `(` of a condition is never closed")
             return e
-        return ("test", test())
+        t = test()
+        if peek() == "on":
+            take()
+            t = dataclasses.replace(t, on=take())
+            if t.on in (None, "and", "or", "(", ")"):
+                raise ValueError(f"{t.subject} on takes a surface: made iron-plate >= 1 on vulcanus")
+            kind = t.subject.partition(" ")[0]
+            if kind in _EVERYWHERE:
+                raise ValueError(f"{kind} is read on no one surface: leave out `on {t.on}`")
+        return ("test", t)
 
     def test():
         kind = take()
@@ -242,7 +265,7 @@ def parse_cond(tokens, pos: int = 0):
             name = take()
             if name is None or not _CELL.fullmatch(name):
                 raise ValueError(f"finished takes a cell, got {name!r}: finished @X,Y >= 10")
-        elif kind == "ghosts" and peek() not in (None, "and", "or", "(", ")") \
+        elif kind == "ghosts" and peek() not in (None, "and", "or", "(", ")", "on") \
                 and peek() not in _OPS:
             name = take()
         elif kind == "alert":
@@ -250,7 +273,7 @@ def parse_cond(tokens, pos: int = 0):
             if which not in ALERT_KINDS:
                 raise ValueError(f"alert takes one of {', '.join(ALERT_KINDS)}, got {which!r}")
             name = which
-            if peek() not in (None, "and", "or", "(", ")") and peek() not in _OPS:
+            if peek() not in (None, "and", "or", "(", ")", "on") and peek() not in _OPS:
                 name = f"{which} {take()}"
         subject = f"{kind} {name}" if name else kind
         if peek() in _OPS:
@@ -262,7 +285,7 @@ def parse_cond(tokens, pos: int = 0):
         if kind == "flow":
             raise ValueError("flow takes a comparison: flow iron-plate >= 45/s")
         if kind in ("ghosts", "time"):
-            if kind == "time" and peek() not in (None, "and", "or", ")"):
+            if kind == "time" and peek() not in (None, "and", "or", ")", "on"):
                 return Test(subject, ">=", _number(take()))
             raise ValueError(f"{kind} takes a comparison: {kind} <= 0" if kind == "ghosts"
                              else "time takes a time: time >= 2h")
@@ -303,11 +326,19 @@ def tests_of(cond: Cond) -> tuple:
     return tuple(out)
 
 
-def asks_of(cond: Cond) -> tuple:
+def surfaces_of(cond: Cond) -> tuple:
+    """The surfaces a condition names, in order."""
+    return tuple(dict.fromkeys(t.on for t in tests_of(cond) if t.on))
+
+
+def asks_of(cond: Cond, on: str | None = None) -> tuple:
     """What a condition asks of single places, beside what every look reads (K34): ``(the cells
-    its finished tests name, the spidertrons its arrived tests name)``."""
+    its finished tests name, the spidertrons its arrived tests name)``, of its tests on surface
+    ``on`` (None: the play's)."""
     cells, spiders = [], []
     for t in tests_of(cond):
+        if t.on != on:
+            continue
         kind, _, name = t.subject.partition(" ")
         if kind == "finished":
             m = _CELL.fullmatch(name)
@@ -406,13 +437,14 @@ def holds(cond: Cond, look: Look) -> tuple:
     def go(t):
         if t[0] == "test":
             test = t[1]
+            here = look.surfaces.get(test.on, Look(tick=look.tick)) if test.on else look
             if test.subject.startswith("flow "):
                 # K16: the least the last minute made is what is reported; the test holds
                 # only for every rate the looks allow
-                lo, hi = _flow(look, test.subject.partition(" ")[2])
+                lo, hi = _flow(here, test.subject.partition(" ")[2])
                 v, ok = lo, _flow_holds(lo, hi, test.op, test.value)
             else:
-                v = _read(test, look)
+                v = _read(test, here)
                 ok = v == v and _cmp(v, test.op, test.value)
             seen.append((test.text(), v, ok))
             return ok

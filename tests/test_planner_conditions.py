@@ -113,6 +113,24 @@ class CountsTest(unittest.TestCase):
         self.assertTrue(holds("research automation", C.Look(researched=frozenset({"automation"}))))
         self.assertFalse(holds("research automation", C.Look()))
 
+    def test_K34_a_test_reads_the_surface_it_names(self):
+        """`on SURFACE` at a test's end; a surface not made yet has none of anything."""
+        look = C.Look(made={"iron-plate": 5}, stands={"foundry": 0}, surfaces={
+            "vulcanus": C.Look(made={"iron-plate": 100}, stands={"foundry": 9},
+                               alerts={"lost": {"gun-turret": 2}})})
+        self.assertTrue(holds("made iron-plate >= 100 on vulcanus", look))
+        self.assertFalse(holds("made iron-plate >= 100", look))
+        self.assertTrue(holds("stands foundry on vulcanus and made iron-plate <= 5", look))
+        self.assertTrue(holds("alert lost on vulcanus", look))
+        self.assertTrue(holds("ghosts <= 0 on fulgora", look))
+        self.assertFalse(holds("made iron-plate on fulgora", look))
+        c = cond("made iron-plate >= 1 on vulcanus or stands lab on fulgora")
+        self.assertEqual(C.surfaces_of(c), ("vulcanus", "fulgora"))
+        self.assertEqual(C.tests_of(c)[0].text(), "made iron-plate >= 1 on vulcanus")
+        for bad in ("research automation on vulcanus", "time >= 1h on vulcanus", "made coal on"):
+            with self.assertRaises(ValueError, msg=bad):
+                C.parse_cond(bad.split())
+
     def test_K25_an_alert_reads_its_kind_whole_or_by_name(self):
         """alert KIND [NAME] [OP N] reads the look's alerts; with no comparison it is >= 1."""
         look = C.Look(alerts={"lost": {"gun-turret": 2, "land-mine": 5},

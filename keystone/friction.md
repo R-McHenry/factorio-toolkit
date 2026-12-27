@@ -4,3 +4,5 @@
 - (core3) An open port no net reaches (the accumulators' bench) is judged complete.
 - (vulcanus) The library's OffshorePump says water though it stands in lava; the judge then finds two fluids in one pipe.
 - (vulcanus) `write_layout` joins two power grids meant to stay apart; the site script writes its own text.
+- (vulcanus) `fk decon` orders out nothing over a dead worm's 41 pieces (corpses are skipped); a planner in the game takes them. `bench/vulc_tung_rocks.lua` orders them out meanwhile.
+- (vulcanus) A paste over ground not yet generated is refused whole; the spider walked there first.

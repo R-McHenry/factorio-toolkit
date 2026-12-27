@@ -1,0 +1,110 @@
+# written by vulc_worm_block.py: from the start's end save, the block is built and loaded by robots once the worm has gone by on the far side, before its next pass
+from vend
+on probe repeat 10s when time >= 1s do game --file vulc_worm_probe.lua
+[
+  game --file vulc_worm_give.lua
+  request @-99,22 cargo-landing-pad gun-turret=96 piercing-rounds-magazine=576 on vulcanus
+  at 60m
+  block: paste vulc_worm_block.fkp @0,0 ghosts on vulcanus
+  carry piercing-rounds-magazine 6 in @-127,-31 on vulcanus
+  carry piercing-rounds-magazine 6 in @-125,-31 on vulcanus
+  carry piercing-rounds-magazine 6 in @-123,-31 on vulcanus
+  carry piercing-rounds-magazine 6 in @-121,-31 on vulcanus
+  carry piercing-rounds-magazine 6 in @-119,-31 on vulcanus
+  carry piercing-rounds-magazine 6 in @-117,-31 on vulcanus
+  carry piercing-rounds-magazine 6 in @-127,-29 on vulcanus
+  carry piercing-rounds-magazine 6 in @-125,-29 on vulcanus
+  carry piercing-rounds-magazine 6 in @-123,-29 on vulcanus
+  carry piercing-rounds-magazine 6 in @-121,-29 on vulcanus
+  carry piercing-rounds-magazine 6 in @-119,-29 on vulcanus
+  carry piercing-rounds-magazine 6 in @-117,-29 on vulcanus
+  carry piercing-rounds-magazine 6 in @-127,-27 on vulcanus
+  carry piercing-rounds-magazine 6 in @-125,-27 on vulcanus
+  carry piercing-rounds-magazine 6 in @-123,-27 on vulcanus
+  carry piercing-rounds-magazine 6 in @-121,-27 on vulcanus
+  carry piercing-rounds-magazine 6 in @-119,-27 on vulcanus
+  carry piercing-rounds-magazine 6 in @-117,-27 on vulcanus
+  carry piercing-rounds-magazine 6 in @-127,-25 on vulcanus
+  carry piercing-rounds-magazine 6 in @-125,-25 on vulcanus
+  carry piercing-rounds-magazine 6 in @-123,-25 on vulcanus
+  carry piercing-rounds-magazine 6 in @-121,-25 on vulcanus
+  carry piercing-rounds-magazine 6 in @-119,-25 on vulcanus
+  carry piercing-rounds-magazine 6 in @-117,-25 on vulcanus
+  carry piercing-rounds-magazine 6 in @-127,-23 on vulcanus
+  carry piercing-rounds-magazine 6 in @-125,-23 on vulcanus
+  carry piercing-rounds-magazine 6 in @-123,-23 on vulcanus
+  carry piercing-rounds-magazine 6 in @-121,-23 on vulcanus
+  carry piercing-rounds-magazine 6 in @-119,-23 on vulcanus
+  carry piercing-rounds-magazine 6 in @-117,-23 on vulcanus
+  carry piercing-rounds-magazine 6 in @-127,-21 on vulcanus
+  carry piercing-rounds-magazine 6 in @-125,-21 on vulcanus
+  carry piercing-rounds-magazine 6 in @-123,-21 on vulcanus
+  carry piercing-rounds-magazine 6 in @-121,-21 on vulcanus
+  carry piercing-rounds-magazine 6 in @-119,-21 on vulcanus
+  carry piercing-rounds-magazine 6 in @-117,-21 on vulcanus
+  carry piercing-rounds-magazine 6 in @-127,-19 on vulcanus
+  carry piercing-rounds-magazine 6 in @-125,-19 on vulcanus
+  carry piercing-rounds-magazine 6 in @-123,-19 on vulcanus
+  carry piercing-rounds-magazine 6 in @-121,-19 on vulcanus
+  carry piercing-rounds-magazine 6 in @-119,-19 on vulcanus
+  carry piercing-rounds-magazine 6 in @-117,-19 on vulcanus
+  carry piercing-rounds-magazine 6 in @-127,-17 on vulcanus
+  carry piercing-rounds-magazine 6 in @-125,-17 on vulcanus
+  carry piercing-rounds-magazine 6 in @-123,-17 on vulcanus
+  carry piercing-rounds-magazine 6 in @-121,-17 on vulcanus
+  carry piercing-rounds-magazine 6 in @-119,-17 on vulcanus
+  carry piercing-rounds-magazine 6 in @-117,-17 on vulcanus
+  carry piercing-rounds-magazine 6 in @-127,-15 on vulcanus
+  carry piercing-rounds-magazine 6 in @-125,-15 on vulcanus
+  carry piercing-rounds-magazine 6 in @-123,-15 on vulcanus
+  carry piercing-rounds-magazine 6 in @-121,-15 on vulcanus
+  carry piercing-rounds-magazine 6 in @-119,-15 on vulcanus
+  carry piercing-rounds-magazine 6 in @-117,-15 on vulcanus
+  carry piercing-rounds-magazine 6 in @-127,-13 on vulcanus
+  carry piercing-rounds-magazine 6 in @-125,-13 on vulcanus
+  carry piercing-rounds-magazine 6 in @-123,-13 on vulcanus
+  carry piercing-rounds-magazine 6 in @-121,-13 on vulcanus
+  carry piercing-rounds-magazine 6 in @-119,-13 on vulcanus
+  carry piercing-rounds-magazine 6 in @-117,-13 on vulcanus
+  carry piercing-rounds-magazine 6 in @-127,-11 on vulcanus
+  carry piercing-rounds-magazine 6 in @-125,-11 on vulcanus
+  carry piercing-rounds-magazine 6 in @-123,-11 on vulcanus
+  carry piercing-rounds-magazine 6 in @-121,-11 on vulcanus
+  carry piercing-rounds-magazine 6 in @-119,-11 on vulcanus
+  carry piercing-rounds-magazine 6 in @-117,-11 on vulcanus
+  carry piercing-rounds-magazine 6 in @-127,-9 on vulcanus
+  carry piercing-rounds-magazine 6 in @-125,-9 on vulcanus
+  carry piercing-rounds-magazine 6 in @-123,-9 on vulcanus
+  carry piercing-rounds-magazine 6 in @-121,-9 on vulcanus
+  carry piercing-rounds-magazine 6 in @-119,-9 on vulcanus
+  carry piercing-rounds-magazine 6 in @-117,-9 on vulcanus
+  carry piercing-rounds-magazine 6 in @-127,-7 on vulcanus
+  carry piercing-rounds-magazine 6 in @-125,-7 on vulcanus
+  carry piercing-rounds-magazine 6 in @-123,-7 on vulcanus
+  carry piercing-rounds-magazine 6 in @-121,-7 on vulcanus
+  carry piercing-rounds-magazine 6 in @-119,-7 on vulcanus
+  carry piercing-rounds-magazine 6 in @-117,-7 on vulcanus
+  carry piercing-rounds-magazine 6 in @-127,-5 on vulcanus
+  carry piercing-rounds-magazine 6 in @-125,-5 on vulcanus
+  carry piercing-rounds-magazine 6 in @-123,-5 on vulcanus
+  carry piercing-rounds-magazine 6 in @-121,-5 on vulcanus
+  carry piercing-rounds-magazine 6 in @-119,-5 on vulcanus
+  carry piercing-rounds-magazine 6 in @-117,-5 on vulcanus
+  carry piercing-rounds-magazine 6 in @-127,-3 on vulcanus
+  carry piercing-rounds-magazine 6 in @-125,-3 on vulcanus
+  carry piercing-rounds-magazine 6 in @-123,-3 on vulcanus
+  carry piercing-rounds-magazine 6 in @-121,-3 on vulcanus
+  carry piercing-rounds-magazine 6 in @-119,-3 on vulcanus
+  carry piercing-rounds-magazine 6 in @-117,-3 on vulcanus
+  carry piercing-rounds-magazine 6 in @-127,-1 on vulcanus
+  carry piercing-rounds-magazine 6 in @-125,-1 on vulcanus
+  carry piercing-rounds-magazine 6 in @-123,-1 on vulcanus
+  carry piercing-rounds-magazine 6 in @-121,-1 on vulcanus
+  carry piercing-rounds-magazine 6 in @-119,-1 on vulcanus
+  carry piercing-rounds-magazine 6 in @-117,-1 on vulcanus
+  at 67m
+  decon -128,-32,-117,-1 on vulcanus
+  at 70m
+  save vkill
+]
+end +13m

@@ -154,6 +154,23 @@ class DoneTest(unittest.TestCase):
         d = Driver("[when made plate >= 3, warn x]", look=made_look("plate", 1)).run()
         self.assertEqual(state(d.p, 1).done, 3 * M)
 
+    def test_K34_a_play_waits_on_what_another_surface_made(self):
+        """`when ... on SURFACE` samples that surface, made or not yet; a flow keeps each
+        surface's looks apart, and a play taken up again has them."""
+        game = FakePlanner()
+        game.made_on["vulcanus"] = lambda t: None if t < 2 * M else {"plate": (t - 2 * M) // 60}
+        got = play(parse("[when made plate >= 60 on vulcanus, warn made\n"
+                         "when flow plate >= 0.9/s on vulcanus, warn flows]\nend 10m"), game, folder=None)
+        self.assertEqual(got.undone, ())
+        self.assertEqual([a.done >= 3 * M for a in got.actions], [True, True])
+        p = Play(parse("[when flow plate >= 1/s on vulcanus, warn x]\nend 10m"), 0)
+        look = C.Look(surfaces={"vulcanus": C.Look(made={"plate": 7})})
+        p.look(0, lambda: look, lambda a: None)
+        q = Play(parse("[when flow plate >= 1/s on vulcanus, warn x]\nend 10m"), 0)
+        q.restore(json.loads(json.dumps(p.snapshot())))
+        self.assertEqual(q.snapshot(), p.snapshot())
+        self.assertEqual(q._made["vulcanus"], [(0, {"plate": 7})])
+
     def test_K3_at_is_done_once_the_game_is_at_that_time(self):
         d = Driver("[at 5m, warn x]").run()
         self.assertEqual(d.tick_of("warn x"), 5 * M)

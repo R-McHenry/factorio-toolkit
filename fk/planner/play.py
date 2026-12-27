@@ -166,7 +166,8 @@ class Play:
         self._actions: list = []        # ActionRow, in the order they acted
         self._by_row: dict = {}         # id(State) -> index in _actions
         self._views: list = []
-        self._made: list = []           # [(tick, {item: made})] for flow tests, last 60 s (K3)
+        self._made: dict = {}           # {surface or None: [(tick, {item: made})]} for flow
+                                        # tests, last 60 s (K3)
         self.stood: dict = {}           # surface -> (tick, the pieces read, what there was of
                                         # them), since the last action that could change it
         self.root = self._build(plan.body, (), None, 0)
@@ -306,31 +307,36 @@ class Play:
         done = frozenset(n for n, s in self.names.items() if s.done is not None)
         built = frozenset(n for n, s in self.names.items()
                           if s.kind == "action" and s.built is not None)
-        return dataclasses.replace(look, tick=now, done=done, built=built, earlier=earlier)
+        surfaces = {name: dataclasses.replace(there, tick=now,
+                                              earlier=self._history(there, now, name))
+                    for name, there in look.surfaces.items()}
+        return dataclasses.replace(look, tick=now, done=done, built=built, earlier=earlier,
+                                   surfaces=surfaces)
 
-    def _flow_items(self) -> frozenset:
-        """The items the plan's flow conditions name."""
+    def _flow_items(self, on=None) -> frozenset:
+        """The items the plan's flow conditions name on surface ``on`` (None: the play's)."""
         out = set()
         for s in self._leaves():
             cond = getattr(s.item, "cond", None)
             if cond is not None:
                 out.update(t.subject.partition(" ")[2] for t in C.tests_of(cond)
-                           if t.subject.startswith("flow "))
+                           if t.subject.startswith("flow ") and t.on == on)
         return frozenset(out)
 
-    def _history(self, look: C.Look, now: int) -> tuple:
+    def _history(self, look: C.Look, now: int, on=None) -> tuple:
         """The earlier looks' made counts a flow reads; this look is kept for the next ones. Kept:
-        every look in the last 60 s and the latest one before that."""
-        items = self._flow_items()
+        every look in the last 60 s and the latest one before that. Each surface has its own."""
+        items = self._flow_items(on)
         if not items:
             return ()
-        earlier = tuple(e for e in self._made if e[0] < now)
-        self._made = list(earlier) + [(now, {i: look.made.get(i, 0) for i in items})]
+        earlier = tuple(e for e in self._made.get(on, ()) if e[0] < now)
+        made = list(earlier) + [(now, {i: look.made.get(i, 0) for i in items})]
         cut = now - C.FLOW_TICKS
-        old = [e for e in self._made if e[0] <= cut]
+        old = [e for e in made if e[0] <= cut]
         if len(old) > 1:
             last = max(old, key=lambda e: e[0])
-            self._made = [e for e in self._made if e[0] > cut or e is last]
+            made = [e for e in made if e[0] > cut or e is last]
+        self._made[on] = made
         return earlier
 
     def pending_built(self) -> frozenset:
@@ -464,8 +470,11 @@ class Play:
                             [list(c), n] for c, n in s.upgrading),
                         "turned": None if s.turned is None else sorted(
                             [list(c), n, d] for c, n, d in s.turned)})
-        if out and self._made:      # the made counts a flow reads ride on the first entry (K8)
-            out[0]["made"] = [[t, m] for t, m in self._made]
+        if out and any(self._made.values()):      # the made counts a flow reads ride on the first entry (K8)
+            out[0]["made"] = [[t, m] for t, m in self._made.get(None, ())]
+            on = {k: [[t, m] for t, m in v] for k, v in self._made.items() if k is not None}
+            if on:
+                out[0]["made_on"] = on
         return out
 
     def restore(self, snap, actions=(), views=()):
@@ -494,7 +503,11 @@ class Play:
                     by[t.place] = t
                     if t.name:
                         self.names[t.name] = t
-        self._made = [(int(t), dict(m)) for e in snap for t, m in e.get("made", ())]
+        home = [(int(t), dict(m)) for e in snap for t, m in e.get("made", ())]
+        self._made = {None: home} if home else {}
+        for e in snap:
+            for k, v in (e.get("made_on") or {}).items():
+                self._made[k] = [(int(t), dict(m)) for t, m in v]
         self._actions = list(actions)
         self._views = list(views)
         self._by_row = {}
@@ -770,17 +783,29 @@ def _look_of(game, play_: Play, row) -> C.Look:
     done_techs = frozenset(research[2]) if research and len(research) > 2 else frozenset()
     # what the plan's conditions ask of single places: a machine's finished crafts at a cell,
     # a named spidertron having arrived (K34); read only where a condition names one
-    cells, spiders = set(), set()
-    for s in play_._leaves():
-        cond = getattr(s.item, "cond", None)
-        if cond is not None:
-            asked = C.asks_of(cond)
+    from . import record as rec
+    conds = [c for c in (getattr(s.item, "cond", None) for s in play_._leaves()
+                         if s.kind == "trigger" or s.done is None) if c is not None]
+
+    def probed(on):
+        cells, spiders = set(), set()
+        for cond in conds:
+            asked = C.asks_of(cond, on)
             cells.update(asked[0])
             spiders.update(asked[1])
-    finished, arrived = {}, {}
-    if cells or spiders:
-        from . import record as rec
-        finished, arrived = rec.probe(game, cells, spiders)
+        return rec.probe(on_surface(game, on), cells, spiders) if cells or spiders else ({}, {})
+    finished, arrived = probed(None)
+    # the surfaces the conditions name: a sample of each, where it is made
+    surfaces = {}
+    for on in dict.fromkeys(x for cond in conds for x in C.surfaces_of(cond)):
+        there = rec.sample_on(on_surface(game, on))
+        if there is not None:
+            surfaces[on] = C.Look(
+                tick=there.tick, made=there.made, used=there.used, stands=there.stands,
+                ghosts=there.ghosts, stock=there.stock, alerts=there.alerts or {},
+                owed=there.owed, robots={"construction": tuple(there.robots or (0, 0)),
+                                         "logistic": tuple(there.logistic or (0, 0))},
+                finished=probed(on)[0])
     later = glance.Later
     return C.Look(tick=row.tick, made=later(lambda: row.made), used=later(lambda: row.used),
                   stands=row.stands, ghosts=later(lambda: row.ghosts), researched=done_techs,
@@ -790,7 +815,7 @@ def _look_of(game, play_: Play, row) -> C.Look:
                   robots=later(lambda: {
                       "construction": tuple(row.robots or (0, 0)),
                       "logistic": tuple(getattr(row, "logistic", None) or (0, 0))}),
-                  finished=finished, arrived=arrived)
+                  finished=finished, arrived=arrived, surfaces=surfaces)
 
 
 def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: str = ".",

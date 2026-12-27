@@ -9,7 +9,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | | |
 |---|---|
 | Test files | 223 |
-| Tests | 2322 |
+| Tests | 2324 |
 | Of them xfail | 1 |
 | Tests naming no id | 57 |
 | Promises in SPEC.md | 300 |
@@ -34,7 +34,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 11 | 10 | 1 | 205 |
 | 14. Pictures | 9 | 9 | 0 | 24 |
-| 15. The planner and its plans | 39 | 38 | 1 | 379 |
+| 15. The planner and its plans | 39 | 38 | 1 | 381 |
 | 16. Covers | 14 | 14 | 0 | 114 |
 | 17. The language | 47 | 46 | 1 | 329 |
 | 18. Working with a game | 23 | 23 | 0 | 275 |
@@ -299,7 +299,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | K26 | 19 | test_api_p63_platform.py (2), test_facts_p62_platform.py (2), test_game_record.py (5), test_game_write.py (2), test_planner_play_items.py (8) |
 | K32 | 1 | test_planner_report_live.py (1) |
 | K33 | 1 | test_planner_report_live.py (1) |
-| K34 | 3 | test_game_memory.py (2), test_planner_report_live.py (1) |
+| K34 | 5 | test_game_memory.py (2), test_planner_conditions.py (1), test_planner_play.py (1), test_planner_report_live.py (1) |
 | K35 | 1 | test_planner_report_live.py (1) |
 | K36 | 1 | test_planner_report_live.py (1) |
 | K37 | 2 | test_astra_rates.py (1), test_planner_report_live.py (1) |
@@ -590,13 +590,13 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_picture_p26.py | 19 | 0 | B2 B16 G1 G5 G19 G23 V1 V2 V3 V4 V5 V6 V7 V8 V9 | V1 V2 V3 V4 V5 V6 V7 V8 V9 |
 | test_picture_p28_viewer.py | 5 | 0 | V1 V8 | V1 V8 |
 | test_planner_checkpoints.py | 21 | 0 | K8 K38 | K8 K38 |
-| test_planner_conditions.py | 18 | 0 | K3 K9 K16 K20 K25 | K3 K9 K16 K20 |
+| test_planner_conditions.py | 19 | 0 | K3 K9 K16 K20 K25 K34 | K3 K9 K16 K20 |
 | test_planner_kickoff.py | 23 | 0 | K8 K10 K12 X14 X15 X22 | K10 X14 X15 X22 |
 | test_planner_p34_rate_plan.py | 8 | 0 | J7 K24 O2 O7 | A2 K24 O7 |
 | test_planner_p45_turned_built.py | 9 | 0 | K8 K9 K16 X10 | K9 K16 X10 |
 | test_planner_p51_capital.py | 7 | 0 | K19 K20 K22 | K19 |
 | test_planner_plan.py | 30 | 0 | K1 K2 K3 K4 K5 K6 K8 K14 K15 K16 K21 X12 | K1 K2 K3 K4 K5 K6 K8 K14 K15 K16 K21 |
-| test_planner_play.py | 105 | 0 | K1 K2 K3 K4 K6 K7 K8 K9 K11 K12 K14 K16 K17 K18 K19 K20 K21 K22 X10 X11 X12 X14 X15 X17 X18 | K1 K2 K3 K4 K5 K6 K7 K8 K9 K11 K16 K17 K18 K19 K20 K21 X10 X11 X12 X13 X14 X15 X16 X17 X18 |
+| test_planner_play.py | 106 | 0 | K1 K2 K3 K4 K6 K7 K8 K9 K11 K12 K14 K16 K17 K18 K19 K20 K21 K22 K34 X10 X11 X12 X14 X15 X17 X18 | K1 K2 K3 K4 K5 K6 K7 K8 K9 K11 K16 K17 K18 K19 K20 K21 X10 X11 X12 X13 X14 X15 X16 X17 X18 |
 | test_planner_play_items.py | 16 | 0 | K16 K25 K26 X14 X15 | K16 K25 K26 X14 |
 | test_planner_record.py | 55 | 0 | K5 K6 K10 K11 K12 K13 K17 K19 K20 K22 K23 K25 X17 | K6 K10 K11 K12 K17 K18 K19 K20 K21 K22 K23 |
 | test_planner_report_live.py | 5 | 0 | K32 K33 K34 K35 K36 K37 | K32 K33 K34 K35 K36 K37 |

@@ -1,0 +1,4 @@
+# step 4: an hour more from the end of vulc_tung.plan, reading only
+from vtung
+on look repeat 1m when time >= 1s do game --file vulc_tung_after.lua
+end +61m

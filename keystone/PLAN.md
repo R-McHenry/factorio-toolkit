@@ -171,7 +171,15 @@ All were extended while running with nothing standing touched, and came back wit
 - Rocks under the ports gave 1,700 tungsten ore, enough but no more.
 - Given for the test: home's studies, and a ship overhead with all of it aboard at once.
 
-Not tried yet: the worm's fight there and the tungsten line by robots, the freight in real trips.
+**The worm, and the first packs** (`bench/vulc_worm_*`, `vulc_tung_*`; fair, one chain of plays from the dropped pod). Ninety-six gun turrets, six wide, on free ground at x -128..-117, y -32..-1, six piercing magazines in each: robots set the block in two minutes and load it in two more. The worm comes by every 27 minutes, the guns open on it, it charges them and is dead within ten seconds. **Four passes of four on the bench, two in the fair play, and the third pass in my own run: 19 to 38 turrets lost and never anything else.** Its body leaves 430 tungsten ore, which pays for the large drills of the line. Then robots lay the line west: first plate at minute 89:40, **first pack at 89:50, 72 a minute from 91 on**, and in the hour after nothing was touched.
+- It takes bullet damage 5 and shooting speed 4: some 2,500 red, 2,300 green, 1,900 military and 500 blue packs. They serve every other fight too.
+- Do not send less. Sixty-four piercing guns, or ninety-six at damage 3, fail, and a worm that lives runs on into the base and breaks up to four hundred pieces. Plain rounds want 120 guns at ten each. Mines do nothing to it.
+- The block weighs fourteen rockets, most of it rounds; the line eight.
+- A worm that sees nothing of ours sleeps; the base wakes this one.
+
+So **from the first pod to sixty packs a minute is an hour and a half**, and 46 + 14 + 8 rockets.
+
+Not tried yet: the freight in real trips.
 
 **The machine works and the launch yard** (`bench/vulc2_joinA.fk`, `vulc2_joinB.fk`), each joined end to end on flat ground there, fed free with molten metal, coal, calcite, acid, water and power:
 
