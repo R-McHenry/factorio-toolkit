@@ -111,6 +111,24 @@ What thirty launches an hour ask of the shared supplies, a minute: 1,500 copper,
 
 The works need new benches for this: concrete, electric engines, and what reactors are made of (heat pipes, exchangers, turbines, centrifuges). Seven studies stand between phase one and the silo: 2,450 red and green and 2,150 blue packs, forty minutes at sixty.
 
+## Vulcanus, and what comes home from it
+
+On paper, from the game's numbers; nothing of it is built. Phase two at home, melted and cast, digs 188 ore a second. That is 30 foundries to melt and up to 100 to cast, 325 MW, and some 100 large drills: one reactor cluster carries them.
+
+**Carbide comes home, not machines.** A foundry takes 50 carbide, 50 steel, 30 green circuits and 20 refined concrete. A rocket lifts five foundries, or carbide for ten; a large drill weighs as much as the carbide for one and a quarter. Home has the steel, the circuits and the concrete, so only the first few foundries come ready made and those make the rest at home. All 130 and the 100 drills are 8,500 carbide, seventeen rockets, where the machines would be thirty-one.
+
+So Vulcanus is a small place with four things to do: carbide, packs, calcite, and the rockets for them.
+
+| | an hour | rockets an hour |
+|---|---|---|
+| packs, sixty a minute (made in foundries, half more: 40 crafts) | 3,600 | 4 |
+| calcite for phase two at home, 225 a minute | 13,500 | 27 |
+| carbide for home's foundries, over some four hours | 2,100 | 4 |
+
+Tungsten for it: some 7.5 ore a second for the packs and 1.2 for home's carbide, a handful of large drills. **Calcite is the freight that never ends**, 270 slots of a hold every hour. It is also two in every ice chunk crushed the better way, so ships that catch enough chunks take this off Vulcanus's yard. That hangs on the same unknown as the size of the ship, below.
+
+The home mines need not wait for all of it. A row of furnaces is changed for foundries where it stands closest to running short: iron first, the eastern trio falling fastest.
+
 ## What it costs to build
 
 All of phase one, 28,000 pieces as drawn, takes 358,000 iron plates, 12,800 green circuits, 4,300 steel, 2,900 stone brick and 470 red circuits. **Two thirds of the iron, 240,000, is in 20,900 fast belts**, and few of them carry more than the fifteen a second of a yellow one. A yellow belt costs an eighth of a fast one and is changed for it in place when the need comes. So a layout is drawn once, on fast belts, and first built as its cheap twin: yellow on the same cells wherever the flow of its phase allows.
