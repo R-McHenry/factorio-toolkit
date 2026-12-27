@@ -41,28 +41,38 @@ Set aside: the east (528..1008, -272..288) has more ore, but fifty nests, no oil
 
 ## The bus
 
-It runs south from y 20, its west edge at x 120. Groups of four places with two free between, so that an underground reaches across any group. The places are given for phase two at once; what is built first is less. Belts are fast ones (30 a second) at first and express (45) where a lane fills up.
+It runs south from y 20, its west edge at x 120. **One item to a group, four places to every group**, two free between: a supply is then made larger by laying its next lanes, and a tap finds the same ground everywhere. Belts are fast ones (30 a second) at first and express (45) where a lane fills up. A group is laid with one, two or four lanes, never three: three do not balance with plain splitters.
 
-| places | carries | laid first | as built in phase two |
-|---|---|---|---|
-| 4 | iron | 4 | 1.5 belts past the circuits |
-| 4 | copper | 2 | 2.2 past the circuits |
-| 4 | green circuits | 1 | 2.0 |
-| 2 + 2 | steel, plastic | 1, 1 | 0.9, 1.0 |
-| 2 + 1 + 1 | red circuits, processing units, structures | 1, -, - | 0.4, under 0.1 each |
-| 2 + 2 | stone and brick, coal | 1, 1 | 0.8, 0.6 |
-| 1 | sulfur | 1 | a tenth |
-| 7 | nothing: kept free, on the east side | - | whatever we find out |
+| group, from the west | laid first | as built in phase two, express belts |
+|---|---|---|
+| iron | 4 | 1.5 past the circuits |
+| copper | 2 | 2.2 past the circuits |
+| green circuits | 1 | 2.0 |
+| steel | 1 | 0.9 |
+| plastic | 1 | 1.0 |
+| red circuits | 1 | 0.4 |
+| stone and brick | 1 | 0.8 |
+| coal | 1 | 0.6 |
+| sulfur | 1 | a tenth |
+| processing units | - | under 0.1 |
+| low density structures | - | under 0.1 |
+| two groups kept free | - | whatever we find out |
 
-A group is laid with one, two or four lanes, never three: three do not balance with plain splitters.
+Thirteen groups are 78 tiles, x 120..197. Users begin at x 204.
 
-Every supply joins its own lanes at the head, from however many places it is made in, and is balanced there, so that no user hangs on one maker. Circuits stand east of the bus from x 175 in rows of two cells, growing south; they take their iron and copper before the bus begins.
+A user's taps stand staggered along the bus, each a tap's length south of the one before, so that no taken belt comes up in the balancer of a neighbour. Makers stand on either side; a join takes them from the west or the east.
+
+Every supply joins its own lanes at the head, from however many places it is made in, and is balanced there, so that no user hangs on one maker. Circuits stand east of the bus in rows of two cells, growing south; they take their iron and copper before the bus begins.
 
 ## The core, as it is joined first
 
-All users stand east of the bus with their west edges at x 178 or beyond, for that is where their ports are; the west side is kept for later. From the north: green circuits, red circuits, the works, plastic and the refinery with sulfur, science, labs. That is the order in which a shortage is felt last to first, but for circuits and plastic, which must come before what they feed.
+All users stand east of the bus, for their ports are on their west edges; the west side is kept for later. From the north, makers before what they feed: green circuits, the refinery with plastic and sulfur, red circuits, then the works, science, labs. A shortage is felt from the south end first.
 
 The first joined base is this core alone: iron, copper, steel, coal, stone brick, crude and water come free onto the heads of their lanes at the rates of phase one as built, and nothing else is free. Mines into smelters are measured already; the long belts to the fields and the power plant come after.
+
+**Joined and run (27 December, `core.fk`):** 72 red, 60 green and 60 blue packs a minute with all 17 goods of the works kept at their limits. While everything filled at once copper was short (50 a second asked, 43 given), steel went to the works alone for 14 minutes, and science waited for red circuits for 17. With plastic's coal cut for 15 minutes red circuits lived on their belts for ten and no pack was lost. Sulfur came free and the packs were drained; no labs, no power plant, no robots at work. It was laid by the older order of the bus; what did not fit is mended in this page.
+
+Copper is therefore smelted at a full belt more than the sums ask: 8 + 8 segments, 60 a second.
 
 ## How we work
 
@@ -84,7 +94,7 @@ Each is one shared supply, or a small user of them; each grows at its open end. 
 | `blocks/smelter.fk` `Plates<ore, plate, n>` | a row at an ore field, 225 plates a minute a segment of 6 columns, 13 high; 8 segments fill a fast belt | 675 and 1,800 at 3 and 8; on half the ore exactly half, coal cut for 25 minutes and back: full again in three; extended while running, nothing standing touched |
 | `blocks/smelter.fk` `Steel<n>` | the same, each ore furnace handing to a steel furnace, no plate travels; 45 a minute a segment, 21 high, 8 at most | 45, 135 and 360 at 1, 3 and 8; the same tests |
 
-Phase one, as built: iron 8 + 8 + 7 segments, steel 8 + 3, copper 8 + 4.
+Phase one, as built: iron 8 + 8 + 7 segments, steel 8 + 3, copper 8 + 8.
 | `blocks/red.fk` `RedCircuits<n>` | red circuits from shared green circuits, plastic and copper; a cell is 45 x 18, 180 a minute, 4.9 MW; five to a row of fast belts, more rows below | 180, 360 and 899 at 1, 2 and 5; on half of one input half comes out, the far cells stopping first, and all recovers; extended while running, nothing standing touched |
 
 | `blocks/oil.fk` `Refinery<n>` | crude and water into gas, light and heavy oil, each on a pipe; a segment is 34 x 21, four refineries, 80 crude a second; cracks only what stands over | 160 crude at 2 segments gives 88 gas, 72 light, 40 heavy, or 156 gas if only gas is taken; stopped 15 minutes and back within one; extended while running, nothing standing touched |

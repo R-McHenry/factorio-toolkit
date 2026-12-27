@@ -1,0 +1,9 @@
+# The one-lane tap for a lane that shares its four places with another supply (steel+plastic, brick+coal): the lane
+# blocks' TapE1 spreads over all four places and would stand on the neighbour. Same rule: the user's belt is filled first.
+module CoreTap<item = iron-plate, belt = fast-transport-belt> box (0, 0) (1, 1) {
+  s = Literal<file="blocks/ents/core_tap.ent", belt=$belt> @(0, 0)
+  port i: in $item @(0, 0, n) rate=30/s
+  port o: out $item @(0, 1, s) rate=0/s
+  port t: out $item @(1, 1, e) rate=30/s
+  net n: i -> o, t
+}
