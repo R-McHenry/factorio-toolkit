@@ -1,0 +1,8 @@
+fkp 3 rows
+inst ports literal origin 0,0 rot 0
+inst r literal origin 0,0 rot 0
+inst s literal origin 0,0 rot 0
+cover power
+cover stands
+e ports/p0 roboport -18,93
+e ports/p1 roboport -46,50

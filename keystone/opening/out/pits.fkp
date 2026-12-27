@@ -1,0 +1,94 @@
+fkp 3 opening
+inst b1 literal origin 2,24 rot 0
+inst b2 literal origin 2,28 rot 0
+inst b3 literal origin 2,32 rot 0
+inst coal literal origin 48,47 rot 0
+inst cu1 literal origin -47,30 rot 0
+inst fe1 literal origin -24,72 rot 0
+inst fe2 literal origin -15,73 rot 0
+inst fe3 literal origin -6,74 rot 0
+inst labs literal origin 0,37 rot 0
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst ports literal origin 0,0 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+e cu1/a inserter -48,31 E
+e cu1/b inserter -46,31 W
+e cu1/c inserter -47,32
+e cu1/ca storage-chest -49,35
+e cu1/cb storage-chest -45,35
+e cu1/coal requester-chest -47,31 request_filters='{"sections":[{"filters":[{"comparator":"=","count":15,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e cu1/d inserter -48,33 E
+e cu1/da burner-mining-drill -50,30 S resource=copper-ore
+e cu1/db burner-mining-drill -45,30 S resource=copper-ore
+e cu1/e inserter -46,33 W
+e cu1/fa stone-furnace -49,33
+e cu1/fb stone-furnace -44,33
+e cu1/oa inserter -49,34
+e cu1/ob inserter -45,34
+e cu1/t transport-belt -47,33 S
+e fe1/a inserter -25,73 E
+e fe1/b inserter -23,73 W
+e fe1/c inserter -24,74
+e fe1/ca storage-chest -26,77
+e fe1/cb storage-chest -22,77
+e fe1/coal requester-chest -24,73 request_filters='{"sections":[{"filters":[{"comparator":"=","count":15,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e fe1/d inserter -25,75 E
+e fe1/da burner-mining-drill -27,72 S resource=iron-ore
+e fe1/db burner-mining-drill -22,72 S resource=iron-ore
+e fe1/e inserter -23,75 W
+e fe1/fa stone-furnace -26,75
+e fe1/fb stone-furnace -21,75
+e fe1/oa inserter -26,76
+e fe1/ob inserter -22,76
+e fe1/t transport-belt -24,75 S
+e fe2/a inserter -16,74 E
+e fe2/b inserter -14,74 W
+e fe2/c inserter -15,75
+e fe2/ca storage-chest -17,78
+e fe2/cb storage-chest -13,78
+e fe2/coal requester-chest -15,74 request_filters='{"sections":[{"filters":[{"comparator":"=","count":15,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e fe2/d inserter -16,76 E
+e fe2/da burner-mining-drill -18,73 S resource=iron-ore
+e fe2/db burner-mining-drill -13,73 S resource=iron-ore
+e fe2/e inserter -14,76 W
+e fe2/fa stone-furnace -17,76
+e fe2/fb stone-furnace -12,76
+e fe2/oa inserter -17,77
+e fe2/ob inserter -13,77
+e fe2/t transport-belt -15,76 S
+e fe3/a inserter -7,75 E
+e fe3/b inserter -5,75 W
+e fe3/c inserter -6,76
+e fe3/ca storage-chest -8,79
+e fe3/cb storage-chest -4,79
+e fe3/coal requester-chest -6,75 request_filters='{"sections":[{"filters":[{"comparator":"=","count":15,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e fe3/d inserter -7,77 E
+e fe3/da burner-mining-drill -9,74 S resource=iron-ore
+e fe3/db burner-mining-drill -4,74 S resource=iron-ore
+e fe3/e inserter -5,77 W
+e fe3/fa stone-furnace -8,77
+e fe3/fb stone-furnace -3,77
+e fe3/oa inserter -8,78
+e fe3/ob inserter -4,78
+e fe3/t transport-belt -6,77 S

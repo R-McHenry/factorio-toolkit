@@ -1,0 +1,39 @@
+fkp 3 opening
+inst b1 literal origin 2,24 rot 0
+inst b2 literal origin 2,28 rot 0
+inst b3 literal origin 2,32 rot 0
+inst coal literal origin 48,47 rot 0
+inst cu1 literal origin -47,30 rot 0
+inst fe1 literal origin -24,72 rot 0
+inst fe2 literal origin -15,73 rot 0
+inst fe3 literal origin -6,74 rot 0
+inst labs literal origin 0,37 rot 0
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst ports literal origin 0,0 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+e labs/in inserter 1,37 W
+e labs/l1 lab 3,37
+e labs/l2 lab 7,37
+e labs/on inserter 5,37 W
+e labs/req requester-chest 0,37 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"automation-science-pack","quality":"normal"}],"index":1}]}'

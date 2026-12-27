@@ -1,0 +1,2 @@
+- (opening) A plan cannot wait for a `decon` to be done: a paste of the same cell right after finds the entity still standing and builds nothing. Used `at +30s`. Expected a condition such as `when gone X,Y`.
+- (opening) A lone reactor's fuel request of one cell, served by busy logistic robots, can arrive late; the grid then dies for good (robots cannot charge). Worked round by a request of five.

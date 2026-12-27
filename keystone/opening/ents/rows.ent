@@ -1,0 +1,142 @@
+# written by rows.py
+r0_d0: electric-mining-drill -34,81 S resource=iron-ore
+r0_f0: stone-furnace -34,84
+r0_c0: inserter -34,85 S
+r0_p0: inserter -35,85 N
+r0_d1: electric-mining-drill -31,81 S resource=iron-ore
+r0_f1: stone-furnace -31,84
+r0_c1: inserter -31,85 S
+r0_p1: inserter -32,85 N
+r0_d2: electric-mining-drill -28,81 S resource=iron-ore
+r0_f2: stone-furnace -28,84
+r0_c2: inserter -28,85 S
+r0_p2: inserter -29,85 N
+r0_d3: electric-mining-drill -25,81 S resource=iron-ore
+r0_f3: stone-furnace -25,84
+r0_c3: inserter -25,85 S
+r0_p3: inserter -26,85 N
+r0_d4: electric-mining-drill -22,81 S resource=iron-ore
+r0_f4: stone-furnace -22,84
+r0_c4: inserter -22,85 S
+r0_p4: inserter -23,85 N
+r0_d5: electric-mining-drill -19,81 S resource=iron-ore
+r0_f5: stone-furnace -19,84
+r0_c5: inserter -19,85 S
+r0_p5: inserter -20,85 N
+r0_d6: electric-mining-drill -16,81 S resource=iron-ore
+r0_f6: stone-furnace -16,84
+r0_c6: inserter -16,85 S
+r0_p6: inserter -17,85 N
+r0_d7: electric-mining-drill -13,81 S resource=iron-ore
+r0_f7: stone-furnace -13,84
+r0_c7: inserter -13,85 S
+r0_p7: inserter -14,85 N
+r0_d8: electric-mining-drill -10,81 S resource=iron-ore
+r0_f8: stone-furnace -10,84
+r0_c8: inserter -10,85 S
+r0_p8: inserter -11,85 N
+r0_d9: electric-mining-drill -7,81 S resource=iron-ore
+r0_f9: stone-furnace -7,84
+r0_c9: inserter -7,85 S
+r0_p9: inserter -8,85 N
+r0_d10: electric-mining-drill -4,81 S resource=iron-ore
+r0_f10: stone-furnace -4,84
+r0_c10: inserter -4,85 S
+r0_p10: inserter -5,85 N
+r0_b0: transport-belt -38,86 E
+r0_b1: transport-belt -37,86 E
+r0_b2: transport-belt -36,86 E
+r0_b3: transport-belt -35,86 E
+r0_b4: transport-belt -34,86 E
+r0_b5: transport-belt -33,86 E
+r0_b6: transport-belt -32,86 E
+r0_b7: transport-belt -31,86 E
+r0_b8: transport-belt -30,86 E
+r0_b9: transport-belt -29,86 E
+r0_b10: transport-belt -28,86 E
+r0_b11: transport-belt -27,86 E
+r0_b12: transport-belt -26,86 E
+r0_b13: transport-belt -25,86 E
+r0_b14: transport-belt -24,86 E
+r0_b15: transport-belt -23,86 E
+r0_b16: transport-belt -22,86 E
+r0_b17: transport-belt -21,86 E
+r0_b18: transport-belt -20,86 E
+r0_b19: transport-belt -19,86 E
+r0_b20: transport-belt -18,86 E
+r0_b21: transport-belt -17,86 E
+r0_b22: transport-belt -16,86 E
+r0_b23: transport-belt -15,86 E
+r0_b24: transport-belt -14,86 E
+r0_b25: transport-belt -13,86 E
+r0_b26: transport-belt -12,86 E
+r0_b27: transport-belt -11,86 E
+r0_b28: transport-belt -10,86 E
+r0_b29: transport-belt -9,86 E
+r0_b30: transport-belt -8,86 E
+r0_b31: transport-belt -7,86 E
+r0_b32: transport-belt -6,86 E
+r0_b33: transport-belt -5,86 E
+r0_b34: transport-belt -4,86 E
+r0_b35: transport-belt -3,86 E
+r0_b36: transport-belt -2,86 E
+r0_coal: requester-chest -37,83 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+r0_cin: inserter -37,84 N
+r0_stub: transport-belt -37,85 S
+r0_o0: fast-inserter -1,86 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
+r0_box0: passive-provider-chest 0,86
+r0_o1: fast-inserter -2,85 S use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]'
+r0_box1: passive-provider-chest -2,84
+r1_d0: electric-mining-drill -50,38 S resource=copper-ore
+r1_f0: stone-furnace -50,41
+r1_c0: inserter -50,42 S
+r1_p0: inserter -51,42 N
+r1_d1: electric-mining-drill -47,38 S resource=copper-ore
+r1_f1: stone-furnace -47,41
+r1_c1: inserter -47,42 S
+r1_p1: inserter -48,42 N
+r1_d2: electric-mining-drill -44,38 S resource=copper-ore
+r1_f2: stone-furnace -44,41
+r1_c2: inserter -44,42 S
+r1_p2: inserter -45,42 N
+r1_d3: electric-mining-drill -41,38 S resource=copper-ore
+r1_f3: stone-furnace -41,41
+r1_c3: inserter -41,42 S
+r1_p3: inserter -42,42 N
+r1_d4: electric-mining-drill -38,38 S resource=copper-ore
+r1_f4: stone-furnace -38,41
+r1_c4: inserter -38,42 S
+r1_p4: inserter -39,42 N
+r1_d5: electric-mining-drill -35,38 S resource=copper-ore
+r1_f5: stone-furnace -35,41
+r1_c5: inserter -35,42 S
+r1_p5: inserter -36,42 N
+r1_b0: transport-belt -54,43 E
+r1_b1: transport-belt -53,43 E
+r1_b2: transport-belt -52,43 E
+r1_b3: transport-belt -51,43 E
+r1_b4: transport-belt -50,43 E
+r1_b5: transport-belt -49,43 E
+r1_b6: transport-belt -48,43 E
+r1_b7: transport-belt -47,43 E
+r1_b8: transport-belt -46,43 E
+r1_b9: transport-belt -45,43 E
+r1_b10: transport-belt -44,43 E
+r1_b11: transport-belt -43,43 E
+r1_b12: transport-belt -42,43 E
+r1_b13: transport-belt -41,43 E
+r1_b14: transport-belt -40,43 E
+r1_b15: transport-belt -39,43 E
+r1_b16: transport-belt -38,43 E
+r1_b17: transport-belt -37,43 E
+r1_b18: transport-belt -36,43 E
+r1_b19: transport-belt -35,43 E
+r1_b20: transport-belt -34,43 E
+r1_b21: transport-belt -33,43 E
+r1_coal: requester-chest -53,40 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+r1_cin: inserter -53,41 N
+r1_stub: transport-belt -53,42 S
+r1_o0: fast-inserter -32,43 W use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="}]'
+r1_box0: passive-provider-chest -31,43
+r1_o1: fast-inserter -33,42 S use_filters=true filters='[{"index":1,"name":"copper-plate","quality":"normal","comparator":"="}]'
+r1_box1: passive-provider-chest -33,41

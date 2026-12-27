@@ -1,0 +1,19 @@
+# The opening from the kit: the kit's reactor, three benches by the roboport, burner pits on the small fields.
+import StarterPlant, OffshorePump from "power.fk"
+
+plant = StarterPlant @(-12, -14)
+pump = OffshorePump @(-33, -33, rot 0)
+net water: pump.out -> plant.water
+
+ports = Literal<file="ents/ports.ent"> @(0, 0)
+
+b1 = Literal<file="ents/bench.ent"> @(2, 24)
+b2 = Literal<file="ents/bench.ent"> @(2, 28)
+b3 = Literal<file="ents/bench.ent"> @(2, 32)
+
+coal = Literal<file="ents/coalpit.ent"> @(48, 47)
+fe1 = Literal<file="ents/pit.ent", ore=iron-ore> @(-24, 72)
+fe2 = Literal<file="ents/pit.ent", ore=iron-ore> @(-15, 73)
+fe3 = Literal<file="ents/pit.ent", ore=iron-ore> @(-6, 74)
+cu1 = Literal<file="ents/pit.ent", ore=copper-ore> @(-47, 30)
+labs = Literal<file="ents/labbench.ent"> @(0, 37)
