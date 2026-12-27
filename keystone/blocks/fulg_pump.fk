@@ -1,0 +1,6 @@
+# Heavy oil from the ocean: an offshore pump standing on the shore gives heavy oil on Fulgora, 1,200 a second, which is
+# more than the whole base asks (two pack segments some 18 a second, rocket fuel 6). One pump; the pipe is the supply.
+module OilPump box (0, 0) (0, 0) {
+  m = Literal<file="ents/single.ent", entity=offshore-pump> @(0, 0)
+  port out: out heavy-oil @m.fluid1
+}

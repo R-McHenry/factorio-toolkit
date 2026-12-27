@@ -1,0 +1,89 @@
+# The machines only Fulgora can make, from the scrap sorter's lanes, into provider chests each held to a stock (the chest's
+# bar): electromagnetic plants (80, for home), recyclers (60) and lightning rods (100, for the base to grow by). Holmium plate is
+# cast here from the holmium ore the pack segments leave, so this block stands at the far end of that lane.
+#   in (east edge, x 35) rows: gear 0, cable 2, ice 4, holmium ore 6, stone 8, steel 10, concrete 12, processing units 14
+# Gears are recycled to iron for sticks, stone is smelted to brick (electric furnace, from home), ice melts for water.
+# An electromagnetic plant gives half as much again on plants, rods and plate.
+module Em<recipe> box (-2, -2) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=electromagnetic-plant, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-2, -2) (1, 1)
+  port take: out @cells box (-2, -2) (1, 1)
+  port in1: in @m.fluid1
+}
+module Asm<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+  port in1: in @m.fluid1
+}
+module Chem<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=chemical-plant, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port in1: in @m.fluid1
+  port out1: out @m.fluid3
+}
+module Cast box (-2, -2) (2, 2) {
+  m = Literal<file="ents/crafter.ent", entity=foundry, recipe=holmium-plate> @(0, 0)
+  port take: out @cells box (-2, -2) (2, 2)
+  port in1: in @m.fluid1
+}
+module Kiln box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=electric-furnace, recipe=stone-brick> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+}
+module Recyc box (-1, -2) (0, 1) {
+  m = Literal<file="ents/single.ent", entity=recycler> @(0, 0)
+  port feed: in iron-gear-wheel @cells box (-1, -2) (0, 1)
+  port take: out iron-plate @cells box (-1, -2) (0, 1) rate=2/s
+}
+module Stock<stacks = 4> box (0, 0) (0, 0) {
+  m = Literal<file="ents/single.ent", entity=passive-provider-chest> @(0, 0)
+  set m: bar = $stacks
+  port fill: in @cells (0, 0)
+}
+
+module PlantWorks<plants = 4, recyclers = 3, rods = 2> box (0, 0) (35, 33) {
+  lr = Literal<file="ents/fulg_maker_rods.ent"> @(0, 0)
+  gearrec = Recyc @(3, 9)
+  sticks = Asm<recipe=iron-stick> @(10, 9)
+  refined = Asm<recipe=refined-concrete> @(17, 9)
+  rmaker = Asm<recipe=recycler> @(25, 9)
+  rchest = Stock<stacks=$recyclers> @(30, 9)
+  kiln = Kiln @(4, 18)
+  ice = Chem<recipe=ice-melting> @(10, 18)
+  rodmaker = Em<recipe=lightning-rod> @(20, 19)
+  lchest = Stock<stacks=$rods> @(26, 18)
+  sol = Chem<recipe=holmium-solution> @(5, 28)
+  plate = Cast @(13, 28)
+  pmaker = Em<recipe=electromagnetic-plant> @(23, 28)
+  pchest = Stock<stacks=$plants> @(29, 28)
+
+  port g: in iron-gear-wheel @(35, 0, e) rate=2/s
+  port cb: in copper-cable @(35, 2, e) rate=1/s
+  port ic: in ice @(35, 4, e) rate=2/s
+  port h: in holmium-ore @(35, 6, e) rate=0.2/s
+  port st: in stone @(35, 8, e) rate=1/s
+  port fe: in steel-plate @(35, 10, e) rate=2/s
+  port co: in concrete @(35, 12, e) rate=2/s
+  port pu: in processing-unit @(35, 14, e) rate=1/s
+
+  net ng: g -> gearrec.feed, rmaker.feed
+  net ni: gearrec.take -> sticks.feed
+  net ns: sticks.take -> refined.feed
+  net nic: ic -> ice.feed
+  net nw: ice.out1 -> refined.in1, sol.in1
+  net nco: co -> refined.feed, rmaker.feed
+  net nfe: fe -> refined.feed, rmaker.feed, rodmaker.feed, pmaker.feed
+  net npu: pu -> rmaker.feed, pmaker.feed
+  net nr: rmaker.take -> rchest.fill
+  net nst: st -> kiln.feed, sol.feed
+  net nbr: kiln.take -> rodmaker.feed
+  net ncb: cb -> rodmaker.feed
+  net nl: rodmaker.take -> lchest.fill
+  net nh: h -> sol.feed
+  net nso: sol.out1 -> plate.in1
+  net nhp: plate.take rate=1/s -> pmaker.feed
+  net nrc: refined.take -> pmaker.feed
+  net np: pmaker.take -> pchest.fill
+}

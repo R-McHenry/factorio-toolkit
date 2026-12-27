@@ -190,7 +190,7 @@ Scrap is one part in a hundred holmium, so sixty packs a minute want some 7,000 
 - **Nothing that is full may stop the sorter.** Every good has an overflow into two loops of recyclers: with all outputs shut it took its 3,600 scrap a minute as before.
 - **The first base runs on lightning rods.** Collectors are studied with its own packs. 48 rod segments carried it from empty accumulators and never fell below three quarters full when looked at; it draws 51 MW on average. With collectors 22 segments do, half again in hand.
 - Plastic, green circuits and cable come out of recycled red circuits, iron out of gears; water out of the ice in the scrap; holmium plate is cast in a foundry from Vulcanus. Only heavy oil is wanted besides, from the ocean by one pump.
-- **What home wants made there: electromagnetic plants**, by the helper's sum 76 for all circuits of phase two, sixteen rockets and three quarters of an hour of its holmium.
+- **What home wants made there: electromagnetic plants**, by the helper's sum 76 for all circuits of phase two, sixteen rockets.
 - Every block carries lightning rods of its own: without them poles and chests went.
 - Rockets: 28 an hour carry the units, half the structures and the packs; fuel comes out of the scrap's solid fuel.
 
@@ -201,9 +201,17 @@ Scrap is one part in a hundred holmium, so sixty packs a minute want some 7,000 
 | `blocks/fulg_mine.fk` `ScrapMine<n>` | 600 scrap a minute | 3: 1,800 |
 | `blocks/fulg_power.fk` rods or collectors, 18 x 18 | 1.75 or 3.6 MW through the calm | |
 
-**The ground of our seed:** the landing island has only 4M scrap in small patches. A small one fifty tiles north, 118 x 130, has **48M and a vault**, across two to four tiles of oil; another of 26M lies at 333. Nothing but rails stands on the oil; big poles span it, tunnels under it are not tried.
+**The ground of our seed** (charted twice: at first two kinds of oil were read as land). The landing island is small, 2,363 tiles, and has no scrap. The rich one with 48M and a vault, x -74..-20, y -134..-68, lies behind 58 tiles of oil, and nothing but rails stands on oil. Tunnels carry across six tiles of it, big poles over 32: no use there. **The western island, x -440..-110, y -249..224, is large, 87,900 tiles, with 2.25M scrap in twenty small patches**, which large drills stretch to 3.7M.
 
-Not made yet: the plants' maker, the yard, the pump, the real ground, the start.
+**That is enough.** The whole way to the edge asks 8,500 of these packs, some 1.2M scrap; the plants for home a quarter as much again. So no rails: the base stands in the west, spread along its patches. **And it begins at half the size**, two sorter segments, one pack segment, twelve drills, 24 rod segments: thirty packs a minute make the 8,500 in under five hours, the units still cover home's 4,000 an hour, and the bill, some 190 rocket-loads for the whole, is halved. Its room for the second half is kept.
+
+**More of its blocks** (`fulg_maker.fk`, `fulg_fuel.fk`, `fulg_pump.fk`; benched on flat ground there by the helper):
+- The works for the plants, recyclers and rods: 27 electromagnetic plants an hour, each to a stock limit. The plants themselves come three for two, so home's 76 take 7,600 holmium plate. My run: 27 an hour until 80 lay ready, then none, and 28 an hour again once they were taken; five hours of lightning broke nothing.
+- Rocket fuel from the scrap's solid fuel: 24 a minute. Home's yard unchanged, two silos: 48 rockets an hour with everything given.
+- Lightning broke an inserter 17 tiles from the nearest rod: rods stand no more than fourteen apart.
+- 3,744 accumulators would be the greatest freight of all, 75 rockets; the scrap's own batteries and iron make them on the spot.
+
+Not made yet: the real ground, the accumulators' bench, the way of the goods from the sorter to the silos, the start. The first study there wants a vault mined, and the nearest stands on the rich island: whether robots reach it from the landing shore is the first thing to try.
 
 ## Ships gather as they fly
 

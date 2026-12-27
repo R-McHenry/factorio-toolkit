@@ -1,0 +1,41 @@
+# Rocket fuel on Fulgora: solid fuel out of the sorter's lane and light oil cracked from the ocean's heavy oil with water from the
+# scrap's ice. Eight assembling-machine-2 make 24 a minute: 28 rockets an hour. All inputs on the east edge; fuel leaves west.
+#   in  solid fuel (33, 0, belt), ice (33, 2, belt), heavy oil (33, 16, pipe)      out rocket fuel (0, 0, belt)
+module Asm box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=rocket-fuel> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+  port wet: in @m.fluid1
+}
+module Chem<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=chemical-plant, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port out1: out @m.fluid3
+}
+module FuelWorks box (0, 0) (33, 18) {
+  rods = Literal<file="ents/fulg_fuel_rods.ent"> @(0, 0)
+  a0 = Asm @(3, 6)
+  a1 = Asm @(7, 6)
+  a2 = Asm @(11, 6)
+  a3 = Asm @(15, 6)
+  a4 = Asm @(19, 6)
+  a5 = Asm @(23, 6)
+  a6 = Asm @(27, 6)
+  a7 = Asm @(31, 6)
+  ice = Chem<recipe=ice-melting> @(28, 13)
+  crack = Chem<recipe=heavy-oil-cracking> @(20, 13)
+
+  port solid: in solid-fuel @(33, 0, e) rate=4/s
+  port ic: in ice @(33, 2, e) rate=1/s
+  port heavy: in heavy-oil @(33, 16, e) rate=6/s
+  port fuel: out rocket-fuel @(0, 0, w) rate=0.4/s
+
+  net s: solid -> a0.feed, a1.feed, a2.feed, a3.feed, a4.feed, a5.feed, a6.feed, a7.feed
+  net i: ic -> ice.feed
+  net h: heavy -> crack.in2
+  net w: ice.out1 -> crack.in1
+  net l: crack.out1 -> a0.wet, a1.wet, a2.wet, a3.wet, a4.wet, a5.wet, a6.wet, a7.wet
+  net f: a0.take, a1.take, a2.take, a3.take, a4.take, a5.take, a6.take, a7.take -> fuel
+}

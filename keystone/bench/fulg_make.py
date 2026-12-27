@@ -9,6 +9,12 @@ def source(kind, n):
         return 'import ScrapSeg from "../../keystone/blocks/fulg_scrap.fk"\n' + "".join(f"s{k} = ScrapSeg @({36 * k}, 0)\n" for k in range(n))
     if kind == "mine":
         return f'import ScrapMine from "../../keystone/blocks/fulg_mine.fk"\nm = ScrapMine<n={n}> @(0, 0)\n'
+    if kind == "maker":
+        return 'import PlantWorks from "../../keystone/blocks/fulg_maker.fk"\nm = PlantWorks @(0, 0)\n'
+    if kind == "fuel":
+        return 'import FuelWorks from "../../keystone/blocks/fulg_fuel.fk"\nm = FuelWorks @(0, 0)\n'
+    if kind == "yard":
+        return f'import Yard from "../../keystone/blocks/yard.fk"\nm = Yard<n={n}> @(0, 0)\n'
     if kind == "packs":
         rows = [("g", "iron-gear-wheel", 1.0), ("c", "copper-cable", 1.3), ("ic", "ice", 0.4), ("h", "holmium-ore", 0.55), ("s", "stone", 1.0),
                 ("b", "battery", 1.4), ("gr", "electronic-circuit", 1.0), ("p", "plastic-bar", 0.2), ("o", "heavy-oil", 8.5)]
@@ -36,6 +42,12 @@ if __name__ == "__main__":
     if kind == "packs":
         lo, hi = -44 * (n - 1), 44
         off = frozenset({(x, y) for x in range(lo - 8, hi + 9) for y in range(-8, 52) if not (lo <= x <= hi - 1 and 0 <= y <= 42) and (x, y) not in {(44, r) for r in (0, 2, 4, 6, 8, 14, 16, 24, 33)} | {(lo - 1, 39)}})
+    if kind == "maker":
+        inside = {(x, y) for x in range(0, 36) for y in range(0, 34)}
+        off = frozenset((x, y) for x in range(-10, 48) for y in range(-10, 44) if (x, y) not in inside and x != 36)
+    if kind == "fuel":
+        inside = {(x, y) for x in range(0, 34) for y in range(0, 19)}
+        off = frozenset((x, y) for x in range(-10, 44) for y in range(-10, 30) if (x, y) not in inside)
     opts = Options(keep_off=off, effort=Scoped(default=Effort(lanes=True, ground=True)))
     old = os.path.join(ROOT, ".game", "mod", f"fulg-{kind}-{n - 1}.fkp")
     if kind == "packs" and n > 1:
@@ -48,10 +60,12 @@ if __name__ == "__main__":
     for x in (*d.findings, *j.findings):
         if not x.warning: print("  ", "ERR", x.code, x.where, x.msg[:250])
     lay = r.layout
-    if kind == "packs":
+    if kind in ("packs", "maker", "fuel", "yard"):
         cover = place_poles(lay, pole="medium-electric-pole", keep_off=off)
         for f in cover.findings: print("   pole:", f.code, f.msg[:200])
         lay = merge(lay, cover.layout)
+    if kind in ("maker", "fuel", "yard"):
+        lay = place_wires(d, lay, keep_off=off).layout
     write_layout(lay, os.path.join(ROOT, ".game", "mod", f"fulg-{kind}-{n}.fkp"))
     if kind == "packs" and n > 1:
         new = set(open(os.path.join(ROOT, ".game", "mod", f"fulg-{kind}-{n}.fkp")).read().split("\n"))
