@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 from fk.api import *
 
 STOP = ("iron-plate", "copper-plate", "steel-plate", "plastic-bar", "electronic-circuit", "advanced-circuit",
-        "processing-unit", "stone-brick", "stone", "coal", "wood")
+        "processing-unit", "stone-brick", "stone", "coal", "wood", "water", "steam", "lubricant", "sulfuric-acid", "molten-iron", "molten-copper")
 
 def _recipes():
     """{item: recipe}: the recipe of the item's own name where there is one."""
@@ -18,14 +18,15 @@ def _recipes():
                 out[p["name"]] = r
     return out
 
-def unfold(item, n, out, rec):
-    r = None if item in STOP else rec.get(item)
+def unfold(item, n, out, rec, above=()):
+    # a thing made of itself further down (water out of barrels, barrels filled with water) is taken as it is
+    r = None if item in STOP or item in above else rec.get(item)
     if r is None:
         out[item] += n
         return
     made = sum(p.get("amount", 1) for p in r["products"] if p["name"] == item) or 1
     for i in r["ingredients"]:
-        unfold(i["name"], n * i["amount"] / made, out, rec)
+        unfold(i["name"], n * i["amount"] / made, out, rec, above + (item,))
 
 def bill(layout):
     rec = _recipes()

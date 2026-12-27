@@ -312,6 +312,15 @@ class StandingAndInputs(unittest.TestCase):
         self.assertIn("keep/p", lay.entities)
         self.assertEqual(codes(cov.findings), [])
 
+    def test_Q6_two_standing_poles_in_reach_and_not_wired_get_a_wire(self):
+        """Q6 Y13: reach is no wire in the game: standing poles the layout does not join are joined, those it does are not again."""
+        rows = (("a/p", POLE, 0, 0), ("b/p", POLE, 5, 0), ("m/a", ASM, 2, 2))
+        cov = place_poles(layout(*rows), standing=["a/p", "b/p"], catalog=CAT)
+        self.assertEqual([(w.a, w.b) for w in cov.layout.wires], [("a/p", "b/p")])
+        self.assertEqual(dict(cov.layout.entities), {})
+        wired = layout(*rows, wires=[WireRec("0", "copper", "a/p", "b/p")])
+        self.assertEqual(place_poles(wired, standing=["a/p", "b/p"], catalog=CAT).layout.wires, ())
+
     def test_Q3_Q6_new_poles_join_through_a_standing_pole(self):
         """Q3 Q6: poles of the cover join a standing pole into one network, and the standing pole is never moved."""
         lay = layout(("m/a", ASM, 0, 0), ("m/b", ASM, 25, 0), ("keep/p", POLE, 2, 2))

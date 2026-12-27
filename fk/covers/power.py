@@ -13,8 +13,8 @@ off, not a cell of an entity, and with no machine of another id in its supply ar
 supply area holds most of them; then the parts of the network are joined by the shortest chain of poles that
 can be placed (a breadth-first search over free spots, one pole a step); then a pole is placed for
 each switch side that has none in reach. The wires listed are a spanning forest: the shortest
-pairs first, a pair listed only when it joins two parts, and only pairs with a pole of the cover
-in them (standing poles keep the wires they have).
+pairs first, a pair listed only when it joins two parts. Standing poles keep the wires they have,
+and two in reach that no wire joins get one.
 
 With several pole kinds (Q13) the first named is the one placed. A later kind is placed only for
 what the kinds before it cannot do: a target none of them has a free spot to supply, a gap no
@@ -432,15 +432,10 @@ def place_poles(layout, targets=None, *, ids=None, pole="small-electric-pole", s
         for a, b in wire_pairs.get(pid, ()):
             if a in parent and b in parent:
                 parent[find(a)] = find(b)
-        old = [p for p in ps if not p.new]
-        for i, a in enumerate(old):                # standing poles within reach are joined already
-            for b in old[i + 1:]:
-                if R.within_wire(a.c2, b.c2, a.reach, b.reach):
-                    parent[find(a.key)] = find(b.key)
         edges = []
         for i, a in enumerate(ps):
             for b in ps[i + 1:]:
-                if (a.new or b.new) and R.within_wire(a.c2, b.c2, a.reach, b.reach):
+                if R.within_wire(a.c2, b.c2, a.reach, b.reach):
                     edges.append((R.dist2_sq(a.c2, b.c2), A.natkey(a.key), A.natkey(b.key),
                                   a.key, b.key))
         for _d, _ka, _kb, a, b in sorted(edges):

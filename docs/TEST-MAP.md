@@ -9,7 +9,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | | |
 |---|---|
 | Test files | 217 |
-| Tests | 2303 |
+| Tests | 2304 |
 | Of them xfail | 1 |
 | Tests naming no id | 57 |
 | Promises in SPEC.md | 300 |
@@ -35,10 +35,10 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 13. The layout and the game | 11 | 10 | 1 | 205 |
 | 14. Pictures | 9 | 9 | 0 | 24 |
 | 15. The planner and its plans | 39 | 38 | 1 | 377 |
-| 16. Covers | 14 | 14 | 0 | 113 |
+| 16. Covers | 14 | 14 | 0 | 114 |
 | 17. The language | 47 | 46 | 1 | 329 |
 | 18. Working with a game | 23 | 23 | 0 | 274 |
-| 19. Circuits | 20 | 18 | 2 | 101 |
+| 19. Circuits | 20 | 18 | 2 | 102 |
 | 20. Terrain | 9 | 7 | 2 | 72 |
 
 ## By promise
@@ -316,7 +316,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | Q3 | 12 | test_covers_power.py (4), test_covers_robots_beacons.py (5), test_power_kinds_budget.py (1), test_runner_pass_standing.py (2) |
 | Q4 | 21 | test_asks.py (1), test_catalog_types.py (2), test_circuits_p33_ride.py (1), test_covers_power.py (4), test_covers_robots_beacons.py (7), test_power_sources.py (6) |
 | Q5 | 1 | test_covers_robots_beacons.py (1) |
-| Q6 | 12 | test_circuits.py (1), test_circuits_p33_ride.py (1), test_covers_power.py (8), test_power_kinds_budget.py (1), test_power_sources.py (1) |
+| Q6 | 13 | test_circuits.py (1), test_circuits_p33_ride.py (1), test_covers_power.py (9), test_power_kinds_budget.py (1), test_power_sources.py (1) |
 | Q7 | 5 | test_covers_robots_beacons.py (5) |
 | Q8 | 1 | test_covers_robots_beacons.py (1) |
 | Q9 | 12 | test_catalog_types.py (2), test_circuits.py (1), test_circuits_p33_ride.py (1), test_covers_power.py (3), test_covers_robots_beacons.py (2), test_facts.py (2), test_judge_lanes.py (1) |
@@ -422,7 +422,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | Y10 | 3 | test_circuits.py (2), test_circuits_p33_ride.py (1) |
 | Y11 | 4 | test_circuits.py (1), test_design_power_search_edit.py (3) |
 | Y12 | 3 | test_circuits.py (1), test_covers_robots_beacons.py (2) |
-| Y13 | 13 | test_astra_live.py (1), test_circuits.py (5), test_circuits_p33_ride.py (2), test_covers_p29_wire_poles.py (1), test_covers_power.py (2), test_game_live_p26.py (1), test_game_live_p33.py (1) |
+| Y13 | 14 | test_astra_live.py (1), test_circuits.py (5), test_circuits_p33_ride.py (2), test_covers_p29_wire_poles.py (1), test_covers_power.py (3), test_game_live_p26.py (1), test_game_live_p33.py (1) |
 | Y14 | 1 | test_game_write.py (1) |
 | Y15 | 4 | test_circuits_p26.py (3), test_game_live_p26.py (1) |
 | Y16 | 3 | test_game_live_p26.py (3) |
@@ -488,7 +488,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_corpus_sushi.py | 8 | 0 | C1 C4 C5 N10 | C1 C2 N10 |
 | test_covers_beacon_modules.py | 7 | 0 | A2 L4 M38 Q1 | L4 M38 Q1 |
 | test_covers_p29_wire_poles.py | 3 | 0 | Q10 Q11 Y9 Y13 | Q10 Q11 Y13 |
-| test_covers_power.py | 39 | 0 | G6 L2 M26 M31 Q1 Q2 Q3 Q4 Q6 Q9 Q10 Q11 Q12 S3 U2 Y13 Z5 | M26 M31 Q1 Q2 Q3 Q4 Q6 Q9 Q10 Q11 Q12 Z5 |
+| test_covers_power.py | 40 | 0 | G6 L2 M26 M31 Q1 Q2 Q3 Q4 Q6 Q9 Q10 Q11 Q12 S3 U2 Y13 Z5 | M26 M31 Q1 Q2 Q3 Q4 Q6 Q9 Q10 Q11 Q12 Z5 |
 | test_covers_robots_beacons.py | 31 | 0 | Q1 Q3 Q4 Q5 Q7 Q8 Q9 Q10 Q11 U2 Y12 Z5 | G6 Q1 Q3 Q4 Q5 Q7 Q8 Q9 Q10 Q11 Y12 Z5 |
 | test_design_elaborate.py | 52 | 0 | A2 A5 B16 G3 G4 G13 G14 G15 G18 G19 G23 G24 G26 J6 J7 M2 M3 M4 M5 M6 M7 M8 M10 M11 M12 M13 M14 M16 M17 M19 M20 M21 M23 M27 M28 M29 M30 N1 N5 R1 R3 R4 | M29 |
 | test_design_faces.py | 26 | 0 | M2 M45 M46 M47 M48 M49 | M45 M46 M47 M48 M49 |

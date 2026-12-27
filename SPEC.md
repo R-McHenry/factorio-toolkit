@@ -1093,8 +1093,9 @@ poles, roboports and beacons.
 - **Q6.** A power cover is one electric network for each power net id it is given (M26). Two
   poles join when the straight-line (Euclidean) distance between their positions is within the
   lesser of their wire reaches. Every pole of one id joins the others of that id through poles
-  of the cover, or through standing poles the player passes in. Poles of different ids are never
-  joined (Y13).
+  of the cover, or through standing poles the player passes in. Two standing poles within reach
+  that the layout's own copper does not join get a wire where the network needs one. Poles of
+  different ids are never joined (Y13).
 - **Q7.** A robot cover is one logistic network. Two roboports join when their logistic areas,
   which are squares, touch or overlap: the gap between them is zero along x and along y
   (Chebyshev distance). Every roboport of the cover joins the others through roboports of the
