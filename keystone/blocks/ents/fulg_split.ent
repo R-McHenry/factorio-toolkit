@@ -1,0 +1,5 @@
+# one belt to two
+fast-transport-belt 0,0 S
+fast-splitter 0,1 S
+fast-transport-belt 0,2 S
+fast-transport-belt 1,2 S

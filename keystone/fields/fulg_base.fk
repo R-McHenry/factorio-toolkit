@@ -7,13 +7,14 @@
 #   ScrapSeg x2 (sorter)      -404,13        x -404..-333 y 13..76       x -332..-261, the lanes' east ends open
 #   PackSeg x1                -418,-44       x -418..-375 y -44..-2 (ocean stands east of it: its ports want room)      x -332..-289 y -178..-136
 #   PlantWorks                -273,-56       x -273..-238 y -56..-23
-#   AccuWorks                 -314,-5        x -314..-297 y -5..4
+#   AccuWorks                 -422,-58       x -422..-405 y -58..-49
 #   FuelWorks                 -329,95        x -329..-296 y 95..113
 #   OilPump                   -304,125       on the shore, water east
 #   Yard<2> (with the pad)    -365,86        x -365..-334 y 86..102
 #   Export units / LDS / packs -382,89 / -382,94 / -382,84
 #   Mines  A 6 drills -402,79 (366k scrap under them) | B 6 drills -437,-39 (181k), a full fast belt each, one a sorter
-#          segment | C 4 drills -433,10 (140k), in reserve: it side-loads B's belt, waits while B fills it, and takes over
+#          segment | C 4 drills -433,10 (140k), behind B | D 6 drills -211,127 (224k), shared out behind both. A reserve is a
+#          priority splitter: it waits, drawing nothing from the ground, until the belt in front of it has room.
 #   24 rod segments at SEGS in fulg_site_make.py; 24 more places for rods' second half or collectors at KEPT there.
 # Shared supplies, each with an open end for a later user: the sorter's thirteen lanes (west of the export stations and past
 # the pack segment), heavy oil (the pipe at the fuel block and the pack segment), the power grid (any pole), robots' network.
@@ -65,8 +66,8 @@ port m_concrete: out concrete @(-237, -44, w)
 port m_pu: out processing-unit @(-237, -42, w)
 
 # accumulators, fuel
-port a_battery: out battery @(-296, -5, w)
-port a_gear: out iron-gear-wheel @(-296, -3, w)
+port a_battery: out battery @(-404, -58, w)
+port a_gear: out iron-gear-wheel @(-404, -56, w)
 port f_ice: out ice @(-295, 97, w)
 port f_heavy: out heavy-oil @(-295, 111, w)
 port f_fuel: in rocket-fuel @(-330, 95, e) rate=0.4/s
@@ -85,7 +86,16 @@ port y_lds: out low-density-structure @(-366, 89, e)
 port o_a: in scrap @(-403, 84, e) rate=30/s
 port o_b: in scrap @(-438, -34, e) rate=30/s
 port o_c: in scrap @(-434, 15, e) rate=20/s
-port in0: out scrap @(-387, 12, s)
+# D is shared out and stands behind both belts: A behind nothing but D, B behind nothing but C and then D
+port sp_o1: in scrap @(-424, 59, n) rate=30/s
+port sp_o2: in scrap @(-423, 59, n) rate=30/s
+port ra_a: out scrap @(-416, 69, s)
+port ra_c: out scrap @(-415, 69, s)
+port ra_o: in scrap @(-416, 73, n) rate=30/s
+port r2_a: out scrap @(-431, 39, s)
+port r2_c: out scrap @(-430, 39, s)
+port r2_o: in scrap @(-431, 43, n) rate=30/s
+port in0: out scrap @(-387, 12, s) rate=30/s
 port in1: out scrap @(-351, 12, s) rate=30/s
 
 net ice: s_ice -> k_ice
@@ -110,10 +120,14 @@ net lds2: xl_o -> y_lds
 net packs: p_packs -> xp_i
 net fuel: f_fuel -> y_fuel
 net heavy: pump.out -> f_heavy
-net ore_a: o_a -> in0
+net ore_a: o_a -> ra_a
+net ore_d1: sp_o1 -> ra_c
+net ore_d2: sp_o2 -> r2_c
+net ore_a2: ra_o -> in0
 port r_b: out scrap @(-431, 26, s)
 port r_c: out scrap @(-430, 26, s)
 port r_o: in scrap @(-431, 30, n) rate=30/s
 net ore_b: o_b -> r_b
 net ore_c: o_c -> r_c
-net ore_bc: r_o -> in1
+net ore_bc: r_o -> r2_a
+net ore_bcd: r2_o -> in1

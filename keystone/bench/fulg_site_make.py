@@ -8,15 +8,16 @@ force(research="logistics")
 MOD = os.path.join(ROOT, ".game", "mod"); T0 = time.time()
 def say(*a): print(f"[{time.time() - T0:6.1f}]", *a, flush=True)
 def box(x0, y0, x1, y1): return {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
-BLOCKS = [("s", "fulg-scrap-2", -404, 13), ("k", "fulg-packs-seg", -418, -44), ("m", "fulg-maker-1", -273, -56), ("a", "fulg-accu-1", -314, -5),
+BLOCKS = [("s", "fulg-scrap-2", -404, 13), ("k", "fulg-packs-seg", -418, -44), ("m", "fulg-maker-1", -273, -56), ("a", "fulg-accu-1", -422, -58),
           ("f", "fulg-fuel-1", -329, 95), ("y", "fulg-yard-2", -365, 86), ("xu", "fulg-export-1", -382, 89), ("xl", "fulg-export-2", -382, 94),
-          ("xp", "fulg-export-3", -382, 84), ("oa", "fulg-mine-3", -402, 79), ("ob", "fulg-mine-3", -437, -39), ("oc", "fulg-mine-2", -433, 10), ("res", "fulg-reserve-1", -431, 27)]
+          ("xp", "fulg-export-3", -382, 84), ("oa", "fulg-mine-3", -402, 79), ("ob", "fulg-mine-3", -437, -39), ("oc", "fulg-mine-2", -433, 10), ("res", "fulg-reserve-1", -431, 27),
+          ("od", "fulg-mine-3", -211, 127), ("sp", "fulg-split-1", -424, 56), ("ra", "fulg-reserve-1", -416, 70), ("r2", "fulg-reserve-1", -431, 40)]
 SEGS = [(-259, -9), (-255, 9), (-241, -17), (-223, -17), (-223, -35), (-205, -17), (-250, 27), (-250, 45), (-223, -53), (-205, -35), (-187, -17), (-259, -77),
         (-241, -77), (-223, -71), (-205, -53), (-187, -35), (-169, -17), (-241, -95), (-223, -89), (-205, -71), (-187, -53), (-169, -35), (-151, -17), (-241, -113)]
 BLOCKS += [(f"r{i}", "fulg-rodpower-1", x, y) for i, (x, y) in enumerate(SEGS)]
 KEPT = {"sorter, second half": box(-332, 13, -261, 76), "packs, second": box(-332, -178, -289, -136)}
-for i, (x, y) in enumerate([(-243, 73), (-225, 73), (-270, 82), (-288, 82), (-205, -89), (-187, -71), (-169, -53), (-151, -35), (-207, 73), (-225, 91), (-288, 100), (-187, -89),
-                            (-169, -71), (-151, -53), (-189, 73), (-207, 91), (-225, 109), (-259, -132), (-259, -150), (-277, -132), (-241, -150), (-151, -71), (-171, 73), (-189, 91)]):
+for i, (x, y) in enumerate([(-204, -237), (-186, -237), (-270, 82), (-288, 82), (-205, -89), (-187, -71), (-169, -53), (-151, -35), (-144, -237), (-225, 91), (-288, 100), (-187, -89),
+                            (-169, -71), (-151, -53), (-168, -234), (-207, 91), (-225, 109), (-259, -132), (-259, -150), (-277, -132), (-241, -150), (-151, -71), (-171, 73), (-189, 91)]):
     KEPT[f"power {i}"] = box(x, y, x + 17, y + 17)
 cat = Catalog.load()
 g = read_terrain(os.path.join(ROOT, "keystone", "fields", "fulg_base.ground"))
@@ -43,6 +44,7 @@ def stand(prefix, name, dx, dy):
             f = line.split(" ")
             wires.append(("w", f[1], f[2], ren[f[3].split(".")[0]] + f[3][len(f[3].split(".")[0]):], ren[f[4].split(".")[0]] + f[4][len(f[4].split(".")[0]):]))
 boxes = set()
+BLOCKS_AT = {p_: dx for p_, name, dx, dy in BLOCKS}
 for prefix, name, dx, dy in BLOCKS:
     before = set(cells)
     stand(prefix, name, dx, dy)
@@ -54,6 +56,19 @@ for prefix, name, dx, dy in BLOCKS:
     over = [k for k in set(cells) - before if cells[k] & hard]
     if over: say("  ON HARD GROUND:", prefix, name, len(over), "pieces, e.g.", [(ents[k].split()[2:4]) for k in over[:3]])
 occupied = set().union(*cells.values())
+# -- yellow where yellow carries what flows (same cells; undergrounds of the blocks keep their length, so stay fast): the
+# sorter's lanes (6 a second at most on a lane at two segments), the export stations and the yard (under 3), and the far end
+# of a mine strip (10). The blocks routed by the toolkit are yellow already; the joins are bench/twin.py's (below).
+def yellow(prefix, when):
+    for k in ents:
+        if k.startswith((prefix + "/", "+power/" + prefix + "_")):
+            f = ents[k].split(" ")
+            if f[2] in ("fast-transport-belt", "fast-splitter") and when(*map(int, f[3].split(","))):
+                f[2] = f[2][5:]; ents[k] = " ".join(f)
+yellow("s", lambda x, y: y - 13 >= 33)
+for p_ in ("xu", "xl", "xp", "y"): yellow(p_, lambda x, y: True)
+yellow("oa", lambda x, y: x - BLOCKS_AT["oa"] >= 12); yellow("ob", lambda x, y: x - BLOCKS_AT["ob"] >= 12)
+yellow("od", lambda x, y: x - BLOCKS_AT["od"] >= 12); yellow("oc", lambda x, y: x - BLOCKS_AT["oc"] >= 6)
 say("blocks stand:", len(ents), "pieces")
 
 # -- the joins
@@ -72,8 +87,51 @@ if "reuse" not in sys.argv[1:]:
     poff = frozenset((hard | boxes | occupied | kept | set(joinports)) - {(-363, -42), (-374, -11), (-405, 62), (-295, 95), (-419, -36), (-237, -48)})
     pr = route(pd, standing_layout(pd), pt, options=Options(keep_off=poff, effort=Scoped(default=Effort(ground=True, tier="fast-transport-belt"))))
     pj = judge(pd, pr.layout, pt, routed=pr)
-    say("pack segment's pipe", "complete" if pj.verdict.complete else pj.verdict)
+    say("pack segment's pipe", "complete" if pj.verdict.complete else pj.verdict); [print("   ERR", x.code, x.msg[:200]) for x in pj.findings if not x.warning]
     write_layout(pr.layout, PIPE)
+def lay_belt(start, sdir, goal, gdir, off, under):
+    """one fast belt by hand (the router leaves the reserve mine's way across the island unfound): a turn-shy search,
+    hops of up to five cells under what stands; `under` are the cells whose underground belts a hop must not pass"""
+    import heapq
+    D = {"N": (0, -1), "E": (1, 0), "S": (0, 1), "W": (-1, 0)}
+    first = (start, sdir, "belt")
+    q, seen, n = [(0, 0, first, None)], {}, 0
+    while q:
+        cost, _, s, prev = heapq.heappop(q)
+        if s in seen: continue
+        seen[s] = prev
+        (c, d, how) = s
+        if c == goal and d == gdir: break
+        x, y = c
+        nx = (x + D[d][0], y + D[d][1])                      # where this piece gives to
+        if nx in off or not (-446 <= nx[0] <= -140 and -250 <= nx[1] <= 232): continue
+        moves = []
+        for nd in D:                                        # the next piece: a belt, straight or turned
+            if D[nd] != (-D[d][0], -D[d][1]): moves.append((1 if nd == d else 4, (nx, nd, "belt")))
+        for k in range(1, 6):                                # or a pair: entrance here, exit k cells on
+            ex = (nx[0] + D[d][0] * k, nx[1] + D[d][1] * k)
+            if ex in off: continue
+            if any((nx[0] + D[d][0] * i, nx[1] + D[d][1] * i) in under for i in range(1, k)): continue
+            moves.append((k + 3, (ex, d, ("out", nx))))
+        for w, t2 in moves:
+            if t2 not in seen: n += 1; heapq.heappush(q, (cost + w, n, t2, s))
+    else:
+        raise SystemExit("no way for the reserve mine's belt")
+    out = []
+    while s:
+        c, d, how = s
+        if how == "belt": out.append(f"fast-transport-belt {c[0]},{c[1]} {d}")
+        else: out += [f"fast-underground-belt {c[0]},{c[1]} {d} ug=out", f"fast-underground-belt {how[1][0]},{how[1][1]} {d} ug=in"]
+        s = seen[s]
+    return out[::-1]
+ugs = {(int(l.split()[3].split(",")[0]), int(l.split()[3].split(",")[1])) for l in ents.values() if "underground" in l.split()[2]}
+DPORT = {(-212, 132), (-424, 55)}
+dlay = lay_belt((-212, 132), "W", (-424, 55), "S", frozenset((hard | boxes | occupied | kept | set(joinports) | {tuple(map(int, l.split()[3].split(","))) for l in open(PIPE).read().split("\n") if l.startswith("e ")}) - DPORT), ugs)
+for i, l in enumerate(dlay):
+    name, at, *rest = l.split()
+    x, y = map(int, at.split(","))
+    ents[f"d/{i}"] = " ".join(["e", f"d/{i}", name, at] + rest); cells[f"d/{i}"] = {(x, y)}; occupied.add((x, y))
+say("reserve mine's belt laid by hand:", len(dlay), "pieces")
 pipe_lay = read_layout(PIPE)
 pipe_cells = {c[:2] for e in pipe_lay.entities.values() for c in pipe_lay.cells(cat, e)}
 if "reuse" not in sys.argv[1:]:
@@ -89,8 +147,13 @@ if "reuse" not in sys.argv[1:]:
     say("join judged", "complete" if j.verdict.complete else j.verdict)
     write_layout(r.layout, JOIN)
 if sys.argv[1:2] == ["join"]: sys.exit()
+# the joins as their cheap twin (bench/twin.py): yellow wherever every net is still met with a fifth of a lane spare
+import subprocess
+tw = subprocess.run([sys.executable, os.path.join(ROOT, "keystone", "bench", "twin.py"), src, JOIN, "-o", os.path.join(MOD, "fulg_join_y.fkp"), "--margin", "0.2", "--prune", "90"],
+                    capture_output=True, text=True, env={**os.environ, "FK_HINDSIGHT": "off"})
+say("twin of the joins:", " | ".join(l.split("] ")[-1] for l in tw.stdout.split("\n") if "fast" in l or "nets met as drawn and not" in l), tw.returncode)
 stand("p", "fulg_pipe", 0, 0)
-before = set(cells); stand("j", "fulg_join", 0, 0)
+before = set(cells); stand("j", "fulg_join_y", 0, 0)
 join = set(cells) - before
 bad = [k for k in join if cells[k] & (hard | boxes)]
 say("join pieces", len(join), "on hard ground or a block:", len(bad), [ents[k].split()[2:4] for k in bad[:5]])
@@ -226,6 +289,20 @@ for _ in range(400):
     for dd2, o in sorted((dist(key, o), o) for o in parent if o != key and find(o) != find(key)):
         if dd2 <= min(32, REACH[kind_of[o]]) + 1e-6 and join_(key, o): break
 say("big poles for bridging", m, "grids", len({find(k) for k in parent}))
+# the poles that bridge came after the rods: they want their own (two such poles without one were struck down in a run)
+n = 0
+for p in sorted(occupied):
+    if covered(p): continue
+    at = nearest(p[0], p[1], 1, r=9)
+    if not at: continue
+    add("lightning-rod", at[0], at[1], f"rod/b{n}"); grid.setdefault(gk(at), []).append(at); n += 1
+say("rods added for the bridge", n, "| cells left beyond 10 of a rod:", sum(1 for p in occupied if not covered(p)))
+# a second way round: further wires between poles in reach, so that one pole struck does not part the grid
+have = {frozenset(c) for c in copper}
+for dd, a, b in sorted((dist(a, b), a, b) for i, (a, ka) in enumerate(ps) for b, kb in ps[i + 1:] if abs(mid(a)[0] - mid(b)[0]) <= 32 and dist(a, b) <= min(REACH[ka], REACH[kb]) + 1e-6):
+    if frozenset((a, b)) not in have and degree.get(a, 0) < 4 and degree.get(b, 0) < 4:
+        copper.append((a, b)); degree[a] = degree.get(a, 0) + 1; degree[b] = degree.get(b, 0) + 1
+say("copper wires", len(copper), "for", len(ps), "poles")
 others = [w for w in wires if w[2] != "copper"]
 final_path = os.path.join(MOD, "fulg_base.fkp")
 write(final_path, [f"w 0 copper {a} {b}" for a, b in copper] + [" ".join(w) for w in others])
