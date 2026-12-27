@@ -396,10 +396,43 @@ def _lex(text):
                     if d == "," and (j + 1 >= n or raw[j + 1] in " \t\r[]()#,"):
                         break
                     j += 1
-                toks.append(("w", raw[k:j], i))
+                word, before = raw[k:j], toks[-1] if toks else ("nl", "", 0)
+                toks.append(("w", word, i))
                 k = j
+                if word == "game" and (before[0] != "w" or before[1].endswith(":") or before[1] == "do"):
+                    j = _lua_end(raw, k)
+                    if raw[k:j].strip() and not raw[k:j].lstrip().startswith("--file"):
+                        toks.append(("w", raw[k:j].strip(), i))     # its Lua, as written
+                        k = j
         toks.append(("nl", "", i))
     return toks
+
+
+def _lua_end(raw, k):
+    """Where the Lua of a ``game`` action that starts at ``raw[k]`` ends: at the end of the line, a
+    comment, a bracket that closes a block of the plan, or a comma that ends the statement. A
+    bracket, comma or ``#`` inside the Lua's own brackets or quotes is the Lua's."""
+    depth, j = 0, k
+    while j < len(raw):
+        c = raw[j]
+        if c in "\"'":
+            e = j + 1
+            while e < len(raw) and raw[e] != c:
+                e += 2 if raw[e] == "\\" else 1
+            if e >= len(raw):
+                return len(raw)
+            j = e
+        elif c in "[({":
+            depth += 1
+        elif c in "])}":
+            if depth == 0:
+                return j
+            depth -= 1
+        elif depth == 0 and (c == "#" and raw[j - 1] in " \t" and raw[j + 1:j + 2] in ("", " ", "\t")
+                             or c == "," and raw[j + 1:j + 2] in ("", " ", "\t")):
+            return j
+        j += 1
+    return j
 
 
 class _Parser:

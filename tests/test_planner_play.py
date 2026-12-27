@@ -867,6 +867,13 @@ class PerformTest(PerformCase):
         self.assertIn("rcon.print(7)", g.sent)
         self.assertEqual(ch.lines, ("7",))
 
+    def test_X14_inline_lua_goes_as_written(self):
+        for lua in ("rcon.print(math.max(f(-8),f(2)))", "local t={1, 2} rcon.print(t[1], #t)",
+                    'rcon.print("a  b (",f(1),2)'):
+            plan = parse("[ game " + lua + " # a note\n save s1 ]\nend +1m\n")
+            first, second = plan.body.items[0].items
+            self.assertEqual((first.args, second.word), ((lua,), "save"))
+
     def test_X14_game_file_sends_the_files_lua(self):
         g = self.game()
         with open(os.path.join(g.folder, "x.lua"), "w") as f:

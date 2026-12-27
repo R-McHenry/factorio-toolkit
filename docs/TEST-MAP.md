@@ -9,7 +9,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | | |
 |---|---|
 | Test files | 218 |
-| Tests | 2306 |
+| Tests | 2307 |
 | Of them xfail | 1 |
 | Tests naming no id | 57 |
 | Promises in SPEC.md | 300 |
@@ -37,7 +37,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 15. The planner and its plans | 39 | 38 | 1 | 377 |
 | 16. Covers | 14 | 14 | 0 | 114 |
 | 17. The language | 47 | 46 | 1 | 329 |
-| 18. Working with a game | 23 | 23 | 0 | 274 |
+| 18. Working with a game | 23 | 23 | 0 | 275 |
 | 19. Circuits | 20 | 18 | 2 | 102 |
 | 20. Terrain | 9 | 7 | 2 | 72 |
 
@@ -398,7 +398,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | X11 | 29 | test_game_live.py (2), test_game_record.py (5), test_game_write.py (10), test_p59_api_swap_rule.py (1), test_planner_play.py (7), test_planner_upgrade.py (4) |
 | X12 | 14 | test_facts_p30_cliffs_pumps.py (1), test_game_live_p30.py (1), test_game_live_p35.py (1), test_game_p35_force.py (2), test_game_write.py (5), test_planner_plan.py (2), test_planner_play.py (1), test_runner_pass_plan.py (1) |
 | X13 | 13 | test_astra_delivery.py (1), test_game_live.py (1), test_game_live_p30.py (1), test_game_upgrade_record.py (2), test_game_write.py (7), test_runner_pass_plan.py (1) |
-| X14 | 8 | test_game_write.py (1), test_planner_kickoff.py (1), test_planner_play.py (2), test_planner_play_items.py (4) |
+| X14 | 9 | test_game_write.py (1), test_planner_kickoff.py (1), test_planner_play.py (3), test_planner_play_items.py (4) |
 | X15 | 11 | test_circuits_p26.py (2), test_game_read.py (1), test_game_read_ghost.py (1), test_game_write.py (2), test_paste_bill.py (1), test_planner_kickoff.py (2), test_planner_play.py (1), test_planner_play_items.py (1) |
 | X16 | 6 | test_game_write.py (4), test_runner_pass_table.py (1), test_w1.py (1) |
 | X17 | 25 | test_game_live.py (2), test_game_p35_force.py (1), test_game_record.py (11), test_game_upgrade_record.py (3), test_game_views.py (1), test_game_write.py (2), test_planner_play.py (1), test_planner_record.py (2), test_planner_upgrade.py (2) |
@@ -594,7 +594,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_planner_p45_turned_built.py | 9 | 0 | K8 K9 K16 X10 | K9 K16 X10 |
 | test_planner_p51_capital.py | 7 | 0 | K19 K20 K22 | K19 |
 | test_planner_plan.py | 30 | 0 | K1 K2 K3 K4 K5 K6 K8 K14 K15 K16 K21 X12 | K1 K2 K3 K4 K5 K6 K8 K14 K15 K16 K21 |
-| test_planner_play.py | 104 | 0 | K1 K2 K3 K4 K6 K7 K8 K9 K11 K12 K14 K16 K17 K18 K19 K20 K21 K22 X10 X11 X12 X14 X15 X17 X18 | K1 K2 K3 K4 K5 K6 K7 K8 K9 K11 K16 K17 K18 K19 K20 K21 X10 X11 X12 X13 X14 X15 X16 X17 X18 |
+| test_planner_play.py | 105 | 0 | K1 K2 K3 K4 K6 K7 K8 K9 K11 K12 K14 K16 K17 K18 K19 K20 K21 K22 X10 X11 X12 X14 X15 X17 X18 | K1 K2 K3 K4 K5 K6 K7 K8 K9 K11 K16 K17 K18 K19 K20 K21 X10 X11 X12 X13 X14 X15 X16 X17 X18 |
 | test_planner_play_items.py | 16 | 0 | K16 K25 K26 X14 X15 | K16 K25 K26 X14 |
 | test_planner_record.py | 55 | 0 | K5 K6 K10 K11 K12 K13 K17 K19 K20 K22 K23 K25 X17 | K6 K10 K11 K12 K17 K18 K19 K20 K21 K22 K23 |
 | test_planner_report_live.py | 5 | 0 | K32 K33 K34 K35 K36 K37 | K32 K33 K34 K35 K36 K37 |
