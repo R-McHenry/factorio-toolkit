@@ -64,7 +64,7 @@ The plan and what a block has to do are written here, by me. Building the blocks
 
 ## What I do not know yet
 
-- **How a supply's many makers join its lanes** without one starving another, and what a lopsided or thin feed does to a block. Nothing benched so far had less than full belts.
+- **Whether the blocks run together as one base**: each was measured alone, on belts given free.
 - **Where the oil comes from.** Phase two asks for some 630 crude a second as built, half of it known need; a well starts near ten and sinks to two. Wells carry phase one. After that: coal made into oil (it wants Vulcanus's packs), modules that make more plastic of the same gas, or both.
 - **How many chunks a ship catches**, parked and flying. The size of the ship and its yard hang on it.
 
@@ -83,8 +83,12 @@ Phase one, as built: iron 8 + 8 + 7 segments, steel 8 + 3, copper 8 + 4.
 
 | `blocks/oil.fk` `Refinery<n>` | crude and water into gas, light and heavy oil, each on a pipe; a segment is 34 x 21, four refineries, 80 crude a second; cracks only what stands over | 160 crude at 2 segments gives 88 gas, 72 light, 40 heavy, or 156 gas if only gas is taken; stopped 15 minutes and back within one; extended while running, nothing standing touched |
 | `blocks/plastic.fk` `Plastic<n>` | plastic from shared gas and coal; 240 a minute a segment of 3 columns, 13 high, 7 to a fast belt | 240, 720, 1,680 at 1, 3, 7; 720 beside a refinery of 2 |
+| `blocks/lanes.fk` `Join<k>to<m>`, `TapE<m>`, `TapW<m>` | makers onto the lanes of a group, 9 x 22; a belt off a group and the rest spread again, 15 long | 2 to 1, 2 to 2 and 4 to 4 even on every lane and side, also with makers of unequal size; a maker and two lanes added while running, nothing standing touched; a tap beside a loaded copper group mixes nothing |
+
 Red circuits, as built: two cells in phase one, six in phase three. Two cells take 720 green and 720 plastic a minute; the 1,130 green of phase one has that in it, so one row of `Circuits` (1,440) does.
 
 Oil, as built: two segments in phase one, eight in phase two; plastic three segments, then two rows of six. One line of pipes holds together for 320 tiles and then moves nothing at all: eight segments and their users are the most on one line, more is a second line beside it.
 
 Gas has nothing to crack into, so gas standing full stops the refineries, and light oil with it. So whatever makes rocket fuel takes gas for it first whenever the gas stands high, and light oil otherwise. While plastic is made that never comes up.
+
+When a supply is short the first user on the bus takes its belt whole and the last gets nothing; `Tap` cannot share out what is not there. So what must never stop (the works, that everything is mended and enlarged with) stands first on the bus, and science last. A block at half feed likewise stops from its far end.
