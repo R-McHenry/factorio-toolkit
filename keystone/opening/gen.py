@@ -88,10 +88,27 @@ for i, x in enumerate(FE_X[:3]):                          # their plate belts go
 AEND, BEND = 9, 9
 part("trunkA0").belt(FE_X[0] + 5, TA, FE_X[1] + 4, TA, "E")
 part("trunkA1").belt(FE_X[1] + 5, TA, FE_X[2] + 4, TA, "E")
-part("trunkA2").belt(FE_X[2] + 5, TA, AEND, TA, "E")
+p = part("trunkA2")
+p.belt(FE_X[2] + 5, TA, 4, TA, "E")
+p.add("splitter", 5, TA, "E")                             # covers TA-1..TA
+p.belt(6, TA, 6, TA, "E")
+p.belt(7, TA, 7, TA, "S")
+p.belt(6, TA - 1, 16, TA - 1, "E")
+p.belt(17, TA - 1, 17, TA, "S")
 part("trunkB3").belt(FE_X[3] + 5, TB, FE_X[4] + 4, TB, "E")
-part("trunkB4").belt(FE_X[4] + 5, TB, BEND, TB, "E")
-for x in (2, 4, 6, 8):
+p = part("trunkB4")
+p.belt(FE_X[4] + 5, TB, -4, TB, "E")
+p.add("splitter", -3, TB + 1, "E")                        # covers TB..TB+1
+p.belt(-2, TB, BEND, TB, "E")
+p.belt(-2, TB + 1, -2, TB + 2, "S")
+p.belt(-2, TB + 3, 5, TB + 3, "E")
+for x in (6, 16):                                         # under the down belts of the first two columns
+    p.add("underground-belt", x, TB + 3, "E", type="input")
+    p.add("underground-belt", x + 2, TB + 3, "E", type="output")
+p.belt(9, TB + 3, 15, TB + 3, "E")
+p.belt(19, TB + 3, 26, TB + 3, "E")
+p.belt(27, TB + 3, 27, TB + 3, "S")
+for x in (2, 4):
     p = part("sinkA")
     p.add("fast-inserter", x, TA - 1, "S"); p.add("storage-chest", x, TA - 2)
 for x in (6, 8):
@@ -113,9 +130,60 @@ p = part("trunkC1")
 p.belt(CU_X[1] + 5, CT, -40, CT, "E")
 p.belt(-39, CT, -39, 7, "S")
 p.belt(-39, 8, -4, 8, "E")
-for x in (-12, -9, -6):
+for x in (-12, -9):
     p = part("sinkC")
     p.add("fast-inserter", x, 7, "S"); p.add("storage-chest", x, 6)
+
+# ---- steel: three columns of ten stone furnaces; brick: six by the coal. Small poles (of the felled wood) between the furnaces.
+def column(name, x0, m, base, chest, limit):
+    """Furnaces heading north from `base`: input from the west, coal from the east, output up into a chest, stopping at `limit`."""
+    p = part(name)
+    L = 5 * (m // 2)
+    yf = base - 3 - L
+    p.belt(x0, yf, x0, base - 2, "N")
+    for g in range(m // 2):
+        y = yf + 5 * g
+        for fy, h in ((y, y + 1), (y + 3, y + 3)):
+            p.add("stone-furnace", x0 + 3, fy + 1)
+            p.add("inserter", x0 + 1, h, "W")
+            p.add("inserter", x0 + 4, h, "W")
+        p.add("small-electric-pole", x0 + 2, y + 2)
+    p.belt(x0 + 5, yf - 2, x0 + 5, yf + L - 1, "N")
+    item, n = limit
+    p.add("fast-inserter", x0 + 5, yf - 3, "S", connect_to_logistic_network="true",
+          logistic_condition="'{\"first_signal\":{\"type\":\"item\",\"name\":\"%s\"},\"comparator\":\"<\",\"constant\":%d}'" % (item, n))
+    p.add(chest, x0 + 5, yf - 4)
+
+
+STEEL_X = (8, 18, 28)
+for i, x0 in enumerate(STEEL_X):
+    column(f"steel{i}", x0, 10, FE_BUS, ("passive-provider-chest", "storage-chest", "active-provider-chest")[i], ("steel-plate", 1150))
+    p, col = part(f"steel{i}"), x0 - 1
+    top = TA + 1 if i < 2 else TB + 4
+    if i < 2:
+        p.add("underground-belt", col, TB - 1, "S", type="input")
+        p.add("underground-belt", col, TB + 1, "S", type="output")
+        top = TB + 2
+    p.belt(col, top, col, FE_BUS - 3, "S")
+    p.belt(col, FE_BUS - 2, col, FE_BUS - 2, "E")
+BX, BBASE = 52, 32
+column("brick", BX, 6, BBASE, "storage-chest", ("stone-brick", 2000))
+p = part("brick")
+p.belt(59, -10, 59, -9, "S")
+p.belt(51, -8, 59, -8, "W")
+p.belt(50, -8, 50, BBASE - 3, "S")
+p.belt(50, BBASE - 2, 51, BBASE - 2, "E")
+p.add("electric-mining-drill", 48, 45, "N", resource="coal")
+p.belt(48, BBASE, 48, 43, "N")
+p.belt(48, BBASE - 1, 52, BBASE - 1, "E")
+p.belt(53, BBASE - 1, 53, BBASE - 1, "N")
+p.belt(53, BBASE - 2, 53, BBASE - 2, "W")
+p.pole(46, 45)
+for xy in ((50, 32), (50, 34), (47, 37)):
+    p.add("small-electric-pole", *xy)
+q = part("steelpoles")
+for xy in ((29, 50), (30, 55), (25, 55), (20, 55), (15, 55), (10, 55)):
+    q.add("small-electric-pole", *xy)
 
 def tap(name, x0, bus_y):
     """A cell's share of the coal bus: a splitter, up and in from the east; the stub behind makes it a side-load."""
@@ -146,6 +214,11 @@ own = {x + d for x in FE_X for d in (4, 5)}
 for x in range(FE_X[0], -5):
     if x not in own:
         part("bus0" if x >= FE_X[2] else "bus0b").add("transport-belt", x, FE_BUS, "W")
+for x0 in STEEL_X:
+    q = part(f"steel{STEEL_X.index(x0)}")
+    q.add("inserter", x0 + 1, FE_BUS - 1, "S")
+    q.add("transport-belt", x0 + 1, FE_BUS - 2, "W")
+    q.add("small-electric-pole", x0 + 2, FE_BUS - 1)
 p = part("bus1")
 p.belt(-39, FE_BUS, FE_X[0] - 1, FE_BUS, "W")
 p.belt(-40, CU_BUS + 1, -40, FE_BUS, "N")
@@ -157,11 +230,11 @@ for x in range(CU_X[0] + 4, -39):
         p.add("transport-belt", x, CU_BUS, "W")
 
 # ---- the chains that join the cells and outposts to the kit's grid
-part("tie").pole(0, 10)          # the plant's poles to the kit's
+part("tie").pole(0, 10); part("tie").pole(-9, 10)          # the plant's poles to the kit's
 p = part("grid")
 for xy in ((12, 25), (5, 23), (-2, 23), (-5, 24), (12, 33), (11, 41), (6, 44), (0, 46), (-4, 50),                 # south, to the iron cells
            (-20, -7), (-28, -5), (-34, 1), (-40, 4),                                  # west, to the copper cells
-           (16, 42), (20, 42), (27, 46), (34, 48), (41, 47),                                    # to the coal
+           (16, 42), (20, 42), (27, 46), (34, 48), (41, 47), (44, 40),                                    # to the coal
            (23, 12), (31, 8), (33, 1), (33, -6), (40, -1), (47, -4), (54, -7),                           # to the benches' port and the stone
            (-37, 62), (-38, 68), (-39, 12)):                                                     # to the west port
     p.pole(*xy)
@@ -193,12 +266,13 @@ p.belt(51, 45, 51, 57, "N")
 p.add("inserter", 51, 44, "S"); p.add("passive-provider-chest", 51, 43)
 p.pole(52, 43)
 p = part("stonepit")
-for y in (-17, -14):
+for y in (-20, -17, -14):
+    p.add("electric-mining-drill", 57, y, "E", resource="stone")
+for y in (-20, -17, -14, -11):
     p.add("electric-mining-drill", 61, y, "W", resource="stone")
-p.belt(59, -19, 59, -12, "S")
-p.belt(57, -11, 59, -11, "W")
-p.add("inserter", 56, -11, "E"); p.add("passive-provider-chest", 55, -11)
-p.pole(63, -16); p.pole(56, -9)
+p.belt(59, -19, 59, -11, "S")
+p.add("inserter", 58, -11, "E"); p.add("passive-provider-chest", 57, -11)
+p.pole(63, -16); p.pole(56, -9); p.pole(55, -18)
 
 def filters(**items):
     fs = ",".join('{"comparator":"=","count":%d,"index":%d,"name":"%s","quality":"normal"}' % (n, i + 1, k.replace("_", "-")) for i, (k, n) in enumerate(items.items()))
@@ -226,7 +300,7 @@ p.add("assembling-machine-1", RX + 3, RY + 4, recipe="automation-science-pack")
 unit("redasm", RX, RY + 4, hand="inserter")
 p = part("redhand")
 p.add("inserter", RX + 3, RY + 2, "N")
-TEMP = ("lim_gearfree", "pits1", "pitscu", "orefe", "orecu", "lim_u3_drill", "lim_u5_gearq")     # stand only for a while, on ground the base takes over
+TEMP = ("lim_u1free", "lim_gearfree", "pits1", "pitscu", "orefe", "orecu", "lim_u3_drill", "lim_u5_gearq")     # stand only for a while, on ground the base takes over
 p = part("red2")
 p.add("assembling-machine-1", RX + 7, RY, recipe="automation-science-pack")
 p.add("requester-chest", RX + 10, RY, trash_not_requested="true", request_filters=filters(**REQ["red2"]))
@@ -276,6 +350,7 @@ for u, (X, Y) in UNITS.items():
         unit_hand(u, w, name=u + "q")
     unit_hand(u, "qo", name=u + "q", limit=QO.get(u))
 
+unit_hand("u1", "qo", limit=("electronic-circuit", 1700), name="lim_u1free")
 part("lim_gearfree").add("inserter", RX + 3, RY - 2, "S")
 LIM = {"lim_u3_drill": ("u3", "qo", ("electric-mining-drill", 6)), "lim_u5_gearq": ("u5", "qo", ("stone-furnace", 20))}
 for n, (u, w, lim) in LIM.items():
@@ -346,7 +421,8 @@ def compile_all():
 
 def wire_up(lay, stood, rank, order):
     """Copper wires of our own: a shortest tree over every pole, the kit's poles joined already (a pasted pole has the wires listed)."""
-    pos = {k: lay.xy(e) for k, e in lay.entities.items() if e.name == POLE}
+    pos = {k: lay.xy(e) for k, e in lay.entities.items() if e.name.endswith("electric-pole")}
+    reach = {k: 9 if lay.entities[k].name == POLE else 7.5 for k in pos}
     up = {k: k for k in pos}
     def top(k):
         while up[k] != k:
@@ -364,7 +440,7 @@ def wire_up(lay, stood, rank, order):
     for rk, d2, a, b in pairs:
         if last is not None and rk != last and last >= 0: check(last)
         last = rk
-        if d2 <= 81 and top(a) != top(b):
+        if d2 <= min(reach[a], reach[b]) ** 2 and top(a) != top(b):
             up[top(a)] = top(b)
             keep.append(dataclasses.replace(model, a=a, b=b))
     if last >= 0: check(last)
@@ -390,7 +466,7 @@ def write(lay, stood):
     first = ("tie", "grid", "power", "gearasm", "gearout", "u1", "u1q", "port_mid", "port_coal", "coalpit", "port_ne", "labs1", "redasm", "redhand",
              "red2", "u2", "u2q", "u3", "u3q", "u5", "u5q", "u4", "u4q",
              "fe4", "trunkB4", "sinkB", "feed", "feed_u2", "feed_u3", "feed_u1", "feed_u4", "feed_u5", "bus0", "coaldrills", "coaldrills2", "fe3", "trunkB3", "stonepit", "bus0b", "bus1", "port_cu", "port_w", "cu1", "trunkC1", "sinkC",
-             "fe2", "trunkA2", "sinkA", "cu0", "trunkC0", "fe1", "fe0", "sinkB", "sinkB2", "trunkA0", "trunkA1")
+             "fe2", "trunkA2", "cu0", "trunkC0", "fe1", "fe0", "sinkB", "sinkB2", "steelpoles", "steel0", "steel1", "steel2", "brick", "sinkA", "trunkA0", "trunkA1")
     order = [n for n in first if n in parts or n == "power"] + [n for n in parts if n not in TEMP and n not in first]
     keys = [k for k in lay.entities if k not in stood and not k.startswith("stands")]
     keys = [k for k in keys if not set(map(tuple, lay.cells(CAT, lay.entities[k]))) & cells_of(KIT.layout)]

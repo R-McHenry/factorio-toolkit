@@ -57,7 +57,7 @@ labs_track = [
     "when have lab >= 2",
     P("labs1"),
     "when built labs1",
-    "research automation electric-mining-drill",
+    "research automation electric-mining-drill steel-processing",
     one(UNITS["u1"][0] + 1, UNITS["u1"][1] + 4),
     P("redasm"), P("redhand"),
     "when research automation",
@@ -83,11 +83,19 @@ furn = [
     # the furnaces of the later rows: the gear place makes them once the stone pit stands
     "when built fe4 and built stonepit",
     one(-7, 28),
+    f"recipe {GA} {AM} small-electric-pole",
+    "request @-10,30 requester-chest wood=20 copper-cable=40",
+    "at +8s",
+    part_at("lim_gearfree"),
+    "when made small-electric-pole >= 45",
+    one(-7, 28), one(-9, 30),
+    "at +8s",
+    part_at("gearasm"),
     f"recipe {GA} {AM} stone-furnace",
     "request @-10,30 requester-chest stone=100",
     "at +8s",
     part_at("lim_gearfree"),
-    "when made stone-furnace >= 68",
+    "when made stone-furnace >= 108",
     one(-7, 28),
     one(-9, 30),
     "at +8s",
@@ -95,6 +103,12 @@ furn = [
     f"recipe {GA} {AM} iron-gear-wheel",
     "request @-10,30 requester-chest iron-plate=30",
     part_at("gearout"),
+]
+more = [
+    "when built fe4",
+    one(*hand_at("u1", "qo")),
+    "at +8s",
+    part_at("lim_u1free"),
 ]
 revert = [
     "when research automation",
@@ -124,20 +138,24 @@ drills = [
 cells = [
     "when research automation",
     P("feed"), P("feed_u2"), P("feed_u3"), P("feed_u1"), P("feed_u4"), P("feed_u5"),
-    P("fe4"), P("trunkB4"), P("stonepit"),
+    P("fe4"), P("trunkB4"), P("sinkB"), P("stonepit"),
     P("bus0"), P("coaldrills"),
     "when built fe4 or time >= 24m",
     P("coaldrills2"), P("cu1"), P("trunkC1"), P("sinkC"), P("bus0b"), P("bus1"), P("port_cu"), P("port_w"),
     P("fe3"), P("trunkB3"),
     "when built fe3 and built cu1 or time >= 29m",
-    P("fe2"), P("trunkA2"), P("sinkA"), P("cu0"), P("trunkC0"),
+    P("fe2"), P("trunkA2"), P("cu0"), P("trunkC0"),
     "when built fe2 or time >= 34m",
     "save half",
 ] + [one(x, y) for x, r in PITS for y in (r + 3, r + 1)] + [
     "at +30s",
     P("fe1"), P("fe0"), P("trunkA0"), P("trunkA1"),
     "when built fe0 or time >= 40m",
-    P("sinkB"), P("sinkB2"),
+    # the stock for the first district: steel, brick
+    P("steelpoles"), P("steel0"), P("steel1"), P("steel2"), P("brick"),
+    # the plates' chests come once the steel is in: until then the columns take what the trunks carry
+    "when have steel-plate >= 1100 or time >= 47m",
+    P("sinkA"), P("sinkB2"),
 ]
 
 start = [
@@ -188,9 +206,9 @@ power = [
 out = ["# written by make_plan.py: the third opening, from the kickoff save `start`; ghosts and the kit's stock only",
        "from start",
        *refuel,
-       "on queue repeat 30s when built fe3 and alert no-research do research logistic-science-pack steel-processing logistics fast-inserter gun-turret",
+       "on queue repeat 30s when research electric-mining-drill and alert no-research do research steel-processing logistics logistic-science-pack fast-inserter gun-turret stone-wall military repair-pack radar lamp heavy-armor physical-projectile-damage-1 weapon-shooting-speed-1 automation-2 engine toolbelt advanced-material-processing fluid-handling",
        "[", "\n".join("  " + l for l in start), "  (",]
-for tr in (works, labs_track, furn, revert, ore, drills, cells, pits, power):
+for tr in (works, labs_track, furn, more, revert, ore, drills, cells, pits, power):
     out += ["  [", "\n".join("    " + l for l in tr), "  ]"]
 out += ["  )", "]", "end +" + (sys.argv[1] if len(sys.argv) > 1 else "75m")]
 open(os.path.join(HERE, "home.plan"), "w").write("\n".join(out) + "\n")

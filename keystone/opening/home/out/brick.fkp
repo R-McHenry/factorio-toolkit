@@ -1,0 +1,228 @@
+fkp 3 home
+inst brick literal origin 0,0 rot 0
+inst bus0 literal origin 0,0 rot 0
+inst bus0b literal origin 0,0 rot 0
+inst bus1 literal origin 0,0 rot 0
+inst coaldrills literal origin 0,0 rot 0
+inst coaldrills2 literal origin 0,0 rot 0
+inst coalpit literal origin 0,0 rot 0
+inst cu0 literal origin 0,0 rot 0
+inst cu1 literal origin 0,0 rot 0
+inst fe0 literal origin 0,0 rot 0
+inst fe1 literal origin 0,0 rot 0
+inst fe2 literal origin 0,0 rot 0
+inst fe3 literal origin 0,0 rot 0
+inst fe4 literal origin 0,0 rot 0
+inst feed literal origin 0,0 rot 0
+inst feed_u1 literal origin 0,0 rot 0
+inst feed_u2 literal origin 0,0 rot 0
+inst feed_u3 literal origin 0,0 rot 0
+inst feed_u4 literal origin 0,0 rot 0
+inst feed_u5 literal origin 0,0 rot 0
+inst gearasm literal origin 0,0 rot 0
+inst gearout literal origin 0,0 rot 0
+inst grid literal origin 0,0 rot 0
+inst labs1 literal origin 0,0 rot 0
+inst labs2 literal origin 0,0 rot 0
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst port_coal literal origin 0,0 rot 0
+inst port_cu literal origin 0,0 rot 0
+inst port_mid literal origin 0,0 rot 0
+inst port_ne literal origin 0,0 rot 0
+inst port_w literal origin 0,0 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+inst red2 literal origin 0,0 rot 0
+inst redasm literal origin 0,0 rot 0
+inst redhand literal origin 0,0 rot 0
+inst sinkA literal origin 0,0 rot 0
+inst sinkB literal origin 0,0 rot 0
+inst sinkB2 literal origin 0,0 rot 0
+inst sinkC literal origin 0,0 rot 0
+inst steel0 literal origin 0,0 rot 0
+inst steel1 literal origin 0,0 rot 0
+inst steel2 literal origin 0,0 rot 0
+inst steelpoles literal origin 0,0 rot 0
+inst stonepit literal origin 0,0 rot 0
+inst tie literal origin 0,0 rot 0
+inst trunkA0 literal origin 0,0 rot 0
+inst trunkA1 literal origin 0,0 rot 0
+inst trunkA2 literal origin 0,0 rot 0
+inst trunkB3 literal origin 0,0 rot 0
+inst trunkB4 literal origin 0,0 rot 0
+inst trunkC0 literal origin 0,0 rot 0
+inst trunkC1 literal origin 0,0 rot 0
+inst u1 literal origin 0,0 rot 0
+inst u1q literal origin 0,0 rot 0
+inst u2 literal origin 0,0 rot 0
+inst u2q literal origin 0,0 rot 0
+inst u3 literal origin 0,0 rot 0
+inst u3q literal origin 0,0 rot 0
+inst u4 literal origin 0,0 rot 0
+inst u4q literal origin 0,0 rot 0
+inst u5 literal origin 0,0 rot 0
+inst u5q literal origin 0,0 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+w 0 copper +power/p14 brick/e24
+w 0 copper brick/e24 brick/e31
+w 0 copper brick/e31 brick/e38
+w 0 copper brick/e38 brick/e130
+w 0 copper brick/e129 coaldrills/e3
+w 0 copper brick/e129 grid/e19
+w 0 copper brick/e130 brick/e131
+w 0 copper brick/e131 brick/e132
+w 0 copper brick/e132 grid/e19
+e +power/p14 medium-electric-pole 54,12 power=0
+e brick/e1 transport-belt 52,14
+e brick/e2 transport-belt 52,15
+e brick/e3 transport-belt 52,16
+e brick/e4 transport-belt 52,17
+e brick/e5 transport-belt 52,18
+e brick/e6 transport-belt 52,19
+e brick/e7 transport-belt 52,20
+e brick/e8 transport-belt 52,21
+e brick/e9 transport-belt 52,22
+e brick/e10 transport-belt 52,23
+e brick/e11 transport-belt 52,24
+e brick/e12 transport-belt 52,25
+e brick/e13 transport-belt 52,26
+e brick/e14 transport-belt 52,27
+e brick/e15 transport-belt 52,28
+e brick/e16 transport-belt 52,29
+e brick/e17 transport-belt 52,30
+e brick/e18 stone-furnace 55,15
+e brick/e19 inserter 53,15 W
+e brick/e20 inserter 56,15 W
+e brick/e21 stone-furnace 55,18
+e brick/e22 inserter 53,17 W
+e brick/e23 inserter 56,17 W
+e brick/e24 small-electric-pole 54,16
+e brick/e25 stone-furnace 55,20
+e brick/e26 inserter 53,20 W
+e brick/e27 inserter 56,20 W
+e brick/e28 stone-furnace 55,23
+e brick/e29 inserter 53,22 W
+e brick/e30 inserter 56,22 W
+e brick/e31 small-electric-pole 54,21
+e brick/e32 stone-furnace 55,25
+e brick/e33 inserter 53,25 W
+e brick/e34 inserter 56,25 W
+e brick/e35 stone-furnace 55,28
+e brick/e36 inserter 53,27 W
+e brick/e37 inserter 56,27 W
+e brick/e38 small-electric-pole 54,26
+e brick/e39 transport-belt 57,12
+e brick/e40 transport-belt 57,13
+e brick/e41 transport-belt 57,14
+e brick/e42 transport-belt 57,15
+e brick/e43 transport-belt 57,16
+e brick/e44 transport-belt 57,17
+e brick/e45 transport-belt 57,18
+e brick/e46 transport-belt 57,19
+e brick/e47 transport-belt 57,20
+e brick/e48 transport-belt 57,21
+e brick/e49 transport-belt 57,22
+e brick/e50 transport-belt 57,23
+e brick/e51 transport-belt 57,24
+e brick/e52 transport-belt 57,25
+e brick/e53 transport-belt 57,26
+e brick/e54 transport-belt 57,27
+e brick/e55 transport-belt 57,28
+e brick/e56 fast-inserter 57,11 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-brick"},"comparator":"<","constant":2000}'
+e brick/e57 storage-chest 57,10
+e brick/e58 transport-belt 59,-10 S
+e brick/e59 transport-belt 59,-9 S
+e brick/e60 transport-belt 51,-8 W
+e brick/e61 transport-belt 52,-8 W
+e brick/e62 transport-belt 53,-8 W
+e brick/e63 transport-belt 54,-8 W
+e brick/e64 transport-belt 55,-8 W
+e brick/e65 transport-belt 56,-8 W
+e brick/e66 transport-belt 57,-8 W
+e brick/e67 transport-belt 58,-8 W
+e brick/e68 transport-belt 59,-8 W
+e brick/e69 transport-belt 50,-8 S
+e brick/e70 transport-belt 50,-7 S
+e brick/e71 transport-belt 50,-6 S
+e brick/e72 transport-belt 50,-5 S
+e brick/e73 transport-belt 50,-4 S
+e brick/e74 transport-belt 50,-3 S
+e brick/e75 transport-belt 50,-2 S
+e brick/e76 transport-belt 50,-1 S
+e brick/e77 transport-belt 50,0 S
+e brick/e78 transport-belt 50,1 S
+e brick/e79 transport-belt 50,2 S
+e brick/e80 transport-belt 50,3 S
+e brick/e81 transport-belt 50,4 S
+e brick/e82 transport-belt 50,5 S
+e brick/e83 transport-belt 50,6 S
+e brick/e84 transport-belt 50,7 S
+e brick/e85 transport-belt 50,8 S
+e brick/e86 transport-belt 50,9 S
+e brick/e87 transport-belt 50,10 S
+e brick/e88 transport-belt 50,11 S
+e brick/e89 transport-belt 50,12 S
+e brick/e90 transport-belt 50,13 S
+e brick/e91 transport-belt 50,14 S
+e brick/e92 transport-belt 50,15 S
+e brick/e93 transport-belt 50,16 S
+e brick/e94 transport-belt 50,17 S
+e brick/e95 transport-belt 50,18 S
+e brick/e96 transport-belt 50,19 S
+e brick/e97 transport-belt 50,20 S
+e brick/e98 transport-belt 50,21 S
+e brick/e99 transport-belt 50,22 S
+e brick/e100 transport-belt 50,23 S
+e brick/e101 transport-belt 50,24 S
+e brick/e102 transport-belt 50,25 S
+e brick/e103 transport-belt 50,26 S
+e brick/e104 transport-belt 50,27 S
+e brick/e105 transport-belt 50,28 S
+e brick/e106 transport-belt 50,29 S
+e brick/e107 transport-belt 50,30 E
+e brick/e108 transport-belt 51,30 E
+e brick/e109 electric-mining-drill 48,45 resource=coal
+e brick/e110 transport-belt 48,32
+e brick/e111 transport-belt 48,33
+e brick/e112 transport-belt 48,34
+e brick/e113 transport-belt 48,35
+e brick/e114 transport-belt 48,36
+e brick/e115 transport-belt 48,37
+e brick/e116 transport-belt 48,38
+e brick/e117 transport-belt 48,39
+e brick/e118 transport-belt 48,40
+e brick/e119 transport-belt 48,41
+e brick/e120 transport-belt 48,42
+e brick/e121 transport-belt 48,43
+e brick/e122 transport-belt 48,31 E
+e brick/e123 transport-belt 49,31 E
+e brick/e124 transport-belt 50,31 E
+e brick/e125 transport-belt 51,31 E
+e brick/e126 transport-belt 52,31 E
+e brick/e127 transport-belt 53,31
+e brick/e128 transport-belt 53,30 W
+e brick/e129 medium-electric-pole 46,45
+e brick/e130 small-electric-pole 50,32
+e brick/e131 small-electric-pole 50,34
+e brick/e132 small-electric-pole 47,37
+e coaldrills/e3 medium-electric-pole 46,50
+e grid/e19 medium-electric-pole 44,40

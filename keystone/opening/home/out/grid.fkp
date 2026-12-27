@@ -1,4 +1,5 @@
 fkp 3 home
+inst brick literal origin 0,0 rot 0
 inst bus0 literal origin 0,0 rot 0
 inst bus0b literal origin 0,0 rot 0
 inst bus1 literal origin 0,0 rot 0
@@ -53,6 +54,10 @@ inst sinkA literal origin 0,0 rot 0
 inst sinkB literal origin 0,0 rot 0
 inst sinkB2 literal origin 0,0 rot 0
 inst sinkC literal origin 0,0 rot 0
+inst steel0 literal origin 0,0 rot 0
+inst steel1 literal origin 0,0 rot 0
+inst steel2 literal origin 0,0 rot 0
+inst steelpoles literal origin 0,0 rot 0
 inst stonepit literal origin 0,0 rot 0
 inst tie literal origin 0,0 rot 0
 inst trunkA0 literal origin 0,0 rot 0
@@ -80,13 +85,15 @@ cover stands
 w 0 copper +power/p4 grid/e7
 w 0 copper +power/p4 grid/e8
 w 0 copper +power/p7 +stands/p4
-w 0 copper +power/p8 +power/p14
-w 0 copper +power/p8 grid/e19
-w 0 copper +power/p11 grid/e26
-w 0 copper +power/p14 grid/e20
-w 0 copper +power/p14 grid/e21
+w 0 copper +power/p8 grid/e20
+w 0 copper +power/p8 grid/e21
+w 0 copper +power/p9 grid/e17
+w 0 copper +power/p11 grid/e27
+w 0 copper +power/p12 grid/e21
+w 0 copper +power/p12 grid/e22
+w 0 copper +power/p15 grid/e26
 w 0 copper +stands/p1 +stands/p4
-w 0 copper +stands/p1 grid/e19
+w 0 copper +stands/p1 grid/e20
 w 0 copper +stands/p5 grid/e1
 w 0 copper +stands/p5 grid/e2
 w 0 copper grid/e1 grid/e5
@@ -99,21 +106,24 @@ w 0 copper grid/e8 grid/e9
 w 0 copper grid/e10 grid/e11
 w 0 copper grid/e11 grid/e12
 w 0 copper grid/e12 grid/e13
-w 0 copper grid/e13 grid/e28
+w 0 copper grid/e13 grid/e29
 w 0 copper grid/e14 grid/e15
 w 0 copper grid/e15 grid/e16
 w 0 copper grid/e16 grid/e17
 w 0 copper grid/e17 grid/e18
-w 0 copper grid/e21 grid/e22
-w 0 copper grid/e21 grid/e23
-w 0 copper grid/e23 grid/e24
+w 0 copper grid/e18 grid/e19
+w 0 copper grid/e22 grid/e23
+w 0 copper grid/e22 grid/e24
 w 0 copper grid/e24 grid/e25
-w 0 copper grid/e26 grid/e27
+w 0 copper grid/e25 grid/e26
+w 0 copper grid/e27 grid/e28
 e +power/p4 medium-electric-pole 5,48 power=0
 e +power/p7 medium-electric-pole 24,17 power=0
-e +power/p8 medium-electric-pole 24,9 power=0
+e +power/p8 medium-electric-pole 25,10 power=0
+e +power/p9 medium-electric-pole 30,53 power=0
 e +power/p11 medium-electric-pole -41,61 power=0
-e +power/p14 medium-electric-pole 27,3 power=0
+e +power/p12 medium-electric-pole 27,3 power=0
+e +power/p15 medium-electric-pole 57,-7 power=0
 e +stands/p1 medium-electric-pole 21,13
 e +stands/p4 medium-electric-pole 21,17
 e +stands/p5 medium-electric-pole 10,18
@@ -135,13 +145,14 @@ e grid/e15 medium-electric-pole 20,42
 e grid/e16 medium-electric-pole 27,46
 e grid/e17 medium-electric-pole 34,48
 e grid/e18 medium-electric-pole 41,47
-e grid/e19 medium-electric-pole 23,12
-e grid/e20 medium-electric-pole 31,8
-e grid/e21 medium-electric-pole 33,1
-e grid/e22 medium-electric-pole 33,-6
-e grid/e23 medium-electric-pole 40,-1
-e grid/e24 medium-electric-pole 47,-4
-e grid/e25 medium-electric-pole 54,-7
-e grid/e26 medium-electric-pole -37,62
-e grid/e27 medium-electric-pole -38,68
-e grid/e28 medium-electric-pole -39,12
+e grid/e19 medium-electric-pole 44,40
+e grid/e20 medium-electric-pole 23,12
+e grid/e21 medium-electric-pole 31,8
+e grid/e22 medium-electric-pole 33,1
+e grid/e23 medium-electric-pole 33,-6
+e grid/e24 medium-electric-pole 40,-1
+e grid/e25 medium-electric-pole 47,-4
+e grid/e26 medium-electric-pole 54,-7
+e grid/e27 medium-electric-pole -37,62
+e grid/e28 medium-electric-pole -38,68
+e grid/e29 medium-electric-pole -39,12

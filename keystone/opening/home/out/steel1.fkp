@@ -1,0 +1,222 @@
+fkp 3 home
+inst brick literal origin 0,0 rot 0
+inst bus0 literal origin 0,0 rot 0
+inst bus0b literal origin 0,0 rot 0
+inst bus1 literal origin 0,0 rot 0
+inst coaldrills literal origin 0,0 rot 0
+inst coaldrills2 literal origin 0,0 rot 0
+inst coalpit literal origin 0,0 rot 0
+inst cu0 literal origin 0,0 rot 0
+inst cu1 literal origin 0,0 rot 0
+inst fe0 literal origin 0,0 rot 0
+inst fe1 literal origin 0,0 rot 0
+inst fe2 literal origin 0,0 rot 0
+inst fe3 literal origin 0,0 rot 0
+inst fe4 literal origin 0,0 rot 0
+inst feed literal origin 0,0 rot 0
+inst feed_u1 literal origin 0,0 rot 0
+inst feed_u2 literal origin 0,0 rot 0
+inst feed_u3 literal origin 0,0 rot 0
+inst feed_u4 literal origin 0,0 rot 0
+inst feed_u5 literal origin 0,0 rot 0
+inst gearasm literal origin 0,0 rot 0
+inst gearout literal origin 0,0 rot 0
+inst grid literal origin 0,0 rot 0
+inst labs1 literal origin 0,0 rot 0
+inst labs2 literal origin 0,0 rot 0
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst port_coal literal origin 0,0 rot 0
+inst port_cu literal origin 0,0 rot 0
+inst port_mid literal origin 0,0 rot 0
+inst port_ne literal origin 0,0 rot 0
+inst port_w literal origin 0,0 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+inst red2 literal origin 0,0 rot 0
+inst redasm literal origin 0,0 rot 0
+inst redhand literal origin 0,0 rot 0
+inst sinkA literal origin 0,0 rot 0
+inst sinkB literal origin 0,0 rot 0
+inst sinkB2 literal origin 0,0 rot 0
+inst sinkC literal origin 0,0 rot 0
+inst steel0 literal origin 0,0 rot 0
+inst steel1 literal origin 0,0 rot 0
+inst steel2 literal origin 0,0 rot 0
+inst steelpoles literal origin 0,0 rot 0
+inst stonepit literal origin 0,0 rot 0
+inst tie literal origin 0,0 rot 0
+inst trunkA0 literal origin 0,0 rot 0
+inst trunkA1 literal origin 0,0 rot 0
+inst trunkA2 literal origin 0,0 rot 0
+inst trunkB3 literal origin 0,0 rot 0
+inst trunkB4 literal origin 0,0 rot 0
+inst trunkC0 literal origin 0,0 rot 0
+inst trunkC1 literal origin 0,0 rot 0
+inst u1 literal origin 0,0 rot 0
+inst u1q literal origin 0,0 rot 0
+inst u2 literal origin 0,0 rot 0
+inst u2q literal origin 0,0 rot 0
+inst u3 literal origin 0,0 rot 0
+inst u3q literal origin 0,0 rot 0
+inst u4 literal origin 0,0 rot 0
+inst u4q literal origin 0,0 rot 0
+inst u5 literal origin 0,0 rot 0
+inst u5q literal origin 0,0 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+w 0 copper steel1/e34 steel1/e41
+w 0 copper steel1/e34 steelpoles/e4
+w 0 copper steel1/e41 steel1/e48
+w 0 copper steel1/e48 steel1/e55
+w 0 copper steel1/e55 steel1/e62
+w 0 copper steel1/e62 steel1/e131
+e steel1/e1 transport-belt 18,59
+e steel1/e2 transport-belt 18,60
+e steel1/e3 transport-belt 18,61
+e steel1/e4 transport-belt 18,62
+e steel1/e5 transport-belt 18,63
+e steel1/e6 transport-belt 18,64
+e steel1/e7 transport-belt 18,65
+e steel1/e8 transport-belt 18,66
+e steel1/e9 transport-belt 18,67
+e steel1/e10 transport-belt 18,68
+e steel1/e11 transport-belt 18,69
+e steel1/e12 transport-belt 18,70
+e steel1/e13 transport-belt 18,71
+e steel1/e14 transport-belt 18,72
+e steel1/e15 transport-belt 18,73
+e steel1/e16 transport-belt 18,74
+e steel1/e17 transport-belt 18,75
+e steel1/e18 transport-belt 18,76
+e steel1/e19 transport-belt 18,77
+e steel1/e20 transport-belt 18,78
+e steel1/e21 transport-belt 18,79
+e steel1/e22 transport-belt 18,80
+e steel1/e23 transport-belt 18,81
+e steel1/e24 transport-belt 18,82
+e steel1/e25 transport-belt 18,83
+e steel1/e26 transport-belt 18,84
+e steel1/e27 transport-belt 18,85
+e steel1/e28 stone-furnace 21,60
+e steel1/e29 inserter 19,60 W
+e steel1/e30 inserter 22,60 W
+e steel1/e31 stone-furnace 21,63
+e steel1/e32 inserter 19,62 W
+e steel1/e33 inserter 22,62 W
+e steel1/e34 small-electric-pole 20,61
+e steel1/e35 stone-furnace 21,65
+e steel1/e36 inserter 19,65 W
+e steel1/e37 inserter 22,65 W
+e steel1/e38 stone-furnace 21,68
+e steel1/e39 inserter 19,67 W
+e steel1/e40 inserter 22,67 W
+e steel1/e41 small-electric-pole 20,66
+e steel1/e42 stone-furnace 21,70
+e steel1/e43 inserter 19,70 W
+e steel1/e44 inserter 22,70 W
+e steel1/e45 stone-furnace 21,73
+e steel1/e46 inserter 19,72 W
+e steel1/e47 inserter 22,72 W
+e steel1/e48 small-electric-pole 20,71
+e steel1/e49 stone-furnace 21,75
+e steel1/e50 inserter 19,75 W
+e steel1/e51 inserter 22,75 W
+e steel1/e52 stone-furnace 21,78
+e steel1/e53 inserter 19,77 W
+e steel1/e54 inserter 22,77 W
+e steel1/e55 small-electric-pole 20,76
+e steel1/e56 stone-furnace 21,80
+e steel1/e57 inserter 19,80 W
+e steel1/e58 inserter 22,80 W
+e steel1/e59 stone-furnace 21,83
+e steel1/e60 inserter 19,82 W
+e steel1/e61 inserter 22,82 W
+e steel1/e62 small-electric-pole 20,81
+e steel1/e63 transport-belt 23,57
+e steel1/e64 transport-belt 23,58
+e steel1/e65 transport-belt 23,59
+e steel1/e66 transport-belt 23,60
+e steel1/e67 transport-belt 23,61
+e steel1/e68 transport-belt 23,62
+e steel1/e69 transport-belt 23,63
+e steel1/e70 transport-belt 23,64
+e steel1/e71 transport-belt 23,65
+e steel1/e72 transport-belt 23,66
+e steel1/e73 transport-belt 23,67
+e steel1/e74 transport-belt 23,68
+e steel1/e75 transport-belt 23,69
+e steel1/e76 transport-belt 23,70
+e steel1/e77 transport-belt 23,71
+e steel1/e78 transport-belt 23,72
+e steel1/e79 transport-belt 23,73
+e steel1/e80 transport-belt 23,74
+e steel1/e81 transport-belt 23,75
+e steel1/e82 transport-belt 23,76
+e steel1/e83 transport-belt 23,77
+e steel1/e84 transport-belt 23,78
+e steel1/e85 transport-belt 23,79
+e steel1/e86 transport-belt 23,80
+e steel1/e87 transport-belt 23,81
+e steel1/e88 transport-belt 23,82
+e steel1/e89 transport-belt 23,83
+e steel1/e90 fast-inserter 23,56 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":1150}'
+e steel1/e91 storage-chest 23,55
+e steel1/e92 underground-belt 17,48 S type=input
+e steel1/e93 underground-belt 17,50 S type=output
+e steel1/e94 transport-belt 17,51 S
+e steel1/e95 transport-belt 17,52 S
+e steel1/e96 transport-belt 17,53 S
+e steel1/e97 transport-belt 17,54 S
+e steel1/e98 transport-belt 17,55 S
+e steel1/e99 transport-belt 17,56 S
+e steel1/e100 transport-belt 17,57 S
+e steel1/e101 transport-belt 17,58 S
+e steel1/e102 transport-belt 17,59 S
+e steel1/e103 transport-belt 17,60 S
+e steel1/e104 transport-belt 17,61 S
+e steel1/e105 transport-belt 17,62 S
+e steel1/e106 transport-belt 17,63 S
+e steel1/e107 transport-belt 17,64 S
+e steel1/e108 transport-belt 17,65 S
+e steel1/e109 transport-belt 17,66 S
+e steel1/e110 transport-belt 17,67 S
+e steel1/e111 transport-belt 17,68 S
+e steel1/e112 transport-belt 17,69 S
+e steel1/e113 transport-belt 17,70 S
+e steel1/e114 transport-belt 17,71 S
+e steel1/e115 transport-belt 17,72 S
+e steel1/e116 transport-belt 17,73 S
+e steel1/e117 transport-belt 17,74 S
+e steel1/e118 transport-belt 17,75 S
+e steel1/e119 transport-belt 17,76 S
+e steel1/e120 transport-belt 17,77 S
+e steel1/e121 transport-belt 17,78 S
+e steel1/e122 transport-belt 17,79 S
+e steel1/e123 transport-belt 17,80 S
+e steel1/e124 transport-belt 17,81 S
+e steel1/e125 transport-belt 17,82 S
+e steel1/e126 transport-belt 17,83 S
+e steel1/e127 transport-belt 17,84 S
+e steel1/e128 transport-belt 17,85 E
+e steel1/e129 inserter 19,86 S
+e steel1/e130 transport-belt 19,85 W
+e steel1/e131 small-electric-pole 20,86
+e steelpoles/e4 small-electric-pole 20,55

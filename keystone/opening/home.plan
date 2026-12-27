@@ -26,7 +26,7 @@ on qo0 repeat 100s when time >= 7m do carry copper-plate 25 out @-35,35
 on qo1 repeat 100s when time >= 7m do carry copper-plate 25 out @-33,35
 on fc0 repeat 3m when time >= 8m do carry coal 8 in @53,54
 on fc1 repeat 3m when time >= 8m do carry coal 8 in @53,57
-on queue repeat 30s when built fe3 and alert no-research do research logistic-science-pack steel-processing logistics fast-inserter gun-turret
+on queue repeat 30s when research electric-mining-drill and alert no-research do research steel-processing logistics logistic-science-pack fast-inserter gun-turret stone-wall military repair-pack radar lamp heavy-armor physical-projectile-damage-1 weapon-shooting-speed-1 automation-2 engine toolbelt advanced-material-processing fluid-handling
 [
   game --file spider.lua trash unrequested=yes
   tie: paste home/out/tie.fkp @0,0 ghosts
@@ -61,7 +61,7 @@ on queue repeat 30s when built fe3 and alert no-research do research logistic-sc
     when have lab >= 2
     labs1: paste home/out/labs1.fkp @0,0 ghosts
     when built labs1
-    research automation electric-mining-drill
+    research automation electric-mining-drill steel-processing
     decon 25,4,25,4
     redasm: paste home/out/redasm.fkp @0,0 ghosts
     redhand: paste home/out/redhand.fkp @0,0 ghosts
@@ -89,11 +89,20 @@ on queue repeat 30s when built fe3 and alert no-research do research logistic-sc
   [
     when built fe4 and built stonepit
     decon -7,28,-7,28
+    recipe @-7,30 assembling-machine-1 small-electric-pole
+    request @-10,30 requester-chest wood=20 copper-cable=40
+    at +8s
+    paste home/out/lim_gearfree.fkp @0,0 ghosts
+    when made small-electric-pole >= 45
+    decon -7,28,-7,28
+    decon -9,30,-9,30
+    at +8s
+    paste home/out/gearasm.fkp @0,0 ghosts
     recipe @-7,30 assembling-machine-1 stone-furnace
     request @-10,30 requester-chest stone=100
     at +8s
     paste home/out/lim_gearfree.fkp @0,0 ghosts
-    when made stone-furnace >= 68
+    when made stone-furnace >= 108
     decon -7,28,-7,28
     decon -9,30,-9,30
     at +8s
@@ -101,6 +110,12 @@ on queue repeat 30s when built fe3 and alert no-research do research logistic-sc
     recipe @-7,30 assembling-machine-1 iron-gear-wheel
     request @-10,30 requester-chest iron-plate=30
     paste home/out/gearout.fkp @0,0 ghosts
+  ]
+  [
+    when built fe4
+    decon 27,4,27,4
+    at +8s
+    paste home/out/lim_u1free.fkp @0,0 ghosts
   ]
   [
     when research automation
@@ -240,6 +255,7 @@ on queue repeat 30s when built fe3 and alert no-research do research logistic-sc
     feed_u5: paste home/out/feed_u5.fkp @0,0 ghosts
     fe4: paste home/out/fe4.fkp @0,0 ghosts
     trunkB4: paste home/out/trunkB4.fkp @0,0 ghosts
+    sinkB: paste home/out/sinkB.fkp @0,0 ghosts
     stonepit: paste home/out/stonepit.fkp @0,0 ghosts
     bus0: paste home/out/bus0.fkp @0,0 ghosts
     coaldrills: paste home/out/coaldrills.fkp @0,0 ghosts
@@ -257,7 +273,6 @@ on queue repeat 30s when built fe3 and alert no-research do research logistic-sc
     when built fe3 and built cu1 or time >= 29m
     fe2: paste home/out/fe2.fkp @0,0 ghosts
     trunkA2: paste home/out/trunkA2.fkp @0,0 ghosts
-    sinkA: paste home/out/sinkA.fkp @0,0 ghosts
     cu0: paste home/out/cu0.fkp @0,0 ghosts
     trunkC0: paste home/out/trunkC0.fkp @0,0 ghosts
     when built fe2 or time >= 34m
@@ -280,7 +295,13 @@ on queue repeat 30s when built fe3 and alert no-research do research logistic-sc
     trunkA0: paste home/out/trunkA0.fkp @0,0 ghosts
     trunkA1: paste home/out/trunkA1.fkp @0,0 ghosts
     when built fe0 or time >= 40m
-    sinkB: paste home/out/sinkB.fkp @0,0 ghosts
+    steelpoles: paste home/out/steelpoles.fkp @0,0 ghosts
+    steel0: paste home/out/steel0.fkp @0,0 ghosts
+    steel1: paste home/out/steel1.fkp @0,0 ghosts
+    steel2: paste home/out/steel2.fkp @0,0 ghosts
+    brick: paste home/out/brick.fkp @0,0 ghosts
+    when have steel-plate >= 1100 or time >= 47m
+    sinkA: paste home/out/sinkA.fkp @0,0 ghosts
     sinkB2: paste home/out/sinkB2.fkp @0,0 ghosts
   ]
   [
@@ -331,15 +352,97 @@ on queue repeat 30s when built fe3 and alert no-research do research logistic-sc
     decon -1,87,-1,87
     decon 0,87,0,87
     decon 5,87,5,87
+    decon 7,58,7,58
+    decon 7,60,7,60
+    decon 7,62,7,62
+    decon 7,64,7,64
+    decon 7,67,7,67
+    decon 7,69,7,69
+    decon 7,72,7,72
+    decon 7,76,7,76
+    decon 7,79,7,79
+    decon 7,83,7,83
+    decon 7,85,7,85
     decon 7,87,7,87
+    decon 8,61,8,61
+    decon 8,77,8,77
+    decon 8,79,8,79
+    decon 8,85,8,85
     decon 8,87,8,87
+    decon 9,62,9,62
+    decon 9,67,9,67
+    decon 9,72,9,72
+    decon 9,82,9,82
+    decon 10,81,10,81
+    decon 11,69,11,69
+    decon 11,72,11,72
+    decon 11,80,11,80
+    decon 12,72,12,72
+    decon 12,80,12,80
+    decon 13,75,13,75
+    decon 13,77,13,77
+    decon 13,82,13,82
+    decon 13,83,13,83
     decon 16,87,16,87
+    decon 17,78,17,78
+    decon 17,82,17,82
+    decon 17,84,17,84
+    decon 18,70,18,70
+    decon 18,75,18,75
+    decon 18,80,18,80
+    decon 19,75,19,75
+    decon 20,83,20,83
+    decon 20,86,20,86
+    decon 21,74,21,74
+    decon 23,73,23,73
+    decon 23,80,23,80
+    decon 23,81,23,81
     decon 24,87,24,87
+    decon 27,73,27,73
+    decon 27,85,27,85
+    decon 28,68,28,68
+    decon 28,69,28,69
+    decon 28,76,28,76
+    decon 28,83,28,83
+    decon 30,61,30,61
+    decon 30,63,30,63
+    decon 30,66,30,66
+    decon 30,75,30,75
+    decon 31,67,31,67
+    decon 31,69,31,69
+    decon 31,72,31,72
+    decon 31,83,31,83
+    decon 32,65,32,65
+    decon 32,77,32,77
+    decon 33,56,33,56
+    decon 33,63,33,63
+    decon 33,70,33,70
+    decon 33,80,33,80
+    decon 33,83,33,83
     decon 36,87,36,87
     decon 38,87,38,87
     decon 42,64,42,64
     decon 42,65,42,65
     decon 42,79,42,79
+    decon 48,32,48,32
+    decon 50,20,50,20
+    decon 50,22,50,22
+    decon 52,18,52,18
+    decon 52,26,52,26
+    decon 52,28,52,28
+    decon 52,30,52,30
+    decon 54,18,54,18
+    decon 54,19,54,19
+    decon 54,26,54,26
+    decon 55,-18,55,-18
+    decon 55,20,55,20
+    decon 55,23,55,23
+    decon 56,27,56,27
+    decon 57,15,57,15
+    decon 57,17,57,17
+    decon 57,21,57,21
+    decon 57,23,57,23
+    decon 57,25,57,25
     at +10s
     carry coal 8 in @-33,75
     carry coal 8 in @-31,75

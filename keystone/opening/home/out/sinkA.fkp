@@ -1,4 +1,5 @@
 fkp 3 home
+inst brick literal origin 0,0 rot 0
 inst bus0 literal origin 0,0 rot 0
 inst bus0b literal origin 0,0 rot 0
 inst bus1 literal origin 0,0 rot 0
@@ -53,6 +54,10 @@ inst sinkA literal origin 0,0 rot 0
 inst sinkB literal origin 0,0 rot 0
 inst sinkB2 literal origin 0,0 rot 0
 inst sinkC literal origin 0,0 rot 0
+inst steel0 literal origin 0,0 rot 0
+inst steel1 literal origin 0,0 rot 0
+inst steel2 literal origin 0,0 rot 0
+inst steelpoles literal origin 0,0 rot 0
 inst stonepit literal origin 0,0 rot 0
 inst tie literal origin 0,0 rot 0
 inst trunkA0 literal origin 0,0 rot 0
@@ -81,7 +86,3 @@ e sinkA/e1 fast-inserter 2,46 S
 e sinkA/e2 storage-chest 2,45
 e sinkA/e3 fast-inserter 4,46 S
 e sinkA/e4 storage-chest 4,45
-e sinkA/e5 fast-inserter 6,46 S
-e sinkA/e6 storage-chest 6,45
-e sinkA/e7 fast-inserter 8,46 S
-e sinkA/e8 storage-chest 8,45

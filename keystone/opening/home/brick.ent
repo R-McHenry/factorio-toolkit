@@ -1,0 +1,132 @@
+e1: transport-belt 52,14 N
+e2: transport-belt 52,15 N
+e3: transport-belt 52,16 N
+e4: transport-belt 52,17 N
+e5: transport-belt 52,18 N
+e6: transport-belt 52,19 N
+e7: transport-belt 52,20 N
+e8: transport-belt 52,21 N
+e9: transport-belt 52,22 N
+e10: transport-belt 52,23 N
+e11: transport-belt 52,24 N
+e12: transport-belt 52,25 N
+e13: transport-belt 52,26 N
+e14: transport-belt 52,27 N
+e15: transport-belt 52,28 N
+e16: transport-belt 52,29 N
+e17: transport-belt 52,30 N
+e18: stone-furnace 55,15
+e19: inserter 53,15 W
+e20: inserter 56,15 W
+e21: stone-furnace 55,18
+e22: inserter 53,17 W
+e23: inserter 56,17 W
+e24: small-electric-pole 54,16
+e25: stone-furnace 55,20
+e26: inserter 53,20 W
+e27: inserter 56,20 W
+e28: stone-furnace 55,23
+e29: inserter 53,22 W
+e30: inserter 56,22 W
+e31: small-electric-pole 54,21
+e32: stone-furnace 55,25
+e33: inserter 53,25 W
+e34: inserter 56,25 W
+e35: stone-furnace 55,28
+e36: inserter 53,27 W
+e37: inserter 56,27 W
+e38: small-electric-pole 54,26
+e39: transport-belt 57,12 N
+e40: transport-belt 57,13 N
+e41: transport-belt 57,14 N
+e42: transport-belt 57,15 N
+e43: transport-belt 57,16 N
+e44: transport-belt 57,17 N
+e45: transport-belt 57,18 N
+e46: transport-belt 57,19 N
+e47: transport-belt 57,20 N
+e48: transport-belt 57,21 N
+e49: transport-belt 57,22 N
+e50: transport-belt 57,23 N
+e51: transport-belt 57,24 N
+e52: transport-belt 57,25 N
+e53: transport-belt 57,26 N
+e54: transport-belt 57,27 N
+e55: transport-belt 57,28 N
+e56: fast-inserter 57,11 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-brick"},"comparator":"<","constant":2000}'
+e57: storage-chest 57,10
+e58: transport-belt 59,-10 S
+e59: transport-belt 59,-9 S
+e60: transport-belt 51,-8 W
+e61: transport-belt 52,-8 W
+e62: transport-belt 53,-8 W
+e63: transport-belt 54,-8 W
+e64: transport-belt 55,-8 W
+e65: transport-belt 56,-8 W
+e66: transport-belt 57,-8 W
+e67: transport-belt 58,-8 W
+e68: transport-belt 59,-8 W
+e69: transport-belt 50,-8 S
+e70: transport-belt 50,-7 S
+e71: transport-belt 50,-6 S
+e72: transport-belt 50,-5 S
+e73: transport-belt 50,-4 S
+e74: transport-belt 50,-3 S
+e75: transport-belt 50,-2 S
+e76: transport-belt 50,-1 S
+e77: transport-belt 50,0 S
+e78: transport-belt 50,1 S
+e79: transport-belt 50,2 S
+e80: transport-belt 50,3 S
+e81: transport-belt 50,4 S
+e82: transport-belt 50,5 S
+e83: transport-belt 50,6 S
+e84: transport-belt 50,7 S
+e85: transport-belt 50,8 S
+e86: transport-belt 50,9 S
+e87: transport-belt 50,10 S
+e88: transport-belt 50,11 S
+e89: transport-belt 50,12 S
+e90: transport-belt 50,13 S
+e91: transport-belt 50,14 S
+e92: transport-belt 50,15 S
+e93: transport-belt 50,16 S
+e94: transport-belt 50,17 S
+e95: transport-belt 50,18 S
+e96: transport-belt 50,19 S
+e97: transport-belt 50,20 S
+e98: transport-belt 50,21 S
+e99: transport-belt 50,22 S
+e100: transport-belt 50,23 S
+e101: transport-belt 50,24 S
+e102: transport-belt 50,25 S
+e103: transport-belt 50,26 S
+e104: transport-belt 50,27 S
+e105: transport-belt 50,28 S
+e106: transport-belt 50,29 S
+e107: transport-belt 50,30 E
+e108: transport-belt 51,30 E
+e109: electric-mining-drill 48,45 N resource=coal
+e110: transport-belt 48,32 N
+e111: transport-belt 48,33 N
+e112: transport-belt 48,34 N
+e113: transport-belt 48,35 N
+e114: transport-belt 48,36 N
+e115: transport-belt 48,37 N
+e116: transport-belt 48,38 N
+e117: transport-belt 48,39 N
+e118: transport-belt 48,40 N
+e119: transport-belt 48,41 N
+e120: transport-belt 48,42 N
+e121: transport-belt 48,43 N
+e122: transport-belt 48,31 E
+e123: transport-belt 49,31 E
+e124: transport-belt 50,31 E
+e125: transport-belt 51,31 E
+e126: transport-belt 52,31 E
+e127: transport-belt 53,31 N
+e128: transport-belt 53,30 W
+e129: medium-electric-pole 46,45
+e130: small-electric-pole 50,32
+e131: small-electric-pole 50,34
+e132: small-electric-pole 47,37

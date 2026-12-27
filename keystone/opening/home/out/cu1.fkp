@@ -1,4 +1,5 @@
 fkp 3 home
+inst brick literal origin 0,0 rot 0
 inst bus0 literal origin 0,0 rot 0
 inst bus0b literal origin 0,0 rot 0
 inst bus1 literal origin 0,0 rot 0
@@ -53,6 +54,10 @@ inst sinkA literal origin 0,0 rot 0
 inst sinkB literal origin 0,0 rot 0
 inst sinkB2 literal origin 0,0 rot 0
 inst sinkC literal origin 0,0 rot 0
+inst steel0 literal origin 0,0 rot 0
+inst steel1 literal origin 0,0 rot 0
+inst steel2 literal origin 0,0 rot 0
+inst steelpoles literal origin 0,0 rot 0
 inst stonepit literal origin 0,0 rot 0
 inst tie literal origin 0,0 rot 0
 inst trunkA0 literal origin 0,0 rot 0
@@ -80,7 +85,7 @@ cover stands
 w 0 copper cu1/e59 grid/e13
 w 0 copper cu1/e72 cu1/e82
 w 0 copper cu1/e72 grid/e13
-w 0 copper cu1/e72 grid/e28
+w 0 copper cu1/e72 grid/e29
 w 0 copper cu1/e82 cu1/e110
 w 0 copper cu1/e110 cu1/e111
 w 0 copper cu1/e111 cu1/e112
@@ -197,4 +202,4 @@ e cu1/e110 medium-electric-pole -42,24
 e cu1/e111 medium-electric-pole -42,31
 e cu1/e112 medium-electric-pole -42,38
 e grid/e13 medium-electric-pole -40,4
-e grid/e28 medium-electric-pole -39,12
+e grid/e29 medium-electric-pole -39,12

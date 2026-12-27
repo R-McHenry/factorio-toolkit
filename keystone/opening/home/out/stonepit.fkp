@@ -1,4 +1,5 @@
 fkp 3 home
+inst brick literal origin 0,0 rot 0
 inst bus0 literal origin 0,0 rot 0
 inst bus0b literal origin 0,0 rot 0
 inst bus1 literal origin 0,0 rot 0
@@ -53,6 +54,10 @@ inst sinkA literal origin 0,0 rot 0
 inst sinkB literal origin 0,0 rot 0
 inst sinkB2 literal origin 0,0 rot 0
 inst sinkC literal origin 0,0 rot 0
+inst steel0 literal origin 0,0 rot 0
+inst steel1 literal origin 0,0 rot 0
+inst steel2 literal origin 0,0 rot 0
+inst steelpoles literal origin 0,0 rot 0
 inst stonepit literal origin 0,0 rot 0
 inst tie literal origin 0,0 rot 0
 inst trunkA0 literal origin 0,0 rot 0
@@ -77,25 +82,30 @@ net plant/steam_w
 net water
 cover power
 cover stands
-w 0 copper +power/p17 stonepit/e16
-w 0 copper +power/p17 stonepit/e17
-w 0 copper grid/e25 stonepit/e17
-e +power/p17 medium-electric-pole 56,-18 power=0
-e grid/e25 medium-electric-pole 54,-7
-e stonepit/e1 electric-mining-drill 61,-17 W resource=stone
-e stonepit/e2 electric-mining-drill 61,-14 W resource=stone
-e stonepit/e3 transport-belt 59,-19 S
-e stonepit/e4 transport-belt 59,-18 S
-e stonepit/e5 transport-belt 59,-17 S
-e stonepit/e6 transport-belt 59,-16 S
-e stonepit/e7 transport-belt 59,-15 S
-e stonepit/e8 transport-belt 59,-14 S
-e stonepit/e9 transport-belt 59,-13 S
-e stonepit/e10 transport-belt 59,-12 S
-e stonepit/e11 transport-belt 57,-11 W
-e stonepit/e12 transport-belt 58,-11 W
-e stonepit/e13 transport-belt 59,-11 W
-e stonepit/e14 inserter 56,-11 E
-e stonepit/e15 passive-provider-chest 55,-11
-e stonepit/e16 medium-electric-pole 63,-16
-e stonepit/e17 medium-electric-pole 56,-9
+w 0 copper +power/p15 stonepit/e20
+w 0 copper +power/p18 stonepit/e19
+w 0 copper +power/p18 stonepit/e20
+w 0 copper +power/p18 stonepit/e21
+e +power/p15 medium-electric-pole 57,-7 power=0
+e +power/p18 medium-electric-pole 55,-17 power=0
+e stonepit/e1 electric-mining-drill 57,-20 E resource=stone
+e stonepit/e2 electric-mining-drill 57,-17 E resource=stone
+e stonepit/e3 electric-mining-drill 57,-14 E resource=stone
+e stonepit/e4 electric-mining-drill 61,-20 W resource=stone
+e stonepit/e5 electric-mining-drill 61,-17 W resource=stone
+e stonepit/e6 electric-mining-drill 61,-14 W resource=stone
+e stonepit/e7 electric-mining-drill 61,-11 W resource=stone
+e stonepit/e8 transport-belt 59,-19 S
+e stonepit/e9 transport-belt 59,-18 S
+e stonepit/e10 transport-belt 59,-17 S
+e stonepit/e11 transport-belt 59,-16 S
+e stonepit/e12 transport-belt 59,-15 S
+e stonepit/e13 transport-belt 59,-14 S
+e stonepit/e14 transport-belt 59,-13 S
+e stonepit/e15 transport-belt 59,-12 S
+e stonepit/e16 transport-belt 59,-11 S
+e stonepit/e17 inserter 58,-11 E
+e stonepit/e18 passive-provider-chest 57,-11
+e stonepit/e19 medium-electric-pole 63,-16
+e stonepit/e20 medium-electric-pole 56,-9
+e stonepit/e21 medium-electric-pole 55,-18

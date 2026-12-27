@@ -1,4 +1,5 @@
 fkp 3 home
+inst brick literal origin 0,0 rot 0
 inst bus0 literal origin 0,0 rot 0
 inst bus0b literal origin 0,0 rot 0
 inst bus1 literal origin 0,0 rot 0
@@ -53,6 +54,10 @@ inst sinkA literal origin 0,0 rot 0
 inst sinkB literal origin 0,0 rot 0
 inst sinkB2 literal origin 0,0 rot 0
 inst sinkC literal origin 0,0 rot 0
+inst steel0 literal origin 0,0 rot 0
+inst steel1 literal origin 0,0 rot 0
+inst steel2 literal origin 0,0 rot 0
+inst steelpoles literal origin 0,0 rot 0
 inst stonepit literal origin 0,0 rot 0
 inst tie literal origin 0,0 rot 0
 inst trunkA0 literal origin 0,0 rot 0
@@ -80,7 +85,7 @@ cover stands
 e trunkB4/e1 transport-belt -6,49 E
 e trunkB4/e2 transport-belt -5,49 E
 e trunkB4/e3 transport-belt -4,49 E
-e trunkB4/e4 transport-belt -3,49 E
+e trunkB4/e4 splitter -3,50 E
 e trunkB4/e5 transport-belt -2,49 E
 e trunkB4/e6 transport-belt -1,49 E
 e trunkB4/e7 transport-belt 0,49 E
@@ -93,3 +98,33 @@ e trunkB4/e13 transport-belt 6,49 E
 e trunkB4/e14 transport-belt 7,49 E
 e trunkB4/e15 transport-belt 8,49 E
 e trunkB4/e16 transport-belt 9,49 E
+e trunkB4/e17 transport-belt -2,50 S
+e trunkB4/e18 transport-belt -2,51 S
+e trunkB4/e19 transport-belt -2,52 E
+e trunkB4/e20 transport-belt -1,52 E
+e trunkB4/e21 transport-belt 0,52 E
+e trunkB4/e22 transport-belt 1,52 E
+e trunkB4/e23 transport-belt 2,52 E
+e trunkB4/e24 transport-belt 3,52 E
+e trunkB4/e25 transport-belt 4,52 E
+e trunkB4/e26 transport-belt 5,52 E
+e trunkB4/e27 underground-belt 6,52 E type=input
+e trunkB4/e28 underground-belt 8,52 E type=output
+e trunkB4/e29 underground-belt 16,52 E type=input
+e trunkB4/e30 underground-belt 18,52 E type=output
+e trunkB4/e31 transport-belt 9,52 E
+e trunkB4/e32 transport-belt 10,52 E
+e trunkB4/e33 transport-belt 11,52 E
+e trunkB4/e34 transport-belt 12,52 E
+e trunkB4/e35 transport-belt 13,52 E
+e trunkB4/e36 transport-belt 14,52 E
+e trunkB4/e37 transport-belt 15,52 E
+e trunkB4/e38 transport-belt 19,52 E
+e trunkB4/e39 transport-belt 20,52 E
+e trunkB4/e40 transport-belt 21,52 E
+e trunkB4/e41 transport-belt 22,52 E
+e trunkB4/e42 transport-belt 23,52 E
+e trunkB4/e43 transport-belt 24,52 E
+e trunkB4/e44 transport-belt 25,52 E
+e trunkB4/e45 transport-belt 26,52 E
+e trunkB4/e46 transport-belt 27,52 S

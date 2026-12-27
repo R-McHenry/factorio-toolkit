@@ -1,7 +1,7 @@
 e1: transport-belt -6,49 E
 e2: transport-belt -5,49 E
 e3: transport-belt -4,49 E
-e4: transport-belt -3,49 E
+e4: splitter -3,50 E
 e5: transport-belt -2,49 E
 e6: transport-belt -1,49 E
 e7: transport-belt 0,49 E
@@ -14,3 +14,33 @@ e13: transport-belt 6,49 E
 e14: transport-belt 7,49 E
 e15: transport-belt 8,49 E
 e16: transport-belt 9,49 E
+e17: transport-belt -2,50 S
+e18: transport-belt -2,51 S
+e19: transport-belt -2,52 E
+e20: transport-belt -1,52 E
+e21: transport-belt 0,52 E
+e22: transport-belt 1,52 E
+e23: transport-belt 2,52 E
+e24: transport-belt 3,52 E
+e25: transport-belt 4,52 E
+e26: transport-belt 5,52 E
+e27: underground-belt 6,52 E type=input
+e28: underground-belt 8,52 E type=output
+e29: underground-belt 16,52 E type=input
+e30: underground-belt 18,52 E type=output
+e31: transport-belt 9,52 E
+e32: transport-belt 10,52 E
+e33: transport-belt 11,52 E
+e34: transport-belt 12,52 E
+e35: transport-belt 13,52 E
+e36: transport-belt 14,52 E
+e37: transport-belt 15,52 E
+e38: transport-belt 19,52 E
+e39: transport-belt 20,52 E
+e40: transport-belt 21,52 E
+e41: transport-belt 22,52 E
+e42: transport-belt 23,52 E
+e43: transport-belt 24,52 E
+e44: transport-belt 25,52 E
+e45: transport-belt 26,52 E
+e46: transport-belt 27,52 S

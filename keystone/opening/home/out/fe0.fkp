@@ -1,4 +1,5 @@
 fkp 3 home
+inst brick literal origin 0,0 rot 0
 inst bus0 literal origin 0,0 rot 0
 inst bus0b literal origin 0,0 rot 0
 inst bus1 literal origin 0,0 rot 0
@@ -53,6 +54,10 @@ inst sinkA literal origin 0,0 rot 0
 inst sinkB literal origin 0,0 rot 0
 inst sinkB2 literal origin 0,0 rot 0
 inst sinkC literal origin 0,0 rot 0
+inst steel0 literal origin 0,0 rot 0
+inst steel1 literal origin 0,0 rot 0
+inst steel2 literal origin 0,0 rot 0
+inst steelpoles literal origin 0,0 rot 0
 inst stonepit literal origin 0,0 rot 0
 inst tie literal origin 0,0 rot 0
 inst trunkA0 literal origin 0,0 rot 0
@@ -78,10 +83,10 @@ net water
 cover power
 cover stands
 w 0 copper fe0/e50 fe1/e50
-w 0 copper fe0/e50 grid/e26
+w 0 copper fe0/e50 grid/e27
 w 0 copper fe0/e63 fe0/e89
 w 0 copper fe0/e63 fe1/e63
-w 0 copper fe0/e63 grid/e26
+w 0 copper fe0/e63 grid/e27
 w 0 copper fe0/e89 fe0/e90
 w 0 copper fe0/e89 fe1/e89
 w 0 copper fe0/e90 fe1/e90
@@ -181,4 +186,4 @@ e fe1/e50 medium-electric-pole -27,55
 e fe1/e63 medium-electric-pole -27,64
 e fe1/e89 medium-electric-pole -25,72
 e fe1/e90 medium-electric-pole -25,79
-e grid/e26 medium-electric-pole -37,62
+e grid/e27 medium-electric-pole -37,62

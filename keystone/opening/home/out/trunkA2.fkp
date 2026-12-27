@@ -1,4 +1,5 @@
 fkp 3 home
+inst brick literal origin 0,0 rot 0
 inst bus0 literal origin 0,0 rot 0
 inst bus0b literal origin 0,0 rot 0
 inst bus1 literal origin 0,0 rot 0
@@ -53,6 +54,10 @@ inst sinkA literal origin 0,0 rot 0
 inst sinkB literal origin 0,0 rot 0
 inst sinkB2 literal origin 0,0 rot 0
 inst sinkC literal origin 0,0 rot 0
+inst steel0 literal origin 0,0 rot 0
+inst steel1 literal origin 0,0 rot 0
+inst steel2 literal origin 0,0 rot 0
+inst steelpoles literal origin 0,0 rot 0
 inst stonepit literal origin 0,0 rot 0
 inst tie literal origin 0,0 rot 0
 inst trunkA0 literal origin 0,0 rot 0
@@ -100,8 +105,19 @@ e trunkA2/e20 transport-belt 1,47 E
 e trunkA2/e21 transport-belt 2,47 E
 e trunkA2/e22 transport-belt 3,47 E
 e trunkA2/e23 transport-belt 4,47 E
-e trunkA2/e24 transport-belt 5,47 E
+e trunkA2/e24 splitter 5,47 E
 e trunkA2/e25 transport-belt 6,47 E
-e trunkA2/e26 transport-belt 7,47 E
-e trunkA2/e27 transport-belt 8,47 E
-e trunkA2/e28 transport-belt 9,47 E
+e trunkA2/e26 transport-belt 7,47 S
+e trunkA2/e27 transport-belt 6,46 E
+e trunkA2/e28 transport-belt 7,46 E
+e trunkA2/e29 transport-belt 8,46 E
+e trunkA2/e30 transport-belt 9,46 E
+e trunkA2/e31 transport-belt 10,46 E
+e trunkA2/e32 transport-belt 11,46 E
+e trunkA2/e33 transport-belt 12,46 E
+e trunkA2/e34 transport-belt 13,46 E
+e trunkA2/e35 transport-belt 14,46 E
+e trunkA2/e36 transport-belt 15,46 E
+e trunkA2/e37 transport-belt 16,46 E
+e trunkA2/e38 transport-belt 17,46 S
+e trunkA2/e39 transport-belt 17,47 S

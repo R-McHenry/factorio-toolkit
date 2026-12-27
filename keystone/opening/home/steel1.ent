@@ -1,0 +1,131 @@
+e1: transport-belt 18,59 N
+e2: transport-belt 18,60 N
+e3: transport-belt 18,61 N
+e4: transport-belt 18,62 N
+e5: transport-belt 18,63 N
+e6: transport-belt 18,64 N
+e7: transport-belt 18,65 N
+e8: transport-belt 18,66 N
+e9: transport-belt 18,67 N
+e10: transport-belt 18,68 N
+e11: transport-belt 18,69 N
+e12: transport-belt 18,70 N
+e13: transport-belt 18,71 N
+e14: transport-belt 18,72 N
+e15: transport-belt 18,73 N
+e16: transport-belt 18,74 N
+e17: transport-belt 18,75 N
+e18: transport-belt 18,76 N
+e19: transport-belt 18,77 N
+e20: transport-belt 18,78 N
+e21: transport-belt 18,79 N
+e22: transport-belt 18,80 N
+e23: transport-belt 18,81 N
+e24: transport-belt 18,82 N
+e25: transport-belt 18,83 N
+e26: transport-belt 18,84 N
+e27: transport-belt 18,85 N
+e28: stone-furnace 21,60
+e29: inserter 19,60 W
+e30: inserter 22,60 W
+e31: stone-furnace 21,63
+e32: inserter 19,62 W
+e33: inserter 22,62 W
+e34: small-electric-pole 20,61
+e35: stone-furnace 21,65
+e36: inserter 19,65 W
+e37: inserter 22,65 W
+e38: stone-furnace 21,68
+e39: inserter 19,67 W
+e40: inserter 22,67 W
+e41: small-electric-pole 20,66
+e42: stone-furnace 21,70
+e43: inserter 19,70 W
+e44: inserter 22,70 W
+e45: stone-furnace 21,73
+e46: inserter 19,72 W
+e47: inserter 22,72 W
+e48: small-electric-pole 20,71
+e49: stone-furnace 21,75
+e50: inserter 19,75 W
+e51: inserter 22,75 W
+e52: stone-furnace 21,78
+e53: inserter 19,77 W
+e54: inserter 22,77 W
+e55: small-electric-pole 20,76
+e56: stone-furnace 21,80
+e57: inserter 19,80 W
+e58: inserter 22,80 W
+e59: stone-furnace 21,83
+e60: inserter 19,82 W
+e61: inserter 22,82 W
+e62: small-electric-pole 20,81
+e63: transport-belt 23,57 N
+e64: transport-belt 23,58 N
+e65: transport-belt 23,59 N
+e66: transport-belt 23,60 N
+e67: transport-belt 23,61 N
+e68: transport-belt 23,62 N
+e69: transport-belt 23,63 N
+e70: transport-belt 23,64 N
+e71: transport-belt 23,65 N
+e72: transport-belt 23,66 N
+e73: transport-belt 23,67 N
+e74: transport-belt 23,68 N
+e75: transport-belt 23,69 N
+e76: transport-belt 23,70 N
+e77: transport-belt 23,71 N
+e78: transport-belt 23,72 N
+e79: transport-belt 23,73 N
+e80: transport-belt 23,74 N
+e81: transport-belt 23,75 N
+e82: transport-belt 23,76 N
+e83: transport-belt 23,77 N
+e84: transport-belt 23,78 N
+e85: transport-belt 23,79 N
+e86: transport-belt 23,80 N
+e87: transport-belt 23,81 N
+e88: transport-belt 23,82 N
+e89: transport-belt 23,83 N
+e90: fast-inserter 23,56 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":1150}'
+e91: storage-chest 23,55
+e92: underground-belt 17,48 S type=input
+e93: underground-belt 17,50 S type=output
+e94: transport-belt 17,51 S
+e95: transport-belt 17,52 S
+e96: transport-belt 17,53 S
+e97: transport-belt 17,54 S
+e98: transport-belt 17,55 S
+e99: transport-belt 17,56 S
+e100: transport-belt 17,57 S
+e101: transport-belt 17,58 S
+e102: transport-belt 17,59 S
+e103: transport-belt 17,60 S
+e104: transport-belt 17,61 S
+e105: transport-belt 17,62 S
+e106: transport-belt 17,63 S
+e107: transport-belt 17,64 S
+e108: transport-belt 17,65 S
+e109: transport-belt 17,66 S
+e110: transport-belt 17,67 S
+e111: transport-belt 17,68 S
+e112: transport-belt 17,69 S
+e113: transport-belt 17,70 S
+e114: transport-belt 17,71 S
+e115: transport-belt 17,72 S
+e116: transport-belt 17,73 S
+e117: transport-belt 17,74 S
+e118: transport-belt 17,75 S
+e119: transport-belt 17,76 S
+e120: transport-belt 17,77 S
+e121: transport-belt 17,78 S
+e122: transport-belt 17,79 S
+e123: transport-belt 17,80 S
+e124: transport-belt 17,81 S
+e125: transport-belt 17,82 S
+e126: transport-belt 17,83 S
+e127: transport-belt 17,84 S
+e128: transport-belt 17,85 E
+e129: inserter 19,86 S
+e130: transport-belt 19,85 W
+e131: small-electric-pole 20,86

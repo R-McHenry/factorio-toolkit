@@ -1,4 +1,5 @@
 fkp 3 home
+inst brick literal origin 0,0 rot 0
 inst bus0 literal origin 0,0 rot 0
 inst bus0b literal origin 0,0 rot 0
 inst bus1 literal origin 0,0 rot 0
@@ -53,6 +54,10 @@ inst sinkA literal origin 0,0 rot 0
 inst sinkB literal origin 0,0 rot 0
 inst sinkB2 literal origin 0,0 rot 0
 inst sinkC literal origin 0,0 rot 0
+inst steel0 literal origin 0,0 rot 0
+inst steel1 literal origin 0,0 rot 0
+inst steel2 literal origin 0,0 rot 0
+inst steelpoles literal origin 0,0 rot 0
 inst stonepit literal origin 0,0 rot 0
 inst tie literal origin 0,0 rot 0
 inst trunkA0 literal origin 0,0 rot 0
@@ -77,9 +82,9 @@ net plant/steam_w
 net water
 cover power
 cover stands
-w 0 copper +power/p1 +power/p14
-e +power/p1 medium-electric-pole 24,1 power=0
-e +power/p14 medium-electric-pole 27,3 power=0
+w 0 copper +power/p1 +power/p12
+e +power/p1 medium-electric-pole 25,2 power=0
+e +power/p12 medium-electric-pole 27,3 power=0
 e u1/e1 requester-chest 24,0 bar=9 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"iron-plate","quality":"normal"}],"index":1}]}' trash_not_requested=true
 e u1/e2 assembling-machine-1 27,0 recipe=copper-cable
 e u1/e3 passive-provider-chest 30,0

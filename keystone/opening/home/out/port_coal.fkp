@@ -1,4 +1,5 @@
 fkp 3 home
+inst brick literal origin 0,0 rot 0
 inst bus0 literal origin 0,0 rot 0
 inst bus0b literal origin 0,0 rot 0
 inst bus1 literal origin 0,0 rot 0
@@ -53,6 +54,10 @@ inst sinkA literal origin 0,0 rot 0
 inst sinkB literal origin 0,0 rot 0
 inst sinkB2 literal origin 0,0 rot 0
 inst sinkC literal origin 0,0 rot 0
+inst steel0 literal origin 0,0 rot 0
+inst steel1 literal origin 0,0 rot 0
+inst steel2 literal origin 0,0 rot 0
+inst steelpoles literal origin 0,0 rot 0
 inst stonepit literal origin 0,0 rot 0
 inst tie literal origin 0,0 rot 0
 inst trunkA0 literal origin 0,0 rot 0
@@ -77,9 +82,7 @@ net plant/steam_w
 net water
 cover power
 cover stands
-w 0 copper +power/p13 +power/p16
-w 0 copper +power/p13 +power/p18
-e +power/p13 medium-electric-pole 38,36 power=0
-e +power/p16 medium-electric-pole 47,36 power=0
-e +power/p18 medium-electric-pole 30,38 power=0
+w 0 copper +power/p10 grid/e19
+e +power/p10 medium-electric-pole 38,36 power=0
+e grid/e19 medium-electric-pole 44,40
 e port_coal/e1 roboport 43,32

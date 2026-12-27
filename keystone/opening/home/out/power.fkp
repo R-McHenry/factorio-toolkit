@@ -1,4 +1,5 @@
 fkp 3 home
+inst brick literal origin 0,0 rot 0
 inst bus0 literal origin 0,0 rot 0
 inst bus0b literal origin 0,0 rot 0
 inst bus1 literal origin 0,0 rot 0
@@ -53,6 +54,10 @@ inst sinkA literal origin 0,0 rot 0
 inst sinkB literal origin 0,0 rot 0
 inst sinkB2 literal origin 0,0 rot 0
 inst sinkC literal origin 0,0 rot 0
+inst steel0 literal origin 0,0 rot 0
+inst steel1 literal origin 0,0 rot 0
+inst steel2 literal origin 0,0 rot 0
+inst steelpoles literal origin 0,0 rot 0
 inst stonepit literal origin 0,0 rot 0
 inst tie literal origin 0,0 rot 0
 inst trunkA0 literal origin 0,0 rot 0
@@ -77,22 +82,17 @@ net plant/steam_w
 net water
 cover power
 cover stands
-w 0 copper +power/p5 +power/p9
-w 0 copper +power/p5 +power/p10
-w 0 copper +power/p9 +power/p19
-w 0 copper +power/p10 tie/e1
-w 0 copper +power/p12 +power/p19
-w 0 copper +power/p18 grid/e16
-w 0 copper +power/p19 grid/e10
+w 0 copper +power/p5 +power/p16
+w 0 copper +power/p5 +power/p19
+w 0 copper +power/p13 +power/p16
+w 0 copper +power/p16 grid/e10
+w 0 copper +power/p19 tie/e2
 w plant/temp red plant/c/feed plant/reactor/m/m
-e +power/p5 medium-electric-pole -11,6 power=0
-e +power/p9 medium-electric-pole -12,1 power=0
-e +power/p10 medium-electric-pole -9,10 power=0
-e +power/p12 medium-electric-pole -13,-11 power=0
-e +power/p18 medium-electric-pole 30,38 power=0
-e +power/p19 medium-electric-pole -16,-7 power=0
+e +power/p5 medium-electric-pole -12,1 power=0
+e +power/p13 medium-electric-pole -12,-11 power=0
+e +power/p16 medium-electric-pole -16,-7 power=0
+e +power/p19 medium-electric-pole -12,2 power=0
 e grid/e10 medium-electric-pole -20,-7
-e grid/e16 medium-electric-pole 27,46
 e plant/c/3 heat-pipe -14,-11
 e plant/c/4 heat-pipe -14,-10
 e plant/c/5 heat-pipe -14,-9
@@ -113,7 +113,7 @@ e plant/w1/m/m steam-turbine -14,-4 S
 e plant/w2/m/m steam-turbine -14,1 S
 e plant/west/m/m heat-exchanger -14,-8 S
 e pump/m/m offshore-pump -33,-33
-e tie/e1 medium-electric-pole 0,10
+e tie/e2 medium-electric-pole -9,10
 e ~water/p0 pipe -8,-8 W net=water
 e ~water/p1 pipe -8,-9 W net=water
 e ~water/p2 pipe -8,-10 W net=water

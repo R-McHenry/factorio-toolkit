@@ -1,17 +1,21 @@
-e1: electric-mining-drill 61,-17 W resource=stone
-e2: electric-mining-drill 61,-14 W resource=stone
-e3: transport-belt 59,-19 S
-e4: transport-belt 59,-18 S
-e5: transport-belt 59,-17 S
-e6: transport-belt 59,-16 S
-e7: transport-belt 59,-15 S
-e8: transport-belt 59,-14 S
-e9: transport-belt 59,-13 S
-e10: transport-belt 59,-12 S
-e11: transport-belt 57,-11 W
-e12: transport-belt 58,-11 W
-e13: transport-belt 59,-11 W
-e14: inserter 56,-11 E
-e15: passive-provider-chest 55,-11
-e16: medium-electric-pole 63,-16
-e17: medium-electric-pole 56,-9
+e1: electric-mining-drill 57,-20 E resource=stone
+e2: electric-mining-drill 57,-17 E resource=stone
+e3: electric-mining-drill 57,-14 E resource=stone
+e4: electric-mining-drill 61,-20 W resource=stone
+e5: electric-mining-drill 61,-17 W resource=stone
+e6: electric-mining-drill 61,-14 W resource=stone
+e7: electric-mining-drill 61,-11 W resource=stone
+e8: transport-belt 59,-19 S
+e9: transport-belt 59,-18 S
+e10: transport-belt 59,-17 S
+e11: transport-belt 59,-16 S
+e12: transport-belt 59,-15 S
+e13: transport-belt 59,-14 S
+e14: transport-belt 59,-13 S
+e15: transport-belt 59,-12 S
+e16: transport-belt 59,-11 S
+e17: inserter 58,-11 E
+e18: passive-provider-chest 57,-11
+e19: medium-electric-pole 63,-16
+e20: medium-electric-pole 56,-9
+e21: medium-electric-pole 55,-18

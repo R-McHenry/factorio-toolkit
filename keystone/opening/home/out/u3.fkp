@@ -1,4 +1,5 @@
 fkp 3 home
+inst brick literal origin 0,0 rot 0
 inst bus0 literal origin 0,0 rot 0
 inst bus0b literal origin 0,0 rot 0
 inst bus1 literal origin 0,0 rot 0
@@ -53,6 +54,10 @@ inst sinkA literal origin 0,0 rot 0
 inst sinkB literal origin 0,0 rot 0
 inst sinkB2 literal origin 0,0 rot 0
 inst sinkC literal origin 0,0 rot 0
+inst steel0 literal origin 0,0 rot 0
+inst steel1 literal origin 0,0 rot 0
+inst steel2 literal origin 0,0 rot 0
+inst steelpoles literal origin 0,0 rot 0
 inst stonepit literal origin 0,0 rot 0
 inst tie literal origin 0,0 rot 0
 inst trunkA0 literal origin 0,0 rot 0
@@ -78,7 +83,7 @@ net water
 cover power
 cover stands
 w 0 copper +power/p1 +power/p2
-e +power/p1 medium-electric-pole 24,1 power=0
+e +power/p1 medium-electric-pole 25,2 power=0
 e +power/p2 medium-electric-pole 25,-6 power=0
 e u3/e1 requester-chest 24,-8 bar=3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}' trash_not_requested=true
 e u3/e2 assembling-machine-1 27,-8 recipe=iron-gear-wheel

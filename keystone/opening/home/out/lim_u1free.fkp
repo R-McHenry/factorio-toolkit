@@ -1,0 +1,3 @@
+fkp 3 lim_u1free
+inst lim_u1free literal origin 0,0 rot 0
+e lim_u1free/e1 inserter 27,4 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electronic-circuit"},"comparator":"<","constant":1700}'
