@@ -1,0 +1,6 @@
+# the acid's way onto rows 1 and 5 (one column), under the belt row
+pipe 0,1
+pipe-to-ground 0,2 N
+pipe-to-ground 0,4 S
+pipe 0,5
+medium-electric-pole 0,3

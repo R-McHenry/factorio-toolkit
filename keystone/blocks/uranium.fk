@@ -1,0 +1,53 @@
+# The uranium supply: ore dug with acid, four centrifuges (0.7 % yield, no kovarex), uranium fuel cells on a belt; the used
+# cells come back to a store. Sized for four reactors at full load (72 cells an hour): they want 2.86 ore a second,
+# 12 drills dig 3, 4 centrifuges take 3.33 (84 cells an hour).
+#   UraniumMine<n>   1 + 7n x 7, four drills a segment (1 ore a second a segment): n = 4 for 16 drills, 4 a second.
+#       in  acid on the west edge row 1, out ore on the east edge row 3. Grows east. Stands on ore only.
+#   UraniumPlant     40 x 21. in: ore west row 0, iron plates west row 13 (72 an hour), used cells east row 14.
+#                    out: cells east row 10. The U-238 leaves row 6 at (30, 6) for a UraniumStore placed @(30, -13)
+#                    (its bottom hand at (30, 6 - 1) lifts from the belt), the next store above that one (@(30, -33)), and so on.
+#   The centrifuges' hands stop while the U-235 chest holds 20 (200 cells' worth): nothing is dug or spun that the
+#   reactors do not ask for, and the U-238 heap grows only as fuel is burnt: 885 an hour at full load.
+#   A store takes 48 stacks a chest, 100 a stack: ten chests 48,000 = 54 hours at full load; two stores 108 hours.
+#   When the last is full the belt stops, and with it the U-235: the supply runs on its stock (up to 200 cells' worth
+#   of U-235 and the cells on the belts) and ends. Add a store before then; U-238 goes into ammunition later.
+#   Used cells: three chests of 2,400 each (stack 50, 48 stacks): 100 hours at full load.
+# Measured (keystone/bench/uranium_bench.py): 3.33 ore and 3.33 acid a second, 78 cells an hour over five hours (84 by
+# the sums, the 0.7 % being luck); the cells' belt full: the U-235 chest reaches 20 and all digging stops.
+module UraniumMineHead box (0, 0) (0, 6) {
+  b = Literal<file="ents/uranium_mine_head.ent"> @(0, 0)
+  port a_i: in sulfuric-acid @(0, 1, w)
+}
+module UraniumMineSeg box (0, 0) (6, 6) {
+  b = Literal<file="ents/uranium_mine_seg.ent"> @(0, 0)
+}
+module UraniumMine4 box (0, 0) (28, 6) {
+  head = UraniumMineHead @(0, 0)
+  s0 = UraniumMineSeg @(1, 0)
+  s1 = UraniumMineSeg @(8, 0)
+  s2 = UraniumMineSeg @(15, 0)
+  s3 = UraniumMineSeg @(22, 0)
+  port acid: in sulfuric-acid @(0, 1, w)
+  port ore: out uranium-ore @(28, 3, e)
+}
+module UraniumStore box (0, 0) (1, 19) {
+  b = Literal<file="ents/uranium_store.ent"> @(0, 0)
+}
+module UraniumPlant<spare = 20> box (0, 0) (39, 20) {
+  b = Literal<file="ents/uranium_plant.ent"> @(0, 0)
+  set sp: output_priority = "right"
+  set sp: filter = {name: uranium-235, quality: normal, comparator: "="}
+  set h1: circuit_enabled = true
+  set h1: circuit_condition = {first_signal: {type: item, name: uranium-235}, comparator: "<", constant: $spare}
+  set h2: circuit_enabled = true
+  set h2: circuit_condition = {first_signal: {type: item, name: uranium-235}, comparator: "<", constant: $spare}
+  set h3: circuit_enabled = true
+  set h3: circuit_condition = {first_signal: {type: item, name: uranium-235}, comparator: "<", constant: $spare}
+  set h4: circuit_enabled = true
+  set h4: circuit_condition = {first_signal: {type: item, name: uranium-235}, comparator: "<", constant: $spare}
+  wire keep green: chest -> h1, h2, h3, h4
+  port ore: in uranium-ore @(0, 0, w)
+  port iron: in iron-plate @(0, 13, w)
+  port cells: out uranium-fuel-cell @(39, 10, e)
+  port spent: in depleted-uranium-fuel-cell @(39, 14, e)
+}

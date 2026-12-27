@@ -1,0 +1,80 @@
+# Nuclear power: a cluster of 2 x 2 reactors (480 MW of heat), 48 exchangers and 84 turbines (489 MW of turbine for 480),
+# 48 x 93. Reactor<n>: 48n x 93; grows east (<n+1> pasted at the same place, nothing standing changed).
+#   fuel  in, west edge row 2: a fast belt of uranium fuel cells, goes on east through the row. 72 cells an hour a cluster at full load.
+#   spent in row 0 from the east, out west: the used cells of every cluster come back to the supply.
+#   water in, west edge row 92: one offshore pump. A cluster takes 495 a second in the game (10.3 an exchanger),
+#         the pump gives 1,200: one pump does for two clusters. (The toolkit counts 103 an exchanger, so the port
+#         does not ask for that: the net is followed, not sized.) A water line holds 320 cells: 5 clusters on one.
+#   power out on the medium poles. Join the grid at any of the top poles (0,10) or (46,18) of a cluster.
+# Fuel goes in only as heat is wanted: the decider puts signal-F on the four input hands while the reactors are
+# together under 4 x $hot degrees, none holds or burns a cell (the red wire) and at least $stock cells lie on the two
+# fuel belts by the hands (the green wire: a cell fed alone would burn at 40 MW and not 120, so a supply that
+# trickles is gathered first). So all four start on the same tick and none is burnt for nothing at low load.
+# A cold, dark grid: the hands and the decider are on a grid of their own, a solar panel and an accumulator, and
+# nothing else the block needs wants electricity (the offshore pump and the turbines need none).
+# The turbines and the coal plant's engines share a load in proportion to what they could give.
+# Measured (keystone/bench/nuclear_bench.py): 479 MW at a load of 480, 72 cells an hour; 240 at 240, 36 an hour; at no
+# load none for an hour. Cold under full load: first power after 12 minutes, 450 MW at 21, 478 at 27. Fuel cut: full
+# power three minutes more, then dark, the reactors keeping 509 degrees; back, 450 MW in nine minutes. The first batch
+# from empty belts may go to one reactor alone (cells still on their way): once, some 16 GJ.
+# Before the first start some 80 cells must be delivered (half go east along the through belt).
+# Why 2 x 2 clusters and not a longer row of reactors: a row gives 160 MW a reactor against 120, but each further pair
+# wants 32 exchangers on heat that has come the length of the row, and the far exchangers here already sit at 500.
+
+# a reactor that also says what it holds: its cell, the one burning included, and the used ones
+module CReactor box (-2, -2) (2, 2) {
+  m = Literal<file="ents/nuclear_reactor.ent"> @(0, 0)
+  set m: read_temperature = true
+  set m: temperature_signal = {type: virtual, name: signal-T}
+  set m: read_fuel = true
+  port fuel: in uranium-fuel-cell @cells box (-2, -2) (2, 2)
+  port spent: out depleted-uranium-fuel-cell @cells box (-2, -2) (2, 2)
+  port temp: wire m.circuit
+}
+
+module ReactorSeg<hot = 700, stock = 40> box (0, 0) (47, 92) {
+  b = Literal<file="ents/nuclear_seg.ent"> @(0, 0)
+  r1 = CReactor @(9, 45)
+  r2 = CReactor @(14, 45)
+  r3 = CReactor @(9, 50)
+  r4 = CReactor @(14, 50)
+  set bn: circuit_read_hand_contents = true
+  set bn: circuit_contents_read_mode = 2
+  set bs: circuit_read_hand_contents = true
+  set bs: circuit_contents_read_mode = 2
+  set dec: decider_conditions = {conditions: [{first_signal: {type: virtual, name: signal-T}, comparator: "<", constant: $hot * 4, first_signal_networks: {red: true, green: false}}, {first_signal: {type: item, name: uranium-fuel-cell}, comparator: "=", constant: 0, compare_type: "and", first_signal_networks: {red: true, green: false}}, {first_signal: {type: item, name: uranium-fuel-cell}, comparator: ">", constant: $stock - 1, compare_type: "and", first_signal_networks: {red: false, green: true}}], outputs: [{signal: {type: virtual, name: signal-F}, copy_count_from_input: false}]}
+  set f1: override_stack_size = 1
+  set f2: override_stack_size = 1
+  set f3: override_stack_size = 1
+  set f4: override_stack_size = 1
+  set f1: circuit_enabled = true
+  set f1: circuit_condition = {first_signal: {type: virtual, name: signal-F}, comparator: ">", constant: 0}
+  set f2: circuit_enabled = true
+  set f2: circuit_condition = {first_signal: {type: virtual, name: signal-F}, comparator: ">", constant: 0}
+  set f3: circuit_enabled = true
+  set f3: circuit_condition = {first_signal: {type: virtual, name: signal-F}, comparator: ">", constant: 0}
+  set f4: circuit_enabled = true
+  set f4: circuit_condition = {first_signal: {type: virtual, name: signal-F}, comparator: ">", constant: 0}
+  wire heat red: r1.temp, r2.temp, r3.temp, r4.temp -> dec.in
+  wire stock green: bn, bs -> dec.in
+  wire go red: dec.out -> f1, f2, f3, f4
+  port c_i: in uranium-fuel-cell @(0, 2, w)
+  port c_o: out uranium-fuel-cell @(47, 2, e)
+  port s_i: in depleted-uranium-fuel-cell @(47, 0, e)
+  port s_o: out depleted-uranium-fuel-cell @(0, 0, w)
+  port w_i: in water @(0, 92, w)
+  port w_o: out water @(47, 92, e)
+  net c: c_i -> c_o, r1.fuel, r2.fuel, r3.fuel, r4.fuel
+  net s: s_i, r1.spent, r2.spent, r3.spent, r4.spent -> s_o
+  net w: w_i -> w_o
+}
+
+module Reactor<n = 1, hot = 700, stock = 40> box (0, 0) (48 * $n - 1, 92) {
+  row = Stack<cell=ReactorSeg, hot=$hot, stock=$stock, n=$n, along=c_o> @(0, 0)
+  port fuel: in uranium-fuel-cell @(0, 2, w) rate=(0.02 * $n)/s
+  port spent: out depleted-uranium-fuel-cell @(0, 0, w) rate=(0.02 * $n)/s
+  port water: in water @(0, 92, w) rate=(495 * $n)/s
+  net c: fuel -> row[0].c_i
+  net s: row[0].s_o -> spent
+  net w: water -> row[0].w_i
+}

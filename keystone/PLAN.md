@@ -44,6 +44,11 @@ Set aside: the far east (828.., -208) has more ore, but fifty nests, no oil near
 
 **The east joined (`fields/iron_east.fk`, `copper_east.fk`, `trunks_east.fk`):** mined, smelted and carried some five to six hundred tiles to the heads of the bus, on its own coal, power given free. After twenty minutes 3,210 iron on four even lanes, 2,670 copper on two, 330 to 360 steel and 650 to 760 coal a minute; after an hour 3,060, 2,340, 312 and 775. The first iron is there four minutes after the paste. 3,190 fast belts. Two more iron makers and two more copper makers have their places at the joins, all entering from the east. The lake leaves no way north of the core, so the trunks cross its north-east corner.
 
+**The whole of phase one with nothing given free (27 December, `bench/whole_*`, 28,086 pieces laid at once, no enemies):** power held, 50 MW at most of 72; iron, copper, steel, water and brick were enough. **Blue science did not run for three hours, for want of crude.** Six wells gave 77 a second, 57 after three and a half hours, where filling wants 145 and steady running some 75. Two causes, two answers:
+
+- **Oil is an amount, and phase one needs more of it.** A well loses an eighth of what is left every hour, down to two a second. So all that lies in reach is taken: the seven wells at 180,239 (98 at first; one lay under a belt of the core), the three by the kit at 11,-9 (30), and **the northern field at -191,-607 (153)**, which is a second arm of land, north-west, as needful as the first. Together 281 at first, some eight million crude in all: thirty hours at seventy-five. In that time coal must become oil, which wants Vulcanus's packs: one more reason to go there first.
+- **A long belt is a store that fills before anybody is served.** The battery lane ran the whole length of the bus for one user near its head; filling it took nearly all the sulfur for three hours. So a lane ends at its last user and is laid on when the next one comes. Nothing drinks from a supply but what uses it.
+
 **Coal is the tightest field.** It gives 48 a second at first and 31 after ten hours; the power plant at 72 MW takes 19, the smelters about 6, the core 6. That lasts phase one and nothing more. So **the second power supply is nuclear**: uranium lies at 431,107 (1.9M), beside the ground the first arm takes; by my sums four reactors make 480 MW on some three ore a second. It is asked for as soon as blue science runs, before the foundries, which want power more than coal.
 
 ## The bus
@@ -93,7 +98,6 @@ The plan and what a block has to do are written here, by me. Building the blocks
 
 ## What I do not know yet
 
-- **Whether the blocks run together as one base**: each was measured alone, on belts given free.
 - **Where the oil comes from.** Phase two asks for some 630 crude a second as built, half of it known need; a well starts near ten and sinks to two. Wells carry phase one. After that: coal made into oil (it wants Vulcanus's packs), modules that make more plastic of the same gas, or both.
 - **How many chunks a ship catches**, parked and flying. The size of the ship and its yard hang on it.
 

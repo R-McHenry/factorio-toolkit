@@ -1,0 +1,1185 @@
+# one reactor cluster (48 x 93): 4 reactors, 48 exchangers, 84 turbines; spent row 0, fuel row 2, water row 92
+fast-transport-belt 0,0 W
+fast-transport-belt 1,0 W
+fast-transport-belt 2,0 W
+fast-transport-belt 3,0 W
+fast-transport-belt 4,0 W
+fast-transport-belt 5,0 W
+fast-transport-belt 6,0 W
+fast-transport-belt 7,0 W
+fast-transport-belt 8,0 W
+fast-transport-belt 9,0 W
+fast-transport-belt 10,0 W
+fast-transport-belt 11,0 W
+fast-transport-belt 12,0 W
+fast-transport-belt 13,0 W
+fast-transport-belt 14,0 W
+fast-transport-belt 15,0 W
+fast-transport-belt 16,0 W
+fast-transport-belt 17,0 W
+fast-transport-belt 18,0 W
+fast-transport-belt 19,0 W
+fast-transport-belt 20,0 W
+fast-transport-belt 21,0 W
+fast-transport-belt 22,0 W
+fast-transport-belt 23,0 W
+fast-transport-belt 24,0 W
+fast-transport-belt 25,0 W
+fast-transport-belt 26,0 W
+fast-transport-belt 27,0 W
+fast-transport-belt 28,0 W
+fast-transport-belt 29,0 W
+fast-transport-belt 30,0 W
+fast-transport-belt 31,0 W
+fast-transport-belt 32,0 W
+fast-transport-belt 33,0 W
+fast-transport-belt 34,0 W
+fast-transport-belt 35,0 W
+fast-transport-belt 36,0 W
+fast-transport-belt 37,0 W
+fast-transport-belt 38,0 W
+fast-transport-belt 39,0 W
+fast-transport-belt 40,0 W
+fast-transport-belt 41,0 W
+fast-transport-belt 42,0 W
+fast-transport-belt 43,0 W
+fast-transport-belt 44,0 W
+fast-transport-belt 45,0 W
+fast-transport-belt 46,0 W
+fast-transport-belt 47,0 W
+fast-transport-belt 0,2 E
+fast-transport-belt 2,2 E
+fast-transport-belt 3,2 E
+fast-transport-belt 4,2 E
+fast-transport-belt 5,2 E
+fast-transport-belt 6,2 E
+fast-transport-belt 7,2 E
+fast-transport-belt 8,2 E
+fast-transport-belt 9,2 E
+fast-transport-belt 10,2 E
+fast-transport-belt 11,2 E
+fast-transport-belt 12,2 E
+fast-transport-belt 13,2 E
+fast-transport-belt 14,2 E
+fast-transport-belt 15,2 E
+fast-transport-belt 16,2 E
+fast-transport-belt 17,2 E
+fast-transport-belt 18,2 E
+fast-transport-belt 19,2 E
+fast-transport-belt 20,2 E
+fast-transport-belt 21,2 E
+fast-transport-belt 22,2 E
+fast-transport-belt 23,2 E
+fast-transport-belt 24,2 E
+fast-transport-belt 25,2 E
+fast-transport-belt 26,2 E
+fast-transport-belt 27,2 E
+fast-transport-belt 28,2 E
+fast-transport-belt 29,2 E
+fast-transport-belt 30,2 E
+fast-transport-belt 31,2 E
+fast-transport-belt 32,2 E
+fast-transport-belt 33,2 E
+fast-transport-belt 34,2 E
+fast-transport-belt 35,2 E
+fast-transport-belt 36,2 E
+fast-transport-belt 37,2 E
+fast-transport-belt 38,2 E
+fast-transport-belt 39,2 E
+fast-transport-belt 40,2 E
+fast-transport-belt 41,2 E
+fast-transport-belt 42,2 E
+fast-transport-belt 43,2 E
+fast-transport-belt 44,2 E
+fast-transport-belt 45,2 E
+fast-transport-belt 46,2 E
+fast-transport-belt 47,2 E
+fast-splitter 1,3 E
+fast-transport-belt 2,3 S
+fast-transport-belt 2,4 S
+fast-transport-belt 2,5 S
+fast-transport-belt 2,6 S
+fast-transport-belt 2,7 S
+fast-transport-belt 2,8 S
+fast-transport-belt 2,9 S
+fast-transport-belt 2,10 S
+fast-transport-belt 2,11 S
+fast-transport-belt 2,12 S
+fast-transport-belt 2,13 S
+fast-transport-belt 2,14 S
+fast-transport-belt 2,15 S
+fast-transport-belt 2,16 S
+fast-transport-belt 2,17 S
+fast-transport-belt 2,18 S
+fast-transport-belt 2,19 S
+fast-transport-belt 2,20 S
+fast-transport-belt 2,21 S
+fast-transport-belt 2,22 S
+fast-transport-belt 2,23 S
+fast-transport-belt 2,24 S
+fast-transport-belt 2,25 S
+fast-transport-belt 2,26 S
+fast-transport-belt 2,27 S
+fast-transport-belt 2,28 S
+fast-transport-belt 2,29 S
+fast-transport-belt 2,30 S
+fast-transport-belt 2,31 S
+fast-transport-belt 2,32 S
+fast-transport-belt 2,33 S
+fast-transport-belt 2,34 S
+fast-transport-belt 2,35 S
+fast-transport-belt 2,36 S
+fast-transport-belt 2,37 S
+fast-transport-belt 2,38 S
+fast-splitter 2,39 S
+fast-transport-belt 2,40 S
+fast-transport-belt 2,41 S
+fast-transport-belt 2,42 S
+fast-transport-belt 2,43 S
+fast-transport-belt 2,44 S
+fast-transport-belt 2,45 S
+fast-transport-belt 2,46 S
+fast-transport-belt 2,47 S
+fast-transport-belt 2,48 S
+fast-transport-belt 2,49 S
+fast-transport-belt 2,50 S
+fast-transport-belt 2,51 S
+fast-transport-belt 2,52 S
+fast-transport-belt 2,53 S
+fast-transport-belt 3,40 S
+fast-transport-belt 3,41 E
+fast-transport-belt 2,54 E
+fast-transport-belt 3,54 E
+fast-underground-belt 4,41 E ug=in
+fast-underground-belt 6,41 E ug=out
+fast-transport-belt 7,41 E
+fast-transport-belt 8,41 E
+fast-transport-belt 9,41 E
+bn: fast-transport-belt 10,41 E
+fast-transport-belt 11,41 E
+fast-transport-belt 12,41 E
+fast-underground-belt 4,54 E ug=in
+fast-underground-belt 6,54 E ug=out
+fast-transport-belt 7,54 E
+fast-transport-belt 8,54 E
+fast-transport-belt 9,54 E
+bs: fast-transport-belt 10,54 E
+fast-transport-belt 11,54 E
+fast-transport-belt 12,54 E
+fast-transport-belt 6,40 W
+fast-transport-belt 7,40 W
+fast-transport-belt 8,40 W
+fast-transport-belt 9,40 W
+fast-transport-belt 10,40 W
+fast-transport-belt 11,40 W
+fast-transport-belt 12,40 W
+fast-transport-belt 13,40 W
+fast-transport-belt 14,40 W
+fast-transport-belt 15,40 W
+fast-transport-belt 6,55 W
+fast-transport-belt 7,55 W
+fast-transport-belt 8,55 W
+fast-transport-belt 9,55 W
+fast-transport-belt 10,55 W
+fast-transport-belt 11,55 W
+fast-transport-belt 12,55 W
+fast-transport-belt 13,55 W
+fast-transport-belt 14,55 W
+fast-transport-belt 15,55 W
+fast-transport-belt 5,55 N
+fast-transport-belt 5,54 N
+fast-transport-belt 5,53 N
+fast-transport-belt 5,52 N
+fast-transport-belt 5,51 N
+fast-transport-belt 5,50 N
+fast-transport-belt 5,49 N
+fast-transport-belt 5,48 N
+fast-transport-belt 5,47 N
+fast-transport-belt 5,46 N
+fast-transport-belt 5,45 N
+fast-transport-belt 5,44 N
+fast-transport-belt 5,43 N
+fast-transport-belt 5,42 N
+fast-transport-belt 5,41 N
+fast-transport-belt 5,40 N
+fast-transport-belt 5,39 N
+fast-transport-belt 5,38 N
+fast-transport-belt 5,37 N
+fast-transport-belt 5,36 N
+fast-transport-belt 5,35 N
+fast-transport-belt 5,34 N
+fast-transport-belt 5,33 N
+fast-transport-belt 5,32 N
+fast-transport-belt 5,31 N
+fast-transport-belt 5,30 N
+fast-transport-belt 5,29 N
+fast-transport-belt 5,28 N
+fast-transport-belt 5,27 N
+fast-transport-belt 5,26 N
+fast-transport-belt 5,25 N
+fast-transport-belt 5,24 N
+fast-transport-belt 5,23 N
+fast-transport-belt 5,22 N
+fast-transport-belt 5,21 N
+fast-transport-belt 5,20 N
+fast-transport-belt 5,19 N
+fast-transport-belt 5,18 N
+fast-transport-belt 5,17 N
+fast-transport-belt 5,16 N
+fast-transport-belt 5,15 N
+fast-transport-belt 5,14 N
+fast-transport-belt 5,13 N
+fast-transport-belt 5,12 N
+fast-transport-belt 5,11 N
+fast-transport-belt 5,10 N
+fast-transport-belt 5,9 N
+fast-transport-belt 5,8 N
+fast-transport-belt 5,7 N
+fast-transport-belt 5,6 N
+fast-transport-belt 5,5 N
+fast-transport-belt 5,4 N
+fast-underground-belt 5,3 N ug=in
+fast-underground-belt 5,1 N ug=out
+f1: fast-inserter 11,42 N
+s1: long-handed-inserter 9,42 S
+f2: fast-inserter 12,42 N
+s2: long-handed-inserter 14,42 S
+f3: fast-inserter 11,53 S
+s3: long-handed-inserter 9,53 N
+f4: fast-inserter 12,53 S
+s4: long-handed-inserter 14,53 N
+dec: decider-combinator 6,48 N
+solar-panel 9,35
+accumulator 13,35
+medium-electric-pole 11,37 power=island
+medium-electric-pole 10,42 power=island
+medium-electric-pole 13,42 power=island
+medium-electric-pole 6,50 power=island
+medium-electric-pole 10,53 power=island
+medium-electric-pole 13,53 power=island
+heat-pipe 17,17
+heat-pipe 18,17
+heat-pipe 19,17
+heat-pipe 20,17
+heat-pipe 17,18
+heat-pipe 18,18
+heat-pipe 19,18
+heat-pipe 20,18
+heat-pipe 17,19
+heat-pipe 18,19
+heat-pipe 19,19
+heat-pipe 20,19
+heat-pipe 17,20
+heat-pipe 18,20
+heat-pipe 19,20
+heat-pipe 20,20
+heat-pipe 17,21
+heat-pipe 18,21
+heat-pipe 19,21
+heat-pipe 20,21
+heat-pipe 17,22
+heat-pipe 18,22
+heat-pipe 19,22
+heat-pipe 20,22
+heat-pipe 17,23
+heat-pipe 18,23
+heat-pipe 19,23
+heat-pipe 20,23
+heat-pipe 17,24
+heat-pipe 18,24
+heat-pipe 19,24
+heat-pipe 20,24
+heat-pipe 17,25
+heat-pipe 18,25
+heat-pipe 19,25
+heat-pipe 20,25
+heat-pipe 17,26
+heat-pipe 18,26
+heat-pipe 19,26
+heat-pipe 20,26
+heat-pipe 17,27
+heat-pipe 18,27
+heat-pipe 19,27
+heat-pipe 20,27
+heat-pipe 17,28
+heat-pipe 18,28
+heat-pipe 19,28
+heat-pipe 20,28
+heat-pipe 17,29
+heat-pipe 18,29
+heat-pipe 19,29
+heat-pipe 20,29
+heat-pipe 17,30
+heat-pipe 18,30
+heat-pipe 19,30
+heat-pipe 20,30
+heat-pipe 17,31
+heat-pipe 18,31
+heat-pipe 19,31
+heat-pipe 20,31
+heat-pipe 17,32
+heat-pipe 18,32
+heat-pipe 19,32
+heat-pipe 20,32
+heat-pipe 17,33
+heat-pipe 18,33
+heat-pipe 19,33
+heat-pipe 20,33
+heat-pipe 17,34
+heat-pipe 18,34
+heat-pipe 19,34
+heat-pipe 20,34
+heat-pipe 17,35
+heat-pipe 18,35
+heat-pipe 19,35
+heat-pipe 20,35
+heat-pipe 17,36
+heat-pipe 18,36
+heat-pipe 19,36
+heat-pipe 20,36
+heat-pipe 17,37
+heat-pipe 18,37
+heat-pipe 19,37
+heat-pipe 20,37
+heat-pipe 17,38
+heat-pipe 18,38
+heat-pipe 19,38
+heat-pipe 20,38
+heat-pipe 17,39
+heat-pipe 18,39
+heat-pipe 19,39
+heat-pipe 20,39
+heat-pipe 17,40
+heat-pipe 18,40
+heat-pipe 19,40
+heat-pipe 20,40
+heat-pipe 17,41
+heat-pipe 18,41
+heat-pipe 19,41
+heat-pipe 20,41
+heat-pipe 17,42
+heat-pipe 18,42
+heat-pipe 19,42
+heat-pipe 20,42
+heat-pipe 17,43
+heat-pipe 18,43
+heat-pipe 19,43
+heat-pipe 20,43
+heat-pipe 17,44
+heat-pipe 18,44
+heat-pipe 19,44
+heat-pipe 20,44
+heat-pipe 17,45
+heat-pipe 18,45
+heat-pipe 19,45
+heat-pipe 20,45
+heat-pipe 17,46
+heat-pipe 18,46
+heat-pipe 19,46
+heat-pipe 20,46
+heat-pipe 17,47
+heat-pipe 18,47
+heat-pipe 19,47
+heat-pipe 20,47
+heat-pipe 17,48
+heat-pipe 18,48
+heat-pipe 19,48
+heat-pipe 20,48
+heat-pipe 17,49
+heat-pipe 18,49
+heat-pipe 19,49
+heat-pipe 20,49
+heat-pipe 17,50
+heat-pipe 18,50
+heat-pipe 19,50
+heat-pipe 20,50
+heat-pipe 17,51
+heat-pipe 18,51
+heat-pipe 19,51
+heat-pipe 20,51
+heat-pipe 17,52
+heat-pipe 18,52
+heat-pipe 19,52
+heat-pipe 20,52
+heat-pipe 17,53
+heat-pipe 18,53
+heat-pipe 19,53
+heat-pipe 20,53
+heat-pipe 17,54
+heat-pipe 18,54
+heat-pipe 19,54
+heat-pipe 20,54
+heat-pipe 17,55
+heat-pipe 18,55
+heat-pipe 19,55
+heat-pipe 20,55
+heat-pipe 17,56
+heat-pipe 18,56
+heat-pipe 19,56
+heat-pipe 20,56
+heat-pipe 17,57
+heat-pipe 18,57
+heat-pipe 19,57
+heat-pipe 20,57
+heat-pipe 17,58
+heat-pipe 18,58
+heat-pipe 19,58
+heat-pipe 20,58
+heat-pipe 17,59
+heat-pipe 18,59
+heat-pipe 19,59
+heat-pipe 20,59
+heat-pipe 17,60
+heat-pipe 18,60
+heat-pipe 19,60
+heat-pipe 20,60
+heat-pipe 17,61
+heat-pipe 18,61
+heat-pipe 19,61
+heat-pipe 20,61
+heat-pipe 17,62
+heat-pipe 18,62
+heat-pipe 19,62
+heat-pipe 20,62
+heat-pipe 17,63
+heat-pipe 18,63
+heat-pipe 19,63
+heat-pipe 20,63
+heat-pipe 17,64
+heat-pipe 18,64
+heat-pipe 19,64
+heat-pipe 20,64
+heat-pipe 17,65
+heat-pipe 18,65
+heat-pipe 19,65
+heat-pipe 20,65
+heat-pipe 17,66
+heat-pipe 18,66
+heat-pipe 19,66
+heat-pipe 20,66
+heat-pipe 17,67
+heat-pipe 18,67
+heat-pipe 19,67
+heat-pipe 20,67
+heat-pipe 17,68
+heat-pipe 18,68
+heat-pipe 19,68
+heat-pipe 20,68
+heat-pipe 17,69
+heat-pipe 18,69
+heat-pipe 19,69
+heat-pipe 20,69
+heat-pipe 17,70
+heat-pipe 18,70
+heat-pipe 19,70
+heat-pipe 20,70
+heat-pipe 17,71
+heat-pipe 18,71
+heat-pipe 19,71
+heat-pipe 20,71
+heat-pipe 17,72
+heat-pipe 18,72
+heat-pipe 19,72
+heat-pipe 20,72
+heat-pipe 17,73
+heat-pipe 18,73
+heat-pipe 19,73
+heat-pipe 20,73
+heat-pipe 17,74
+heat-pipe 18,74
+heat-pipe 19,74
+heat-pipe 20,74
+heat-pipe 17,75
+heat-pipe 18,75
+heat-pipe 19,75
+heat-pipe 20,75
+heat-pipe 17,76
+heat-pipe 18,76
+heat-pipe 19,76
+heat-pipe 20,76
+heat-pipe 17,77
+heat-pipe 18,77
+heat-pipe 19,77
+heat-pipe 20,77
+heat-pipe 21,17
+heat-pipe 22,17
+heat-pipe 23,17
+heat-pipe 24,17
+heat-pipe 25,17
+heat-pipe 26,17
+heat-pipe 27,17
+heat-pipe 28,17
+heat-pipe 29,17
+heat-pipe 30,17
+heat-pipe 31,17
+heat-pipe 32,17
+heat-pipe 33,17
+heat-pipe 34,17
+heat-pipe 35,17
+heat-pipe 36,17
+heat-pipe 37,17
+heat-pipe 38,17
+heat-pipe 39,17
+heat-pipe 40,17
+heat-pipe 41,17
+heat-pipe 42,17
+heat-pipe 43,17
+heat-pipe 44,17
+heat-pipe 21,18
+heat-pipe 22,18
+heat-pipe 23,18
+heat-pipe 24,18
+heat-pipe 25,18
+heat-pipe 26,18
+heat-pipe 27,18
+heat-pipe 28,18
+heat-pipe 29,18
+heat-pipe 30,18
+heat-pipe 31,18
+heat-pipe 32,18
+heat-pipe 33,18
+heat-pipe 34,18
+heat-pipe 35,18
+heat-pipe 36,18
+heat-pipe 37,18
+heat-pipe 38,18
+heat-pipe 39,18
+heat-pipe 40,18
+heat-pipe 41,18
+heat-pipe 42,18
+heat-pipe 43,18
+heat-pipe 44,18
+heat-pipe 21,19
+heat-pipe 22,19
+heat-pipe 23,19
+heat-pipe 24,19
+heat-pipe 25,19
+heat-pipe 26,19
+heat-pipe 27,19
+heat-pipe 28,19
+heat-pipe 29,19
+heat-pipe 30,19
+heat-pipe 31,19
+heat-pipe 32,19
+heat-pipe 33,19
+heat-pipe 34,19
+heat-pipe 35,19
+heat-pipe 36,19
+heat-pipe 37,19
+heat-pipe 38,19
+heat-pipe 39,19
+heat-pipe 40,19
+heat-pipe 41,19
+heat-pipe 42,19
+heat-pipe 43,19
+heat-pipe 44,19
+heat-pipe 21,46
+heat-pipe 22,46
+heat-pipe 23,46
+heat-pipe 24,46
+heat-pipe 25,46
+heat-pipe 26,46
+heat-pipe 27,46
+heat-pipe 28,46
+heat-pipe 29,46
+heat-pipe 30,46
+heat-pipe 31,46
+heat-pipe 32,46
+heat-pipe 33,46
+heat-pipe 34,46
+heat-pipe 35,46
+heat-pipe 36,46
+heat-pipe 37,46
+heat-pipe 38,46
+heat-pipe 39,46
+heat-pipe 40,46
+heat-pipe 41,46
+heat-pipe 42,46
+heat-pipe 43,46
+heat-pipe 44,46
+heat-pipe 21,47
+heat-pipe 22,47
+heat-pipe 23,47
+heat-pipe 24,47
+heat-pipe 25,47
+heat-pipe 26,47
+heat-pipe 27,47
+heat-pipe 28,47
+heat-pipe 29,47
+heat-pipe 30,47
+heat-pipe 31,47
+heat-pipe 32,47
+heat-pipe 33,47
+heat-pipe 34,47
+heat-pipe 35,47
+heat-pipe 36,47
+heat-pipe 37,47
+heat-pipe 38,47
+heat-pipe 39,47
+heat-pipe 40,47
+heat-pipe 41,47
+heat-pipe 42,47
+heat-pipe 43,47
+heat-pipe 44,47
+heat-pipe 21,48
+heat-pipe 22,48
+heat-pipe 23,48
+heat-pipe 24,48
+heat-pipe 25,48
+heat-pipe 26,48
+heat-pipe 27,48
+heat-pipe 28,48
+heat-pipe 29,48
+heat-pipe 30,48
+heat-pipe 31,48
+heat-pipe 32,48
+heat-pipe 33,48
+heat-pipe 34,48
+heat-pipe 35,48
+heat-pipe 36,48
+heat-pipe 37,48
+heat-pipe 38,48
+heat-pipe 39,48
+heat-pipe 40,48
+heat-pipe 41,48
+heat-pipe 42,48
+heat-pipe 43,48
+heat-pipe 44,48
+heat-pipe 21,75
+heat-pipe 22,75
+heat-pipe 23,75
+heat-pipe 24,75
+heat-pipe 25,75
+heat-pipe 26,75
+heat-pipe 27,75
+heat-pipe 28,75
+heat-pipe 29,75
+heat-pipe 30,75
+heat-pipe 31,75
+heat-pipe 32,75
+heat-pipe 33,75
+heat-pipe 34,75
+heat-pipe 35,75
+heat-pipe 36,75
+heat-pipe 37,75
+heat-pipe 38,75
+heat-pipe 39,75
+heat-pipe 40,75
+heat-pipe 41,75
+heat-pipe 42,75
+heat-pipe 43,75
+heat-pipe 44,75
+heat-pipe 21,76
+heat-pipe 22,76
+heat-pipe 23,76
+heat-pipe 24,76
+heat-pipe 25,76
+heat-pipe 26,76
+heat-pipe 27,76
+heat-pipe 28,76
+heat-pipe 29,76
+heat-pipe 30,76
+heat-pipe 31,76
+heat-pipe 32,76
+heat-pipe 33,76
+heat-pipe 34,76
+heat-pipe 35,76
+heat-pipe 36,76
+heat-pipe 37,76
+heat-pipe 38,76
+heat-pipe 39,76
+heat-pipe 40,76
+heat-pipe 41,76
+heat-pipe 42,76
+heat-pipe 43,76
+heat-pipe 44,76
+heat-pipe 21,77
+heat-pipe 22,77
+heat-pipe 23,77
+heat-pipe 24,77
+heat-pipe 25,77
+heat-pipe 26,77
+heat-pipe 27,77
+heat-pipe 28,77
+heat-pipe 29,77
+heat-pipe 30,77
+heat-pipe 31,77
+heat-pipe 32,77
+heat-pipe 33,77
+heat-pipe 34,77
+heat-pipe 35,77
+heat-pipe 36,77
+heat-pipe 37,77
+heat-pipe 38,77
+heat-pipe 39,77
+heat-pipe 40,77
+heat-pipe 41,77
+heat-pipe 42,77
+heat-pipe 43,77
+heat-pipe 44,77
+heat-exchanger 22,16
+heat-exchanger 22,20 S
+heat-exchanger 25,16
+heat-exchanger 25,20 S
+heat-exchanger 28,16
+heat-exchanger 28,20 S
+heat-exchanger 31,16
+heat-exchanger 31,20 S
+heat-exchanger 34,16
+heat-exchanger 34,20 S
+heat-exchanger 37,16
+heat-exchanger 37,20 S
+heat-exchanger 40,16
+heat-exchanger 40,20 S
+heat-exchanger 43,16
+heat-exchanger 43,20 S
+pipe 22,14
+pipe 23,14
+pipe 24,14
+pipe 25,14
+pipe 26,14
+pipe 27,14
+pipe 28,14
+pipe 29,14
+pipe 30,14
+pipe 31,14
+pipe 32,14
+pipe 33,14
+pipe 34,14
+pipe 35,14
+pipe 36,14
+pipe 37,14
+pipe 38,14
+pipe 39,14
+pipe 40,14
+pipe 41,14
+pipe 42,14
+pipe 43,14
+pipe 44,14
+pipe 45,14
+pipe 22,22
+pipe 23,22
+pipe 24,22
+pipe 25,22
+pipe 26,22
+pipe 27,22
+pipe 28,22
+pipe 29,22
+pipe 30,22
+pipe 31,22
+pipe 32,22
+pipe 33,22
+pipe 34,22
+pipe 35,22
+pipe 36,22
+pipe 37,22
+pipe 38,22
+pipe 39,22
+pipe 40,22
+pipe 41,22
+pipe 42,22
+pipe 43,22
+pipe 44,22
+pipe 45,22
+steam-turbine 23,11
+steam-turbine 23,25
+steam-turbine 23,6
+steam-turbine 23,30
+steam-turbine 26,11
+steam-turbine 26,25
+steam-turbine 26,6
+steam-turbine 26,30
+steam-turbine 30,11
+steam-turbine 30,25
+steam-turbine 30,6
+steam-turbine 30,30
+steam-turbine 33,11
+steam-turbine 33,25
+steam-turbine 33,6
+steam-turbine 33,30
+steam-turbine 37,11
+steam-turbine 37,25
+steam-turbine 37,6
+steam-turbine 37,30
+steam-turbine 40,11
+steam-turbine 40,25
+steam-turbine 40,6
+steam-turbine 40,30
+steam-turbine 44,11
+steam-turbine 44,25
+steam-turbine 44,6
+steam-turbine 44,30
+pipe 45,16
+pipe 46,16
+pipe 45,20
+pipe 46,20
+heat-exchanger 22,45
+heat-exchanger 22,49 S
+heat-exchanger 25,45
+heat-exchanger 25,49 S
+heat-exchanger 28,45
+heat-exchanger 28,49 S
+heat-exchanger 31,45
+heat-exchanger 31,49 S
+heat-exchanger 34,45
+heat-exchanger 34,49 S
+heat-exchanger 37,45
+heat-exchanger 37,49 S
+heat-exchanger 40,45
+heat-exchanger 40,49 S
+heat-exchanger 43,45
+heat-exchanger 43,49 S
+pipe 22,43
+pipe 23,43
+pipe 24,43
+pipe 25,43
+pipe 26,43
+pipe 27,43
+pipe 28,43
+pipe 29,43
+pipe 30,43
+pipe 31,43
+pipe 32,43
+pipe 33,43
+pipe 34,43
+pipe 35,43
+pipe 36,43
+pipe 37,43
+pipe 38,43
+pipe 39,43
+pipe 40,43
+pipe 41,43
+pipe 42,43
+pipe 43,43
+pipe 44,43
+pipe 45,43
+pipe 22,51
+pipe 23,51
+pipe 24,51
+pipe 25,51
+pipe 26,51
+pipe 27,51
+pipe 28,51
+pipe 29,51
+pipe 30,51
+pipe 31,51
+pipe 32,51
+pipe 33,51
+pipe 34,51
+pipe 35,51
+pipe 36,51
+pipe 37,51
+pipe 38,51
+pipe 39,51
+pipe 40,51
+pipe 41,51
+pipe 42,51
+pipe 43,51
+pipe 44,51
+pipe 45,51
+steam-turbine 23,40
+steam-turbine 23,54
+steam-turbine 23,35
+steam-turbine 23,59
+steam-turbine 26,40
+steam-turbine 26,54
+steam-turbine 26,35
+steam-turbine 26,59
+steam-turbine 30,40
+steam-turbine 30,54
+steam-turbine 30,35
+steam-turbine 30,59
+steam-turbine 33,40
+steam-turbine 33,54
+steam-turbine 33,35
+steam-turbine 33,59
+steam-turbine 37,40
+steam-turbine 37,54
+steam-turbine 37,35
+steam-turbine 37,59
+steam-turbine 40,40
+steam-turbine 40,54
+steam-turbine 40,35
+steam-turbine 40,59
+steam-turbine 44,40
+steam-turbine 44,54
+steam-turbine 44,35
+steam-turbine 44,59
+pipe 45,45
+pipe 46,45
+pipe 45,49
+pipe 46,49
+heat-exchanger 22,74
+heat-exchanger 22,78 S
+heat-exchanger 25,74
+heat-exchanger 25,78 S
+heat-exchanger 28,74
+heat-exchanger 28,78 S
+heat-exchanger 31,74
+heat-exchanger 31,78 S
+heat-exchanger 34,74
+heat-exchanger 34,78 S
+heat-exchanger 37,74
+heat-exchanger 37,78 S
+heat-exchanger 40,74
+heat-exchanger 40,78 S
+heat-exchanger 43,74
+heat-exchanger 43,78 S
+pipe 22,72
+pipe 23,72
+pipe 24,72
+pipe 25,72
+pipe 26,72
+pipe 27,72
+pipe 28,72
+pipe 29,72
+pipe 30,72
+pipe 31,72
+pipe 32,72
+pipe 33,72
+pipe 34,72
+pipe 35,72
+pipe 36,72
+pipe 37,72
+pipe 38,72
+pipe 39,72
+pipe 40,72
+pipe 41,72
+pipe 42,72
+pipe 43,72
+pipe 44,72
+pipe 45,72
+pipe 22,80
+pipe 23,80
+pipe 24,80
+pipe 25,80
+pipe 26,80
+pipe 27,80
+pipe 28,80
+pipe 29,80
+pipe 30,80
+pipe 31,80
+pipe 32,80
+pipe 33,80
+pipe 34,80
+pipe 35,80
+pipe 36,80
+pipe 37,80
+pipe 38,80
+pipe 39,80
+pipe 40,80
+pipe 41,80
+pipe 42,80
+pipe 43,80
+pipe 44,80
+pipe 45,80
+steam-turbine 23,69
+steam-turbine 23,83
+steam-turbine 23,64
+steam-turbine 23,88
+steam-turbine 26,69
+steam-turbine 26,83
+steam-turbine 26,64
+steam-turbine 26,88
+steam-turbine 30,69
+steam-turbine 30,83
+steam-turbine 30,64
+steam-turbine 30,88
+steam-turbine 33,69
+steam-turbine 33,83
+steam-turbine 33,64
+steam-turbine 33,88
+steam-turbine 37,69
+steam-turbine 37,83
+steam-turbine 37,64
+steam-turbine 37,88
+steam-turbine 40,69
+steam-turbine 40,83
+steam-turbine 40,64
+steam-turbine 40,88
+steam-turbine 44,69
+steam-turbine 44,83
+steam-turbine 44,64
+steam-turbine 44,88
+pipe 45,74
+pipe 46,74
+pipe 45,78
+pipe 46,78
+pipe 0,92
+pipe 1,92
+pipe 2,92
+pipe 3,92
+pipe 4,92
+pipe 5,92
+pipe 6,92
+pipe 7,92
+pipe 8,92
+pipe 9,92
+pipe 10,92
+pipe 11,92
+pipe 12,92
+pipe 13,92
+pipe 14,92
+pipe 15,92
+pipe 16,92
+pipe 17,92
+pipe 18,92
+pipe 19,92
+pipe 20,92
+pipe 21,92
+pipe 22,92
+pipe 23,92
+pipe 24,92
+pipe 25,92
+pipe 26,92
+pipe 27,92
+pipe 28,92
+pipe 29,92
+pipe 30,92
+pipe 31,92
+pipe 32,92
+pipe 33,92
+pipe 34,92
+pipe 35,92
+pipe 36,92
+pipe 37,92
+pipe 38,92
+pipe 39,92
+pipe 40,92
+pipe 41,92
+pipe 42,92
+pipe 43,92
+pipe 44,92
+pipe 45,92
+pipe 46,92
+pipe 47,92
+pipe 47,16
+pipe 47,17
+pipe 47,18
+pipe 47,19
+pipe 47,20
+pipe 47,21
+pipe 47,22
+pipe 47,23
+pipe 47,24
+pipe 47,25
+pipe 47,26
+pipe 47,27
+pipe 47,28
+pipe 47,29
+pipe 47,30
+pipe 47,31
+pipe 47,32
+pipe 47,33
+pipe 47,34
+pipe 47,35
+pipe 47,36
+pipe 47,37
+pipe 47,38
+pipe 47,39
+pipe 47,40
+pipe 47,41
+pipe 47,42
+pipe 47,43
+pipe 47,44
+pipe 47,45
+pipe 47,46
+pipe 47,47
+pipe 47,48
+pipe 47,49
+pipe 47,50
+pipe 47,51
+pipe 47,52
+pipe 47,53
+pipe 47,54
+pipe 47,55
+pipe 47,56
+pipe 47,57
+pipe 47,58
+pipe 47,59
+pipe 47,60
+pipe 47,61
+pipe 47,62
+pipe 47,63
+pipe 47,64
+pipe 47,65
+pipe 47,66
+pipe 47,67
+pipe 47,68
+pipe 47,69
+pipe 47,70
+pipe 47,71
+pipe 47,72
+pipe 47,73
+pipe 47,74
+pipe 47,75
+pipe 47,76
+pipe 47,77
+pipe 47,78
+pipe 47,79
+pipe 47,80
+pipe 47,81
+pipe 47,82
+pipe 47,83
+pipe 47,84
+pipe 47,85
+pipe 47,86
+pipe 47,87
+pipe 47,88
+pipe 47,89
+pipe 47,90
+pipe 47,91
+medium-electric-pole 21,6
+medium-electric-pole 21,11
+medium-electric-pole 21,25
+medium-electric-pole 21,30
+medium-electric-pole 28,6
+medium-electric-pole 28,11
+medium-electric-pole 28,25
+medium-electric-pole 28,30
+medium-electric-pole 35,6
+medium-electric-pole 35,11
+medium-electric-pole 35,25
+medium-electric-pole 35,30
+medium-electric-pole 42,6
+medium-electric-pole 42,11
+medium-electric-pole 42,25
+medium-electric-pole 42,30
+medium-electric-pole 46,18
+medium-electric-pole 21,35
+medium-electric-pole 21,40
+medium-electric-pole 21,54
+medium-electric-pole 21,59
+medium-electric-pole 28,35
+medium-electric-pole 28,40
+medium-electric-pole 28,54
+medium-electric-pole 28,59
+medium-electric-pole 35,35
+medium-electric-pole 35,40
+medium-electric-pole 35,54
+medium-electric-pole 35,59
+medium-electric-pole 42,35
+medium-electric-pole 42,40
+medium-electric-pole 42,54
+medium-electric-pole 42,59
+medium-electric-pole 46,47
+medium-electric-pole 21,64
+medium-electric-pole 21,69
+medium-electric-pole 21,83
+medium-electric-pole 21,88
+medium-electric-pole 28,64
+medium-electric-pole 28,69
+medium-electric-pole 28,83
+medium-electric-pole 28,88
+medium-electric-pole 35,64
+medium-electric-pole 35,69
+medium-electric-pole 35,83
+medium-electric-pole 35,88
+medium-electric-pole 42,64
+medium-electric-pole 42,69
+medium-electric-pole 42,83
+medium-electric-pole 42,88
+medium-electric-pole 46,76
+medium-electric-pole 0,10
+medium-electric-pole 8,10
+medium-electric-pole 14,10

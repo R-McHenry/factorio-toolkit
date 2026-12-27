@@ -1,0 +1,25 @@
+# ten steel chests in a column, filled from the belt or chest below it; put another above for ten more
+fast-inserter 0,19 S
+steel-chest 0,18
+fast-inserter 0,17 S
+steel-chest 0,16
+fast-inserter 0,15 S
+steel-chest 0,14
+fast-inserter 0,13 S
+steel-chest 0,12
+fast-inserter 0,11 S
+steel-chest 0,10
+fast-inserter 0,9 S
+steel-chest 0,8
+fast-inserter 0,7 S
+steel-chest 0,6
+fast-inserter 0,5 S
+steel-chest 0,4
+fast-inserter 0,3 S
+steel-chest 0,2
+fast-inserter 0,1 S
+steel-chest 0,0
+medium-electric-pole 1,2
+medium-electric-pole 1,7
+medium-electric-pole 1,12
+medium-electric-pole 1,17

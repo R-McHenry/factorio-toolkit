@@ -1,0 +1,66 @@
+# The links: what took the last free things away (PLAN.md, "The core, as it is joined first"). World cells: paste at @0,0.
+# Compiled by keystone/bench/links_make.py, which keeps the router off every cell of the five standing layouts and adds the
+# poles. Ground: keystone/fields/links.ground.
+#   water: one offshore pump (1,200 a second) on the lake's west shore, a pipe under the trunks to the core's head (250,-255),
+#          entered from its east side (the trunks' belts lie on the cell north of it)
+#   crude: pumpjacks on six of the seven wells about 180,239 (the core's belt of blue packs lies on the seventh, 186,234)
+#   brick: 12 drills on the stone field by the kit, four steel furnaces, coal from 4 drills on the kit's coal field
+#   roboports: the ten the core was run with, under the works and up to the robot works
+import OffshorePump from "power.fk"
+import Pumpjack, Drill from "machines.fk"
+import Furnace from "machines.fk"
+import Mine from "../blocks/mine.fk"
+
+box (40, -290) (420, 284)
+
+# rows.fk's SmeltCell with the faster feeding hand
+module BrickCell box (-1, -3) (0, 2) {
+  c = Literal<file="brick_cell.ent"> @(0, 0)
+  m = Furnace<entity=steel-furnace, recipe=stone-brick, fuel=coal> @(0, 0)
+  port ore_in, fuel_in: in stone | coal @(-1, -3, w)
+  port ore_out, fuel_out: out stone | coal @(0, -3, e)
+  port p_in: in stone-brick @(-1, 2, w)
+  port p_out: out stone-brick @(0, 2, e)
+  net ore: ore_in -> ore_out, m.feed
+  net fuel: fuel_in -> fuel_out, m.feed
+  net p: p_in, m.take -> p_out
+}
+
+module Port4 box (-2, -2) (1, 1) {
+  m = Literal<file="roboport.ent"> @(0, 0)
+}
+
+lake = OffshorePump @(336, -282, rot 1)
+j0 = Pumpjack @(168, 239, rot 2)
+j1 = Pumpjack @(173, 244, rot 2)
+j2 = Pumpjack @(176, 236, rot 2)
+j3 = Pumpjack @(176, 241, rot 2)
+j4 = Pumpjack @(186, 240, rot 2)
+j5 = Pumpjack @(192, 238, rot 2)
+
+st0 = Mine<ore=stone, n=2> @(55, -21)
+st1 = Mine<ore=stone, n=1> @(55, -14)
+kc = Mine<ore=coal, n=1> @(52, 48)
+kiln = Stack<cell=BrickCell, n=4, along=p_out> @(56, -32)
+
+r0 = Port4 @(192, 13)
+r1 = Port4 @(192, 61)
+r2 = Port4 @(192, 107)
+r3 = Port4 @(158, 152)
+r4 = Port4 @(184, 180)
+r5 = Port4 @(230, 180)
+r6 = Port4 @(276, 180)
+r7 = Port4 @(322, 180)
+r8 = Port4 @(368, 180)
+r9 = Port4 @(414, 180)
+
+port water: out water @(251, -255, w) rate=412/s
+port crude: out crude-oil @(160, 282, n) rate=78/s
+port brick: out stone-brick @(107, -255, e) rate=2.5/s
+
+net water: lake.out -> water
+net crude: j0.out, j1.out, j2.out, j3.out, j4.out, j5.out -> crude
+net more: st1.out -> st0.more
+net stone: st0.out -> kiln[0].ore_in
+net fuel: kc.out -> kiln[0].fuel_in
+net brick: kiln[-1].p_out -> brick
