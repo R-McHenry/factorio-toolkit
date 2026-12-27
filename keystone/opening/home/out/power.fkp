@@ -13,6 +13,7 @@ inst fe1 literal origin 0,0 rot 0
 inst fe2 literal origin 0,0 rot 0
 inst fe3 literal origin 0,0 rot 0
 inst fe4 literal origin 0,0 rot 0
+inst fe5 literal origin 0,0 rot 0
 inst feed literal origin 0,0 rot 0
 inst feed_u1 literal origin 0,0 rot 0
 inst feed_u2 literal origin 0,0 rot 0
@@ -50,10 +51,14 @@ inst pump/m literal origin -33,-33 rot 0
 inst red2 literal origin 0,0 rot 0
 inst redasm literal origin 0,0 rot 0
 inst redhand literal origin 0,0 rot 0
+inst scicu literal origin 0,0 rot 0
+inst scigreen literal origin 0,0 rot 0
+inst sciin literal origin 0,0 rot 0
+inst scilabs literal origin 0,0 rot 0
+inst scired literal origin 0,0 rot 0
 inst sinkA literal origin 0,0 rot 0
-inst sinkB literal origin 0,0 rot 0
-inst sinkB2 literal origin 0,0 rot 0
 inst sinkC literal origin 0,0 rot 0
+inst sinkF literal origin 0,0 rot 0
 inst steel0 literal origin 0,0 rot 0
 inst steel1 literal origin 0,0 rot 0
 inst steel2 literal origin 0,0 rot 0
@@ -82,16 +87,16 @@ net plant/steam_w
 net water
 cover power
 cover stands
-w 0 copper +power/p5 +power/p16
-w 0 copper +power/p5 +power/p19
-w 0 copper +power/p13 +power/p16
-w 0 copper +power/p16 grid/e10
-w 0 copper +power/p19 tie/e2
+w 0 copper +power/p5 +power/p18
+w 0 copper +power/p5 +power/p21
+w 0 copper +power/p15 +power/p18
+w 0 copper +power/p18 grid/e10
+w 0 copper +power/p21 tie/e2
 w plant/temp red plant/c/feed plant/reactor/m/m
 e +power/p5 medium-electric-pole -12,1 power=0
-e +power/p13 medium-electric-pole -12,-11 power=0
-e +power/p16 medium-electric-pole -16,-7 power=0
-e +power/p19 medium-electric-pole -12,2 power=0
+e +power/p15 medium-electric-pole -12,-11 power=0
+e +power/p18 medium-electric-pole -16,-7 power=0
+e +power/p21 medium-electric-pole -12,2 power=0
 e grid/e10 medium-electric-pole -20,-7
 e plant/c/3 heat-pipe -14,-11
 e plant/c/4 heat-pipe -14,-10

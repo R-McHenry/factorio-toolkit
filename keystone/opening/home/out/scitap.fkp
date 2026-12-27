@@ -1,0 +1,4 @@
+fkp 3 scitap
+inst scitap literal origin 0,0 rot 0
+e scitap/e1 splitter 22,-18 output_priority=right
+e scitap/e2 transport-belt 22,-19

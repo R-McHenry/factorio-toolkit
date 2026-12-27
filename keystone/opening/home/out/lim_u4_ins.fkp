@@ -1,0 +1,3 @@
+fkp 3 lim_u4_ins
+inst lim_u4_ins literal origin 0,0 rot 0
+e lim_u4_ins/e1 inserter 27,-12 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"inserter"},"comparator":"<","constant":60}'

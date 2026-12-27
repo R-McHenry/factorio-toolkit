@@ -15,7 +15,7 @@ e14: transport-belt 59,-13 S
 e15: transport-belt 59,-12 S
 e16: transport-belt 59,-11 S
 e17: inserter 58,-11 E
-e18: passive-provider-chest 57,-11
+e18: passive-provider-chest 57,-11 bar=7
 e19: medium-electric-pole 63,-16
 e20: medium-electric-pole 56,-9
 e21: medium-electric-pole 55,-18

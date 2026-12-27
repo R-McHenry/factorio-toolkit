@@ -1,0 +1,245 @@
+fkp 3 home
+inst brick literal origin 0,0 rot 0
+inst bus0 literal origin 0,0 rot 0
+inst bus0b literal origin 0,0 rot 0
+inst bus1 literal origin 0,0 rot 0
+inst coaldrills literal origin 0,0 rot 0
+inst coaldrills2 literal origin 0,0 rot 0
+inst coalpit literal origin 0,0 rot 0
+inst cu0 literal origin 0,0 rot 0
+inst cu1 literal origin 0,0 rot 0
+inst fe0 literal origin 0,0 rot 0
+inst fe1 literal origin 0,0 rot 0
+inst fe2 literal origin 0,0 rot 0
+inst fe3 literal origin 0,0 rot 0
+inst fe4 literal origin 0,0 rot 0
+inst fe5 literal origin 0,0 rot 0
+inst feed literal origin 0,0 rot 0
+inst feed_u1 literal origin 0,0 rot 0
+inst feed_u2 literal origin 0,0 rot 0
+inst feed_u3 literal origin 0,0 rot 0
+inst feed_u4 literal origin 0,0 rot 0
+inst feed_u5 literal origin 0,0 rot 0
+inst gearasm literal origin 0,0 rot 0
+inst gearout literal origin 0,0 rot 0
+inst grid literal origin 0,0 rot 0
+inst labs1 literal origin 0,0 rot 0
+inst labs2 literal origin 0,0 rot 0
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst port_coal literal origin 0,0 rot 0
+inst port_cu literal origin 0,0 rot 0
+inst port_mid literal origin 0,0 rot 0
+inst port_ne literal origin 0,0 rot 0
+inst port_w literal origin 0,0 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+inst red2 literal origin 0,0 rot 0
+inst redasm literal origin 0,0 rot 0
+inst redhand literal origin 0,0 rot 0
+inst scicu literal origin 0,0 rot 0
+inst scigreen literal origin 0,0 rot 0
+inst sciin literal origin 0,0 rot 0
+inst scilabs literal origin 0,0 rot 0
+inst scired literal origin 0,0 rot 0
+inst sinkA literal origin 0,0 rot 0
+inst sinkC literal origin 0,0 rot 0
+inst sinkF literal origin 0,0 rot 0
+inst steel0 literal origin 0,0 rot 0
+inst steel1 literal origin 0,0 rot 0
+inst steel2 literal origin 0,0 rot 0
+inst steelpoles literal origin 0,0 rot 0
+inst stonepit literal origin 0,0 rot 0
+inst tie literal origin 0,0 rot 0
+inst trunkA0 literal origin 0,0 rot 0
+inst trunkA1 literal origin 0,0 rot 0
+inst trunkA2 literal origin 0,0 rot 0
+inst trunkB3 literal origin 0,0 rot 0
+inst trunkB4 literal origin 0,0 rot 0
+inst trunkC0 literal origin 0,0 rot 0
+inst trunkC1 literal origin 0,0 rot 0
+inst u1 literal origin 0,0 rot 0
+inst u1q literal origin 0,0 rot 0
+inst u2 literal origin 0,0 rot 0
+inst u2q literal origin 0,0 rot 0
+inst u3 literal origin 0,0 rot 0
+inst u3q literal origin 0,0 rot 0
+inst u4 literal origin 0,0 rot 0
+inst u4q literal origin 0,0 rot 0
+inst u5 literal origin 0,0 rot 0
+inst u5q literal origin 0,0 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+w 0 copper scigreen/e130 scigreen/e131
+w 0 copper scigreen/e130 scigreen/e134
+w 0 copper scigreen/e131 scigreen/e132
+w 0 copper scigreen/e131 scigreen/e135
+w 0 copper scigreen/e132 scigreen/e133
+w 0 copper scigreen/e133 scigreen/e136
+w 0 copper scigreen/e134 scired/e76
+w 0 copper scigreen/e136 scigreen/e137
+w 0 copper scigreen/e137 scigreen/e138
+w 0 copper scigreen/e137 scigreen/e142
+w 0 copper scigreen/e138 scigreen/e139
+w 0 copper scigreen/e139 scigreen/e140
+w 0 copper scigreen/e140 scigreen/e141
+e scigreen/e1 transport-belt 34,-50 E
+e scigreen/e2 transport-belt 35,-50 E
+e scigreen/e3 transport-belt 36,-50 E
+e scigreen/e4 transport-belt 37,-50 E
+e scigreen/e5 transport-belt 38,-50 E
+e scigreen/e6 transport-belt 39,-50 E
+e scigreen/e7 transport-belt 40,-50 E
+e scigreen/e8 transport-belt 41,-50 E
+e scigreen/e9 transport-belt 42,-50 E
+e scigreen/e10 transport-belt 43,-50 E
+e scigreen/e11 transport-belt 44,-50 E
+e scigreen/e12 transport-belt 45,-50 E
+e scigreen/e13 transport-belt 46,-50 E
+e scigreen/e14 inserter 34,-49
+e scigreen/e15 inserter 38,-49
+e scigreen/e16 fast-inserter 42,-49
+e scigreen/e17 inserter 46,-49
+e scigreen/e18 assembling-machine-1 30,-47 recipe=copper-cable
+e scigreen/e19 assembling-machine-1 34,-47 recipe=electronic-circuit
+e scigreen/e20 assembling-machine-1 38,-47 recipe=inserter
+e scigreen/e21 assembling-machine-1 42,-47 recipe=iron-gear-wheel
+e scigreen/e22 assembling-machine-1 46,-47 recipe=transport-belt
+e scigreen/e23 fast-inserter 32,-47 W
+e scigreen/e24 inserter 36,-47 W
+e scigreen/e25 inserter 40,-47 E
+e scigreen/e26 inserter 44,-47 W
+e scigreen/e27 inserter 30,-45 S
+e scigreen/e28 inserter 38,-45
+e scigreen/e29 inserter 48,-47 W
+e scigreen/e30 transport-belt 49,-47 S
+e scigreen/e31 transport-belt 49,-46 S
+e scigreen/e32 transport-belt 49,-45 S
+e scigreen/e33 transport-belt 38,-44 E
+e scigreen/e34 transport-belt 39,-44 E
+e scigreen/e35 transport-belt 40,-44 E
+e scigreen/e36 transport-belt 41,-44 E
+e scigreen/e37 transport-belt 42,-44 E
+e scigreen/e38 transport-belt 43,-44 E
+e scigreen/e39 transport-belt 44,-44 E
+e scigreen/e40 transport-belt 45,-44 E
+e scigreen/e41 transport-belt 46,-44 E
+e scigreen/e42 transport-belt 47,-44 E
+e scigreen/e43 transport-belt 48,-44 E
+e scigreen/e44 transport-belt 49,-44 E
+e scigreen/e45 transport-belt 50,-44 E
+e scigreen/e46 transport-belt 51,-44 E
+e scigreen/e47 transport-belt 52,-44 E
+e scigreen/e48 transport-belt 53,-44 E
+e scigreen/e49 transport-belt 54,-44 E
+e scigreen/e50 transport-belt 55,-44 E
+e scigreen/e51 transport-belt 56,-44 E
+e scigreen/e52 transport-belt 57,-44 E
+e scigreen/e53 transport-belt 58,-44 E
+e scigreen/e54 transport-belt 59,-44 E
+e scigreen/e55 transport-belt 60,-44 E
+e scigreen/e56 transport-belt 61,-44 E
+e scigreen/e57 transport-belt 62,-44 E
+e scigreen/e58 transport-belt 63,-44 E
+e scigreen/e59 transport-belt 64,-44 E
+e scigreen/e60 transport-belt 65,-44 E
+e scigreen/e61 transport-belt 66,-44 E
+e scigreen/e62 transport-belt 67,-44 E
+e scigreen/e63 transport-belt 68,-44 E
+e scigreen/e64 transport-belt 69,-44 E
+e scigreen/e65 transport-belt 70,-44 E
+e scigreen/e66 transport-belt 71,-44 E
+e scigreen/e67 transport-belt 72,-44 E
+e scigreen/e68 assembling-machine-1 52,-47 recipe=logistic-science-pack
+e scigreen/e69 inserter 52,-45 S
+e scigreen/e70 inserter 52,-49 S
+e scigreen/e71 assembling-machine-1 56,-47 recipe=logistic-science-pack
+e scigreen/e72 inserter 56,-45 S
+e scigreen/e73 inserter 56,-49 S
+e scigreen/e74 assembling-machine-1 60,-47 recipe=logistic-science-pack
+e scigreen/e75 inserter 60,-45 S
+e scigreen/e76 inserter 60,-49 S
+e scigreen/e77 assembling-machine-1 64,-47 recipe=logistic-science-pack
+e scigreen/e78 inserter 64,-45 S
+e scigreen/e79 inserter 64,-49 S
+e scigreen/e80 assembling-machine-1 68,-47 recipe=logistic-science-pack
+e scigreen/e81 inserter 68,-45 S
+e scigreen/e82 inserter 68,-49 S
+e scigreen/e83 assembling-machine-1 72,-47 recipe=logistic-science-pack
+e scigreen/e84 inserter 72,-45 S
+e scigreen/e85 inserter 72,-49 S
+e scigreen/e86 transport-belt 52,-50 E
+e scigreen/e87 transport-belt 53,-50 E
+e scigreen/e88 transport-belt 54,-50 E
+e scigreen/e89 transport-belt 55,-50 E
+e scigreen/e90 transport-belt 56,-50 E
+e scigreen/e91 transport-belt 57,-50 E
+e scigreen/e92 transport-belt 58,-50 E
+e scigreen/e93 transport-belt 59,-50 E
+e scigreen/e94 transport-belt 60,-50 E
+e scigreen/e95 transport-belt 61,-50 E
+e scigreen/e96 transport-belt 62,-50 E
+e scigreen/e97 transport-belt 63,-50 E
+e scigreen/e98 transport-belt 64,-50 E
+e scigreen/e99 transport-belt 65,-50 E
+e scigreen/e100 transport-belt 66,-50 E
+e scigreen/e101 transport-belt 67,-50 E
+e scigreen/e102 transport-belt 68,-50 E
+e scigreen/e103 transport-belt 69,-50 E
+e scigreen/e104 transport-belt 70,-50 E
+e scigreen/e105 transport-belt 71,-50 E
+e scigreen/e106 transport-belt 72,-50 E
+e scigreen/e107 transport-belt 73,-50 E
+e scigreen/e108 transport-belt 74,-50 S
+e scigreen/e109 transport-belt 74,-49 S
+e scigreen/e110 transport-belt 74,-48 S
+e scigreen/e111 transport-belt 74,-47 S
+e scigreen/e112 transport-belt 74,-46 S
+e scigreen/e113 transport-belt 74,-45 S
+e scigreen/e114 transport-belt 74,-44 S
+e scigreen/e115 transport-belt 74,-43 S
+e scigreen/e116 transport-belt 74,-42 S
+e scigreen/e117 transport-belt 74,-41 S
+e scigreen/e118 transport-belt 74,-40 S
+e scigreen/e119 transport-belt 74,-39 S
+e scigreen/e120 transport-belt 74,-38 S
+e scigreen/e121 transport-belt 74,-37 S
+e scigreen/e122 transport-belt 74,-36 S
+e scigreen/e123 transport-belt 74,-35 S
+e scigreen/e124 transport-belt 74,-34 S
+e scigreen/e125 transport-belt 74,-33 S
+e scigreen/e126 transport-belt 74,-32 S
+e scigreen/e127 transport-belt 74,-31 S
+e scigreen/e128 transport-belt 74,-30 S
+e scigreen/e129 transport-belt 74,-29 S
+e scigreen/e130 small-electric-pole 32,-48
+e scigreen/e131 small-electric-pole 36,-48
+e scigreen/e132 small-electric-pole 40,-48
+e scigreen/e133 small-electric-pole 44,-48
+e scigreen/e134 small-electric-pole 32,-46
+e scigreen/e135 small-electric-pole 36,-46
+e scigreen/e136 small-electric-pole 50,-48
+e scigreen/e137 small-electric-pole 54,-47
+e scigreen/e138 small-electric-pole 58,-47
+e scigreen/e139 small-electric-pole 62,-47
+e scigreen/e140 small-electric-pole 66,-47
+e scigreen/e141 small-electric-pole 70,-47
+e scigreen/e142 small-electric-pole 54,-43
+e scired/e76 small-electric-pole 31,-41

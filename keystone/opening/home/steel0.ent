@@ -87,7 +87,7 @@ e86: transport-belt 13,80 N
 e87: transport-belt 13,81 N
 e88: transport-belt 13,82 N
 e89: transport-belt 13,83 N
-e90: fast-inserter 13,56 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":1150}'
+e90: fast-inserter 13,56 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":1900}'
 e91: passive-provider-chest 13,55
 e92: underground-belt 7,48 S type=input
 e93: underground-belt 7,50 S type=output

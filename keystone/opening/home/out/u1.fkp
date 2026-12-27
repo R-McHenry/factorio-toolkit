@@ -13,6 +13,7 @@ inst fe1 literal origin 0,0 rot 0
 inst fe2 literal origin 0,0 rot 0
 inst fe3 literal origin 0,0 rot 0
 inst fe4 literal origin 0,0 rot 0
+inst fe5 literal origin 0,0 rot 0
 inst feed literal origin 0,0 rot 0
 inst feed_u1 literal origin 0,0 rot 0
 inst feed_u2 literal origin 0,0 rot 0
@@ -50,10 +51,14 @@ inst pump/m literal origin -33,-33 rot 0
 inst red2 literal origin 0,0 rot 0
 inst redasm literal origin 0,0 rot 0
 inst redhand literal origin 0,0 rot 0
+inst scicu literal origin 0,0 rot 0
+inst scigreen literal origin 0,0 rot 0
+inst sciin literal origin 0,0 rot 0
+inst scilabs literal origin 0,0 rot 0
+inst scired literal origin 0,0 rot 0
 inst sinkA literal origin 0,0 rot 0
-inst sinkB literal origin 0,0 rot 0
-inst sinkB2 literal origin 0,0 rot 0
 inst sinkC literal origin 0,0 rot 0
+inst sinkF literal origin 0,0 rot 0
 inst steel0 literal origin 0,0 rot 0
 inst steel1 literal origin 0,0 rot 0
 inst steel2 literal origin 0,0 rot 0
@@ -82,9 +87,9 @@ net plant/steam_w
 net water
 cover power
 cover stands
-w 0 copper +power/p1 +power/p12
+w 0 copper +power/p1 +power/p14
 e +power/p1 medium-electric-pole 25,2 power=0
-e +power/p12 medium-electric-pole 27,3 power=0
+e +power/p14 medium-electric-pole 27,3 power=0
 e u1/e1 requester-chest 24,0 bar=9 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"iron-plate","quality":"normal"}],"index":1}]}' trash_not_requested=true
 e u1/e2 assembling-machine-1 27,0 recipe=copper-cable
 e u1/e3 passive-provider-chest 30,0

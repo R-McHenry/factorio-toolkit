@@ -1,0 +1,2 @@
+e1: inserter -9,30 W
+e2: inserter -7,28 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"fast-inserter"},"comparator":"<","constant":9}'

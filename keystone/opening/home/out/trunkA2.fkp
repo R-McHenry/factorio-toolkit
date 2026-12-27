@@ -13,6 +13,7 @@ inst fe1 literal origin 0,0 rot 0
 inst fe2 literal origin 0,0 rot 0
 inst fe3 literal origin 0,0 rot 0
 inst fe4 literal origin 0,0 rot 0
+inst fe5 literal origin 0,0 rot 0
 inst feed literal origin 0,0 rot 0
 inst feed_u1 literal origin 0,0 rot 0
 inst feed_u2 literal origin 0,0 rot 0
@@ -50,10 +51,14 @@ inst pump/m literal origin -33,-33 rot 0
 inst red2 literal origin 0,0 rot 0
 inst redasm literal origin 0,0 rot 0
 inst redhand literal origin 0,0 rot 0
+inst scicu literal origin 0,0 rot 0
+inst scigreen literal origin 0,0 rot 0
+inst sciin literal origin 0,0 rot 0
+inst scilabs literal origin 0,0 rot 0
+inst scired literal origin 0,0 rot 0
 inst sinkA literal origin 0,0 rot 0
-inst sinkB literal origin 0,0 rot 0
-inst sinkB2 literal origin 0,0 rot 0
 inst sinkC literal origin 0,0 rot 0
+inst sinkF literal origin 0,0 rot 0
 inst steel0 literal origin 0,0 rot 0
 inst steel1 literal origin 0,0 rot 0
 inst steel2 literal origin 0,0 rot 0
@@ -102,7 +107,7 @@ e trunkA2/e17 transport-belt -2,47 E
 e trunkA2/e18 transport-belt -1,47 E
 e trunkA2/e19 transport-belt 0,47 E
 e trunkA2/e20 transport-belt 1,47 E
-e trunkA2/e21 transport-belt 2,47 E
+e trunkA2/e21 splitter 2,47 E output_priority=right
 e trunkA2/e22 transport-belt 3,47 E
 e trunkA2/e23 transport-belt 4,47 E
 e trunkA2/e24 splitter 5,47 E

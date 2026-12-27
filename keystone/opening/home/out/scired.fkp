@@ -1,0 +1,179 @@
+fkp 3 home
+inst brick literal origin 0,0 rot 0
+inst bus0 literal origin 0,0 rot 0
+inst bus0b literal origin 0,0 rot 0
+inst bus1 literal origin 0,0 rot 0
+inst coaldrills literal origin 0,0 rot 0
+inst coaldrills2 literal origin 0,0 rot 0
+inst coalpit literal origin 0,0 rot 0
+inst cu0 literal origin 0,0 rot 0
+inst cu1 literal origin 0,0 rot 0
+inst fe0 literal origin 0,0 rot 0
+inst fe1 literal origin 0,0 rot 0
+inst fe2 literal origin 0,0 rot 0
+inst fe3 literal origin 0,0 rot 0
+inst fe4 literal origin 0,0 rot 0
+inst fe5 literal origin 0,0 rot 0
+inst feed literal origin 0,0 rot 0
+inst feed_u1 literal origin 0,0 rot 0
+inst feed_u2 literal origin 0,0 rot 0
+inst feed_u3 literal origin 0,0 rot 0
+inst feed_u4 literal origin 0,0 rot 0
+inst feed_u5 literal origin 0,0 rot 0
+inst gearasm literal origin 0,0 rot 0
+inst gearout literal origin 0,0 rot 0
+inst grid literal origin 0,0 rot 0
+inst labs1 literal origin 0,0 rot 0
+inst labs2 literal origin 0,0 rot 0
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst port_coal literal origin 0,0 rot 0
+inst port_cu literal origin 0,0 rot 0
+inst port_mid literal origin 0,0 rot 0
+inst port_ne literal origin 0,0 rot 0
+inst port_w literal origin 0,0 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+inst red2 literal origin 0,0 rot 0
+inst redasm literal origin 0,0 rot 0
+inst redhand literal origin 0,0 rot 0
+inst scicu literal origin 0,0 rot 0
+inst scigreen literal origin 0,0 rot 0
+inst sciin literal origin 0,0 rot 0
+inst scilabs literal origin 0,0 rot 0
+inst scired literal origin 0,0 rot 0
+inst sinkA literal origin 0,0 rot 0
+inst sinkC literal origin 0,0 rot 0
+inst sinkF literal origin 0,0 rot 0
+inst steel0 literal origin 0,0 rot 0
+inst steel1 literal origin 0,0 rot 0
+inst steel2 literal origin 0,0 rot 0
+inst steelpoles literal origin 0,0 rot 0
+inst stonepit literal origin 0,0 rot 0
+inst tie literal origin 0,0 rot 0
+inst trunkA0 literal origin 0,0 rot 0
+inst trunkA1 literal origin 0,0 rot 0
+inst trunkA2 literal origin 0,0 rot 0
+inst trunkB3 literal origin 0,0 rot 0
+inst trunkB4 literal origin 0,0 rot 0
+inst trunkC0 literal origin 0,0 rot 0
+inst trunkC1 literal origin 0,0 rot 0
+inst u1 literal origin 0,0 rot 0
+inst u1q literal origin 0,0 rot 0
+inst u2 literal origin 0,0 rot 0
+inst u2q literal origin 0,0 rot 0
+inst u3 literal origin 0,0 rot 0
+inst u3q literal origin 0,0 rot 0
+inst u4 literal origin 0,0 rot 0
+inst u4q literal origin 0,0 rot 0
+inst u5 literal origin 0,0 rot 0
+inst u5q literal origin 0,0 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+w 0 copper scilabs/e82 scired/e82
+w 0 copper scired/e76 scired/e77
+w 0 copper scired/e76 scired/e78
+w 0 copper scired/e78 scired/e79
+w 0 copper scired/e79 scired/e80
+w 0 copper scired/e80 scired/e81
+w 0 copper scired/e81 scired/e82
+e scilabs/e82 small-electric-pole 48,-29
+e scired/e1 assembling-machine-1 30,-39 recipe=iron-gear-wheel
+e scired/e2 fast-inserter 30,-37 S
+e scired/e3 inserter 30,-41 S
+e scired/e4 transport-belt 30,-42 E
+e scired/e5 transport-belt 31,-42 E
+e scired/e6 transport-belt 32,-42 E
+e scired/e7 transport-belt 33,-42 E
+e scired/e8 transport-belt 34,-42 E
+e scired/e9 transport-belt 35,-42 E
+e scired/e10 transport-belt 36,-42 E
+e scired/e11 transport-belt 37,-42 E
+e scired/e12 transport-belt 38,-42 E
+e scired/e13 transport-belt 39,-42 E
+e scired/e14 transport-belt 40,-42 E
+e scired/e15 transport-belt 41,-42 E
+e scired/e16 transport-belt 42,-42 E
+e scired/e17 transport-belt 43,-42 E
+e scired/e18 transport-belt 44,-42 E
+e scired/e19 transport-belt 45,-42 E
+e scired/e20 transport-belt 46,-42 E
+e scired/e21 transport-belt 47,-42 E
+e scired/e22 transport-belt 48,-42 E
+e scired/e23 transport-belt 49,-42 E
+e scired/e24 transport-belt 50,-42 E
+e scired/e25 transport-belt 51,-42 E
+e scired/e26 assembling-machine-1 35,-39 recipe=automation-science-pack
+e scired/e27 inserter 35,-41
+e scired/e28 inserter 35,-37
+e scired/e29 assembling-machine-1 39,-39 recipe=automation-science-pack
+e scired/e30 inserter 39,-41
+e scired/e31 inserter 39,-37
+e scired/e32 assembling-machine-1 43,-39 recipe=automation-science-pack
+e scired/e33 inserter 43,-41
+e scired/e34 inserter 43,-37
+e scired/e35 assembling-machine-1 47,-39 recipe=automation-science-pack
+e scired/e36 inserter 47,-41
+e scired/e37 inserter 47,-37
+e scired/e38 assembling-machine-1 51,-39 recipe=automation-science-pack
+e scired/e39 inserter 51,-41
+e scired/e40 inserter 51,-37
+e scired/e41 transport-belt 35,-36 E
+e scired/e42 transport-belt 36,-36 E
+e scired/e43 transport-belt 37,-36 E
+e scired/e44 transport-belt 38,-36 E
+e scired/e45 transport-belt 39,-36 E
+e scired/e46 transport-belt 40,-36 E
+e scired/e47 transport-belt 41,-36 E
+e scired/e48 transport-belt 42,-36 E
+e scired/e49 transport-belt 43,-36 E
+e scired/e50 transport-belt 44,-36 E
+e scired/e51 transport-belt 45,-36 E
+e scired/e52 transport-belt 46,-36 E
+e scired/e53 transport-belt 47,-36 E
+e scired/e54 transport-belt 48,-36 E
+e scired/e55 transport-belt 49,-36 E
+e scired/e56 transport-belt 50,-36 E
+e scired/e57 transport-belt 51,-36 E
+e scired/e58 transport-belt 52,-36 E
+e scired/e59 transport-belt 53,-36 E
+e scired/e60 transport-belt 54,-36 E
+e scired/e61 transport-belt 55,-36 E
+e scired/e62 transport-belt 56,-36 E
+e scired/e63 transport-belt 57,-36 E
+e scired/e64 transport-belt 58,-36 E
+e scired/e65 transport-belt 59,-36 E
+e scired/e66 transport-belt 60,-36 E
+e scired/e67 transport-belt 61,-36 E
+e scired/e68 transport-belt 62,-36 S
+e scired/e69 transport-belt 62,-35 S
+e scired/e70 transport-belt 62,-34 S
+e scired/e71 transport-belt 62,-33 S
+e scired/e72 transport-belt 62,-32 S
+e scired/e73 transport-belt 62,-31 S
+e scired/e74 transport-belt 62,-30 S
+e scired/e75 transport-belt 62,-29 S
+e scired/e76 small-electric-pole 31,-41
+e scired/e77 small-electric-pole 31,-37
+e scired/e78 small-electric-pole 37,-39
+e scired/e79 small-electric-pole 41,-39
+e scired/e80 small-electric-pole 45,-39
+e scired/e81 small-electric-pole 49,-39
+e scired/e82 small-electric-pole 49,-34

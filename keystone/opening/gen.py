@@ -47,7 +47,7 @@ def furnace_rows(m):
     return rows, y
 
 
-def cell(name, x0, ore, n, m, bus_y):
+def cell(name, x0, ore, n, m, bus_y, pole=POLE):
     p = part(name)
     yd = bus_y - 3 * n - 2
     yj = yd - 1
@@ -61,15 +61,15 @@ def cell(name, x0, ore, n, m, bus_y):
     p.belt(x0, yf, x0, yj, "N")
     for r in rows:
         if r[0] == "P":
-            p.pole(x0 + 2, yf + r[1])
+            p.add(pole, x0 + 2, yf + r[1])
         else:
             y, hand = yf + r[1], yf + r[2]
             p.add("stone-furnace", x0 + 3, y + 1)
             p.add("inserter", x0 + 1, hand, "W")
             p.add("inserter", x0 + 4, hand, "W")
     p.belt(x0 + 5, yf - 1, x0 + 5, yj - 1, "N")          # plates north
-    for y in range(yd + 2, yd + 3 * n, 7):
-        p.pole(x0 + 4, y)
+    for y in range(yd + 2, yd + 3 * n, 7) if pole == POLE else range(yd + 1, yd + 3 * n, 5):
+        p.add(pole, x0 + 4, y)
     return yf
 
 
@@ -78,6 +78,7 @@ CU_X = (-52, -46)
 FE_BUS, CU_BUS = 87, 42
 for i, x in enumerate(FE_X):
     yf = cell(f"fe{i}", x, "iron-ore", 5, 8, FE_BUS)
+cell("fe5", -5, "iron-ore", 5, 8, FE_BUS, pole="small-electric-pole")     # small poles: the medium ones are all spoken for           # a sixth on the field's thin east edge: two or three drills' worth of ore
 for i, x in enumerate(CU_X):
     cyf = cell(f"cu{i}", x, "copper-ore", 6, 10, CU_BUS)
 TA, TB = yf - 4, yf - 2                                   # the two iron trunks
@@ -89,7 +90,9 @@ AEND, BEND = 9, 9
 part("trunkA0").belt(FE_X[0] + 5, TA, FE_X[1] + 4, TA, "E")
 part("trunkA1").belt(FE_X[1] + 5, TA, FE_X[2] + 4, TA, "E")
 p = part("trunkA2")
-p.belt(FE_X[2] + 5, TA, 4, TA, "E")
+p.belt(FE_X[2] + 5, TA, 1, TA, "E")
+p.add("splitter", 2, TA, "E", output_priority="right")     # main on; only what it will not take goes up to the chests
+p.belt(3, TA, 4, TA, "E")
 p.add("splitter", 5, TA, "E")                             # covers TA-1..TA
 p.belt(6, TA, 6, TA, "E")
 p.belt(7, TA, 7, TA, "S")
@@ -97,30 +100,38 @@ p.belt(6, TA - 1, 16, TA - 1, "E")
 p.belt(17, TA - 1, 17, TA, "S")
 part("trunkB3").belt(FE_X[3] + 5, TB, FE_X[4] + 4, TB, "E")
 p = part("trunkB4")
-p.belt(FE_X[4] + 5, TB, -4, TB, "E")
-p.add("splitter", -3, TB + 1, "E")                        # covers TB..TB+1
-p.belt(-2, TB, BEND, TB, "E")
-p.belt(-2, TB + 1, -2, TB + 2, "S")
-p.belt(-2, TB + 3, 5, TB + 3, "E")
+p.belt(FE_X[4] + 5, TB, 0, TB, "E")
+p.add("splitter", 1, TB + 1, "E", output_priority="right")    # covers TB..TB+1; steel first: the chests at the far end of the other way would take all
+p.belt(2, TB, BEND, TB, "E")
+p.belt(2, TB + 1, 2, TB + 2, "S")
+p.belt(2, TB + 3, 5, TB + 3, "E")
 for x in (6, 16):                                         # under the down belts of the first two columns
     p.add("underground-belt", x, TB + 3, "E", type="input")
     p.add("underground-belt", x + 2, TB + 3, "E", type="output")
 p.belt(9, TB + 3, 15, TB + 3, "E")
 p.belt(19, TB + 3, 26, TB + 3, "E")
 p.belt(27, TB + 3, 27, TB + 3, "S")
-for x in (2, 4):
-    p = part("sinkA")
-    p.add("fast-inserter", x, TA - 1, "S"); p.add("storage-chest", x, TA - 2)
-for x in (6, 8):
-    p = part("sinkB")                    # slow on purpose: what these leave goes on to the works
-    p.add("inserter", x, TB + 1, "N"); p.add("storage-chest", x, TB + 2)
-for x in (2, 4):
-    p = part("sinkB2")                   # for when nothing more is to be fed
-    p.add("fast-inserter", x, TB + 1, "N"); p.add("storage-chest", x, TB + 2)
+# the plates' chests take overflow only, so that no row ever stands for them and nobody is starved by them
+p = part("sinkA")
+p.belt(3, TA - 4, 3, TA - 1, "N")
+p.add("fast-inserter", 2, TA - 3, "E"); p.add("storage-chest", 1, TA - 3)
+p.add("fast-inserter", 4, TA - 3, "W"); p.add("storage-chest", 5, TA - 3)
+p.add("fast-inserter", 2, TA - 2, "E"); p.add("storage-chest", 1, TA - 2)
+p.add("fast-inserter", 4, TA - 2, "W"); p.add("storage-chest", 5, TA - 2)
 # the north and east: trunk B runs on to a belt that fills the works' chests, so that robots need not
 p = part("feed")
 p.belt(BEND + 1, TB, 21, TB, "E")
 p.belt(22, -16, 22, TB, "N")
+p = part("sinkF")                      # past the last taker, the belt turns west into chests; the science's tap splits off before them
+p.belt(22, -18, 22, -17, "N")
+p.belt(18, -19, 22, -19, "W")
+for x, y, h, c in ((19, -20, "S", -21), (19, -18, "N", -17), (18, -20, "S", -21)):
+    p.add("fast-inserter", x, y, h); p.add("storage-chest", x, c)
+for y in (-20, -18):
+    p.add("small-electric-pole", 20, y)
+p = part("scitap")                      # stands where the belt turned: the science first, the chests get what it leaves
+p.add("splitter", 22, -18, "N", output_priority="right")
+p.belt(22, -19, 22, -19, "N")
 for u, y, h in (("u2", 8, "fast-inserter"), ("u3", -8, "fast-inserter"), ("u1", 0, "inserter"), ("u4", -16, "inserter"), ("u5", 16, "inserter")):
     part("feed_" + u).add(h, 23, y, "W")
 # copper trunk: east along the top of the cells, south past the pipes' end, east to its chests
@@ -130,7 +141,7 @@ p = part("trunkC1")
 p.belt(CU_X[1] + 5, CT, -40, CT, "E")
 p.belt(-39, CT, -39, 7, "S")
 p.belt(-39, 8, -4, 8, "E")
-for x in (-12, -9):
+for x in (-12,):                           # one chest: copper is not what the first piece is short of
     p = part("sinkC")
     p.add("fast-inserter", x, 7, "S"); p.add("storage-chest", x, 6)
 
@@ -157,7 +168,7 @@ def column(name, x0, m, base, chest, limit):
 
 STEEL_X = (8, 18, 28)
 for i, x0 in enumerate(STEEL_X):
-    column(f"steel{i}", x0, 10, FE_BUS, ("passive-provider-chest", "storage-chest", "active-provider-chest")[i], ("steel-plate", 1150))
+    column(f"steel{i}", x0, 10, FE_BUS, ("passive-provider-chest", "storage-chest", "active-provider-chest")[i], ("steel-plate", 1900))
     p, col = part(f"steel{i}"), x0 - 1
     top = TA + 1 if i < 2 else TB + 4
     if i < 2:
@@ -206,12 +217,16 @@ for y in (50, 57):
     p.pole(46, y)
 p = part("bus0")                      # coal to the three east cells
 p.belt(42, 48, 42, FE_BUS - 1, "S")
-p.belt(-5, FE_BUS, 42, FE_BUS, "W")
+p.belt(1, FE_BUS, 42, FE_BUS, "W")
 p = part("bus0b")                     # and on to the two west ones
 for x in FE_X:
     tap("bus0" if x >= FE_X[2] else "bus0b", x, FE_BUS)
 own = {x + d for x in FE_X for d in (4, 5)}
-for x in range(FE_X[0], -5):
+p = part("fe5")                       # no splitter is left for a sixth tap: a hand lifts its coal off the bus
+p.add("inserter", -1, FE_BUS - 1, "S")
+p.add("transport-belt", -1, FE_BUS - 2, "W")
+p.add("transport-belt", -2, FE_BUS - 1, "N")          # behind the ore belt's foot, so that the coal side-loads
+for x in range(FE_X[0], 1):
     if x not in own:
         part("bus0" if x >= FE_X[2] else "bus0b").add("transport-belt", x, FE_BUS, "W")
 for x0 in STEEL_X:
@@ -271,7 +286,7 @@ for y in (-20, -17, -14):
 for y in (-20, -17, -14, -11):
     p.add("electric-mining-drill", 61, y, "W", resource="stone")
 p.belt(59, -19, 59, -11, "S")
-p.add("inserter", 58, -11, "E"); p.add("passive-provider-chest", 57, -11)
+p.add("inserter", 58, -11, "E"); p.add("passive-provider-chest", 57, -11, bar=7)        # six stacks: the brick columns want the rest
 p.pole(63, -16); p.pole(56, -9); p.pole(55, -18)
 
 def filters(**items):
@@ -300,7 +315,7 @@ p.add("assembling-machine-1", RX + 3, RY + 4, recipe="automation-science-pack")
 unit("redasm", RX, RY + 4, hand="inserter")
 p = part("redhand")
 p.add("inserter", RX + 3, RY + 2, "N")
-TEMP = ("lim_u1free", "lim_gearfree", "pits1", "pitscu", "orefe", "orecu", "lim_u3_drill", "lim_u5_gearq")     # stand only for a while, on ground the base takes over
+TEMP = ("scitap", "lim_u2_belt", "lim_u4_ins", "lim_u3_lab", "lim_u3_am", "lim_u3_circ", "lim_u5_circ", "lim_gear_pole", "lim_gear_fast", "lim_gear_split", "lim_gear_furnace", "lim_u2_more", "lim_u4_more", "lim_u1free", "lim_gearfree", "pits1", "pitscu", "orefe", "orecu", "lim_u3_drill", "lim_u5_gearq")     # stand only for a while, on ground the base takes over
 p = part("red2")
 p.add("assembling-machine-1", RX + 7, RY, recipe="automation-science-pack")
 p.add("requester-chest", RX + 10, RY, trash_not_requested="true", request_filters=filters(**REQ["red2"]))
@@ -336,7 +351,7 @@ PO = {"u1": ("copper-cable", 100)}
 QO = {"u1": ("electronic-circuit", 40), "u2": ("transport-belt", 60), "u3": ("iron-gear-wheel", 120), "u4": ("inserter", 16), "u5": ("stone-furnace", 16)}
 for u, (X, Y) in UNITS.items():
     p = part(u)
-    p.add("requester-chest", X, Y, trash_not_requested="true", bar=9 if u == "u1" else 3, request_filters=filters(**REQ[u]))
+    p.add("requester-chest", X, Y, trash_not_requested="true", bar=9 if u == "u1" else 6, request_filters=filters(**REQ[u]))
     p.add("assembling-machine-1", X + 3, Y, recipe=RCP[u][0])
     if u in PO:
         p.add("passive-provider-chest", X + 6, Y)
@@ -352,14 +367,88 @@ for u, (X, Y) in UNITS.items():
 
 unit_hand("u1", "qo", limit=("electronic-circuit", 1700), name="lim_u1free")
 part("lim_gearfree").add("inserter", RX + 3, RY - 2, "S")
-LIM = {"lim_u3_drill": ("u3", "qo", ("electric-mining-drill", 6)), "lim_u5_gearq": ("u5", "qo", ("stone-furnace", 20))}
+LIM = {"lim_u3_drill": ("u3", "qo", ("electric-mining-drill", 11)), "lim_u5_gearq": ("u5", "qo", ("stone-furnace", 20))}
 for n, (u, w, lim) in LIM.items():
     unit_hand(u, w, limit=lim, name=n)
+
+# hands for the mall that builds the science, and for the circuit pairs that follow it (pasted alone: the machines keep their recipes)
+MALL = {"lim_u2_belt": ("u2", ("qo",), ("transport-belt", 420)), "lim_u4_ins": ("u4", ("qo",), ("inserter", 60)),
+        "lim_u3_lab": ("u3", ("hq", "pq", "qo"), ("lab", 16)), "lim_u3_am": ("u3", ("hq", "pq", "qo"), ("assembling-machine-1", 21)),
+        "lim_u3_circ": ("u3", ("hp", "hq", "pq", "qo"), ("electronic-circuit", 1680)), "lim_u5_circ": ("u5", ("hp", "hq", "pq", "qo"), ("electronic-circuit", 1680))}
+for n, (u, ws, lim) in MALL.items():
+    for w in ws:
+        unit_hand(u, w, limit=lim if w == "qo" else None, name=n)
+for n, u, item, count in (("lim_u2_more", "u2", "transport-belt", 900), ("lim_u4_more", "u4", "inserter", 200)):
+    unit_hand(u, "qo", limit=(item, count), name=n)
+for n, what, count in (("lim_gear_furnace", "steel-furnace", 192), ("lim_gear_pole", "small-electric-pole", 60), ("lim_gear_fast", "fast-inserter", 9), ("lim_gear_split", "splitter", 4)):
+    part(n).add("inserter", RX + 1, RY, "W")            # a plain hand in: by now no fast one is left
+    part(n).add("inserter", RX + 3, RY - 2, "S", connect_to_logistic_network="true",
+                logistic_condition="'{\"first_signal\":{\"type\":\"item\",\"name\":\"%s\"},\"comparator\":\"<\",\"constant\":%d}'" % (what, count))
 
 # ---- ports
 for name, x, y in (("port_w", -44, 66), ("port_cu", -36, 20), ("port_coal", 43, 32), ("port_mid", 14, 38), ("port_ne", 33, -9)):
     part(name).add("roboport", x, y)
 
+
+# ---- red and green science and sixteen labs, north of the kit; iron from the works' belt, copper from the copper trunk
+p = part("scicu")
+p.belt(-3, 8, -3, 8, "E")
+p.belt(-2, -43, -2, 8, "N")
+p.belt(-2, -44, 20, -44, "E")
+p.add("underground-belt", 21, -44, "E", type="input"); p.add("underground-belt", 23, -44, "E", type="output")
+p.belt(24, -44, 26, -44, "E")
+for y in (-13, -19, -24):
+    p.add("small-electric-pole", 32, y)
+X0, Y0 = 29, -50
+def at(dx, dy): return X0 + dx, Y0 + dy
+def run(p, x0, y0, x1, y1, d): p.belt(X0 + x0, Y0 + y0, X0 + x1, Y0 + y1, d)
+def ins(p, dx, dy, d, what="inserter"): p.add(what, *at(dx, dy), d)
+def am(p, dx, dy, recipe): p.add("assembling-machine-1", *at(dx, dy), recipe=recipe)
+def split(p, dx, dy, **kw): p.add("splitter", *at(dx, dy), "E", **kw)          # covers dy-1, dy
+def under(p, dx, dy, d, t): p.add("underground-belt", *at(dx, dy), d, type=t)
+def pole_at(p, *xys):
+    for dx, dy in xys: p.add("small-electric-pole", *at(dx, dy))
+p = part("sciin")                        # the two inputs and their splits
+p.belt(22, -49, 22, -20, "N")
+p.belt(22, -50, 24, -50, "E")
+split(p, -4, 1)
+run(p, -3, 0, 4, 0, "E")
+run(p, -3, 1, -3, 4, "S"); under(p, -3, 5, "S", "input"); under(p, -3, 7, "S", "output"); run(p, -3, 8, -3, 13, "S")
+run(p, -3, 14, 1, 14, "E")
+split(p, -2, 7)
+run(p, -1, 6, 1, 6, "E")
+run(p, -1, 7, -1, 12, "S"); under(p, -1, 13, "S", "input"); under(p, -1, 15, "S", "output")
+run(p, -1, 16, 2, 16, "E"); run(p, 3, 9, 3, 16, "N")
+p = part("scigreen")
+run(p, 5, 0, 17, 0, "E")
+for dx, what in ((5, "inserter"), (9, "inserter"), (13, "fast-inserter"), (17, "inserter")):
+    ins(p, dx, 1, "N", what)
+for dx, recipe in ((1, "copper-cable"), (5, "electronic-circuit"), (9, "inserter"), (13, "iron-gear-wheel"), (17, "transport-belt")):
+    am(p, dx, 3, recipe)
+ins(p, 3, 3, "W", "fast-inserter"); ins(p, 7, 3, "W"); ins(p, 11, 3, "E"); ins(p, 15, 3, "W")
+ins(p, 1, 5, "S"); ins(p, 9, 5, "N"); ins(p, 19, 3, "W")
+run(p, 20, 3, 20, 5, "S")
+run(p, 9, 6, 43, 6, "E")
+for dx in (23, 27, 31, 35, 39, 43):
+    am(p, dx, 3, "logistic-science-pack"); ins(p, dx, 5, "S"); ins(p, dx, 1, "S")
+run(p, 23, 0, 44, 0, "E"); run(p, 45, 0, 45, 21, "S")
+pole_at(p, (3, 2), (7, 2), (11, 2), (15, 2), (3, 4), (7, 4), (21, 2), (25, 3), (29, 3), (33, 3), (37, 3), (41, 3), (25, 7))
+p = part("scired")
+am(p, 1, 11, "iron-gear-wheel"); ins(p, 1, 13, "S", "fast-inserter"); ins(p, 1, 9, "S")
+run(p, 1, 8, 22, 8, "E")
+for dx in (6, 10, 14, 18, 22):
+    am(p, dx, 11, "automation-science-pack"); ins(p, dx, 9, "N"); ins(p, dx, 13, "N")
+run(p, 6, 14, 32, 14, "E"); run(p, 33, 14, 33, 21, "S")
+pole_at(p, (2, 9), (2, 13), (8, 11), (12, 11), (16, 11), (20, 11), (20, 16))
+p = part("scilabs")
+run(p, 1, 22, 45, 22, "W")
+for dx in range(1, 31, 4):
+    p.add("lab", *at(dx, 19)); ins(p, dx, 21, "S")
+    p.add("lab", *at(dx, 25)); ins(p, dx, 23, "N")
+pole_at(p, *[(dx, y) for y in (21, 23) for dx in range(3, 28, 4)])
+
+
+SCI = ("scicu", "scilabs", "scired", "scigreen", "sciin")
 
 def cells_of(lay):
     return {tuple(c) for e in lay.entities.values() for c in lay.cells(CAT, e)}
@@ -370,7 +459,7 @@ def compile_all():
            "pump = OffshorePump @(-33, -33, rot 0)", "net water: pump.out -> plant.water"]
     for n, p in parts.items():
         open(os.path.join(H, n + ".ent"), "w").write("\n".join(p.lines) + "\n")
-        if n in TEMP:
+        if n in TEMP or n in SCI:
             continue
         src.append(f'{n} = Literal<file="{n}.ent"> @(0, 0)')
     open(os.path.join(H, "home.fk"), "w").write("\n".join(src) + "\n")
@@ -409,6 +498,13 @@ def compile_all():
     for f in c.findings:
         if not f.warning: print("poles:", f.code, f.where, f.msg[:200])
     lay = merge(lay, c.layout)
+    # the science's parts come in after the covers, with poles of their own: no cover may lean on a pole pasted half an hour later
+    os.makedirs(os.path.join(H, "sci"), exist_ok=True)         # a second root of the same name, so that the two merge
+    open(os.path.join(H, "sci", "home.fk"), "w").write("".join(f'{n} = Literal<file="../{n}.ent"> @(0, 0)\n' for n in SCI))
+    sci = standing_layout(elaborate(os.path.join(H, "sci", "home.fk")))
+    model = next(w for w in lay.wires if w.colour == "copper")
+    print("science overlaps:", sorted(cells_of(sci) & (cells_of(lay) | taken))[:8])
+    lay = merge(lay, sci)
     for f in check_ground(lay, GROUND)[:20]:
         if f.code != "nature": print("ground:", f.code, f.where, f.msg[:150])
     nat = set(GROUND.trees)
@@ -416,6 +512,8 @@ def compile_all():
     under = set().union(*(cells_of(standing_layout(elaborate(os.path.join(H, n + ".fk")))) for n in TEMP)) | mine
     open(os.path.join(H, "nature.txt"), "w").write("".join(f"decon {x},{y},{x},{y}\n" for x, y in sorted(under & nat)))
     print("nature cells", len(under & nat))
+    open(os.path.join(H, "nature_sci.txt"), "w").write("".join(f"decon {x},{y},{x},{y}\n" for x, y in sorted(cells_of(sci) & nat)))
+    print("science nature cells", len(cells_of(sci) & nat))
     return lay, set(keys)
 
 
@@ -466,8 +564,9 @@ def write(lay, stood):
     first = ("tie", "grid", "power", "gearasm", "gearout", "u1", "u1q", "port_mid", "port_coal", "coalpit", "port_ne", "labs1", "redasm", "redhand",
              "red2", "u2", "u2q", "u3", "u3q", "u5", "u5q", "u4", "u4q",
              "fe4", "trunkB4", "sinkB", "feed", "feed_u2", "feed_u3", "feed_u1", "feed_u4", "feed_u5", "bus0", "coaldrills", "coaldrills2", "fe3", "trunkB3", "stonepit", "bus0b", "bus1", "port_cu", "port_w", "cu1", "trunkC1", "sinkC",
-             "fe2", "trunkA2", "cu0", "trunkC0", "fe1", "fe0", "sinkB", "sinkB2", "steelpoles", "steel0", "steel1", "steel2", "brick", "sinkA", "trunkA0", "trunkA1")
-    order = [n for n in first if n in parts or n == "power"] + [n for n in parts if n not in TEMP and n not in first]
+             "fe2", "trunkA2", "cu0", "trunkC0", "fe1", "fe0", "fe5", "steelpoles", "steel0", "steel1", "steel2", "brick", "sinkA", "sinkF", "trunkA0", "trunkA1")
+    order = [n for n in first if n in parts or n == "power"] + ["scicu", "scilabs", "scired", "scigreen", "sciin"]
+    order += [n for n in parts if n not in TEMP and n not in order]
     keys = [k for k in lay.entities if k not in stood and not k.startswith("stands")]
     keys = [k for k in keys if not set(map(tuple, lay.cells(CAT, lay.entities[k]))) & cells_of(KIT.layout)]
     owner = {}

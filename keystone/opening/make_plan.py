@@ -35,6 +35,56 @@ def block(name_lines):
 GA = "@-7,30"
 def part_at(name):
     return f"paste home/out/{name}.fkp @0,0 ghosts"
+def hands(u, ws):
+    return [one(*hand_at(u, w)) for w in ws]
+
+# ---- the mall turns to the science's parts, then the science is pasted, then two benches make circuits for the bill
+def gear_to(recipe, request, lim):
+    return [one(-7, 28), one(-9, 30), "at +8s", f"recipe {GA} {AM} {recipe}", f"request @-10,30 requester-chest {request}", "at +2s", part_at(lim)]
+mall = [
+    "when built fe0 and made stone-furnace >= 116",
+    # machines first: the third bench's second assembler makes them, then the labs
+    req("u3", "iron-plate=60 electronic-circuit=24 transport-belt=12"),
+    req("u2", "iron-plate=60"), req("u4", "iron-plate=30 electronic-circuit=16"),
+    *hands("u3", ("hq", "pq", "qo")), *hands("u2", ("qo",)), *hands("u4", ("qo",)),
+    "at +8s",
+    f"recipe {at_q('u3')} {AM} {AM}",
+    part_at("lim_u3_am"), part_at("lim_u2_belt"), part_at("lim_u4_ins"),
+    "when have assembling-machine-1 >= 20",
+    *hands("u3", ("hq", "pq", "qo")), "at +8s",
+    f"recipe {at_q('u3')} {AM} lab",
+    part_at("lim_u3_lab"),
+    "when research fast-inserter",
+    *gear_to("splitter", "iron-plate=20 electronic-circuit=20 transport-belt=16", "lim_gear_split"),
+    "when have splitter >= 3",
+    *gear_to("fast-inserter", "iron-plate=20 electronic-circuit=16 inserter=8", "lim_gear_fast"),
+    "when have fast-inserter >= 6",
+    *gear_to("small-electric-pole", "wood=40 copper-cable=60", "lim_gear_pole"),
+]
+science = [
+    "when built fe0 and have assembling-machine-1 >= 17 and have lab >= 16 and have inserter >= 40 and have splitter >= 3 and have small-electric-pole >= 36 and have transport-belt >= 250",
+    "decon 22,-19,22,-19", "decon 22,-18,22,-18", *open(os.path.join(HERE, "home", "nature_sci.txt")).read().split("\n")[:-1], "at +30s",
+    part_at("scitap"), part_at("scicu"), part_at("scilabs"), part_at("sciin"), part_at("scired"), part_at("scigreen"),
+]
+def circuits(u):
+    X, Y = UNITS[u]
+    return ["when have lab >= 16",
+            req(u, "copper-plate=60 iron-plate=40"), *hands(u, ("hp", "hq", "pq", "qo")), "at +20s",
+            f"recipe {at_p(u)} {AM} copper-cable", f"recipe {at_q(u)} {AM} electronic-circuit", part_at(f"lim_{u}_circ")]
+# the studies done, nothing more goes to the science: its belt is cut, and the chests get the iron
+after = ["when research advanced-material-processing and research electric-energy-distribution-1 and research logistics-2", "decon 22,-21,22,-21"]
+# with the studies in, the first piece's own goods are made of what lies in the chests: steel furnaces, belts, hands
+pieces = ["when research advanced-material-processing and research electric-energy-distribution-1 and research logistics-2",
+          req("u2", "iron-plate=60"), req("u4", "iron-plate=30 electronic-circuit=30"),
+          one(*hand_at("u2", "qo")), one(*hand_at("u4", "qo")),
+          *gear_to("steel-furnace", "steel-plate=30 stone-brick=40", "lim_gear_furnace"),
+          part_at("lim_u2_more"), part_at("lim_u4_more")]
+# smoke at the two nearest nests and the farthest smoke from the kit, every five minutes (reading only)
+SMOKE = "game --file smoke.lua"
+smoke = ["on smoke repeat 5m when time >= 5m do " + SMOKE]
+circ3 = circuits("u3")
+circ5 = [circuits("u5")[0], P("u5"), P("u5q"), "when built u5q", *circuits("u5")[1:]]
+
 works = [
     P("gearasm"), P("gearout"), P("u1"), P("u1q"),
     "when made stone-furnace >= 40",
@@ -61,7 +111,6 @@ labs_track = [
     one(UNITS["u1"][0] + 1, UNITS["u1"][1] + 4),
     P("redasm"), P("redhand"),
     "when research automation",
-    "save auto",
     # assemblers: the first pair's cable place makes them (cable stands in stock), until there are ten
     req("u1", "iron-plate=20 iron-gear-wheel=20 electronic-circuit=12 copper-cable=30 copper-plate=20"),
     one(*hand_at("u1", "hp")),
@@ -87,7 +136,7 @@ furn = [
     "request @-10,30 requester-chest wood=20 copper-cable=40",
     "at +8s",
     part_at("lim_gearfree"),
-    "when made small-electric-pole >= 45",
+    "when made small-electric-pole >= 60",
     one(-7, 28), one(-9, 30),
     "at +8s",
     part_at("gearasm"),
@@ -95,7 +144,7 @@ furn = [
     "request @-10,30 requester-chest stone=100",
     "at +8s",
     part_at("lim_gearfree"),
-    "when made stone-furnace >= 108",
+    "when made stone-furnace >= 116",
     one(-7, 28),
     one(-9, 30),
     "at +8s",
@@ -126,7 +175,6 @@ revert = [
 
 drills = [
     "when research electric-mining-drill and built u3q",
-    "save drill",
     req("u3", "iron-plate=40 electronic-circuit=18"),
     f"recipe {at_q('u3')} {AM} electric-mining-drill",
     one(*hand_at("u3", "qo")),
@@ -138,7 +186,7 @@ drills = [
 cells = [
     "when research automation",
     P("feed"), P("feed_u2"), P("feed_u3"), P("feed_u1"), P("feed_u4"), P("feed_u5"),
-    P("fe4"), P("trunkB4"), P("sinkB"), P("stonepit"),
+    P("fe4"), P("trunkB4"), P("stonepit"),
     P("bus0"), P("coaldrills"),
     "when built fe4 or time >= 24m",
     P("coaldrills2"), P("cu1"), P("trunkC1"), P("sinkC"), P("bus0b"), P("bus1"), P("port_cu"), P("port_w"),
@@ -146,16 +194,18 @@ cells = [
     "when built fe3 and built cu1 or time >= 29m",
     P("fe2"), P("trunkA2"), P("cu0"), P("trunkC0"),
     "when built fe2 or time >= 34m",
-    "save half",
 ] + [one(x, y) for x, r in PITS for y in (r + 3, r + 1)] + [
     "at +30s",
-    P("fe1"), P("fe0"), P("trunkA0"), P("trunkA1"),
+    P("fe1"), P("fe0"), P("fe5"), P("trunkA0"), P("trunkA1"),
     "when built fe0 or time >= 40m",
+    # the plates' chests first, a minute's work for the robots, so that no row stands full while the columns go up
+    P("sinkA"), P("sinkF"),
+    "when built sinkA and built sinkF or time >= 36m",
     # the stock for the first district: steel, brick
     P("steelpoles"), P("steel0"), P("steel1"), P("steel2"), P("brick"),
-    # the plates' chests come once the steel is in: until then the columns take what the trunks carry
-    "when have steel-plate >= 1100 or time >= 47m",
-    P("sinkA"), P("sinkB2"),
+    # steel enough for the bill: cut the columns' feed, or thirty furnaces would hoard twelve thousand plates' worth
+    "when have steel-plate >= 850",
+    "decon 7,52,7,52", "decon 17,52,17,52", "decon 27,54,27,54",
 ]
 
 start = [
@@ -206,9 +256,10 @@ power = [
 out = ["# written by make_plan.py: the third opening, from the kickoff save `start`; ghosts and the kit's stock only",
        "from start",
        *refuel,
-       "on queue repeat 30s when research electric-mining-drill and alert no-research do research steel-processing logistics logistic-science-pack fast-inserter gun-turret stone-wall military repair-pack radar lamp heavy-armor physical-projectile-damage-1 weapon-shooting-speed-1 automation-2 engine toolbelt advanced-material-processing fluid-handling",
+       *smoke,
+       "on queue repeat 30s when research electric-mining-drill and alert no-research do research steel-processing logistics logistic-science-pack fast-inserter advanced-material-processing electric-energy-distribution-1 logistics-2",
        "[", "\n".join("  " + l for l in start), "  (",]
-for tr in (works, labs_track, furn, more, revert, ore, drills, cells, pits, power):
+for tr in (works, labs_track, furn, more, revert, ore, drills, cells, pits, power) + (mall, science, after, circ3, circ5, pieces):
     out += ["  [", "\n".join("    " + l for l in tr), "  ]"]
-out += ["  )", "]", "end +" + (sys.argv[1] if len(sys.argv) > 1 else "75m")]
+out += ["  )", "]", "end +" + (sys.argv[1] if len(sys.argv) > 1 else "85m")]
 open(os.path.join(HERE, "home.plan"), "w").write("\n".join(out) + "\n")

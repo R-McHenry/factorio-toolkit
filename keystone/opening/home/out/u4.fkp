@@ -13,6 +13,7 @@ inst fe1 literal origin 0,0 rot 0
 inst fe2 literal origin 0,0 rot 0
 inst fe3 literal origin 0,0 rot 0
 inst fe4 literal origin 0,0 rot 0
+inst fe5 literal origin 0,0 rot 0
 inst feed literal origin 0,0 rot 0
 inst feed_u1 literal origin 0,0 rot 0
 inst feed_u2 literal origin 0,0 rot 0
@@ -50,10 +51,14 @@ inst pump/m literal origin -33,-33 rot 0
 inst red2 literal origin 0,0 rot 0
 inst redasm literal origin 0,0 rot 0
 inst redhand literal origin 0,0 rot 0
+inst scicu literal origin 0,0 rot 0
+inst scigreen literal origin 0,0 rot 0
+inst sciin literal origin 0,0 rot 0
+inst scilabs literal origin 0,0 rot 0
+inst scired literal origin 0,0 rot 0
 inst sinkA literal origin 0,0 rot 0
-inst sinkB literal origin 0,0 rot 0
-inst sinkB2 literal origin 0,0 rot 0
 inst sinkC literal origin 0,0 rot 0
+inst sinkF literal origin 0,0 rot 0
 inst steel0 literal origin 0,0 rot 0
 inst steel1 literal origin 0,0 rot 0
 inst steel2 literal origin 0,0 rot 0
@@ -85,6 +90,6 @@ cover stands
 w 0 copper +power/p2 +power/p3
 e +power/p2 medium-electric-pole 25,-6 power=0
 e +power/p3 medium-electric-pole 25,-14 power=0
-e u4/e1 requester-chest 24,-16 bar=3 request_filters='{"sections":[{"filters":[{"comparator":"=","count":15,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":8,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}' trash_not_requested=true
+e u4/e1 requester-chest 24,-16 bar=6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":15,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":8,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}' trash_not_requested=true
 e u4/e2 assembling-machine-1 27,-16 recipe=iron-gear-wheel
 e u4/e3 fast-inserter 25,-16 W

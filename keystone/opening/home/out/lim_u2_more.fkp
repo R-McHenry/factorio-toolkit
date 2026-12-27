@@ -1,0 +1,3 @@
+fkp 3 lim_u2_more
+inst lim_u2_more literal origin 0,0 rot 0
+e lim_u2_more/e1 inserter 27,12 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"transport-belt"},"comparator":"<","constant":900}'

@@ -1,0 +1,6 @@
+fkp 3 lim_u5_circ
+inst lim_u5_circ literal origin 0,0 rot 0
+e lim_u5_circ/e1 fast-inserter 25,16 W
+e lim_u5_circ/e2 long-handed-inserter 24,18
+e lim_u5_circ/e3 fast-inserter 26,18
+e lim_u5_circ/e4 inserter 27,20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electronic-circuit"},"comparator":"<","constant":1680}'

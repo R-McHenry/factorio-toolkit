@@ -1,0 +1,5 @@
+scicu = Literal<file="scicu.ent"> @(0, 0)
+scilabs = Literal<file="scilabs.ent"> @(0, 0)
+scired = Literal<file="scired.ent"> @(0, 0)
+scigreen = Literal<file="scigreen.ent"> @(0, 0)
+sciin = Literal<file="sciin.ent"> @(0, 0)

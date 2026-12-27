@@ -1,0 +1,15 @@
+e1: transport-belt 22,-18 N
+e2: transport-belt 22,-17 N
+e3: transport-belt 18,-19 W
+e4: transport-belt 19,-19 W
+e5: transport-belt 20,-19 W
+e6: transport-belt 21,-19 W
+e7: transport-belt 22,-19 W
+e8: fast-inserter 19,-20 S
+e9: storage-chest 19,-21
+e10: fast-inserter 19,-18 N
+e11: storage-chest 19,-17
+e12: fast-inserter 18,-20 S
+e13: storage-chest 18,-21
+e14: small-electric-pole 20,-20
+e15: small-electric-pole 20,-18

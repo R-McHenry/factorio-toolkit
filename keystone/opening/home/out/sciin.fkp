@@ -1,0 +1,172 @@
+fkp 3 home
+inst brick literal origin 0,0 rot 0
+inst bus0 literal origin 0,0 rot 0
+inst bus0b literal origin 0,0 rot 0
+inst bus1 literal origin 0,0 rot 0
+inst coaldrills literal origin 0,0 rot 0
+inst coaldrills2 literal origin 0,0 rot 0
+inst coalpit literal origin 0,0 rot 0
+inst cu0 literal origin 0,0 rot 0
+inst cu1 literal origin 0,0 rot 0
+inst fe0 literal origin 0,0 rot 0
+inst fe1 literal origin 0,0 rot 0
+inst fe2 literal origin 0,0 rot 0
+inst fe3 literal origin 0,0 rot 0
+inst fe4 literal origin 0,0 rot 0
+inst fe5 literal origin 0,0 rot 0
+inst feed literal origin 0,0 rot 0
+inst feed_u1 literal origin 0,0 rot 0
+inst feed_u2 literal origin 0,0 rot 0
+inst feed_u3 literal origin 0,0 rot 0
+inst feed_u4 literal origin 0,0 rot 0
+inst feed_u5 literal origin 0,0 rot 0
+inst gearasm literal origin 0,0 rot 0
+inst gearout literal origin 0,0 rot 0
+inst grid literal origin 0,0 rot 0
+inst labs1 literal origin 0,0 rot 0
+inst labs2 literal origin 0,0 rot 0
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst port_coal literal origin 0,0 rot 0
+inst port_cu literal origin 0,0 rot 0
+inst port_mid literal origin 0,0 rot 0
+inst port_ne literal origin 0,0 rot 0
+inst port_w literal origin 0,0 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+inst red2 literal origin 0,0 rot 0
+inst redasm literal origin 0,0 rot 0
+inst redhand literal origin 0,0 rot 0
+inst scicu literal origin 0,0 rot 0
+inst scigreen literal origin 0,0 rot 0
+inst sciin literal origin 0,0 rot 0
+inst scilabs literal origin 0,0 rot 0
+inst scired literal origin 0,0 rot 0
+inst sinkA literal origin 0,0 rot 0
+inst sinkC literal origin 0,0 rot 0
+inst sinkF literal origin 0,0 rot 0
+inst steel0 literal origin 0,0 rot 0
+inst steel1 literal origin 0,0 rot 0
+inst steel2 literal origin 0,0 rot 0
+inst steelpoles literal origin 0,0 rot 0
+inst stonepit literal origin 0,0 rot 0
+inst tie literal origin 0,0 rot 0
+inst trunkA0 literal origin 0,0 rot 0
+inst trunkA1 literal origin 0,0 rot 0
+inst trunkA2 literal origin 0,0 rot 0
+inst trunkB3 literal origin 0,0 rot 0
+inst trunkB4 literal origin 0,0 rot 0
+inst trunkC0 literal origin 0,0 rot 0
+inst trunkC1 literal origin 0,0 rot 0
+inst u1 literal origin 0,0 rot 0
+inst u1q literal origin 0,0 rot 0
+inst u2 literal origin 0,0 rot 0
+inst u2q literal origin 0,0 rot 0
+inst u3 literal origin 0,0 rot 0
+inst u3q literal origin 0,0 rot 0
+inst u4 literal origin 0,0 rot 0
+inst u4q literal origin 0,0 rot 0
+inst u5 literal origin 0,0 rot 0
+inst u5q literal origin 0,0 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+e sciin/e1 transport-belt 22,-49
+e sciin/e2 transport-belt 22,-48
+e sciin/e3 transport-belt 22,-47
+e sciin/e4 transport-belt 22,-46
+e sciin/e5 transport-belt 22,-45
+e sciin/e6 transport-belt 22,-44
+e sciin/e7 transport-belt 22,-43
+e sciin/e8 transport-belt 22,-42
+e sciin/e9 transport-belt 22,-41
+e sciin/e10 transport-belt 22,-40
+e sciin/e11 transport-belt 22,-39
+e sciin/e12 transport-belt 22,-38
+e sciin/e13 transport-belt 22,-37
+e sciin/e14 transport-belt 22,-36
+e sciin/e15 transport-belt 22,-35
+e sciin/e16 transport-belt 22,-34
+e sciin/e17 transport-belt 22,-33
+e sciin/e18 transport-belt 22,-32
+e sciin/e19 transport-belt 22,-31
+e sciin/e20 transport-belt 22,-30
+e sciin/e21 transport-belt 22,-29
+e sciin/e22 transport-belt 22,-28
+e sciin/e23 transport-belt 22,-27
+e sciin/e24 transport-belt 22,-26
+e sciin/e25 transport-belt 22,-25
+e sciin/e26 transport-belt 22,-24
+e sciin/e27 transport-belt 22,-23
+e sciin/e28 transport-belt 22,-22
+e sciin/e29 transport-belt 22,-21
+e sciin/e30 transport-belt 22,-20
+e sciin/e31 transport-belt 22,-50 E
+e sciin/e32 transport-belt 23,-50 E
+e sciin/e33 transport-belt 24,-50 E
+e sciin/e34 splitter 25,-49 E
+e sciin/e35 transport-belt 26,-50 E
+e sciin/e36 transport-belt 27,-50 E
+e sciin/e37 transport-belt 28,-50 E
+e sciin/e38 transport-belt 29,-50 E
+e sciin/e39 transport-belt 30,-50 E
+e sciin/e40 transport-belt 31,-50 E
+e sciin/e41 transport-belt 32,-50 E
+e sciin/e42 transport-belt 33,-50 E
+e sciin/e43 transport-belt 26,-49 S
+e sciin/e44 transport-belt 26,-48 S
+e sciin/e45 transport-belt 26,-47 S
+e sciin/e46 transport-belt 26,-46 S
+e sciin/e47 underground-belt 26,-45 S type=input
+e sciin/e48 underground-belt 26,-43 S type=output
+e sciin/e49 transport-belt 26,-42 S
+e sciin/e50 transport-belt 26,-41 S
+e sciin/e51 transport-belt 26,-40 S
+e sciin/e52 transport-belt 26,-39 S
+e sciin/e53 transport-belt 26,-38 S
+e sciin/e54 transport-belt 26,-37 S
+e sciin/e55 transport-belt 26,-36 E
+e sciin/e56 transport-belt 27,-36 E
+e sciin/e57 transport-belt 28,-36 E
+e sciin/e58 transport-belt 29,-36 E
+e sciin/e59 transport-belt 30,-36 E
+e sciin/e60 splitter 27,-43 E
+e sciin/e61 transport-belt 28,-44 E
+e sciin/e62 transport-belt 29,-44 E
+e sciin/e63 transport-belt 30,-44 E
+e sciin/e64 transport-belt 28,-43 S
+e sciin/e65 transport-belt 28,-42 S
+e sciin/e66 transport-belt 28,-41 S
+e sciin/e67 transport-belt 28,-40 S
+e sciin/e68 transport-belt 28,-39 S
+e sciin/e69 transport-belt 28,-38 S
+e sciin/e70 underground-belt 28,-37 S type=input
+e sciin/e71 underground-belt 28,-35 S type=output
+e sciin/e72 transport-belt 28,-34 E
+e sciin/e73 transport-belt 29,-34 E
+e sciin/e74 transport-belt 30,-34 E
+e sciin/e75 transport-belt 31,-34 E
+e sciin/e76 transport-belt 32,-41
+e sciin/e77 transport-belt 32,-40
+e sciin/e78 transport-belt 32,-39
+e sciin/e79 transport-belt 32,-38
+e sciin/e80 transport-belt 32,-37
+e sciin/e81 transport-belt 32,-36
+e sciin/e82 transport-belt 32,-35
+e sciin/e83 transport-belt 32,-34

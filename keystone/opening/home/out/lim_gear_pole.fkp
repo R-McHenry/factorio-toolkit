@@ -1,0 +1,4 @@
+fkp 3 lim_gear_pole
+inst lim_gear_pole literal origin 0,0 rot 0
+e lim_gear_pole/e1 inserter -9,30 W
+e lim_gear_pole/e2 inserter -7,28 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"small-electric-pole"},"comparator":"<","constant":60}'

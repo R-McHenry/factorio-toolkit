@@ -13,6 +13,7 @@ inst fe1 literal origin 0,0 rot 0
 inst fe2 literal origin 0,0 rot 0
 inst fe3 literal origin 0,0 rot 0
 inst fe4 literal origin 0,0 rot 0
+inst fe5 literal origin 0,0 rot 0
 inst feed literal origin 0,0 rot 0
 inst feed_u1 literal origin 0,0 rot 0
 inst feed_u2 literal origin 0,0 rot 0
@@ -50,10 +51,14 @@ inst pump/m literal origin -33,-33 rot 0
 inst red2 literal origin 0,0 rot 0
 inst redasm literal origin 0,0 rot 0
 inst redhand literal origin 0,0 rot 0
+inst scicu literal origin 0,0 rot 0
+inst scigreen literal origin 0,0 rot 0
+inst sciin literal origin 0,0 rot 0
+inst scilabs literal origin 0,0 rot 0
+inst scired literal origin 0,0 rot 0
 inst sinkA literal origin 0,0 rot 0
-inst sinkB literal origin 0,0 rot 0
-inst sinkB2 literal origin 0,0 rot 0
 inst sinkC literal origin 0,0 rot 0
+inst sinkF literal origin 0,0 rot 0
 inst steel0 literal origin 0,0 rot 0
 inst steel1 literal origin 0,0 rot 0
 inst steel2 literal origin 0,0 rot 0
@@ -82,7 +87,7 @@ net plant/steam_w
 net water
 cover power
 cover stands
-w 0 copper +power/p14 brick/e24
+w 0 copper +power/p16 brick/e24
 w 0 copper brick/e24 brick/e31
 w 0 copper brick/e31 brick/e38
 w 0 copper brick/e38 brick/e130
@@ -91,7 +96,7 @@ w 0 copper brick/e129 grid/e19
 w 0 copper brick/e130 brick/e131
 w 0 copper brick/e131 brick/e132
 w 0 copper brick/e132 grid/e19
-e +power/p14 medium-electric-pole 54,12 power=0
+e +power/p16 medium-electric-pole 54,12 power=0
 e brick/e1 transport-belt 52,14
 e brick/e2 transport-belt 52,15
 e brick/e3 transport-belt 52,16

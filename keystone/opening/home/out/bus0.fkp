@@ -13,6 +13,7 @@ inst fe1 literal origin 0,0 rot 0
 inst fe2 literal origin 0,0 rot 0
 inst fe3 literal origin 0,0 rot 0
 inst fe4 literal origin 0,0 rot 0
+inst fe5 literal origin 0,0 rot 0
 inst feed literal origin 0,0 rot 0
 inst feed_u1 literal origin 0,0 rot 0
 inst feed_u2 literal origin 0,0 rot 0
@@ -50,10 +51,14 @@ inst pump/m literal origin -33,-33 rot 0
 inst red2 literal origin 0,0 rot 0
 inst redasm literal origin 0,0 rot 0
 inst redhand literal origin 0,0 rot 0
+inst scicu literal origin 0,0 rot 0
+inst scigreen literal origin 0,0 rot 0
+inst sciin literal origin 0,0 rot 0
+inst scilabs literal origin 0,0 rot 0
+inst scired literal origin 0,0 rot 0
 inst sinkA literal origin 0,0 rot 0
-inst sinkB literal origin 0,0 rot 0
-inst sinkB2 literal origin 0,0 rot 0
 inst sinkC literal origin 0,0 rot 0
+inst sinkF literal origin 0,0 rot 0
 inst steel0 literal origin 0,0 rot 0
 inst steel1 literal origin 0,0 rot 0
 inst steel2 literal origin 0,0 rot 0
@@ -82,6 +87,8 @@ net plant/steam_w
 net water
 cover power
 cover stands
+w 0 copper +power/p11 fe4/e90
+e +power/p11 medium-electric-pole -1,83 power=0
 e bus0/e1 transport-belt 42,48 S
 e bus0/e2 transport-belt 42,49 S
 e bus0/e3 transport-belt 42,50 S
@@ -121,78 +128,79 @@ e bus0/e36 transport-belt 42,83 S
 e bus0/e37 transport-belt 42,84 S
 e bus0/e38 transport-belt 42,85 S
 e bus0/e39 transport-belt 42,86 S
-e bus0/e40 transport-belt -5,87 W
-e bus0/e41 transport-belt -4,87 W
-e bus0/e42 transport-belt -3,87 W
-e bus0/e43 transport-belt -2,87 W
-e bus0/e44 transport-belt -1,87 W
-e bus0/e45 transport-belt 0,87 W
-e bus0/e46 transport-belt 1,87 W
-e bus0/e47 transport-belt 2,87 W
-e bus0/e48 transport-belt 3,87 W
-e bus0/e49 transport-belt 4,87 W
-e bus0/e50 transport-belt 5,87 W
-e bus0/e51 transport-belt 6,87 W
-e bus0/e52 transport-belt 7,87 W
-e bus0/e53 transport-belt 8,87 W
-e bus0/e54 transport-belt 9,87 W
-e bus0/e55 transport-belt 10,87 W
-e bus0/e56 transport-belt 11,87 W
-e bus0/e57 transport-belt 12,87 W
-e bus0/e58 transport-belt 13,87 W
-e bus0/e59 transport-belt 14,87 W
-e bus0/e60 transport-belt 15,87 W
-e bus0/e61 transport-belt 16,87 W
-e bus0/e62 transport-belt 17,87 W
-e bus0/e63 transport-belt 18,87 W
-e bus0/e64 transport-belt 19,87 W
-e bus0/e65 transport-belt 20,87 W
-e bus0/e66 transport-belt 21,87 W
-e bus0/e67 transport-belt 22,87 W
-e bus0/e68 transport-belt 23,87 W
-e bus0/e69 transport-belt 24,87 W
-e bus0/e70 transport-belt 25,87 W
-e bus0/e71 transport-belt 26,87 W
-e bus0/e72 transport-belt 27,87 W
-e bus0/e73 transport-belt 28,87 W
-e bus0/e74 transport-belt 29,87 W
-e bus0/e75 transport-belt 30,87 W
-e bus0/e76 transport-belt 31,87 W
-e bus0/e77 transport-belt 32,87 W
-e bus0/e78 transport-belt 33,87 W
-e bus0/e79 transport-belt 34,87 W
-e bus0/e80 transport-belt 35,87 W
-e bus0/e81 transport-belt 36,87 W
-e bus0/e82 transport-belt 37,87 W
-e bus0/e83 transport-belt 38,87 W
-e bus0/e84 transport-belt 39,87 W
-e bus0/e85 transport-belt 40,87 W
-e bus0/e86 transport-belt 41,87 W
-e bus0/e87 transport-belt 42,87 W
-e bus0/e88 splitter -18,86 W
-e bus0/e89 transport-belt -19,86
-e bus0/e90 transport-belt -19,85 W
-e bus0/e91 transport-belt -20,86
-e bus0/e92 transport-belt -19,87 W
-e bus0/e93 splitter -12,86 W
-e bus0/e94 transport-belt -13,86
-e bus0/e95 transport-belt -13,85 W
-e bus0/e96 transport-belt -14,86
-e bus0/e97 transport-belt -13,87 W
-e bus0/e98 splitter -6,86 W
-e bus0/e99 transport-belt -7,86
-e bus0/e100 transport-belt -7,85 W
-e bus0/e101 transport-belt -8,86
-e bus0/e102 transport-belt -7,87 W
-e bus0/e103 transport-belt -23,87 W
-e bus0/e104 transport-belt -22,87 W
-e bus0/e105 transport-belt -21,87 W
-e bus0/e106 transport-belt -20,87 W
-e bus0/e107 transport-belt -17,87 W
-e bus0/e108 transport-belt -16,87 W
-e bus0/e109 transport-belt -15,87 W
-e bus0/e110 transport-belt -14,87 W
-e bus0/e111 transport-belt -11,87 W
-e bus0/e112 transport-belt -10,87 W
-e bus0/e113 transport-belt -9,87 W
-e bus0/e114 transport-belt -8,87 W
+e bus0/e40 transport-belt 1,87 W
+e bus0/e41 transport-belt 2,87 W
+e bus0/e42 transport-belt 3,87 W
+e bus0/e43 transport-belt 4,87 W
+e bus0/e44 transport-belt 5,87 W
+e bus0/e45 transport-belt 6,87 W
+e bus0/e46 transport-belt 7,87 W
+e bus0/e47 transport-belt 8,87 W
+e bus0/e48 transport-belt 9,87 W
+e bus0/e49 transport-belt 10,87 W
+e bus0/e50 transport-belt 11,87 W
+e bus0/e51 transport-belt 12,87 W
+e bus0/e52 transport-belt 13,87 W
+e bus0/e53 transport-belt 14,87 W
+e bus0/e54 transport-belt 15,87 W
+e bus0/e55 transport-belt 16,87 W
+e bus0/e56 transport-belt 17,87 W
+e bus0/e57 transport-belt 18,87 W
+e bus0/e58 transport-belt 19,87 W
+e bus0/e59 transport-belt 20,87 W
+e bus0/e60 transport-belt 21,87 W
+e bus0/e61 transport-belt 22,87 W
+e bus0/e62 transport-belt 23,87 W
+e bus0/e63 transport-belt 24,87 W
+e bus0/e64 transport-belt 25,87 W
+e bus0/e65 transport-belt 26,87 W
+e bus0/e66 transport-belt 27,87 W
+e bus0/e67 transport-belt 28,87 W
+e bus0/e68 transport-belt 29,87 W
+e bus0/e69 transport-belt 30,87 W
+e bus0/e70 transport-belt 31,87 W
+e bus0/e71 transport-belt 32,87 W
+e bus0/e72 transport-belt 33,87 W
+e bus0/e73 transport-belt 34,87 W
+e bus0/e74 transport-belt 35,87 W
+e bus0/e75 transport-belt 36,87 W
+e bus0/e76 transport-belt 37,87 W
+e bus0/e77 transport-belt 38,87 W
+e bus0/e78 transport-belt 39,87 W
+e bus0/e79 transport-belt 40,87 W
+e bus0/e80 transport-belt 41,87 W
+e bus0/e81 transport-belt 42,87 W
+e bus0/e82 splitter -18,86 W
+e bus0/e83 transport-belt -19,86
+e bus0/e84 transport-belt -19,85 W
+e bus0/e85 transport-belt -20,86
+e bus0/e86 transport-belt -19,87 W
+e bus0/e87 splitter -12,86 W
+e bus0/e88 transport-belt -13,86
+e bus0/e89 transport-belt -13,85 W
+e bus0/e90 transport-belt -14,86
+e bus0/e91 transport-belt -13,87 W
+e bus0/e92 splitter -6,86 W
+e bus0/e93 transport-belt -7,86
+e bus0/e94 transport-belt -7,85 W
+e bus0/e95 transport-belt -8,86
+e bus0/e96 transport-belt -7,87 W
+e bus0/e97 transport-belt -23,87 W
+e bus0/e98 transport-belt -22,87 W
+e bus0/e99 transport-belt -21,87 W
+e bus0/e100 transport-belt -20,87 W
+e bus0/e101 transport-belt -17,87 W
+e bus0/e102 transport-belt -16,87 W
+e bus0/e103 transport-belt -15,87 W
+e bus0/e104 transport-belt -14,87 W
+e bus0/e105 transport-belt -11,87 W
+e bus0/e106 transport-belt -10,87 W
+e bus0/e107 transport-belt -9,87 W
+e bus0/e108 transport-belt -8,87 W
+e bus0/e109 transport-belt -5,87 W
+e bus0/e110 transport-belt -4,87 W
+e bus0/e111 transport-belt -3,87 W
+e bus0/e112 transport-belt -2,87 W
+e bus0/e113 transport-belt -1,87 W
+e bus0/e114 transport-belt 0,87 W
+e fe4/e90 medium-electric-pole -7,79

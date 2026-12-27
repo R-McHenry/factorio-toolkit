@@ -18,7 +18,7 @@ e17: transport-belt -2,47 E
 e18: transport-belt -1,47 E
 e19: transport-belt 0,47 E
 e20: transport-belt 1,47 E
-e21: transport-belt 2,47 E
+e21: splitter 2,47 E output_priority=right
 e22: transport-belt 3,47 E
 e23: transport-belt 4,47 E
 e24: splitter 5,47 E

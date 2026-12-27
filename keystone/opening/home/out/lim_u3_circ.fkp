@@ -1,0 +1,6 @@
+fkp 3 lim_u3_circ
+inst lim_u3_circ literal origin 0,0 rot 0
+e lim_u3_circ/e1 fast-inserter 25,-8 W
+e lim_u3_circ/e2 long-handed-inserter 24,-6
+e lim_u3_circ/e3 fast-inserter 26,-6
+e lim_u3_circ/e4 inserter 27,-4 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electronic-circuit"},"comparator":"<","constant":1680}'

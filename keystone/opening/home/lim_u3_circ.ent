@@ -1,0 +1,4 @@
+e1: fast-inserter 25,-8 W
+e2: long-handed-inserter 24,-6 N
+e3: fast-inserter 26,-6 N
+e4: inserter 27,-4 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electronic-circuit"},"comparator":"<","constant":1680}'

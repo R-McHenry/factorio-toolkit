@@ -1,0 +1,91 @@
+e1: transport-belt 30,-28 W
+e2: transport-belt 31,-28 W
+e3: transport-belt 32,-28 W
+e4: transport-belt 33,-28 W
+e5: transport-belt 34,-28 W
+e6: transport-belt 35,-28 W
+e7: transport-belt 36,-28 W
+e8: transport-belt 37,-28 W
+e9: transport-belt 38,-28 W
+e10: transport-belt 39,-28 W
+e11: transport-belt 40,-28 W
+e12: transport-belt 41,-28 W
+e13: transport-belt 42,-28 W
+e14: transport-belt 43,-28 W
+e15: transport-belt 44,-28 W
+e16: transport-belt 45,-28 W
+e17: transport-belt 46,-28 W
+e18: transport-belt 47,-28 W
+e19: transport-belt 48,-28 W
+e20: transport-belt 49,-28 W
+e21: transport-belt 50,-28 W
+e22: transport-belt 51,-28 W
+e23: transport-belt 52,-28 W
+e24: transport-belt 53,-28 W
+e25: transport-belt 54,-28 W
+e26: transport-belt 55,-28 W
+e27: transport-belt 56,-28 W
+e28: transport-belt 57,-28 W
+e29: transport-belt 58,-28 W
+e30: transport-belt 59,-28 W
+e31: transport-belt 60,-28 W
+e32: transport-belt 61,-28 W
+e33: transport-belt 62,-28 W
+e34: transport-belt 63,-28 W
+e35: transport-belt 64,-28 W
+e36: transport-belt 65,-28 W
+e37: transport-belt 66,-28 W
+e38: transport-belt 67,-28 W
+e39: transport-belt 68,-28 W
+e40: transport-belt 69,-28 W
+e41: transport-belt 70,-28 W
+e42: transport-belt 71,-28 W
+e43: transport-belt 72,-28 W
+e44: transport-belt 73,-28 W
+e45: transport-belt 74,-28 W
+e46: lab 30,-31
+e47: inserter 30,-29 S
+e48: lab 30,-25
+e49: inserter 30,-27 N
+e50: lab 34,-31
+e51: inserter 34,-29 S
+e52: lab 34,-25
+e53: inserter 34,-27 N
+e54: lab 38,-31
+e55: inserter 38,-29 S
+e56: lab 38,-25
+e57: inserter 38,-27 N
+e58: lab 42,-31
+e59: inserter 42,-29 S
+e60: lab 42,-25
+e61: inserter 42,-27 N
+e62: lab 46,-31
+e63: inserter 46,-29 S
+e64: lab 46,-25
+e65: inserter 46,-27 N
+e66: lab 50,-31
+e67: inserter 50,-29 S
+e68: lab 50,-25
+e69: inserter 50,-27 N
+e70: lab 54,-31
+e71: inserter 54,-29 S
+e72: lab 54,-25
+e73: inserter 54,-27 N
+e74: lab 58,-31
+e75: inserter 58,-29 S
+e76: lab 58,-25
+e77: inserter 58,-27 N
+e78: small-electric-pole 32,-29
+e79: small-electric-pole 36,-29
+e80: small-electric-pole 40,-29
+e81: small-electric-pole 44,-29
+e82: small-electric-pole 48,-29
+e83: small-electric-pole 52,-29
+e84: small-electric-pole 56,-29
+e85: small-electric-pole 32,-27
+e86: small-electric-pole 36,-27
+e87: small-electric-pole 40,-27
+e88: small-electric-pole 44,-27
+e89: small-electric-pole 48,-27
+e90: small-electric-pole 52,-27
+e91: small-electric-pole 56,-27

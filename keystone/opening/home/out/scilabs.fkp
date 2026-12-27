@@ -1,0 +1,195 @@
+fkp 3 home
+inst brick literal origin 0,0 rot 0
+inst bus0 literal origin 0,0 rot 0
+inst bus0b literal origin 0,0 rot 0
+inst bus1 literal origin 0,0 rot 0
+inst coaldrills literal origin 0,0 rot 0
+inst coaldrills2 literal origin 0,0 rot 0
+inst coalpit literal origin 0,0 rot 0
+inst cu0 literal origin 0,0 rot 0
+inst cu1 literal origin 0,0 rot 0
+inst fe0 literal origin 0,0 rot 0
+inst fe1 literal origin 0,0 rot 0
+inst fe2 literal origin 0,0 rot 0
+inst fe3 literal origin 0,0 rot 0
+inst fe4 literal origin 0,0 rot 0
+inst fe5 literal origin 0,0 rot 0
+inst feed literal origin 0,0 rot 0
+inst feed_u1 literal origin 0,0 rot 0
+inst feed_u2 literal origin 0,0 rot 0
+inst feed_u3 literal origin 0,0 rot 0
+inst feed_u4 literal origin 0,0 rot 0
+inst feed_u5 literal origin 0,0 rot 0
+inst gearasm literal origin 0,0 rot 0
+inst gearout literal origin 0,0 rot 0
+inst grid literal origin 0,0 rot 0
+inst labs1 literal origin 0,0 rot 0
+inst labs2 literal origin 0,0 rot 0
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst port_coal literal origin 0,0 rot 0
+inst port_cu literal origin 0,0 rot 0
+inst port_mid literal origin 0,0 rot 0
+inst port_ne literal origin 0,0 rot 0
+inst port_w literal origin 0,0 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+inst red2 literal origin 0,0 rot 0
+inst redasm literal origin 0,0 rot 0
+inst redhand literal origin 0,0 rot 0
+inst scicu literal origin 0,0 rot 0
+inst scigreen literal origin 0,0 rot 0
+inst sciin literal origin 0,0 rot 0
+inst scilabs literal origin 0,0 rot 0
+inst scired literal origin 0,0 rot 0
+inst sinkA literal origin 0,0 rot 0
+inst sinkC literal origin 0,0 rot 0
+inst sinkF literal origin 0,0 rot 0
+inst steel0 literal origin 0,0 rot 0
+inst steel1 literal origin 0,0 rot 0
+inst steel2 literal origin 0,0 rot 0
+inst steelpoles literal origin 0,0 rot 0
+inst stonepit literal origin 0,0 rot 0
+inst tie literal origin 0,0 rot 0
+inst trunkA0 literal origin 0,0 rot 0
+inst trunkA1 literal origin 0,0 rot 0
+inst trunkA2 literal origin 0,0 rot 0
+inst trunkB3 literal origin 0,0 rot 0
+inst trunkB4 literal origin 0,0 rot 0
+inst trunkC0 literal origin 0,0 rot 0
+inst trunkC1 literal origin 0,0 rot 0
+inst u1 literal origin 0,0 rot 0
+inst u1q literal origin 0,0 rot 0
+inst u2 literal origin 0,0 rot 0
+inst u2q literal origin 0,0 rot 0
+inst u3 literal origin 0,0 rot 0
+inst u3q literal origin 0,0 rot 0
+inst u4 literal origin 0,0 rot 0
+inst u4q literal origin 0,0 rot 0
+inst u5 literal origin 0,0 rot 0
+inst u5q literal origin 0,0 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+w 0 copper scicu/e84 scilabs/e85
+w 0 copper scilabs/e78 scilabs/e79
+w 0 copper scilabs/e78 scilabs/e85
+w 0 copper scilabs/e79 scilabs/e80
+w 0 copper scilabs/e79 scilabs/e86
+w 0 copper scilabs/e80 scilabs/e81
+w 0 copper scilabs/e80 scilabs/e87
+w 0 copper scilabs/e81 scilabs/e82
+w 0 copper scilabs/e81 scilabs/e88
+w 0 copper scilabs/e82 scilabs/e83
+w 0 copper scilabs/e82 scilabs/e89
+w 0 copper scilabs/e83 scilabs/e84
+w 0 copper scilabs/e83 scilabs/e90
+w 0 copper scilabs/e84 scilabs/e91
+e scicu/e84 small-electric-pole 32,-24
+e scilabs/e1 transport-belt 30,-28 W
+e scilabs/e2 transport-belt 31,-28 W
+e scilabs/e3 transport-belt 32,-28 W
+e scilabs/e4 transport-belt 33,-28 W
+e scilabs/e5 transport-belt 34,-28 W
+e scilabs/e6 transport-belt 35,-28 W
+e scilabs/e7 transport-belt 36,-28 W
+e scilabs/e8 transport-belt 37,-28 W
+e scilabs/e9 transport-belt 38,-28 W
+e scilabs/e10 transport-belt 39,-28 W
+e scilabs/e11 transport-belt 40,-28 W
+e scilabs/e12 transport-belt 41,-28 W
+e scilabs/e13 transport-belt 42,-28 W
+e scilabs/e14 transport-belt 43,-28 W
+e scilabs/e15 transport-belt 44,-28 W
+e scilabs/e16 transport-belt 45,-28 W
+e scilabs/e17 transport-belt 46,-28 W
+e scilabs/e18 transport-belt 47,-28 W
+e scilabs/e19 transport-belt 48,-28 W
+e scilabs/e20 transport-belt 49,-28 W
+e scilabs/e21 transport-belt 50,-28 W
+e scilabs/e22 transport-belt 51,-28 W
+e scilabs/e23 transport-belt 52,-28 W
+e scilabs/e24 transport-belt 53,-28 W
+e scilabs/e25 transport-belt 54,-28 W
+e scilabs/e26 transport-belt 55,-28 W
+e scilabs/e27 transport-belt 56,-28 W
+e scilabs/e28 transport-belt 57,-28 W
+e scilabs/e29 transport-belt 58,-28 W
+e scilabs/e30 transport-belt 59,-28 W
+e scilabs/e31 transport-belt 60,-28 W
+e scilabs/e32 transport-belt 61,-28 W
+e scilabs/e33 transport-belt 62,-28 W
+e scilabs/e34 transport-belt 63,-28 W
+e scilabs/e35 transport-belt 64,-28 W
+e scilabs/e36 transport-belt 65,-28 W
+e scilabs/e37 transport-belt 66,-28 W
+e scilabs/e38 transport-belt 67,-28 W
+e scilabs/e39 transport-belt 68,-28 W
+e scilabs/e40 transport-belt 69,-28 W
+e scilabs/e41 transport-belt 70,-28 W
+e scilabs/e42 transport-belt 71,-28 W
+e scilabs/e43 transport-belt 72,-28 W
+e scilabs/e44 transport-belt 73,-28 W
+e scilabs/e45 transport-belt 74,-28 W
+e scilabs/e46 lab 30,-31
+e scilabs/e47 inserter 30,-29 S
+e scilabs/e48 lab 30,-25
+e scilabs/e49 inserter 30,-27
+e scilabs/e50 lab 34,-31
+e scilabs/e51 inserter 34,-29 S
+e scilabs/e52 lab 34,-25
+e scilabs/e53 inserter 34,-27
+e scilabs/e54 lab 38,-31
+e scilabs/e55 inserter 38,-29 S
+e scilabs/e56 lab 38,-25
+e scilabs/e57 inserter 38,-27
+e scilabs/e58 lab 42,-31
+e scilabs/e59 inserter 42,-29 S
+e scilabs/e60 lab 42,-25
+e scilabs/e61 inserter 42,-27
+e scilabs/e62 lab 46,-31
+e scilabs/e63 inserter 46,-29 S
+e scilabs/e64 lab 46,-25
+e scilabs/e65 inserter 46,-27
+e scilabs/e66 lab 50,-31
+e scilabs/e67 inserter 50,-29 S
+e scilabs/e68 lab 50,-25
+e scilabs/e69 inserter 50,-27
+e scilabs/e70 lab 54,-31
+e scilabs/e71 inserter 54,-29 S
+e scilabs/e72 lab 54,-25
+e scilabs/e73 inserter 54,-27
+e scilabs/e74 lab 58,-31
+e scilabs/e75 inserter 58,-29 S
+e scilabs/e76 lab 58,-25
+e scilabs/e77 inserter 58,-27
+e scilabs/e78 small-electric-pole 32,-29
+e scilabs/e79 small-electric-pole 36,-29
+e scilabs/e80 small-electric-pole 40,-29
+e scilabs/e81 small-electric-pole 44,-29
+e scilabs/e82 small-electric-pole 48,-29
+e scilabs/e83 small-electric-pole 52,-29
+e scilabs/e84 small-electric-pole 56,-29
+e scilabs/e85 small-electric-pole 32,-27
+e scilabs/e86 small-electric-pole 36,-27
+e scilabs/e87 small-electric-pole 40,-27
+e scilabs/e88 small-electric-pole 44,-27
+e scilabs/e89 small-electric-pole 48,-27
+e scilabs/e90 small-electric-pole 52,-27
+e scilabs/e91 small-electric-pole 56,-27

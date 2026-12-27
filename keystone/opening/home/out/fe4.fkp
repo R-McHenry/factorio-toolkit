@@ -13,6 +13,7 @@ inst fe1 literal origin 0,0 rot 0
 inst fe2 literal origin 0,0 rot 0
 inst fe3 literal origin 0,0 rot 0
 inst fe4 literal origin 0,0 rot 0
+inst fe5 literal origin 0,0 rot 0
 inst feed literal origin 0,0 rot 0
 inst feed_u1 literal origin 0,0 rot 0
 inst feed_u2 literal origin 0,0 rot 0
@@ -50,10 +51,14 @@ inst pump/m literal origin -33,-33 rot 0
 inst red2 literal origin 0,0 rot 0
 inst redasm literal origin 0,0 rot 0
 inst redhand literal origin 0,0 rot 0
+inst scicu literal origin 0,0 rot 0
+inst scigreen literal origin 0,0 rot 0
+inst sciin literal origin 0,0 rot 0
+inst scilabs literal origin 0,0 rot 0
+inst scired literal origin 0,0 rot 0
 inst sinkA literal origin 0,0 rot 0
-inst sinkB literal origin 0,0 rot 0
-inst sinkB2 literal origin 0,0 rot 0
 inst sinkC literal origin 0,0 rot 0
+inst sinkF literal origin 0,0 rot 0
 inst steel0 literal origin 0,0 rot 0
 inst steel1 literal origin 0,0 rot 0
 inst steel2 literal origin 0,0 rot 0
@@ -82,10 +87,14 @@ net plant/steam_w
 net water
 cover power
 cover stands
-w 0 copper fe4/e50 fe4/e63
+w 0 copper +power/p4 +power/p9
+w 0 copper +power/p4 fe4/e50
+w 0 copper +power/p9 fe4/e63
 w 0 copper fe4/e50 grid/e9
 w 0 copper fe4/e63 fe4/e89
 w 0 copper fe4/e89 fe4/e90
+e +power/p4 medium-electric-pole -4,59 power=0
+e +power/p9 medium-electric-pole -2,64 power=0
 e fe4/e1 electric-mining-drill -10,71 E resource=iron-ore
 e fe4/e2 electric-mining-drill -10,74 E resource=iron-ore
 e fe4/e3 electric-mining-drill -10,77 E resource=iron-ore
