@@ -1,0 +1,58 @@
+# The shared plastic supply. A segment is 3 x 13: two chemical plants, 4 plastic a second (240 a minute) from 40 gas and 2 coal.
+# Segments stand in a row, each at the east end of the last; all ports are on the west edge and never move (rows):
+#   in  gas 0, coal 6 (a belt)                  out  plastic 5 (a fast belt: 7 segments fill it, 1,680 a minute)
+# The upper plants fill one lane of the out belt and the lower the other. Past 7 segments, stand another row.
+import ChemPlant from "machines.fk"
+
+module PlasticSeg box (0, 0) (2, 12) {
+  b = Literal<file="ents/plastic_seg.ent"> @(0, 0)
+  u = ChemPlant<recipe=plastic-bar> @(1, 2)
+  d = ChemPlant<recipe=plastic-bar> @(1, 10, rot 2)
+  port ga_i: in petroleum-gas @(0, 0, w)
+  port ga_o: out petroleum-gas @(2, 0, e)
+  port gb_i: in petroleum-gas @(0, 12, w)
+  port gb_o: out petroleum-gas @(2, 12, e)
+  port co_i: in coal @(0, 6, w)
+  port co_o: out coal @(2, 6, e)
+  port pa_i: in plastic-bar @(2, 5, e)
+  port pa_o: out plastic-bar @(0, 5, w)
+  port pb_i: in plastic-bar @(2, 7, e)
+  port pb_o: out plastic-bar @(0, 7, w)
+  net ga: ga_i -> ga_o, u.in1
+  net gb: gb_i -> gb_o, d.in1
+  net co: co_i -> co_o, u.feed, d.feed
+  net pa: pa_i, u.take -> pa_o
+  net pb: pb_i, d.take -> pb_o
+}
+
+module PlasticHead box (0, 0) (3, 12) {
+  b = Literal<file="ents/plastic_head.ent"> @(0, 0)
+  port gas: in petroleum-gas @(0, 0, w)
+  port ga_e: out petroleum-gas @(3, 0, e)
+  port gb_e: out petroleum-gas @(3, 12, e)
+  port coal: in coal @(0, 6, w)
+  port co_e: out coal @(3, 6, e)
+  port out: out plastic-bar @(0, 5, w)
+  port pa_e: in plastic-bar @(3, 5, e)
+  port pb_e: in plastic-bar @(3, 7, e)
+  net g: gas -> ga_e, gb_e
+  net c: coal -> co_e
+  net p: pa_e, pb_e -> out
+}
+
+# n segments (2n plants, n at most 7). Growing is Plastic<n+1> pasted at the same place.
+module Plastic<n = 1> box (0, 0) (3 + 3 * $n, 12) {
+  head = PlasticHead @(0, 0)
+  row = Stack<cell=PlasticSeg, n=$n, along=co_o> @(4, 0)
+  port gas: in petroleum-gas @(0, 0, w) rate=(40 * $n)/s
+  port coal: in coal @(0, 6, w) rate=(2 * $n)/s
+  port out: out plastic-bar @(0, 5, w) rate=(4 * $n)/s
+  net g: gas -> head.gas
+  net c: coal -> head.coal
+  net p: head.out -> out
+  net a: head.ga_e -> row[0].ga_i
+  net b: head.gb_e -> row[0].gb_i
+  net k: head.co_e -> row[0].co_i
+  net pa: row[0].pa_o -> head.pa_e
+  net pb: row[0].pb_o -> head.pb_e
+}

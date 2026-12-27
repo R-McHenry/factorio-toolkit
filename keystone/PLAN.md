@@ -81,4 +81,10 @@ Each is one shared supply, or a small user of them; each grows at its open end. 
 Phase one, as built: iron 8 + 8 + 7 segments, steel 8 + 3, copper 8 + 4.
 | `blocks/red.fk` `RedCircuits<n>` | red circuits from shared green circuits, plastic and copper; a cell is 45 x 18, 180 a minute, 4.9 MW; five to a row of fast belts, more rows below | 180, 360 and 899 at 1, 2 and 5; on half of one input half comes out, the far cells stopping first, and all recovers; extended while running, nothing standing touched |
 
+| `blocks/oil.fk` `Refinery<n>` | crude and water into gas, light and heavy oil, each on a pipe; a segment is 34 x 21, four refineries, 80 crude a second; cracks only what stands over | 160 crude at 2 segments gives 88 gas, 72 light, 40 heavy, or 156 gas if only gas is taken; stopped 15 minutes and back within one; extended while running, nothing standing touched |
+| `blocks/plastic.fk` `Plastic<n>` | plastic from shared gas and coal; 240 a minute a segment of 3 columns, 13 high, 7 to a fast belt | 240, 720, 1,680 at 1, 3, 7; 720 beside a refinery of 2 |
 Red circuits, as built: two cells in phase one, six in phase three. Two cells take 720 green and 720 plastic a minute; the 1,130 green of phase one has that in it, so one row of `Circuits` (1,440) does.
+
+Oil, as built: two segments in phase one, eight in phase two; plastic three segments, then two rows of six. One line of pipes holds together for 320 tiles and then moves nothing at all: eight segments and their users are the most on one line, more is a second line beside it.
+
+Gas has nothing to crack into, so gas standing full stops the refineries, and light oil with it. So whatever makes rocket fuel takes gas for it first whenever the gas stands high, and light oil otherwise. While plastic is made that never comes up.

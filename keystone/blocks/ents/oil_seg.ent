@@ -1,0 +1,291 @@
+# pipes and poles of one refinery segment (34 x 21): water 0, gas 7, light 9, heavy 11, water 18, crude 20; columns pass under lines
+pipe 0,0
+pipe 1,0
+pipe 2,0
+pipe 3,0
+pipe 4,0
+pipe-to-ground 5,0 W
+pipe-to-ground 8,0 E
+pipe 9,0
+pipe 10,0
+pipe-to-ground 11,0 W
+pipe-to-ground 14,0 E
+pipe 15,0
+pipe-to-ground 16,0 W
+pipe-to-ground 19,0 E
+pipe 20,0
+pipe 21,0
+pipe 22,0
+pipe 23,0
+pipe 24,0
+pipe-to-ground 25,0 W
+pipe-to-ground 28,0 E
+pipe 29,0
+pipe-to-ground 30,0 W
+pipe-to-ground 33,0 E
+pipe 0,7
+pipe 1,7
+pipe 2,7
+pipe 3,7
+pipe 4,7
+pipe 5,7
+pipe 6,7
+pipe 7,7
+pipe 8,7
+pipe 9,7
+pipe 10,7
+pipe 11,7
+pipe 12,7
+pipe 13,7
+pipe 14,7
+pipe 15,7
+pipe 16,7
+pipe 17,7
+pipe 18,7
+pipe 19,7
+pipe 20,7
+pipe 21,7
+pipe 22,7
+pipe 23,7
+pipe 24,7
+pipe 25,7
+pipe 26,7
+pipe 27,7
+pipe 28,7
+pipe 29,7
+pipe 30,7
+pipe 31,7
+pipe 32,7
+pipe 33,7
+pipe 0,9
+pipe 1,9
+pipe 2,9
+pipe 3,9
+pipe 4,9
+pipe 5,9
+pipe 6,9
+pipe 7,9
+pipe 8,9
+pipe 9,9
+pipe 10,9
+pipe 11,9
+pipe 12,9
+pipe 13,9
+pipe 14,9
+pipe 15,9
+pipe 16,9
+pipe 17,9
+pipe 18,9
+pipe 19,9
+pipe 20,9
+pipe 21,9
+pipe 22,9
+pipe 23,9
+pipe 24,9
+pipe 25,9
+pipe 26,9
+pipe 27,9
+pipe 28,9
+pipe 29,9
+pipe 30,9
+pipe 31,9
+pipe 32,9
+pipe 33,9
+pipe 0,11
+pipe 1,11
+pipe 2,11
+pipe 3,11
+pipe 4,11
+pipe 5,11
+pipe 6,11
+pipe 7,11
+pipe 8,11
+pipe 9,11
+pipe 10,11
+pipe 11,11
+pipe 12,11
+pipe 13,11
+pipe 14,11
+pipe 15,11
+pipe 16,11
+pipe 17,11
+pipe 18,11
+pipe 19,11
+pipe 20,11
+pipe 21,11
+pipe 22,11
+pipe 23,11
+pipe 24,11
+pipe 25,11
+pipe 26,11
+pipe 27,11
+pipe 28,11
+pipe 29,11
+pipe 30,11
+pipe 31,11
+pipe 32,11
+pipe 33,11
+pipe 0,20
+pipe 1,20
+pipe 2,20
+pipe 3,20
+pipe 4,20
+pipe 5,20
+pipe 6,20
+pipe 7,20
+pipe 8,20
+pipe 9,20
+pipe 10,20
+pipe 11,20
+pipe 12,20
+pipe 13,20
+pipe 14,20
+pipe 15,20
+pipe 16,20
+pipe 17,20
+pipe 18,20
+pipe 19,20
+pipe 20,20
+pipe 21,20
+pipe 22,20
+pipe 23,20
+pipe 24,20
+pipe 25,20
+pipe 26,20
+pipe 27,20
+pipe 28,20
+pipe 29,20
+pipe 30,20
+pipe 31,20
+pipe 32,20
+pipe 33,20
+pipe 0,18
+pipe 1,18
+pipe 2,18
+pipe-to-ground 3,18 W
+pipe-to-ground 5,18 E
+pipe 6,18
+pipe 7,18
+pipe 8,18
+pipe-to-ground 9,18 W
+pipe-to-ground 11,18 E
+pipe 12,18
+pipe 13,18
+pipe 14,18
+pipe-to-ground 15,18 W
+pipe-to-ground 17,18 E
+pipe 18,18
+pipe 19,18
+pipe 20,18
+pipe-to-ground 21,18 W
+pipe-to-ground 23,18 E
+pipe 24,18
+pipe 25,18
+pipe 26,18
+pipe 27,18
+pipe 28,18
+pipe 29,18
+pipe 30,18
+pipe 31,18
+pipe 32,18
+pipe 33,18
+pipe 4,18
+pipe 4,19
+pipe 1,12
+pipe-to-ground 3,12 S
+pipe-to-ground 3,10 N
+pipe-to-ground 5,12 S
+pipe-to-ground 5,8 N
+pipe 10,18
+pipe 10,19
+pipe 7,12
+pipe-to-ground 9,12 S
+pipe-to-ground 9,10 N
+pipe-to-ground 11,12 S
+pipe-to-ground 11,8 N
+pipe 16,18
+pipe 16,19
+pipe 13,12
+pipe-to-ground 15,12 S
+pipe-to-ground 15,10 N
+pipe-to-ground 17,12 S
+pipe-to-ground 17,8 N
+pipe 22,18
+pipe 22,19
+pipe 19,12
+pipe-to-ground 21,12 S
+pipe-to-ground 21,10 N
+pipe-to-ground 23,12 S
+pipe-to-ground 23,8 N
+pipe-to-ground 25,12 S
+pipe-to-ground 25,8 N
+pipe-to-ground 2,5 N
+pipe-to-ground 2,10 S
+pipe-to-ground 22,5 N
+pipe-to-ground 22,8 S
+pipe 4,1
+pipe 6,1
+pipe 7,1
+pipe 7,2
+pipe 7,3
+pipe 7,4
+pipe 7,5
+pipe-to-ground 7,6 N
+pipe-to-ground 7,10 S
+pipe-to-ground 4,5 N
+pipe-to-ground 4,8 S
+pipe 10,1
+pipe 12,1
+pipe 13,1
+pipe 13,2
+pipe 13,3
+pipe 13,4
+pipe 13,5
+pipe-to-ground 13,6 N
+pipe-to-ground 13,8 S
+pipe 10,5
+pipe 10,6
+pipe 15,1
+pipe 17,1
+pipe 18,1
+pipe 18,2
+pipe 18,3
+pipe 18,4
+pipe 18,5
+pipe-to-ground 18,6 N
+pipe-to-ground 18,8 S
+pipe 15,5
+pipe 15,6
+pipe 24,1
+pipe 26,1
+pipe 27,1
+pipe 27,2
+pipe 27,3
+pipe 27,4
+pipe 27,5
+pipe-to-ground 27,6 N
+pipe-to-ground 27,8 S
+pipe 24,5
+pipe 24,6
+pipe 29,1
+pipe 31,1
+pipe 32,1
+pipe 32,2
+pipe 32,3
+pipe 32,4
+pipe 32,5
+pipe-to-ground 32,6 N
+pipe-to-ground 32,8 S
+pipe 29,5
+pipe 29,6
+medium-electric-pole 8,3
+medium-electric-pole 19,3
+medium-electric-pole 28,3
+medium-electric-pole 33,3
+medium-electric-pole 6,15
+medium-electric-pole 12,15
+medium-electric-pole 18,15
+medium-electric-pole 24,15
+medium-electric-pole 31,15
+medium-electric-pole 12,10
+medium-electric-pole 19,10

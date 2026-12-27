@@ -1,0 +1,22 @@
+# one plastic segment (3 x 13): gas 0 and 12, plants facing the middle, plastic out west on 5 and 7, coal east on 6
+pipe 0,0
+pipe 1,0
+pipe 2,0
+pipe 0,12
+pipe 1,12
+pipe 2,12
+fast-transport-belt 0,5 W
+fast-transport-belt 0,6 E
+fast-transport-belt 0,7 W
+fast-transport-belt 1,5 W
+fast-transport-belt 1,6 E
+fast-transport-belt 1,7 W
+fast-transport-belt 2,5 W
+fast-transport-belt 2,6 E
+fast-transport-belt 2,7 W
+long-handed-inserter 0,4 S
+fast-inserter 1,4 N
+long-handed-inserter 0,8 N
+fast-inserter 1,8 S
+medium-electric-pole 2,4
+medium-electric-pole 2,8

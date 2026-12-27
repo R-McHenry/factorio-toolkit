@@ -5771,3 +5771,8 @@ Written on a copy of `15e7b46`, not committed. No game was needed but for the me
 - **Outside the play.** `fk/hindsight.py` watches the lines a play prints and the commands given; `play.py` does not know of it, so no play, record or checkpoint key changes.
 - **On stderr**, because scripts read stdout. A script that throws stderr away throws the thought away too: it counts as said. `fk hindsight` shows it still.
 - **"Twice as bad"** and the six hours of `branch` are guesses, not measured.
+
+## Found by the blocks of keystone (27 December)
+
+- **N5: a run of pipes over 320 tiles is called complete** and moves nothing in the game (`keystone/blocks/oil.fk` at ten segments, 343 wide). The judge should say "needs a pump".
+- A module that takes a library piece of its own name (`Refinery` importing `Refinery`) ends in a RecursionError, where a finding should name the clash.

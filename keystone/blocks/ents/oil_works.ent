@@ -1,0 +1,2 @@
+# one crafting machine at the origin: $entity and $recipe come from the Literal (machines.fk)
+m: $entity 0,0 recipe=$recipe

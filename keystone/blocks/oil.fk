@@ -1,0 +1,109 @@
+# The shared oil supply: advanced oil processing. A segment is 34 x 21: 4 refineries (80 crude a second in; 20 heavy, 36 light, 44 gas
+# out of the refineries), 1 heavy and 4 light crackers, a tank of each product. All cracked: 78 gas a second and 106 water a second.
+# A segment stands at the east end of the last; all ports are on the west edge and never move (rows):
+#   out  gas 7, light oil 9, heavy oil 11        in  water 18, crude 20
+# Heavy is cracked only while the heavy tank holds more than $heavy, light only while the light tank holds more than $light,
+# so users of heavy and light are served first. Nothing destroys gas: once the gas tanks are full the refineries stop, whoever wants light.
+# One line of pipes: 9 segments at most (309 wide). At 10 the game moved no fluid at all, and the judge does not say so. The pipes of
+# whoever takes from the ports are part of the same 320 unless a pump ends them.
+import ChemPlant from "machines.fk"
+import Tank from "power.fk"
+
+# the game's refinery: machines.fk calls its piece Refinery too, which is this supply's name, so it is copied here
+module AdvRefinery<recipe> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/oil_works.ent", entity=oil-refinery, recipe=$recipe> @(0, 0)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port out1: out @m.fluid3
+  port out2: out @m.fluid4
+  port out3: out @m.fluid5
+}
+
+# a chemical plant that runs only while the tank wired to it holds more than `level`
+module Cracker<recipe, fluid, level> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/oil_works.ent", entity=chemical-plant, recipe=$recipe> @(0, 0)
+  set m: circuit_enabled = true
+  set m: circuit_condition = {first_signal: {type: fluid, name: $fluid}, comparator: ">", constant: $level}
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port out1: out @m.fluid3
+  port gate: wire m.circuit
+}
+
+module OilSeg<heavy = 12500, light = 12500> box (0, 0) (33, 20) {
+  b = Literal<file="ents/oil_seg.ent"> @(0, 0)
+  r1 = AdvRefinery<recipe=advanced-oil-processing> @(3, 15)
+  r2 = AdvRefinery<recipe=advanced-oil-processing> @(9, 15)
+  r3 = AdvRefinery<recipe=advanced-oil-processing> @(15, 15)
+  r4 = AdvRefinery<recipe=advanced-oil-processing> @(21, 15)
+  ht = Tank<fluid=heavy-oil> @(1, 3)
+  lt = Tank<fluid=light-oil> @(21, 3)
+  gt = Tank<fluid=petroleum-gas> @(26, 14)
+  hc = Cracker<recipe=heavy-oil-cracking, fluid=heavy-oil, level=$heavy> @(5, 3)
+  c1 = Cracker<recipe=light-oil-cracking, fluid=light-oil, level=$light> @(11, 3)
+  c2 = Cracker<recipe=light-oil-cracking, fluid=light-oil, level=$light> @(16, 3)
+  c3 = Cracker<recipe=light-oil-cracking, fluid=light-oil, level=$light> @(25, 3)
+  c4 = Cracker<recipe=light-oil-cracking, fluid=light-oil, level=$light> @(30, 3)
+  wire hw red: ht.read -> hc.gate
+  wire lw red: lt.read -> c1.gate, c2.gate, c3.gate, c4.gate
+  port w2_i: in water @(0, 0, w)
+  port w2_o: out water @(33, 0, e)
+  port w_i: in water @(0, 18, w)
+  port w_o: out water @(33, 18, e)
+  port cr_i: in crude-oil @(0, 20, w)
+  port cr_o: out crude-oil @(33, 20, e)
+  port g_i: in petroleum-gas @(33, 7, e)
+  port g_o: out petroleum-gas @(0, 7, w)
+  port l_i: in light-oil @(33, 9, e)
+  port l_o: out light-oil @(0, 9, w)
+  port h_i: in heavy-oil @(33, 11, e)
+  port h_o: out heavy-oil @(0, 11, w)
+  net w2: w2_i -> w2_o, hc.in1, c1.in1, c2.in1, c3.in1, c4.in1
+  net w: w_i -> w_o, r1.in1, r2.in1, r3.in1, r4.in1
+  net cr: cr_i -> cr_o, r1.in2, r2.in2, r3.in2, r4.in2
+  net h: h_i, r1.out1, r2.out1, r3.out1, r4.out1 -> ht.fill, hc.in2, h_o
+  net l: l_i, r1.out2, r2.out2, r3.out2, r4.out2, hc.out1 -> lt.fill, c1.in2, c2.in2, c3.in2, c4.in2, l_o
+  net g: g_i, r1.out3, r2.out3, r3.out3, r4.out3, c1.out1, c2.out1, c3.out1, c4.out1 -> gt.fill, g_o
+}
+
+module OilHead box (0, 0) (2, 20) {
+  b = Literal<file="ents/oil_head.ent"> @(0, 0)
+  port w: in water @(0, 18, w)
+  port w_e: out water @(2, 18, e)
+  port w2_e: out water @(2, 0, e)
+  port cr: in crude-oil @(0, 20, w)
+  port cr_e: out crude-oil @(2, 20, e)
+  port g_e: in petroleum-gas @(2, 7, e)
+  port g: out petroleum-gas @(0, 7, w)
+  port l_e: in light-oil @(2, 9, e)
+  port l: out light-oil @(0, 9, w)
+  port h_e: in heavy-oil @(2, 11, e)
+  port h: out heavy-oil @(0, 11, w)
+  net nw: w -> w_e, w2_e
+  net ncr: cr -> cr_e
+  net ng: g_e -> g
+  net nl: l_e -> l
+  net nh: h_e -> h
+}
+
+# n segments in a row (4n refineries). Growing is Refinery<n+1> pasted at the same place.
+module Refinery<n = 1, heavy = 12500, light = 12500> box (0, 0) (2 + 34 * $n, 20) {
+  head = OilHead @(0, 0)
+  row = Stack<cell=OilSeg, heavy=$heavy, light=$light, n=$n, along=w_o> @(3, 0)
+  port water: in water @(0, 18, w) rate=(106 * $n)/s
+  port crude: in crude-oil @(0, 20, w) rate=(80 * $n)/s
+  port gas: out petroleum-gas @(0, 7, w) rate=(78 * $n)/s
+  port light_oil: out light-oil @(0, 9, w) rate=(36 * $n)/s
+  port heavy_oil: out heavy-oil @(0, 11, w) rate=(20 * $n)/s
+  net nw: water -> head.w
+  net nc: crude -> head.cr
+  net ng: head.g -> gas
+  net nl: head.l -> light_oil
+  net nh: head.h -> heavy_oil
+  net a: head.w_e -> row[0].w_i
+  net a2: head.w2_e -> row[0].w2_i
+  net b: head.cr_e -> row[0].cr_i
+  net c: row[0].g_o -> head.g_e
+  net d: row[0].l_o -> head.l_e
+  net e: row[0].h_o -> head.h_e
+}
