@@ -10,8 +10,8 @@ stops nothing, asks for no answer and leaves the exit code alone.
 The file, looked for from the plan's folder upward (or where ``FK_HINDSIGHT`` says; ``off`` keeps
 the account and says nothing, for a helper whose player is somebody else)::
 
-    plan: keystone/sketch.py            files whose change means the plan was thought about
-    blocks: keystone/modules/*.fk       the sources `makers` counts over
+    plan: keystone/PLAN.md             files whose change means the plan was thought about
+    blocks: keystone/blocks/*.fk        the sources `makers` counts over
 
     ## A name
     when: resumes >= 3 and hours >= 2

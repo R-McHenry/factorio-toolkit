@@ -7,6 +7,7 @@ from fk.facts.catalog import Catalog
 from fk.api import technologies
 C = Catalog.load(); T = technologies()
 SPARE = 2.0      # built to twice what is known: the first attempt found a need nobody had listed every few hours
+BLUE = 45      # a blue belt, things a second
 SUPPLIES = "iron-plate copper-plate steel-plate plastic-bar electronic-circuit advanced-circuit processing-unit low-density-structure stone coal petroleum-gas".split()
 STOP = {"iron-plate", "copper-plate", "stone", "coal", "petroleum-gas", "light-oil", "heavy-oil", "water", "steam", "crude-oil", "uranium-238", "uranium-235"}      # taken as they come; steel is counted, and the iron in it
 PACK = lambda n, *kinds: {f"{k}-science-pack": n for k in kinds}
@@ -68,7 +69,9 @@ if __name__ == "__main__":
         for s in SUPPLIES:
             us = sorted(((d.get(s, 0), u) for u, d in by[p]), reverse=True); t = sum(v for v, _ in us)
             if t: o.append(f"| {s.replace('-', ' ')} | {n(t)} | **{n(t * SPARE)}** | " + ", ".join(f"{u.split(':')[0] if 'science' not in u else u} {100 * v / t:.0f} %" for v, u in us[:3] if v / t > .04) + " |")
-        o.append("")
+        t = {i: sum(d.get(i, 0) for _, d in by[p]) for i in ("iron-plate", "steel-plate", "copper-plate")}
+        iron = t["iron-plate"] - 5 * t["steel-plate"]; b = lambda v: f"{v * SPARE / 60 / BLUE:.1f}"
+        o += ["", f"On blue belts, as built: {b(t['iron-plate'])} of iron if all of it travels as plates; with steel smelted at the patches **{b(iron)} of iron and {b(t['steel-plate'])} of steel**; {b(t['copper-plate'])} of copper.", ""]
     k, units, packs = research()
     o += ["## The whole research", "", f"{k} technologies, {units:,.0f} units, {units / 60:,.0f} minutes of packs at sixty: " + ", ".join(f"{i.replace('-science-pack', '')} {v:,.0f}" for i, v in sorted(packs.items(), key=lambda q: -q[1])) + ".", ""]
     tot = split({i: v for i, v in packs.items() if C.has_recipe(i) and i.split("-")[0] in ("automation", "logistic", "chemical", "production", "utility", "military")})
