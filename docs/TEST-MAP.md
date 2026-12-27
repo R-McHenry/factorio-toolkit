@@ -8,12 +8,12 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 223 |
-| Tests | 2324 |
+| Test files | 224 |
+| Tests | 2327 |
 | Of them xfail | 1 |
 | Tests naming no id | 57 |
-| Promises in SPEC.md | 300 |
-| Promises a test names | 287 |
+| Promises in SPEC.md | 301 |
+| Promises a test names | 288 |
 | Promises no test names | 13 |
 
 ## By part
@@ -25,7 +25,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 3. Who decides what | 7 | 6 | 1 | 24 |
 | 4. Nets | 14 | 14 | 0 | 118 |
 | 5. Asks | 9 | 9 | 0 | 75 |
-| 6. Judging and the verdict | 10 | 10 | 0 | 133 |
+| 6. Judging and the verdict | 11 | 11 | 0 | 136 |
 | 7. What stands | 7 | 7 | 0 | 74 |
 | 8. Sharing a belt | 4 | 4 | 0 | 50 |
 | 9. Reuse | 6 | 6 | 0 | 45 |
@@ -143,6 +143,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | J8 | 1 | test_sushi.py (1) |
 | J9 | 20 | test_judge_loose_pipe.py (4), test_judge_offnet.py (16) |
 | J10 | 4 | test_judge_ports.py (4) |
+| J11 | 3 | test_judge_hands.py (3) |
 
 ### 7. What stands
 
@@ -535,6 +536,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_judge_busy_lane.py | 8 | 0 | F1 P2 | C5 F1 |
 | test_judge_core.py | 40 | 0 | A4 A5 A6 A7 A8 B3 B9 C5 J1 J2 J3 J4 J5 J6 J7 N3 N5 | A4 A5 A6 A7 A8 F1 J1 J2 J3 J4 J5 J6 J7 N3 |
 | test_judge_fluid_mix.py | 3 | 0 | J1 | J1 |
+| test_judge_hands.py | 3 | 0 | J11 | J11 |
 | test_judge_lanes.py | 15 | 0 | E1 F1 G12 J1 N2 N5 N8 N10 Q9 | E1 F1 J1 N5 N8 N10 Q9 |
 | test_judge_loose_pipe.py | 4 | 0 | J9 | J9 |
 | test_judge_moving_lane.py | 2 | 0 | C5 F1 | C5 F1 |

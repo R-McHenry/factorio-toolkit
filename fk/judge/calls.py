@@ -25,6 +25,7 @@ from . import carriers as carriersmod
 from . import flat as flatmod
 from . import flow as flowmod
 from . import fluids as fluidsmod
+from . import hands as handsmod
 from . import lanes as lanesmod
 from . import leaks as leaksmod
 from . import offnet as offnetmod
@@ -145,6 +146,7 @@ def judge(design, layout, table, *, routed=None, options=None, catalog=None,
                 found.append(f)
         # J9: the design's own pipe on no net with only one side to it
         found += fluidsmod.one_sided(design, g, flat, cat)
+        found += handsmod.findings(design, g, flat, cat)       # J11
     unchecked = 0
     if only is None and offnetmod.owned(design, flat, g):
         # J9: the design's own belts no net's items come to: nothing above read them

@@ -364,6 +364,9 @@ Rails are left out.
   writes no net either. Items that come into the module where
   no net names a port are followed as anywhere, for no port speaks for them. A net written in the
   module, from port to port, has the inside read.
+- **J11.** A hand of the design's own with nothing standing where it takes or puts down is in no
+  net's reading. The judge names all such hands in one warning, `bare-hand`, with their cells; it
+  may be meant (overboard, into lava) and is not counted. Hands behind ports (J10) are not read.
 
 ## 7. What stands
 

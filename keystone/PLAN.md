@@ -258,11 +258,19 @@ Measured (`bench/chunks_*`; five of the cases asked again by me and alike within
 
 ## The ship to Aquilo
 
-Not drawn yet. Its guard was measured on a bare hull thirty wide, turrets fed for nothing, by way of Gleba and back (the helper's runs, `bench/aqship_rig.*`); railguns come from Aquilo, so it has none.
+**Drawn and flown (`blocks/aquilo_ship.fk`, `bench/aqship_*`): two copies each made four round trips from Nauvis by Gleba to Aquilo and home, 43 minutes a trip at some 40 km/s, on magazines, rockets, plates, power and fuel wholly their own, and no turret ran dry** (the helper's runs; not yet flown by me). On the fifth both lay still, not for want of rounds but from wear: one had used up its 150 spare walls and lost the pipes to its engines, the other lost the pump of its oxidizer and the tile beneath, and the hub never laid that tile again though it had 364.
+
+- 34 wide, 147 long, 3,020 tiles, 159 slots; eight collectors on the bow, 18 gun and 12 rocket turrets, five foundries, one reactor and 36 panels to start it. 92 rockets to build and 22 to stock.
+- Parked it makes 180 magazines and 56 to 60 rockets a minute; in flight its belts are always full.
+- It wears 40 to 80 walls and as many tiles a trip. So what it cannot live without stands twice or deep inside, and it carries four hundred of each for five trips.
+- From empty its belts want a hundred minutes over Nauvis before the gate lets it go.
+- Still to show: freight aboard, ten trips on end, the lost tile.
+
+What was measured before, on a bare hull thirty wide with its turrets fed for nothing:
 
 - **Guns for the small and the middle rocks, rockets for the big ones.** Magazines do nothing to a big rock, four rockets break it (bullet damage 5, explosives 6). Between Gleba and Aquilo at 33 km/s come 62 small, 21 middle and 8 big ones a minute; 12 rocket and 18 gun turrets used 105 magazines and 37 rockets a minute, 230 and 116 at the worst.
 - **33 km/s again.** At 51 and 60 a single trip already cost a turret, at 75 the hull went in pieces.
-- Metal looks short with furnaces: 25 chunks a minute wanted, nine caught. **Foundries on deck** make two and a quarter plates of an ore where a furnace makes one, for a little calcite the ice chunks give: eleven chunks do then, and some of the spare ice chunks are turned into metal.
+- **Foundries on deck** make two and a quarter plates of an ore where a furnace makes one, for a little calcite the ice chunks give: 312 ore for 700 plates, and metal is no longer short.
 - Power by one reactor, near 10 MW: sun out there is 60 %, 200 panels. It drinks 62 water a minute for a megawatt, three pieces of ice.
 - **It leaves port only with its belts full**: shown on the freighter, whose belts are read onto a wire to the hub; the stop waits for time and 700 rounds. More than 739 those belts do not hold, so a higher mark would keep it there for ever. Fuel belongs into the same condition.
 - It can only fly when purple, yellow, Vulcanus', Fulgora's and Gleba's packs are there: Aquilo asks 3,000 of nine kinds.

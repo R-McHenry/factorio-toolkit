@@ -1,0 +1,4 @@
+# the last two tiles of a chunk lane, running south, and the hand that throws into the hole beside them
+lane: fast-transport-belt 0,0 S control_behavior='{"circuit_read_hand_contents":true,"circuit_contents_read_mode":2}'
+fast-transport-belt 0,1 S
+over: fast-inserter 1,1 W

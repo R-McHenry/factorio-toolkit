@@ -1,0 +1,1 @@
+m: chemical-plant 0,0 recipe=$recipe items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'

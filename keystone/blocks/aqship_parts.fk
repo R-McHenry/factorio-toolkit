@@ -1,0 +1,29 @@
+# The machines of the Aquilo ship (blocks/aquilo_ship.fk) that stand on pipes, each with its efficiency modules; the
+# rest of the deck, hands and belts and crushers among it, is drawn by keystone/bench/aqship_gen.py.
+# fluid boxes are numbered by the recipe: one module for each shape a recipe has
+module Melt<recipe> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/aqship_foundry.ent", recipe=$recipe> @(0, 0)
+  port out1: out molten-iron @m.fluid3
+}
+module Cast<recipe> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/aqship_foundry.ent", recipe=$recipe> @(0, 0)
+  port in1: in molten-iron @m.fluid1
+}
+module ChemOut<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/aqship_chem.ent", recipe=$recipe> @(0, 0)
+  port out1: out water @m.fluid3
+}
+module ChemIn<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/aqship_chem.ent", recipe=$recipe> @(0, 0)
+  port in1: in water @m.fluid1
+}
+module ChemInOut<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/aqship_chem.ent", recipe=$recipe> @(0, 0)
+  port in1: in water @m.fluid1
+  port out1: out @m.fluid3
+}
+module Thruster box (-2, -2) (1, 2) {
+  m = Literal<file="ents/aqship_thruster.ent"> @(0, 0)
+  port fuel: in thruster-fuel @(-2, -2, w)
+  port ox: in thruster-oxidizer @(1, -2, e)
+}
