@@ -104,6 +104,14 @@ All of phase one, 28,000 pieces as drawn, takes 358,000 iron plates, 12,800 gree
 
 The order of building follows from the same sum. The power plant (7,700 iron) and the iron district (23,300, with 1,540 green circuits and 1,380 steel) come first, with the iron trunks in yellow; that much the opening has to make out of the small fields by the kit. From then on three thousand plates a minute pay for the rest.
 
+## The opening
+
+Everything phase one is built of hangs on 27 studies: some 2,000 red and 1,800 green packs and 350 blue, less what the kit knows. And the first true piece of the base, power and one furnace row of the iron district with a yellow trunk, wants some 25,000 iron all told, circuits and steel counted. So the opening has one task: **to reach that first row as soon as can be**, and nothing it builds has to last.
+
+1. *Home.* By the kit, on the small fields (iron -17,78; copper -46,31; coal 47,53; stone 66,-13): some 750 iron and 350 copper plates a minute, a small works for belts, hands, drills, furnaces, poles and pipes, and red and green packs at sixty a minute. The first attempt had 375 and 206 after 66 minutes and thirty packs a minute after 85; twice that is the aim, for both waits are the opening's length.
+2. *Steel, the first oil* at the kit's three wells, red circuits by a handful of machines: roboports and mines hang on them.
+3. *The arm east.* Ports and mines out to x 580, the nests cleared while they are few and small. Then the power plant and the first iron row; from there the base builds itself, in the order power, iron, trunks, copper, core from its north end down, oil.
+
 ## What I do not know yet
 
 - **Where the oil comes from.** Phase two asks for some 630 crude a second as built, half of it known need; a well starts near ten and sinks to two. Wells carry phase one. After that: coal made into oil (it wants Vulcanus's packs), modules that make more plastic of the same gas, or both.
