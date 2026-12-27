@@ -1,0 +1,138 @@
+# The smelter that stands at an ore field, on steel-furnace (37.5 plates a minute each, 0.0225 coal a second). Ports are all on
+# the west edge and never move; a row grows east, a segment at a time (<n+1> pasted at the same place).
+#   Plates<ore, plate, n>: n segments of 6 furnaces, 225 plates a minute each. 13 tall, 6 + 6n wide.
+#       ore  in, row 4: a fast belt, 3.75n a second, split to the outer lane of both input belts (15 a lane: n = 8 fills it)
+#       coal in, row 8: 0.135n a second, to the inner lane of both input belts
+#       out  out, row 6: 3.75n a second; n = 8 is a full fast belt, 1,800 a minute
+#   Steel<n>: n segments of 6 pairs (ore furnace hands to steel furnace), 45 steel a minute each. 21 tall, 7 + 6n wide.
+#       ore  in, row 4: 3.75n a second (n = 8 fills the fast belt: 360 steel a minute)
+#       coal in, row 8: 0.27n a second
+#       out  out, row 11: 0.75n a second, on one lane
+# Coal and ore share the input belts a lane each: coal is a thirtieth of the ore, so a belt of its own would carry next to
+# nothing and cost a row of height and a second hand a furnace. A lane is fed from one side only, so neither gets into the other's.
+import Furnace from "machines.fk"
+
+
+module PlateHead<ore, plate> box (0, 0) (5, 12) {
+  b = Literal<file="ents/smelter_plates_head.ent"> @(0, 0)
+  port ore_i: in $ore @(0, 4, w)
+  port coal_i: in coal @(0, 8, w)
+  port p_o: out $plate @(0, 6, w)
+  port p_i: in $plate @(5, 6, e)
+  port a_ore, a_coal: out $ore | coal @(5, 1, e)
+  port c_coal, c_ore: out coal | $ore @(5, 11, e)
+  net o: ore_i -> a_ore, c_ore
+  net c: coal_i -> a_coal, c_coal
+  net p: p_i -> p_o
+}
+
+module PlateSeg<ore, plate, hand = fast-inserter> box (0, 0) (5, 12) {
+  b = Literal<file="ents/smelter_plates_seg.ent", hand=$hand> @(0, 0)
+  t0 = Furnace<entity=steel-furnace, recipe=$plate, fuel=coal> @(1, 4)
+  t1 = Furnace<entity=steel-furnace, recipe=$plate, fuel=coal> @(3, 4)
+  t2 = Furnace<entity=steel-furnace, recipe=$plate, fuel=coal> @(5, 4)
+  u0 = Furnace<entity=steel-furnace, recipe=$plate, fuel=coal> @(1, 9)
+  u1 = Furnace<entity=steel-furnace, recipe=$plate, fuel=coal> @(3, 9)
+  u2 = Furnace<entity=steel-furnace, recipe=$plate, fuel=coal> @(5, 9)
+  port a_ore_i, a_coal_i: in $ore | coal @(0, 1, w)
+  port a_ore_o, a_coal_o: out $ore | coal @(5, 1, e)
+  port c_coal_i, c_ore_i: in coal | $ore @(0, 11, w)
+  port c_coal_o, c_ore_o: out coal | $ore @(5, 11, e)
+  port p_i: in $plate @(5, 6, e)
+  port p_o: out $plate @(0, 6, w)
+  net ao: a_ore_i -> a_ore_o, t0.feed, t1.feed, t2.feed
+  net ac: a_coal_i -> a_coal_o, t0.feed, t1.feed, t2.feed
+  net co: c_ore_i -> c_ore_o, u0.feed, u1.feed, u2.feed
+  net cc: c_coal_i -> c_coal_o, u0.feed, u1.feed, u2.feed
+  net p: p_i, t0.take, t1.take, t2.take, u0.take, u1.take, u2.take -> p_o
+}
+
+module Plates<ore = iron-ore, plate = iron-plate, n = 1> box (0, 0) (5 + 6 * $n, 12) {
+  head = PlateHead<ore=$ore, plate=$plate> @(0, 0)
+  row = Stack<cell=PlateSeg, ore=$ore, plate=$plate, n=$n, along=a_ore_o> @(6, 0)
+  port ore: in $ore @(0, 4, w) rate=(3.75 * $n)/s
+  port coal: in coal @(0, 8, w) rate=(0.135 * $n)/s
+  port out: out $plate @(0, 6, w) rate=(3.75 * $n)/s
+  net o: ore -> head.ore_i
+  net c: coal -> head.coal_i
+  net p: head.p_o -> out
+  net ao: head.a_ore -> row[0].a_ore_i
+  net ac: head.a_coal -> row[0].a_coal_i
+  net co: head.c_ore -> row[0].c_ore_i
+  net cc: head.c_coal -> row[0].c_coal_i
+  net back: row[0].p_o -> head.p_i
+}
+
+
+module SteelHead box (0, 0) (6, 20) {
+  b = Literal<file="ents/smelter_steel_head.ent"> @(0, 0)
+  port ore_i: in iron-ore @(0, 4, w)
+  port coal_i: in coal @(0, 8, w)
+  port s_o: out steel-plate @(0, 11, w)
+  port s_i: in steel-plate @(6, 9, e)
+  port r_i: in steel-plate @(6, 11, e)
+  port a_ore, a_coal: out iron-ore | coal @(6, 1, e)
+  port m_o: out coal @(6, 10, e)
+  port c_coal, c_ore: out coal | iron-ore @(6, 19, e)
+  net o: ore_i -> a_ore, c_ore
+  net c: coal_i -> a_coal, m_o, c_coal
+  net s: s_i, r_i -> s_o
+}
+
+module SteelSeg<hand = fast-inserter> box (0, 0) (5, 20) {
+  b = Literal<file="ents/smelter_steel_seg.ent", hand=$hand> @(0, 0)
+  t0 = Furnace<entity=steel-furnace, recipe=iron-plate, fuel=coal> @(1, 4)
+  t1 = Furnace<entity=steel-furnace, recipe=iron-plate, fuel=coal> @(3, 4)
+  t2 = Furnace<entity=steel-furnace, recipe=iron-plate, fuel=coal> @(5, 4)
+  ts0 = Furnace<entity=steel-furnace, recipe=steel-plate, fuel=coal> @(1, 7)
+  ts1 = Furnace<entity=steel-furnace, recipe=steel-plate, fuel=coal> @(3, 7)
+  ts2 = Furnace<entity=steel-furnace, recipe=steel-plate, fuel=coal> @(5, 7)
+  us0 = Furnace<entity=steel-furnace, recipe=steel-plate, fuel=coal> @(1, 14)
+  us1 = Furnace<entity=steel-furnace, recipe=steel-plate, fuel=coal> @(3, 14)
+  us2 = Furnace<entity=steel-furnace, recipe=steel-plate, fuel=coal> @(5, 14)
+  u0 = Furnace<entity=steel-furnace, recipe=iron-plate, fuel=coal> @(1, 17)
+  u1 = Furnace<entity=steel-furnace, recipe=iron-plate, fuel=coal> @(3, 17)
+  u2 = Furnace<entity=steel-furnace, recipe=iron-plate, fuel=coal> @(5, 17)
+  port a_ore_i, a_coal_i: in iron-ore | coal @(0, 1, w)
+  port a_ore_o, a_coal_o: out iron-ore | coal @(5, 1, e)
+  port m_i: in coal @(0, 10, w)
+  port m_o: out coal @(5, 10, e)
+  port c_coal_i, c_ore_i: in coal | iron-ore @(0, 19, w)
+  port c_coal_o, c_ore_o: out coal | iron-ore @(5, 19, e)
+  port s_i: in steel-plate @(5, 9, e)
+  port s_o: out steel-plate @(0, 9, w)
+  port r_i: in steel-plate @(5, 11, e)
+  port r_o: out steel-plate @(0, 11, w)
+  net ao: a_ore_i -> a_ore_o, t0.feed, t1.feed, t2.feed
+  net ac: a_coal_i -> a_coal_o, t0.feed, t1.feed, t2.feed
+  net m: m_i -> m_o, ts0.feed, ts1.feed, ts2.feed, us0.feed, us1.feed, us2.feed
+  net co: c_ore_i -> c_ore_o, u0.feed, u1.feed, u2.feed
+  net cc: c_coal_i -> c_coal_o, u0.feed, u1.feed, u2.feed
+
+  net ht0: t0.take -> ts0.feed
+  net ht1: t1.take -> ts1.feed
+  net ht2: t2.take -> ts2.feed
+  net hu0: u0.take -> us0.feed
+  net hu1: u1.take -> us1.feed
+  net hu2: u2.take -> us2.feed
+  net s: s_i, ts0.take, ts1.take, ts2.take -> s_o
+  net r: r_i, us0.take, us1.take, us2.take -> r_o
+}
+
+module Steel<n = 1> box (0, 0) (6 + 6 * $n, 20) {
+  head = SteelHead @(0, 0)
+  row = Stack<cell=SteelSeg, n=$n, along=a_ore_o> @(7, 0)
+  port ore: in iron-ore @(0, 4, w) rate=(3.75 * $n)/s
+  port coal: in coal @(0, 8, w) rate=(0.27 * $n)/s
+  port out: out steel-plate @(0, 11, w) rate=(0.75 * $n)/s
+  net o: ore -> head.ore_i
+  net c: coal -> head.coal_i
+  net st: head.s_o -> out
+  net ao: head.a_ore -> row[0].a_ore_i
+  net ac: head.a_coal -> row[0].a_coal_i
+  net m: head.m_o -> row[0].m_i
+  net co: head.c_ore -> row[0].c_ore_i
+  net cc: head.c_coal -> row[0].c_coal_i
+  net bs: row[0].s_o -> head.s_i
+  net br: row[0].r_o -> head.r_i
+}

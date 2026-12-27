@@ -72,3 +72,7 @@ Each is one shared supply, or a small user of them; each grows at its open end. 
 | block | what it is | measured |
 |---|---|---|
 | `blocks/circuits.fk` `Circuits<n>` | green circuits; a cell is 18 x 22, 720 a minute, 6 MW; two cells to a row of fast belts, more rows below | 720, 1,440, 2,880 a minute at 1, 2 and 2 x 2 cells; the second cell added to a running first and nothing of it touched |
+| `blocks/smelter.fk` `Plates<ore, plate, n>` | a row at an ore field, 225 plates a minute a segment of 6 columns, 13 high; 8 segments fill a fast belt | 675 and 1,800 at 3 and 8; on half the ore exactly half, coal cut for 25 minutes and back: full again in three; extended while running, nothing standing touched |
+| `blocks/smelter.fk` `Steel<n>` | the same, each ore furnace handing to a steel furnace, no plate travels; 45 a minute a segment, 21 high, 8 at most | 45, 135 and 360 at 1, 3 and 8; the same tests |
+
+Phase one, as built: iron 8 + 8 + 7 segments, steel 8 + 3, copper 8 + 4.
