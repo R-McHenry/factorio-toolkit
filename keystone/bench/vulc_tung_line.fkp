@@ -886,3 +886,4 @@ w 0 copper +power/b14 a/row/0/b/7
 e +power/join_rp roboport -134,-2
 e +power/join_bp big-electric-pole -137,-1
 w 0 copper +power/b2 +power/join_bp
+w 0 copper +power/seam +power/join_bp

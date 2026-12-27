@@ -19,7 +19,8 @@ def spot(name, near, ok=lambda c: True):
 rp, rc = spot("roboport", (-134, -2)); used |= rc
 bp, bc = spot("big-electric-pole", (rp[0] - 3, rp[1] + 1), lambda p: bool({(x + i, y + j) for x, y in cat.cells("big-electric-pole", p, 0) for i in (-1, 0, 1) for j in (-1, 0, 1)} & rc))
 text = open(os.path.join(ROOT, ".game", "mod", "vulc_tungsten.fkp")).read().rstrip("\n").split("\n")
-text += [f"e +power/join_rp roboport {rp[0]},{rp[1]}", f"e +power/join_bp big-electric-pole {bp[0]},{bp[1]}", "w 0 copper +power/b2 +power/join_bp"]
+text += [f"e +power/join_rp roboport {rp[0]},{rp[1]}", f"e +power/join_bp big-electric-pole {bp[0]},{bp[1]}", "w 0 copper +power/b2 +power/join_bp",
+         "w 0 copper +power/seam +power/join_bp"]      # and to the pole that stands: by b2 alone the port had no power until b2 stood, which only that port reaches
 open(os.path.join(H, "vulc_tung_line.fkp"), "w").write("\n".join(text) + "\n")
 lay = read_layout(os.path.join(H, "vulc_tung_line.fkp"))
 cells = sorted({c for e in lay.entities.values() for c in lay.cells(cat, e)})

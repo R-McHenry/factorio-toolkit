@@ -176,6 +176,7 @@ All were extended while running with nothing standing touched, and came back wit
 - Do not send less. Sixty-four piercing guns, or ninety-six at damage 3, fail, and a worm that lives runs on into the base and breaks up to four hundred pieces. Plain rounds want 120 guns at ten each. Mines do nothing to it.
 - The block weighs fourteen rockets, most of it rounds; the line eight.
 - A worm that sees nothing of ours sleeps; the base wakes this one.
+- **A port far out must have its power from what stands, not from what it is to build.** In my first run the line stopped for good at its first port: its pole hung on the next pole west, a ghost that only this port could reach. The helper's play had slipped past it by luck. Wired back to the standing pole, the line stood in sixteen minutes and gave 72 packs a minute again.
 
 So **from the first pod to sixty packs a minute is an hour and a half**, and 46 + 14 + 8 rockets.
 
