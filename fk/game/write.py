@@ -465,7 +465,7 @@ def _deck(want, catalog) -> set:
     cells, empty = set(), set()
     for e in want.entities.values():
         cells |= {tuple(c) for c in want.cells(catalog, e)}
-        rule = platform.edge_rule(e.name, want.dir(e))
+        rule = platform.edge_rule(e.name, want.dir(e) or 0)     # (a file leaves north out)
         if rule:
             x, y = want.xy(e)
             empty |= {(x + dx, y + dy) for dx, dy in rule[1]}

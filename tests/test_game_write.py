@@ -116,6 +116,13 @@ class PasteTest(GameCase):
                                       base.entity("a/b", "transport-belt", 5, 0, 0, {})])
         self.assertEqual(W._deck(lay, CAT), {(x, y) for x in (-1, 0, 1) for y in (0, 1)} | {(5, 0)})
 
+    def test_K26_Z9_a_collector_read_from_a_file_faces_north_when_none_is_said(self):
+        from fk.geom import Node
+        from fk.layout import Layout
+        base = Layout(name="t", node=Node("t"))
+        lay = base.with_entities(add=[base.entity("a/c", "asteroid-collector", 0, 0, None, {})])
+        self.assertEqual(W._deck(lay, CAT), {(x, y) for x in (-1, 0, 1) for y in (0, 1)})
+
     def test_X10_written_with_ghosts_a_paste_pastes_ghosts_even_on_a_free_game(self):
         g = self.game(free=True)
         W.paste(g, two(), ghosts=True, catalog=CAT)

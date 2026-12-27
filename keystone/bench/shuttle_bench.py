@@ -46,9 +46,7 @@ def setup():
     cells = ["%d,%d" % (x - 15, y - 77) for x, y in json.load(open(os.path.join(G, "cells.json")))]
     for i in range(0, len(cells), 300):
         lua("tiles", surf, *cells[i:i + 300])
-    # the paste ends in an error for the collectors (see shuttle_fixc.lua)
-    print(fk("paste", os.path.join(G, "shuttle.fkp"), "@-15,-77", "--sim", "--folder", G, "on", surf, ok=True))
-    print(lua("fixc", surf))
+    print(fk("paste", os.path.join(G, "shuttle.fkp"), "@-15,-77", "--sim", "--folder", G, "on", surf))
     print(lua("ins", surf))
 
 def parked(n=60):

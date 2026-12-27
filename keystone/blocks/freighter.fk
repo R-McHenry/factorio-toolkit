@@ -1,0 +1,58 @@
+# The plain freighter: the first ship to build. Nauvis to Vulcanus and back; it carries calcite, carbide and packs, and
+# lives off the chunks it catches by plain crushing alone. Written by keystone/bench/freighter_gen.py: change it there.
+# Compiled by freighter_make.py, measured by freighter_bench.py. Cells: x 0..29 (walls on 0 and 29), y from the bow.
+#   rows 0..10   4 collectors on the bow; 10 gun turrets, each fed from both ways of the rounds (rows 4 and 9)
+#   rows 11..23  the sorter, the chunk lanes (metal 6, carbon 12, ice 18; surplus overboard), 2 + 1 + 1 crushers,
+#                one collector on each flank
+#   rows 23..54  24 electric furnaces in three columns; three guns down each flank. The ore for the oxidizer comes off
+#                first, down column 2 under the guns, to the plant at the stern.
+#   rows 55..61  5 assemblers: firearm magazines; the splitter at column 18 sends them both ways
+#   rows 63..70  the hub and four cargo bays: 139 slots
+#   rows 72..91  ice melter, fuel and oxidizer plants (plain recipes), 3 thrusters; 24 solar panels where room is
+# It cruises at 30 km/s. Measured (freighter_bench.py): two such ships flew 20 round trips each, 4,500 calcite a trip
+# of 17.5 min, and lost one wall tile apiece; magazines made 210 a minute at most, asked 140 on average, 250 at most.
+# One wire the toolkit cannot draw (the hub has no circuit connector in its catalog): the hub's "read speed", signal V,
+# to the fuel and oxidizer plants, each enabled while V < the cruising speed. Set by freighter_bench.py, or by hand.
+# Research: space platform thrusters, Vulcanus, military and physical projectile damage 1 and 2 (300 red, 200 green
+# beyond military), bulk inserter, inserter capacity bonus 2, efficiency modules, construction robotics, stone walls.
+# the end of a chunk lane: what reaches it waits on the last two tiles, and a hand throws it into space once the lane holds more
+module Overboard<chunk, limit> buffer box (0, 0) (2, 1) {
+  b = Literal<file="ents/freighter_overboard.ent"> @(0, 0)
+  set over: circuit_enabled = true
+  set over: circuit_condition = {first_signal: {type: item, name: $chunk}, comparator: ">", constant: $limit}
+  wire lim red: lane -> over
+  port fill: in all @cells (0, 0)
+  port read: wire lane.circuit
+}
+
+module Freighter box (-1, -1) (30, 91) {
+  b = Literal<file="ents/freighter.ent"> @(0, 0)
+  om = Overboard<chunk=metallic-asteroid-chunk, limit=8> @(6, 21)
+  oc = Overboard<chunk=carbonic-asteroid-chunk, limit=6> @(12, 21)
+  oo = Overboard<chunk=oxide-asteroid-chunk, limit=6> @(18, 21)
+  oi = Overboard<chunk=ice, limit=12> @(24, 80)
+  port c0: in metallic-asteroid-chunk, carbonic-asteroid-chunk, oxide-asteroid-chunk @cells (6, 3)
+  port c1: in metallic-asteroid-chunk, carbonic-asteroid-chunk, oxide-asteroid-chunk @cells (12, 3)
+  port c2: in metallic-asteroid-chunk, carbonic-asteroid-chunk, oxide-asteroid-chunk @cells (18, 3)
+  port c3: in metallic-asteroid-chunk, carbonic-asteroid-chunk, oxide-asteroid-chunk @cells (23, 3)
+  port c4: in metallic-asteroid-chunk, carbonic-asteroid-chunk, oxide-asteroid-chunk @cells (3, 15)
+  port c5: in metallic-asteroid-chunk, carbonic-asteroid-chunk, oxide-asteroid-chunk @cells (26, 15)
+  port carbon0: in carbon @cells (17, 14)
+  port ice0: in ice @cells (23, 14)
+  port ore0: in iron-ore @cells (11, 14)
+  port ore_0: out iron-ore @cells (17, 51)
+  port ore_1: out iron-ore @cells (5, 51)
+  port ore_2: out iron-ore @cells (7, 71)
+  port plate0: in iron-plate @cells (11, 27)
+  port plate1: in iron-plate @cells (23, 27)
+  port plate_0: out iron-plate @cells (7, 55)
+  port mags0: in firearm-magazine @cells (7, 61)
+  port mags_0: out firearm-magazine @cells (24, 4)
+  port mags_1: out firearm-magazine @cells (5, 9)
+  net chunks limited "the lanes end in overboard hands": c0, c1, c2, c3, c4, c5 -> om.fill, oc.fill, oo.fill
+  net column24 limited "crushers stop on a full lane; surplus ice goes overboard": carbon0, ice0 -> oi.fill
+  net ore: ore0 -> ore_0, ore_1, ore_2
+  net plate: plate0, plate1 -> plate_0
+  net mags: mags0 -> mags_0, mags_1
+}
+s = Freighter @(0, 0)

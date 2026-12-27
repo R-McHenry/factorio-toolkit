@@ -1,0 +1,1021 @@
+# the plain freighter's deck, drawn by keystone/bench/freighter_gen.py: see keystone/blocks/freighter.fk
+space-platform-hub 12,67
+cargo-bay 18,65
+cargo-bay 18,69
+cargo-bay 22,65
+cargo-bay 22,69
+asteroid-collector 6,0 N
+inserter 6,2 N
+asteroid-collector 12,0 N
+inserter 12,2 N
+asteroid-collector 18,0 N
+inserter 18,2 N
+asteroid-collector 23,0 N
+inserter 23,2 N
+asteroid-collector 0,15 W
+inserter 2,15 W
+asteroid-collector 29,15 E
+inserter 27,15 E
+underground-belt 4,13 N ug=in
+underground-belt 4,10 N ug=out
+transport-belt 4,9 N
+transport-belt 4,8 N
+transport-belt 4,7 N
+transport-belt 4,6 N
+transport-belt 4,5 N
+transport-belt 4,4 E
+transport-belt 5,4 E
+transport-belt 6,4 E
+transport-belt 7,4 E
+transport-belt 8,4 E
+transport-belt 9,4 E
+transport-belt 10,4 E
+transport-belt 11,4 E
+transport-belt 12,4 E
+transport-belt 13,4 E
+transport-belt 14,4 E
+transport-belt 15,4 E
+transport-belt 16,4 E
+transport-belt 17,4 E
+transport-belt 18,4 E
+transport-belt 19,4 E
+transport-belt 20,4 E
+transport-belt 21,4 E
+transport-belt 22,4 E
+transport-belt 23,4 E
+transport-belt 24,4 E
+gun-turret 6,7
+inserter 6,5 N
+inserter 6,8 S
+gun-turret 8,7
+inserter 8,5 N
+inserter 8,8 S
+gun-turret 10,7
+inserter 10,5 N
+inserter 10,8 S
+gun-turret 12,7
+inserter 12,5 N
+inserter 12,8 S
+gun-turret 14,7
+inserter 14,5 N
+inserter 14,8 S
+gun-turret 16,7
+inserter 16,5 N
+inserter 16,8 S
+gun-turret 18,7
+inserter 18,5 N
+inserter 18,8 S
+gun-turret 20,7
+inserter 20,5 N
+inserter 20,8 S
+gun-turret 22,7
+inserter 22,5 N
+inserter 22,8 S
+gun-turret 24,7
+inserter 24,5 N
+inserter 24,8 S
+transport-belt 26,15 N
+transport-belt 26,14 N
+transport-belt 26,13 N
+transport-belt 26,12 N
+transport-belt 26,11 N
+transport-belt 26,10 N
+transport-belt 26,9 N
+transport-belt 26,8 N
+transport-belt 26,7 N
+transport-belt 26,6 N
+transport-belt 26,5 N
+transport-belt 26,4 N
+transport-belt 26,3 W
+transport-belt 25,3 W
+transport-belt 24,3 W
+transport-belt 23,3 W
+transport-belt 22,3 W
+transport-belt 21,3 W
+transport-belt 20,3 W
+transport-belt 19,3 W
+transport-belt 18,3 W
+transport-belt 17,3 W
+transport-belt 16,3 W
+transport-belt 15,3 W
+transport-belt 14,3 W
+transport-belt 13,3 W
+transport-belt 12,3 W
+transport-belt 11,3 W
+transport-belt 10,3 W
+transport-belt 9,3 W
+transport-belt 8,3 W
+transport-belt 7,3 W
+transport-belt 6,3 W
+transport-belt 5,3 W
+transport-belt 4,3 W
+transport-belt 3,3 S
+transport-belt 3,4 S
+transport-belt 3,5 S
+transport-belt 3,6 S
+transport-belt 3,7 S
+transport-belt 3,8 S
+transport-belt 3,9 S
+transport-belt 3,10 S
+transport-belt 3,11 E
+transport-belt 3,15 N
+transport-belt 3,14 N
+transport-belt 3,13 N
+transport-belt 3,12 N
+gun-turret 2,29
+inserter 3,28 E
+gun-turret 28,29
+inserter 26,28 W
+gun-turret 2,39
+inserter 3,38 E
+gun-turret 28,39
+inserter 26,38 W
+gun-turret 2,49
+inserter 3,48 E
+gun-turret 28,49
+inserter 26,48 W
+transport-belt 4,11 E
+sm: splitter 5,12 E filter=metallic-asteroid-chunk output_priority=right
+transport-belt 6,12 S
+transport-belt 6,11 E
+transport-belt 7,11 E
+transport-belt 8,11 E
+transport-belt 9,11 E
+transport-belt 10,11 E
+sc: splitter 11,12 E filter=carbonic-asteroid-chunk output_priority=right
+transport-belt 12,12 S
+transport-belt 12,11 E
+transport-belt 13,11 E
+transport-belt 14,11 E
+transport-belt 15,11 E
+transport-belt 16,11 E
+transport-belt 17,11 E
+transport-belt 18,11 S
+transport-belt 18,12 S
+transport-belt 18,13 S
+transport-belt 18,14 S
+transport-belt 18,15 S
+transport-belt 18,16 S
+transport-belt 18,17 S
+transport-belt 18,18 S
+transport-belt 18,19 S
+transport-belt 18,20 S
+transport-belt 6,13 S
+transport-belt 6,14 S
+transport-belt 6,15 S
+transport-belt 6,16 S
+transport-belt 6,17 S
+transport-belt 6,18 S
+transport-belt 6,19 S
+transport-belt 6,20 S
+transport-belt 12,13 S
+transport-belt 12,14 S
+transport-belt 12,15 S
+transport-belt 12,16 S
+transport-belt 12,17 S
+transport-belt 12,18 S
+transport-belt 12,19 S
+transport-belt 12,20 S
+crusher 9,15 recipe=metallic-asteroid-crushing items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 7,14 W
+inserter 7,16 E filter=metallic-asteroid-chunk
+bulk-inserter 10,14 W filter=iron-ore
+bulk-inserter 10,15 W filter=iron-ore
+crusher 9,19 recipe=metallic-asteroid-crushing items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 7,18 W
+inserter 7,20 E filter=metallic-asteroid-chunk
+bulk-inserter 10,18 W filter=iron-ore
+bulk-inserter 10,19 W filter=iron-ore
+crusher 15,15 recipe=carbonic-asteroid-crushing items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 13,14 W
+inserter 13,16 E filter=carbonic-asteroid-chunk
+inserter 16,14 W filter=carbon
+crusher 21,15 recipe=oxide-asteroid-crushing items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 19,14 W
+inserter 19,16 E filter=oxide-asteroid-chunk
+inserter 22,14 W filter=ice
+fast-transport-belt 11,14 S
+fast-transport-belt 11,15 S
+fast-transport-belt 11,16 S
+fast-transport-belt 11,17 S
+fast-transport-belt 11,18 S
+fast-transport-belt 11,19 S
+fast-transport-belt 11,20 S
+fast-transport-belt 11,21 S
+fast-transport-belt 11,22 S
+transport-belt 23,14 S
+transport-belt 23,15 S
+transport-belt 23,16 S
+transport-belt 23,17 S
+transport-belt 23,18 S
+transport-belt 23,19 S
+transport-belt 23,20 S
+transport-belt 23,21 E
+transport-belt 24,21 S
+transport-belt 24,22 S
+transport-belt 24,23 S
+transport-belt 24,24 S
+transport-belt 24,25 S
+transport-belt 24,26 S
+transport-belt 24,27 S
+transport-belt 24,28 S
+transport-belt 24,29 S
+transport-belt 24,30 S
+transport-belt 24,31 S
+transport-belt 24,32 S
+transport-belt 24,33 S
+transport-belt 24,34 S
+transport-belt 24,35 S
+transport-belt 24,36 S
+transport-belt 24,37 S
+transport-belt 24,38 S
+transport-belt 24,39 S
+transport-belt 24,40 S
+transport-belt 24,41 S
+transport-belt 24,42 S
+transport-belt 24,43 S
+transport-belt 24,44 S
+transport-belt 24,45 S
+transport-belt 24,46 S
+transport-belt 24,47 S
+transport-belt 24,48 S
+transport-belt 24,49 S
+transport-belt 24,50 S
+transport-belt 24,51 S
+transport-belt 24,52 S
+transport-belt 24,53 S
+transport-belt 24,54 S
+transport-belt 24,55 S
+transport-belt 24,56 S
+transport-belt 24,57 S
+transport-belt 24,58 S
+transport-belt 24,59 S
+transport-belt 24,60 S
+transport-belt 24,61 S
+transport-belt 24,62 S
+transport-belt 24,63 S
+transport-belt 24,64 S
+transport-belt 24,65 S
+transport-belt 24,66 S
+transport-belt 24,67 S
+transport-belt 24,68 S
+transport-belt 24,69 S
+transport-belt 24,70 S
+transport-belt 24,71 S
+transport-belt 24,72 S
+transport-belt 24,73 S
+transport-belt 24,74 S
+transport-belt 24,75 S
+transport-belt 24,76 S
+transport-belt 24,77 S
+transport-belt 24,78 S
+transport-belt 24,79 S
+transport-belt 17,14 S
+transport-belt 17,15 S
+transport-belt 17,16 S
+transport-belt 17,17 S
+transport-belt 17,18 S
+transport-belt 17,19 S
+transport-belt 17,20 S
+transport-belt 17,21 S
+transport-belt 17,22 S
+transport-belt 17,23 S
+transport-belt 17,24 E
+transport-belt 18,24 E
+transport-belt 19,24 E
+transport-belt 20,24 E
+transport-belt 21,24 E
+transport-belt 22,24 E
+transport-belt 23,24 E
+fast-splitter 10,23 S
+fast-transport-belt 10,24 W
+fast-transport-belt 9,24 W
+fast-splitter 8,24 W output_priority=left
+fast-transport-belt 7,24 W
+fast-transport-belt 6,24 W
+fast-transport-belt 5,24 S
+fast-transport-belt 5,25 S
+fast-transport-belt 5,26 S
+fast-transport-belt 5,27 S
+fast-transport-belt 5,28 S
+fast-transport-belt 5,29 S
+fast-transport-belt 5,30 S
+fast-transport-belt 5,31 S
+fast-transport-belt 5,32 S
+fast-transport-belt 5,33 S
+fast-transport-belt 5,34 S
+fast-transport-belt 5,35 S
+fast-transport-belt 5,36 S
+fast-transport-belt 5,37 S
+fast-transport-belt 5,38 S
+fast-transport-belt 5,39 S
+fast-transport-belt 5,40 S
+fast-transport-belt 5,41 S
+fast-transport-belt 5,42 S
+fast-transport-belt 5,43 S
+fast-transport-belt 5,44 S
+fast-transport-belt 5,45 S
+fast-transport-belt 5,46 S
+fast-transport-belt 5,47 S
+fast-transport-belt 5,48 S
+fast-transport-belt 5,49 S
+fast-transport-belt 5,50 S
+fast-transport-belt 5,51 S
+transport-belt 7,25 W
+underground-belt 6,25 W ug=in
+underground-belt 3,25 W ug=out
+transport-belt 2,25 S
+transport-belt 2,26 S
+underground-belt 2,27 S ug=in
+underground-belt 2,30 S ug=out
+underground-belt 2,37 S ug=in
+underground-belt 2,40 S ug=out
+underground-belt 2,47 S ug=in
+underground-belt 2,50 S ug=out
+transport-belt 2,31 S
+transport-belt 2,32 S
+transport-belt 2,33 S
+transport-belt 2,34 S
+transport-belt 2,35 S
+transport-belt 2,36 S
+transport-belt 2,41 S
+transport-belt 2,42 S
+transport-belt 2,43 S
+transport-belt 2,44 S
+transport-belt 2,45 S
+transport-belt 2,46 S
+transport-belt 2,51 S
+transport-belt 2,52 S
+transport-belt 2,53 S
+transport-belt 2,54 S
+transport-belt 2,55 S
+transport-belt 2,56 S
+transport-belt 2,57 S
+transport-belt 2,58 S
+transport-belt 2,59 S
+transport-belt 2,60 S
+transport-belt 2,61 S
+transport-belt 2,62 S
+transport-belt 2,63 S
+transport-belt 2,64 S
+transport-belt 2,65 S
+transport-belt 2,66 S
+transport-belt 2,67 S
+transport-belt 2,68 S
+transport-belt 2,69 S
+transport-belt 2,70 S
+transport-belt 2,71 E
+transport-belt 3,71 E
+transport-belt 4,71 E
+transport-belt 5,71 E
+transport-belt 6,71 E
+transport-belt 7,71 E
+fast-transport-belt 11,24 S
+fast-transport-belt 11,25 E
+fast-transport-belt 12,25 E
+fast-transport-belt 13,25 E
+fast-transport-belt 14,25 E
+fast-transport-belt 15,25 E
+fast-transport-belt 16,25 E
+fast-transport-belt 17,25 S
+fast-transport-belt 17,26 S
+fast-transport-belt 17,27 S
+fast-transport-belt 17,28 S
+fast-transport-belt 17,29 S
+fast-transport-belt 17,30 S
+fast-transport-belt 17,31 S
+fast-transport-belt 17,32 S
+fast-transport-belt 17,33 S
+fast-transport-belt 17,34 S
+fast-transport-belt 17,35 S
+fast-transport-belt 17,36 S
+fast-transport-belt 17,37 S
+fast-transport-belt 17,38 S
+fast-transport-belt 17,39 S
+fast-transport-belt 17,40 S
+fast-transport-belt 17,41 S
+fast-transport-belt 17,42 S
+fast-transport-belt 17,43 S
+fast-transport-belt 17,44 S
+fast-transport-belt 17,45 S
+fast-transport-belt 17,46 S
+fast-transport-belt 17,47 S
+fast-transport-belt 17,48 S
+fast-transport-belt 17,49 S
+fast-transport-belt 17,50 S
+fast-transport-belt 17,51 S
+electric-furnace 8,27 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+electric-furnace 14,27 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+electric-furnace 20,27 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 6,27 W
+inserter 10,27 W
+inserter 12,27 E
+inserter 16,27 E
+inserter 18,27 W
+inserter 22,27 W
+electric-furnace 8,30 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+electric-furnace 14,30 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+electric-furnace 20,30 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 6,30 W
+inserter 10,30 W
+inserter 12,30 E
+inserter 16,30 E
+inserter 18,30 W
+inserter 22,30 W
+electric-furnace 8,34 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+electric-furnace 14,34 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+electric-furnace 20,34 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 6,34 W
+inserter 10,34 W
+inserter 12,34 E
+inserter 16,34 E
+inserter 18,34 W
+inserter 22,34 W
+electric-furnace 8,37 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+electric-furnace 14,37 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+electric-furnace 20,37 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 6,37 W
+inserter 10,37 W
+inserter 12,37 E
+inserter 16,37 E
+inserter 18,37 W
+inserter 22,37 W
+electric-furnace 8,41 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+electric-furnace 14,41 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+electric-furnace 20,41 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 6,41 W
+inserter 10,41 W
+inserter 12,41 E
+inserter 16,41 E
+inserter 18,41 W
+inserter 22,41 W
+electric-furnace 8,44 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+electric-furnace 14,44 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+electric-furnace 20,44 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 6,44 W
+inserter 10,44 W
+inserter 12,44 E
+inserter 16,44 E
+inserter 18,44 W
+inserter 22,44 W
+electric-furnace 8,48 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+electric-furnace 14,48 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+electric-furnace 20,48 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 6,48 W
+inserter 10,48 W
+inserter 12,48 E
+inserter 16,48 E
+inserter 18,48 W
+inserter 22,48 W
+electric-furnace 8,51 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+electric-furnace 14,51 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+electric-furnace 20,51 recipe=iron-plate items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 6,51 W
+inserter 10,51 W
+inserter 12,51 E
+inserter 16,51 E
+inserter 18,51 W
+inserter 22,51 W
+fast-transport-belt 11,27 S
+fast-transport-belt 11,28 S
+fast-transport-belt 11,29 S
+fast-transport-belt 11,30 S
+fast-transport-belt 11,31 S
+fast-transport-belt 11,32 S
+fast-transport-belt 11,33 S
+fast-transport-belt 11,34 S
+fast-transport-belt 11,35 S
+fast-transport-belt 11,36 S
+fast-transport-belt 11,37 S
+fast-transport-belt 11,38 S
+fast-transport-belt 11,39 S
+fast-transport-belt 11,40 S
+fast-transport-belt 11,41 S
+fast-transport-belt 11,42 S
+fast-transport-belt 11,43 S
+fast-transport-belt 11,44 S
+fast-transport-belt 11,45 S
+fast-transport-belt 11,46 S
+fast-transport-belt 11,47 S
+fast-transport-belt 11,48 S
+fast-transport-belt 11,49 S
+fast-transport-belt 11,50 S
+fast-transport-belt 11,51 S
+fast-transport-belt 11,52 S
+fast-transport-belt 11,53 S
+fast-transport-belt 11,54 E
+fast-transport-belt 12,54 E
+fast-transport-belt 13,54 E
+fast-transport-belt 14,54 E
+fast-transport-belt 15,54 E
+fast-transport-belt 16,54 E
+fast-transport-belt 17,54 E
+fast-underground-belt 18,54 E ug=in
+fast-underground-belt 20,54 E ug=out
+fast-transport-belt 21,54 S
+fast-transport-belt 23,27 S
+fast-transport-belt 23,28 S
+fast-transport-belt 23,29 S
+fast-transport-belt 23,30 S
+fast-transport-belt 23,31 S
+fast-transport-belt 23,32 S
+fast-transport-belt 23,33 S
+fast-transport-belt 23,34 S
+fast-transport-belt 23,35 S
+fast-transport-belt 23,36 S
+fast-transport-belt 23,37 S
+fast-transport-belt 23,38 S
+fast-transport-belt 23,39 S
+fast-transport-belt 23,40 S
+fast-transport-belt 23,41 S
+fast-transport-belt 23,42 S
+fast-transport-belt 23,43 S
+fast-transport-belt 23,44 S
+fast-transport-belt 23,45 S
+fast-transport-belt 23,46 S
+fast-transport-belt 23,47 S
+fast-transport-belt 23,48 S
+fast-transport-belt 23,49 S
+fast-transport-belt 23,50 S
+fast-transport-belt 23,51 S
+fast-transport-belt 23,52 S
+fast-transport-belt 23,53 S
+fast-transport-belt 23,54 S
+fast-transport-belt 23,55 W
+fast-transport-belt 22,55 W
+fast-transport-belt 21,55 W
+fast-transport-belt 20,55 W
+fast-transport-belt 19,55 W
+fast-transport-belt 18,55 W
+fast-transport-belt 17,55 W
+fast-transport-belt 16,55 W
+fast-transport-belt 15,55 W
+fast-transport-belt 14,55 W
+fast-transport-belt 13,55 W
+fast-transport-belt 12,55 W
+fast-transport-belt 11,55 W
+fast-transport-belt 10,55 W
+fast-transport-belt 9,55 W
+fast-transport-belt 8,55 W
+fast-transport-belt 7,55 W
+assembling-machine-2 7,58 recipe=firearm-magazine items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+bulk-inserter 7,56 N
+inserter 7,60 N
+assembling-machine-2 10,58 recipe=firearm-magazine items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+bulk-inserter 10,56 N
+inserter 10,60 N
+assembling-machine-2 13,58 recipe=firearm-magazine items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+bulk-inserter 13,56 N
+inserter 13,60 N
+assembling-machine-2 16,58 recipe=firearm-magazine items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+bulk-inserter 16,56 N
+inserter 16,60 N
+assembling-machine-2 22,58 recipe=firearm-magazine items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+bulk-inserter 22,56 N
+inserter 22,60 N
+transport-belt 7,61 E
+transport-belt 8,61 E
+transport-belt 9,61 E
+transport-belt 10,61 E
+transport-belt 11,61 E
+transport-belt 12,61 E
+transport-belt 13,61 E
+transport-belt 14,61 E
+transport-belt 15,61 E
+transport-belt 16,61 E
+transport-belt 17,61 E
+fast-inserter 9,62 S filter=firearm-magazine
+fast-inserter 10,62 S filter=firearm-magazine
+fast-inserter 11,62 S filter=firearm-magazine
+fast-inserter 12,62 S filter=firearm-magazine
+splitter 18,61 E
+transport-belt 19,61 E
+transport-belt 20,61 E
+transport-belt 21,61 E
+transport-belt 22,61 E
+underground-belt 23,61 E ug=in
+underground-belt 25,61 E ug=out
+transport-belt 26,61 N
+transport-belt 26,60 W
+transport-belt 25,60 N
+transport-belt 25,59 N
+transport-belt 25,58 N
+transport-belt 25,57 N
+transport-belt 25,56 N
+transport-belt 25,55 N
+transport-belt 25,54 N
+transport-belt 25,53 N
+transport-belt 25,52 N
+transport-belt 25,51 N
+transport-belt 25,50 N
+transport-belt 25,49 N
+transport-belt 25,48 N
+transport-belt 25,47 N
+transport-belt 25,46 N
+transport-belt 25,45 N
+transport-belt 25,44 N
+transport-belt 25,43 N
+transport-belt 25,42 N
+transport-belt 25,41 N
+transport-belt 25,40 N
+transport-belt 25,39 N
+transport-belt 25,38 N
+transport-belt 25,37 N
+transport-belt 25,36 N
+transport-belt 25,35 N
+transport-belt 25,34 N
+transport-belt 25,33 N
+transport-belt 25,32 N
+transport-belt 25,31 N
+transport-belt 25,30 N
+transport-belt 25,29 N
+transport-belt 25,28 N
+transport-belt 25,27 N
+transport-belt 25,26 N
+transport-belt 25,25 N
+transport-belt 25,24 N
+transport-belt 25,23 N
+transport-belt 25,22 N
+transport-belt 25,21 N
+transport-belt 25,20 N
+transport-belt 25,19 N
+transport-belt 25,18 N
+transport-belt 25,17 N
+transport-belt 25,16 N
+transport-belt 25,15 N
+transport-belt 25,14 N
+transport-belt 25,13 N
+transport-belt 25,12 N
+transport-belt 25,11 N
+transport-belt 25,10 N
+transport-belt 25,9 W
+transport-belt 24,9 W
+transport-belt 23,9 W
+transport-belt 22,9 W
+transport-belt 21,9 W
+transport-belt 20,9 W
+transport-belt 19,9 W
+transport-belt 18,9 W
+transport-belt 17,9 W
+transport-belt 16,9 W
+transport-belt 15,9 W
+transport-belt 14,9 W
+transport-belt 13,9 W
+transport-belt 12,9 W
+transport-belt 11,9 W
+transport-belt 10,9 W
+transport-belt 9,9 W
+transport-belt 8,9 W
+transport-belt 7,9 W
+transport-belt 6,9 W
+transport-belt 5,9 W
+transport-belt 19,60 N
+underground-belt 19,56 N ug=in
+underground-belt 19,54 N ug=out
+transport-belt 19,59 N
+transport-belt 19,58 N
+transport-belt 19,57 N
+transport-belt 19,53 W
+transport-belt 18,53 W
+transport-belt 17,53 W
+transport-belt 16,53 W
+transport-belt 15,53 W
+transport-belt 14,53 W
+transport-belt 13,53 W
+underground-belt 12,53 W ug=in
+underground-belt 10,53 W ug=out
+transport-belt 9,53 W
+transport-belt 8,53 W
+transport-belt 7,53 W
+transport-belt 6,53 W
+transport-belt 5,53 W
+transport-belt 4,53 N
+transport-belt 4,52 N
+transport-belt 4,51 N
+transport-belt 4,50 N
+transport-belt 4,49 N
+transport-belt 4,48 N
+transport-belt 4,47 N
+transport-belt 4,46 N
+transport-belt 4,45 N
+transport-belt 4,44 N
+transport-belt 4,43 N
+transport-belt 4,42 N
+transport-belt 4,41 N
+transport-belt 4,40 N
+transport-belt 4,39 N
+transport-belt 4,38 N
+transport-belt 4,37 N
+transport-belt 4,36 N
+transport-belt 4,35 N
+transport-belt 4,34 N
+transport-belt 4,33 N
+transport-belt 4,32 N
+transport-belt 4,31 N
+transport-belt 4,30 N
+transport-belt 4,29 N
+transport-belt 4,28 N
+transport-belt 4,27 N
+transport-belt 4,26 N
+transport-belt 4,25 N
+transport-belt 4,24 N
+transport-belt 4,23 N
+transport-belt 4,22 N
+transport-belt 4,21 N
+transport-belt 4,20 N
+transport-belt 4,19 N
+transport-belt 4,18 N
+transport-belt 4,17 N
+transport-belt 4,16 N
+transport-belt 4,15 N
+transport-belt 4,14 N
+melter: chemical-plant 21,74 recipe=ice-melting items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+inserter 23,74 E filter=ice
+fuelp: chemical-plant 21,79 recipe=thruster-fuel items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+inserter 23,79 E filter=carbon
+oxp: chemical-plant 7,74 recipe=thruster-oxidizer items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+inserter 7,72 N
+pipe 20,76
+pipe 20,77
+pipe 22,76
+pipe 22,77
+pipe 10,77
+pipe 11,77
+pipe 12,77
+pipe 13,77
+pipe 14,77
+pipe 15,77
+pipe 16,77
+pipe 17,77
+pipe 18,77
+pipe 19,77
+pipe 10,72
+pipe 10,73
+pipe 10,74
+pipe 10,75
+pipe 10,76
+pipe 9,72
+pipe 8,72
+pipe 20,81
+pipe 20,82
+pipe 20,83
+pipe 5,83
+pipe 6,83
+pipe 7,83
+pipe 8,83
+pipe 9,83
+pipe 10,83
+pipe 11,83
+pipe 12,83
+pipe 13,83
+pipe 14,83
+pipe 15,83
+pipe 16,83
+pipe 17,83
+pipe 18,83
+pipe 19,83
+pipe 6,76
+pipe 6,77
+pipe 6,78
+pipe 6,79
+pipe 6,80
+pipe 6,81
+pipe-to-ground 6,82 N
+pipe-to-ground 6,84 S
+pipe 6,85
+pipe 7,85
+pipe 8,85
+pipe 9,85
+pipe 10,85
+pipe 11,85
+pipe 12,85
+pipe 13,85
+pipe 14,85
+pipe 15,85
+pipe 16,85
+pipe 17,85
+pipe 18,85
+pipe 19,85
+pipe 20,85
+pipe 21,85
+pipe 22,85
+pipe 23,85
+pipe 24,85
+pipe-to-ground 5,84 N
+pipe-to-ground 5,86 S
+pipe 5,87
+pipe-to-ground 12,84 N
+pipe-to-ground 12,86 S
+pipe 12,87
+pipe-to-ground 19,84 N
+pipe-to-ground 19,86 S
+pipe 19,87
+pipe 10,86
+pipe 10,87
+pipe 17,86
+pipe 17,87
+pipe 24,86
+pipe 24,87
+thruster 8,89
+thruster 15,89
+thruster 22,89
+stone-wall 0,1
+stone-wall 29,1
+stone-wall 0,2
+stone-wall 29,2
+stone-wall 0,3
+stone-wall 29,3
+stone-wall 0,4
+stone-wall 29,4
+stone-wall 0,5
+stone-wall 29,5
+stone-wall 0,6
+stone-wall 29,6
+stone-wall 0,7
+stone-wall 29,7
+stone-wall 0,8
+stone-wall 29,8
+stone-wall 0,9
+stone-wall 29,9
+stone-wall 0,10
+stone-wall 29,10
+stone-wall 0,11
+stone-wall 29,11
+stone-wall 0,12
+stone-wall 29,12
+stone-wall 0,13
+stone-wall 29,13
+stone-wall 0,17
+stone-wall 29,17
+stone-wall 0,18
+stone-wall 29,18
+stone-wall 0,19
+stone-wall 29,19
+stone-wall 0,20
+stone-wall 29,20
+stone-wall 0,21
+stone-wall 29,21
+stone-wall 0,22
+stone-wall 29,22
+stone-wall 0,23
+stone-wall 29,23
+stone-wall 0,24
+stone-wall 29,24
+stone-wall 0,25
+stone-wall 29,25
+stone-wall 0,26
+stone-wall 29,26
+stone-wall 0,27
+stone-wall 29,27
+stone-wall 0,28
+stone-wall 29,28
+stone-wall 0,29
+stone-wall 29,29
+stone-wall 0,30
+stone-wall 29,30
+stone-wall 0,31
+stone-wall 29,31
+stone-wall 0,32
+stone-wall 29,32
+stone-wall 0,33
+stone-wall 29,33
+stone-wall 0,34
+stone-wall 29,34
+stone-wall 0,35
+stone-wall 29,35
+stone-wall 0,36
+stone-wall 29,36
+stone-wall 0,37
+stone-wall 29,37
+stone-wall 0,38
+stone-wall 29,38
+stone-wall 0,39
+stone-wall 29,39
+stone-wall 0,40
+stone-wall 29,40
+stone-wall 0,41
+stone-wall 29,41
+stone-wall 0,42
+stone-wall 29,42
+stone-wall 0,43
+stone-wall 29,43
+stone-wall 0,44
+stone-wall 29,44
+stone-wall 0,45
+stone-wall 29,45
+stone-wall 0,46
+stone-wall 29,46
+stone-wall 0,47
+stone-wall 29,47
+stone-wall 0,48
+stone-wall 29,48
+stone-wall 0,49
+stone-wall 29,49
+stone-wall 0,50
+stone-wall 29,50
+stone-wall 0,51
+stone-wall 29,51
+stone-wall 0,52
+stone-wall 29,52
+stone-wall 0,53
+stone-wall 29,53
+stone-wall 0,54
+stone-wall 29,54
+stone-wall 0,55
+stone-wall 29,55
+stone-wall 0,56
+stone-wall 29,56
+stone-wall 0,57
+stone-wall 29,57
+stone-wall 0,58
+stone-wall 29,58
+stone-wall 0,59
+stone-wall 29,59
+stone-wall 0,60
+stone-wall 29,60
+stone-wall 0,61
+stone-wall 29,61
+stone-wall 0,62
+stone-wall 29,62
+stone-wall 0,63
+stone-wall 29,63
+stone-wall 0,64
+stone-wall 29,64
+stone-wall 0,65
+stone-wall 29,65
+stone-wall 0,66
+stone-wall 29,66
+stone-wall 0,67
+stone-wall 29,67
+stone-wall 0,68
+stone-wall 29,68
+stone-wall 0,69
+stone-wall 29,69
+stone-wall 0,70
+stone-wall 29,70
+stone-wall 0,71
+stone-wall 29,71
+stone-wall 0,72
+stone-wall 29,72
+stone-wall 0,73
+stone-wall 29,73
+stone-wall 0,74
+stone-wall 29,74
+stone-wall 0,75
+stone-wall 29,75
+stone-wall 0,76
+stone-wall 29,76
+stone-wall 0,77
+stone-wall 29,77
+stone-wall 0,78
+stone-wall 29,78
+stone-wall 0,79
+stone-wall 29,79
+stone-wall 0,80
+stone-wall 29,80
+stone-wall 0,81
+stone-wall 29,81
+stone-wall 0,82
+stone-wall 29,82
+stone-wall 0,83
+stone-wall 29,83
+stone-wall 0,84
+stone-wall 29,84
+stone-wall 0,85
+stone-wall 29,85
+stone-wall 0,86
+stone-wall 29,86
+stone-wall 0,87
+stone-wall 29,87
+stone-wall 0,88
+stone-wall 29,88
+stone-wall 0,89
+stone-wall 29,89
+stone-wall 0,90
+stone-wall 29,90
+stone-wall 0,91
+stone-wall 29,91
+solar-panel 2,18
+solar-panel 14,18
+solar-panel 20,18
+solar-panel 27,18
+solar-panel 2,21
+solar-panel 27,21
+solar-panel 27,24
+solar-panel 27,31
+solar-panel 27,34
+solar-panel 27,41
+solar-panel 27,44
+solar-panel 27,51
+solar-panel 27,54
+solar-panel 4,55
+solar-panel 27,57
+solar-panel 4,58
+solar-panel 4,61
+solar-panel 26,63
+solar-panel 4,64
+solar-panel 26,66
+solar-panel 4,67
+solar-panel 26,69
+solar-panel 12,72
+solar-panel 16,72
