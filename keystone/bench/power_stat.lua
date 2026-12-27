@@ -1,4 +1,4 @@
--- the bench only: what the plant makes and burns. ARGS: load MW|none | stat | coalcut | coalon
+-- the bench only: what the plant makes and burns. ARGS: load MW|none | stat. Coal is cut by taking the belt at 371,-175 away
 local s, F = game.surfaces.nauvis, game.forces.player
 local a = ARGS.words[1]
 local function load_at()
@@ -30,21 +30,21 @@ local mpole = s.find_entities_filtered{area = {{338, -186}, {342, -177}}, name =
 local mw, pw, main, pil, burn = 0, 0, 0, 0, 0
 local pid = pole and pole.electric_network_id
 local mid = mpole and mpole.electric_network_id
-for _, e in pairs(s.find_entities_filtered{name = "steam-engine", area = {{190, -200}, {370, -176}}}) do
+for _, e in pairs(s.find_entities_filtered{name = "steam-engine", area = {{100, -200}, {370, -176}}}) do
   local p = e.energy_generated_last_tick * 60 / 1e6
   if e.electric_network_id == mid then mw = mw + p main = main + 1 elseif e.electric_network_id == pid then pw = pw + p pil = pil + 1 end
 end
 local drills, work, st = 0, 0, {}
-for _, e in pairs(s.find_entities_filtered{name = "electric-mining-drill", area = {{370, -166}, {410, -143}}}) do
+for _, e in pairs(s.find_entities_filtered{name = "electric-mining-drill", area = {{370, -166}, {420, -143}}}) do
   drills = drills + 1
   if e.status == defines.entity_status.working then work = work + 1 end
 end
 local coalb, boilers, hands, dead = 0, 0, 0, 0
-for _, e in pairs(s.find_entities_filtered{name = "boiler", area = {{190, -200}, {370, -176}}}) do
+for _, e in pairs(s.find_entities_filtered{name = "boiler", area = {{100, -200}, {370, -176}}}) do
   boilers = boilers + 1
   if e.status == defines.entity_status.working then burn = burn + 1 end
 end
-for _, e in pairs(s.find_entities_filtered{name = "burner-inserter", area = {{190, -200}, {370, -176}}}) do
+for _, e in pairs(s.find_entities_filtered{name = "burner-inserter", area = {{100, -200}, {370, -176}}}) do
   hands = hands + 1
   if e.burner.remaining_burning_fuel <= 0 and e.get_fuel_inventory().is_empty() then dead = dead + 1 end
 end

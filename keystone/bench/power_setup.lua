@@ -1,6 +1,7 @@
 -- test means only, on a fresh kickoff game: the ground at the coal field generated, no enemies, and at the site three
 -- roboports (each on a free power source of its own, joined by no wire to the plant) with construction robots and the
--- layout's parts in storage chests, and 100 coal for the starting handful. ARGS: ITEM=N ...
+-- layout's parts in storage chests (ARGS: ITEM=N ..., and coal=N for the starting handful), which robots carry
+-- into the pilot boilers: fk carry coal 5 in @366,-188 (and @363,-188, @359,-188) once they are built.
 local s, F = game.surfaces.nauvis, game.forces.player
 for cx = math.floor(96 / 32), math.floor(512 / 32) do
   for cy = math.floor(-320 / 32), math.floor(-64 / 32) do s.request_to_generate_chunks({cx * 32 + 16, cy * 32 + 16}, 0) end

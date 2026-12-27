@@ -3,7 +3,7 @@
 #   Steam<n>: 1 + 35n wide, 14 tall; grows east (<n+1> pasted at the same place).
 #       water in, west edge row 11: in the game a boiler takes 6 water a second, so one offshore pump (1200) feeds 20 segments.
 #             The port asks 600n because the toolkit counts 60 a boiler.
-#       Burner inserters restart by themselves; the coal mine, if electric, does not run in a blackout.
+#       Burner inserters restart by themselves (they keep a coal back; one emptied by hand never starts again); the coal mine, if electric, does not run in a blackout.
 #       coal  in, west edge row 13: a fast belt, 4.5n a second (30 a second: n = 6 is the most on one belt)
 import Boiler, SteamEngine from "power.fk"
 

@@ -125,7 +125,9 @@ Gas has nothing to crack into, so gas standing full stops the refineries, and li
 
 When a supply is short the first user on the bus takes its belt whole and the last gets nothing; `Tap` cannot share out what is not there. So what must never stop (the works, that everything is mended and enlarged with) stands first on the bus, and science last. A block at half feed likewise stops from its far end.
 
-Power stands at the coal: the field at 393,-148 has 4.9M and the great lake forty tiles north of it. 72 MW burn 18 coal a second, 65,000 an hour. An electric coal mine stops in the dark and the plant then never starts again, so **the mine of the power plant hangs on a grid of its own**: two boilers and four engines beside it that carry its drills and nothing else (36 drills, 3.2 MW).
+Power stands at the coal: the field at 393,-148 has 4.9M and the great lake is forty tiles north of it. An electric coal mine stops in the dark and the plant then never starts again, so the plant's mine hangs on a grid of its own: three boilers and six engines (5.4 MW) beside it that carry its 48 drills and nothing else.
+
+**Built on its ground (`fields/power_plant.fk`):** 72 MW from 19.3 coal a second. Its robots had it up in four minutes and it gave full power within nine, lit by fifteen coal. Asked for 110 it held 72 and its mine did not slow. With the coal cut for ten minutes all was dark; given back, it stood at 72 within two minutes, unaided. Grown to 90 MW while running, nothing standing changed. What phase one draws as measured is about 40 for the core and 16 for the iron district, some 10 more for copper by my guess and the ports besides: seventy, so 72 is no surplus. **We build six segments, 108 MW**, which is also what one belt of coal can feed, and the second row when the planets begin.
 
 Sulfur: one segment does for phase one, with 150 wanted.
 
