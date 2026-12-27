@@ -1,0 +1,42 @@
+-- TEST ONLY (it only reads): what of the bill lies in chests, and what the machines of the second half are doing
+local BILL = {["transport-belt"] = 591, ["fast-transport-belt"] = 307, ["rocket"] = 300, ["electric-mining-drill"] = 120, ["medium-electric-pole"] = 102,
+  ["construction-robot"] = 100, ["gun-turret"] = 100, ["steam-engine"] = 86, ["fast-inserter"] = 62, ["inserter"] = 48, ["steel-furnace"] = 48,
+  ["boiler"] = 43, ["burner-inserter"] = 43, ["pipe"] = 37, ["iron-chest"] = 14, ["underground-belt"] = 10, ["roboport"] = 10,
+  ["pipe-to-ground"] = 8, ["splitter"] = 6, ["fast-splitter"] = 5, ["offshore-pump"] = 3, ["fast-underground-belt"] = 2, ["small-electric-pole"] = 44}
+local s = game.surfaces.nauvis
+local have = {}
+for _, c in pairs(s.find_entities_filtered{type = {"container", "logistic-container"}, force = "player"}) do
+  local inv = c.get_inventory(defines.inventory.chest)
+  if inv then for _, it in pairs(inv.get_contents()) do have[it.name] = (have[it.name] or 0) + it.count end end
+end
+local miss, done = {}, 0
+for k, n in pairs(BILL) do local h = have[k] or 0 if h >= n then done = done + 1 else miss[#miss + 1] = k .. " " .. h .. "/" .. n end end
+table.sort(miss)
+local st = {}
+for _, e in pairs(s.find_entities_filtered{type = {"assembling-machine", "furnace"}, area = {{62, -22}, {140, 110}}}) do
+  local n = "?" for k, v in pairs(defines.entity_status) do if v == e.status then n = k end end
+  local r = e.get_recipe() and e.get_recipe().name or "none"
+  st[r] = st[r] or {} st[r][n] = (st[r][n] or 0) + 1
+end
+local parts = {}
+for r, v in pairs(st) do local q = {} for k, c in pairs(v) do q[#q + 1] = k .. (c > 1 and ("x" .. c) or "") end parts[#parts + 1] = r .. ":" .. table.concat(q, ",") end
+table.sort(parts)
+local P = game.forces.player.get_item_production_statistics(s)
+local made = {} for _, i in pairs{"iron-plate", "copper-plate", "advanced-circuit", "sulfur", "battery", "flying-robot-frame", "iron-gear-wheel"} do made[#made + 1] = i .. "=" .. P.get_input_count(i) end
+helpers.write_file("h2.txt", string.format("%.0f done %d/23 | missing %s\n", game.tick / 3600, done, table.concat(miss, "; ")), true)
+helpers.write_file("h2m.txt", string.format("%.0f %s\n   %s\n", game.tick / 3600, table.concat(made, " "), table.concat(parts, " ")), true)
+
+do
+  local out = {}
+  for _, e in pairs(s.find_entities_filtered{type = "assembling-machine", area = {{62, -22}, {140, 110}}}) do
+    local r = e.get_recipe()
+    local st = e.status
+    if r and st == defines.entity_status.item_ingredient_shortage then
+      local inv = e.get_inventory(defines.inventory.crafter_input)
+      local m = {}
+      for _, i in pairs(r.ingredients) do if i.type == "item" and inv.get_item_count(i.name) < i.amount then m[#m + 1] = i.name end end
+      out[#out + 1] = r.name .. "@" .. math.floor(e.position.x) .. "," .. math.floor(e.position.y) .. " lacks " .. table.concat(m, "+")
+    end
+  end
+  helpers.write_file("h2w.txt", string.format("%.0f ", game.tick / 3600) .. table.concat(out, "; ") .. " || turret bench " .. #s.find_entities_filtered{type = "assembling-machine", area = {{62, -22}, {140, 110}}} .. "\n", true)
+end

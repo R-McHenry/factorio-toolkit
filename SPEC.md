@@ -1522,6 +1522,8 @@ poles, roboports and beacons.
   cell where the same piece stands turned another way ends turned as the layout has it: the old
   one is ordered out and the new one pasted as a ghost (taken up and pasted at once where building
   is free), and the paste reports the piece as turned.
+  A setting that opens as an object and is no JSON is refused before the paste, by piece and
+  field; where the game reads no piece at all out of the blueprint, that is a finding.
 - **X11.** Removal is a call: by area, by a list of entities, by a comparison's "not in the
   layout" list, or everything the record has that the layout dropped (`--dropped LAYOUT`).
   `remove` takes the pieces away at once; `decon` orders them out, for the game's robots to

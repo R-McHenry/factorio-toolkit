@@ -8,8 +8,8 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 224 |
-| Tests | 2327 |
+| Test files | 225 |
+| Tests | 2329 |
 | Of them xfail | 1 |
 | Tests naming no id | 57 |
 | Promises in SPEC.md | 301 |
@@ -32,12 +32,12 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 10. The make script | 33 | 30 | 3 | 249 |
 | 11. Default policies | 2 | 2 | 0 | 59 |
 | 12. The corpus | 7 | 7 | 0 | 108 |
-| 13. The layout and the game | 11 | 10 | 1 | 205 |
+| 13. The layout and the game | 11 | 10 | 1 | 206 |
 | 14. Pictures | 9 | 9 | 0 | 24 |
 | 15. The planner and its plans | 39 | 38 | 1 | 381 |
 | 16. Covers | 14 | 14 | 0 | 114 |
 | 17. The language | 47 | 46 | 1 | 329 |
-| 18. Working with a game | 23 | 23 | 0 | 275 |
+| 18. Working with a game | 23 | 23 | 0 | 276 |
 | 19. Circuits | 20 | 18 | 2 | 102 |
 | 20. Terrain | 9 | 7 | 2 | 77 |
 
@@ -239,7 +239,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | Promise | Tests | Files |
 |---|---|---|
 | L1 | 9 | test_layout.py (3), test_p59_layout_with_entities.py (3), test_p59_splitter_settings.py (3) |
-| L2 | 4 | test_covers_power.py (1), test_game_record.py (1), test_game_views.py (1), test_layout.py (1) |
+| L2 | 5 | test_covers_power.py (1), test_game_record.py (1), test_game_views.py (1), test_layout.py (1), test_layout_attr_values.py (1) |
 | L3 | 11 | test_inst_shape.py (2), test_layout.py (7), test_layout_box.py (2) |
 | L4 | 9 | test_circuits_p33_ride.py (1), test_covers_beacon_modules.py (1), test_game_compare.py (1), test_layout.py (5), test_p59_splitter_settings.py (1) |
 | L5 | 1 | test_layout.py (1) |
@@ -395,7 +395,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | X7 | 26 | test_astra.py (3), test_cli_compare.py (1), test_game_compare.py (19), test_game_live.py (1), test_game_memory.py (1), test_p59_splitter_settings.py (1) |
 | X8 | 5 | test_game_compare.py (5) |
 | X9 | 6 | test_astra.py (1), test_game_compare.py (5) |
-| X10 | 38 | test_astra.py (1), test_facts_p30_cliffs_pumps.py (2), test_game_live.py (2), test_game_live_p26.py (1), test_game_live_p30.py (1), test_game_live_p35.py (2), test_game_live_p45.py (2), test_game_live_paste_upgrade.py (1), test_game_p35_force.py (6), test_game_write.py (11), test_planner_p45_turned_built.py (3), test_planner_play.py (1), test_planner_upgrade.py (5) |
+| X10 | 39 | test_astra.py (1), test_facts_p30_cliffs_pumps.py (2), test_game_live.py (2), test_game_live_p26.py (1), test_game_live_p30.py (1), test_game_live_p35.py (2), test_game_live_p45.py (2), test_game_live_paste_upgrade.py (1), test_game_p35_force.py (6), test_game_write.py (11), test_layout_attr_values.py (1), test_planner_p45_turned_built.py (3), test_planner_play.py (1), test_planner_upgrade.py (5) |
 | X11 | 29 | test_game_live.py (2), test_game_record.py (5), test_game_write.py (10), test_p59_api_swap_rule.py (1), test_planner_play.py (7), test_planner_upgrade.py (4) |
 | X12 | 14 | test_facts_p30_cliffs_pumps.py (1), test_game_live_p30.py (1), test_game_live_p35.py (1), test_game_p35_force.py (2), test_game_write.py (5), test_planner_plan.py (2), test_planner_play.py (1), test_runner_pass_plan.py (1) |
 | X13 | 13 | test_astra_delivery.py (1), test_game_live.py (1), test_game_live_p30.py (1), test_game_upgrade_record.py (2), test_game_write.py (7), test_runner_pass_plan.py (1) |
@@ -567,6 +567,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_lang_parser.py | 76 | 0 | A2 A5 G8 G14 G23 G25 M1 M2 M3 M4 M5 M6 M7 M8 M9 M10 M11 M13 M16 M17 M18 M19 M20 M21 M22 M23 M24 M25 M26 M28 M29 M30 N3 S4 S5 Y1 Y3 Y4 Y5 Y8 | M4 S4 S5 |
 | test_lang_tier_mate.py | 9 | 0 | M4 M8 M27 M35 M36 | F2 M27 M36 |
 | test_layout.py | 40 | 0 | B4 G7 G9 G12 G17 G18 G19 G23 G25 G26 I1 L1 L2 L3 L4 L5 | B4 G17 G18 G19 I1 L1 L2 L3 L4 |
+| test_layout_attr_values.py | 2 | 0 | L2 X10 | L2 X10 |
 | test_layout_box.py | 14 | 0 | G17 G26 I1 L3 M13 | I1 M13 |
 | test_library_p49_stock.py | 8 | 0 | M29 Y5 Y6 Y7 Y8 Y9 | M29 Y4 Y5 Y6 Y7 Y8 |
 | test_library_power.py | 3 | 0 | M41 M42 N5 | M41 N5 |

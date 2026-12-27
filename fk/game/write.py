@@ -370,6 +370,13 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
     if res.get("err"):
         findings.append(Finding("paste-failed", by, str(res["err"]), step="paste"))
         pasted = ()
+    elif res.get("read") == 0 and want.entities:
+        # the game took the blueprint and read no entity from it: one field it cannot take does that
+        findings.append(Finding("paste-failed", by,
+                                f"the game read none of the {len(want.entities)} pieces out of the "
+                                "blueprint: a setting of one of them is not what the game takes",
+                                step="paste", advice="paste halves of the layout to find the piece"))
+        pasted = ()
     if res.get("ungenerated"):
         # R2, X10: nothing is pasted on ground the game has not generated; a forced paste asks for
         # the chunks under its area, and says so where some are still not there

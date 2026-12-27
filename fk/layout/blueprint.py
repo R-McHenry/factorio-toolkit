@@ -184,11 +184,22 @@ def _bad_constant(name):
 
 
 def _dec(text):
-    """An attribute's text -> the field's value."""
+    """An attribute's text -> the field's value. Text that opens as an object and is no JSON is
+    refused: the game reads no entity at all out of a blueprint with a field it cannot take."""
     try:
         return json.loads(text, parse_constant=_bad_constant)
     except ValueError:
+        if isinstance(text, str) and text.lstrip().startswith("{"):
+            raise CodecError(f"not JSON: {text[:120]}") from None
         return text
+
+
+def _said(key, field, text):
+    """``_dec`` of one entity's field; what it refuses names both."""
+    try:
+        return _dec(text)
+    except CodecError as exc:
+        raise CodecError(f"{key}: {field} is {exc}") from None
 
 
 def _enc(value) -> str:
@@ -293,9 +304,9 @@ def entity_json(layout: Layout, catalog, e: Entity, number: int, *, reset: bool 
         elif k in _OWN:
             raise CodecError(f"{e.key}: {k} is written from the layout row, not set")
         elif k in cb_fields and k not in bp_fields:
-            cb[k] = _dec(v)
+            cb[k] = _said(e.key, k, v)
         elif k in bp_fields or k == "recipe_quality":
-            out[k] = _dec(v)
+            out[k] = _said(e.key, k, v)
         else:
             fkp[k] = v
     if base_cb is not None:

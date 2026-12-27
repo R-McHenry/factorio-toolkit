@@ -1,0 +1,174 @@
+# TEST (private game): the second half pasted whole on the minute-60 save with its parts given; studies given at schedule.py's minutes
+from h60
+on mon repeat 1m when time >= 61m do game --file t_mon.lua
+(
+  [
+    game --file t_place.lua clear
+    decon -44,66,-44,66
+    at +5s
+    paste home2.fkp @0,0 ghosts
+    at +2s
+    game --file t_place.lua build
+  ]
+  [
+    when time >= 61m
+    game --file t_study.lua advanced-material-processing
+    at +1s
+    paste home2.fkp @0,0 ghosts
+    at +1s
+    game --file t_place.lua build
+  ]
+  [
+    when time >= 66m
+    game --file t_study.lua electric-energy-distribution-1
+    at +1s
+    paste home2.fkp @0,0 ghosts
+    at +1s
+    game --file t_place.lua build
+  ]
+  [
+    when time >= 72m
+    game --file t_study.lua logistics-2 gun-turret
+    at +1s
+    paste home2.fkp @0,0 ghosts
+    at +1s
+    game --file t_place.lua build
+  ]
+  [
+    when time >= 73m
+    game --file t_study.lua automation-2
+    at +1s
+    paste home2.fkp @0,0 ghosts
+    at +1s
+    game --file t_place.lua build
+  ]
+  [
+    when time >= 75m
+    game --file t_study.lua engine
+    at +1s
+    paste home2.fkp @0,0 ghosts
+    at +1s
+    game --file t_place.lua build
+  ]
+  [
+    when time >= 76m
+    game --file t_study.lua fluid-handling
+    at +1s
+    paste home2.fkp @0,0 ghosts
+    at +1s
+    game --file t_place.lua build
+  ]
+  [
+    when time >= 78m
+    game --file t_study.lua oil-gathering oil-processing
+    at +1s
+    paste home2.fkp @0,0 ghosts
+    at +1s
+    game --file t_place.lua build
+  ]
+  [
+    when time >= 82m
+    game --file t_study.lua plastics
+    at +1s
+    paste home2.fkp @0,0 ghosts
+    at +1s
+    game --file t_place.lua build
+  ]
+  [
+    when time >= 86m
+    game --file t_study.lua advanced-circuit
+    at +1s
+    paste home2.fkp @0,0 ghosts
+    at +1s
+    game --file t_place.lua build
+  ]
+  [
+    when time >= 89m
+    game --file t_study.lua sulfur-processing
+    at +1s
+    paste home2.fkp @0,0 ghosts
+    at +1s
+    game --file t_place.lua build
+  ]
+  [
+    when time >= 90m
+    game --file t_study.lua chemical-science-pack
+    at +1s
+    paste home2.fkp @0,0 ghosts
+    at +1s
+    game --file t_place.lua build
+  ]
+  [
+    when time >= 91m
+    game --file t_study.lua military military-2 stone-wall
+    at +1s
+    paste home2.fkp @0,0 ghosts
+    at +1s
+    game --file t_place.lua build
+  ]
+  [
+    when time >= 92m
+    game --file t_study.lua military-science-pack
+    at +1s
+    paste home2.fkp @0,0 ghosts
+    at +1s
+    game --file t_place.lua build
+  ]
+  [
+    when time >= 94m
+    game --file t_study.lua explosives
+    at +1s
+    paste home2.fkp @0,0 ghosts
+    at +1s
+    game --file t_place.lua build
+  ]
+  [
+    when time >= 95m
+    game --file t_study.lua flammables
+    at +1s
+    paste home2.fkp @0,0 ghosts
+    at +1s
+    game --file t_place.lua build
+  ]
+  [
+    when time >= 103m
+    game --file t_study.lua advanced-oil-processing
+    at +1s
+    paste home2.fkp @0,0 ghosts
+    at +1s
+    game --file t_place.lua build
+  ]
+  [
+    when time >= 105m
+    game --file t_study.lua lubricant battery
+    at +1s
+    paste home2.fkp @0,0 ghosts
+    at +1s
+    game --file t_place.lua build
+  ]
+  [
+    when time >= 109m
+    game --file t_study.lua rocketry electric-engine
+    at +1s
+    paste home2.fkp @0,0 ghosts
+    at +1s
+    game --file t_place.lua build
+  ]
+  [
+    when time >= 112m
+    game --file t_study.lua robotics
+    at +1s
+    paste home2.fkp @0,0 ghosts
+    at +1s
+    game --file t_place.lua build
+  ]
+  [
+    when time >= 118m
+    game --file t_study.lua construction-robotics
+    at +1s
+    paste home2.fkp @0,0 ghosts
+    at +1s
+    game --file t_place.lua build
+  ]
+)
+end +200m

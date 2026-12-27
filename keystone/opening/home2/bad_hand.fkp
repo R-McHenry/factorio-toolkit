@@ -1,0 +1,2 @@
+fkp 3 bad
+e h fast-inserter 93,51 connect_to_logistic_network=True logistic_condition='{'"'"'first_signal'"'"': {'"'"'type'"'"': '"'"'item'"'"', '"'"'name'"'"': '"'"'boiler'"'"'}, '"'"'comparator'"'"': '"'"'<'"'"', '"'"'constant'"'"': 43}'

@@ -60,6 +60,7 @@ local code = stack.import_stack(@BP@)
 storage.fk_bp = nil
 if code ~= 0 then inv.destroy() res.err = 'import failed ' .. tostring(code) say() return end
 local pieces = stack.get_blueprint_entities() or {}
+res.read = #pieces
 local ok, ghosts = pcall(function()
   return stack.build_blueprint{surface = s, force = f, position = {@AX@, @AY@},
     build_mode = defines.build_mode.superforced, skip_fog_of_war = false}

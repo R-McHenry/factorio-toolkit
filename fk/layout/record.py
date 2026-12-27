@@ -25,6 +25,7 @@ set it, B14), and the game's blueprint fields as the codec names them.
 """
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
 
 from ..geom import Node, Piece
@@ -168,7 +169,10 @@ class Layout:
         """An entity of this layout from plain numbers: its origin cell and direction, read as
         this layout's (G22). It is not added."""
         if isinstance(attrs, dict):
-            attrs = tuple(sorted((k, str(v)) for k, v in attrs.items()))
+            # an attribute is text (L2): a value that is none is its JSON, as a file has it
+            attrs = tuple(sorted((k, v if isinstance(v, str) else json.dumps(
+                v, sort_keys=True, separators=(",", ":"), ensure_ascii=False))
+                for k, v in attrs.items()))
         return Entity(key, name, Piece(x, y, d, self.node), tuple(attrs))
 
     def owned(self, owner: str) -> tuple:
