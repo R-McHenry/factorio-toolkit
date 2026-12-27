@@ -26,9 +26,12 @@ off |= set(others)
 off |= box(G.WEST - 12, G.NORTH - 12, G.EAST + 12, G.NORTH - 1) | box(G.WEST - 12, G.SOUTH + 1, G.EAST + 12, G.SOUTH + 12)
 off |= box(G.WEST - 12, G.NORTH, G.WEST - 1, G.SOUTH) | box(G.EAST + 1, G.NORTH, G.EAST + 12, G.SOUTH)
 for px, py in G.PORTS: off |= box(px, py, px + 6, py + 3)   # the bench's ports, each with a pole east of it
-# the place of green's second lane, south of the last bend of the first: without this the first lane steps round the rocks at
-# (84, 253) through it, and growing moves those pieces
-if name == "core": off |= box(85, 245, 85, G.SOUTH)
+# the way on of every lane, south of where it ends (green's second lane among them): kept clear, so a lane can be laid on by
+# plan when its next user comes. Others cross it underground
+for gr, (item, gx, lanes, *_) in G.GROUPS.items():
+    if gr == "gc": lanes = 2 if name == "core_grown" else 1
+    off |= box(gx, G.end_row(gr) + 1, gx + lanes - 1, G.SOUTH)
+if name != "core_grown": off |= box(85, G.end_row("gc") + 1, 85, G.SOUTH)
 force(research="logistics")
 d = elaborate(os.path.join(ROOT, "keystone", name + ".fk")); t = asks(d)
 say("elaborated", len(d.findings), "findings")

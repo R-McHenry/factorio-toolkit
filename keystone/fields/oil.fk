@@ -1,0 +1,59 @@
+# The oil of phase one: every well in reach on the core's one crude supply (PLAN.md: oil is an amount). World cells: paste at
+# @0,0. Compiled by keystone/bench/links_make.py oil, which keeps the router off every standing layout and adds the poles
+# from the main grid. Ground: keystone/fields/oil.ground.
+#   north: the seven wells at -191,-607 (153 a second at first), south by pipe west of the bus, with a pump wherever a run
+#          would pass 320 cells
+#   kit:   the three wells at 11,-9 (30), into the same line
+#   south: the seven wells at 180,239 (98), straight to the core's crude port (160,281), which all of it enters from the south
+import Pumpjack from "machines.fk"
+import Pump from "power.fk"
+
+box (-215, -630) (200, 330)
+
+n0 = Pumpjack @(-203, -619, rot 2)
+n1 = Pumpjack @(-196, -610, rot 2)
+n2 = Pumpjack @(-195, -605, rot 2)
+n3 = Pumpjack @(-193, -615, rot 2)
+n4 = Pumpjack @(-191, -595, rot 2)
+n5 = Pumpjack @(-185, -602, rot 2)
+n6 = Pumpjack @(-183, -612, rot 2)
+k0 = Pumpjack @(6, -10, rot 2)
+k1 = Pumpjack @(11, -10, rot 2)
+k2 = Pumpjack @(16, -10, rot 2)
+s0 = Pumpjack @(168, 239, rot 2)
+s1 = Pumpjack @(173, 244, rot 2)
+s2 = Pumpjack @(176, 236, rot 2)
+s3 = Pumpjack @(176, 241, rot 2)
+s4 = Pumpjack @(186, 234, rot 2)
+s5 = Pumpjack @(186, 240, rot 2)
+s6 = Pumpjack @(192, 238, rot 2)
+
+# a pump every hundred cells or so: no run comes near 320 (rot 2 drives south, rot 1 east)
+p0 = Pump<fluid=crude-oil> @(-150, -545, rot 2)
+p1 = Pump<fluid=crude-oil> @(-100, -470, rot 2)
+p2 = Pump<fluid=crude-oil> @(-60, -400, rot 2)
+p3 = Pump<fluid=crude-oil> @(-10, -340, rot 2)
+p4 = Pump<fluid=crude-oil> @(30, -300, rot 2)
+p5 = Pump<fluid=crude-oil> @(45, -210, rot 2)
+p6 = Pump<fluid=crude-oil> @(50, -110, rot 2)
+p7 = Pump<fluid=crude-oil> @(49, -26, rot 2)
+p8 = Pump<fluid=crude-oil> @(50, 75, rot 2)
+p9 = Pump<fluid=crude-oil> @(50, 175, rot 2)
+p10 = Pump<fluid=crude-oil> @(55, 265, rot 2)
+p11 = Pump<fluid=crude-oil> @(100, 300, rot 1)
+
+port crude: out crude-oil @(160, 282, n) rate=160/s
+
+net north: n0.out, n1.out, n2.out, n3.out, n4.out, n5.out, n6.out -> p0.back
+net run1: p0.front -> p1.back
+net run2: p1.front -> p2.back
+net run3: p2.front -> p3.back
+net run4: p3.front -> p4.back
+net run5: p4.front -> p5.back
+net run6: p5.front -> p6.back
+net run7: p6.front -> p7.back
+net run8: p7.front, k0.out, k1.out, k2.out -> p8.back
+net run9: p8.front -> p9.back
+net run10: p9.front -> p10.back
+net run11: p10.front -> p11.back
+net crude: p11.front, s0.out, s1.out, s2.out, s3.out, s4.out, s5.out, s6.out -> crude

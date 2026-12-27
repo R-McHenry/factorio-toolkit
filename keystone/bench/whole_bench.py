@@ -1,4 +1,4 @@
-"""The whole base in one game, nothing free: python3.12 keystone/bench/whole_bench.py setup | run TAG MINUTES | stop
+"""The whole base in one game, nothing free: python3.12 keystone/bench/whole_bench.py setup | run TAG MINUTES [EVERY] | cut | join | stop
    setup: a fresh game in .game/whole, the ground as it is, whole.fkp (whole_make.py) pasted at once and built at once.
    Readings, one a game minute, go to .game/whole/read.jsonl."""
 import os, subprocess, sys, json, time
@@ -24,24 +24,27 @@ def counters():
             c[f"{g}.head{k}"] = (x + k, y + 21) if how == "join" else (x + k, y)
         mine = sorted((t for t in G.TAPS if t[0] == g), key=lambda t: t[2])
         for _, user, ty, _ in mine: c[f"take.{g}_{user}"] = (x + 4, ty + 4)
-        for k in range(lanes): c[f"{g}.south{k}"] = (x + k, G.SOUTH - 3)
+        for k in range(lanes): c[f"{g}.south{k}"] = (x + k, G.end_row(g) - 1)
     return c
 
 if cmd == "setup":
     fk("sim", "stop", "--folder", B, ok=False)
     fk("sim", "start", "--folder", B); fk("sim", "load", "start", "--folder", B)
     print(lua("whole_setup.lua").strip()[-300:])
-    o = fk("paste", os.path.abspath(".game/mod/whole.fkp"), "@0,0", "--sim", "--folder", B)
+    o = fk("paste", os.path.abspath(".game/mod/whole2.fkp"), "@0,0", "--sim", "--folder", B, ok=False)    # exits 1: dry drills are refused
     print("\n".join(o.strip().split("\n")[-14:])[:2500])
-    print(lua("whole_feed.lua", *[f"count:{n}:{x}:{y}" for n, (x, y) in counters().items()]).strip()[-800:])
+    words = [f"count:{n}:{x}:{y}" for n, (x, y) in counters().items()]
+    print(lua("whole_feed.lua", *words).strip()[-800:])
     if os.path.exists(os.path.join(B, "read.jsonl")): os.remove(os.path.join(B, "read.jsonl"))
 elif cmd == "run":
-    tag, minutes = sys.argv[2], int(sys.argv[3])
-    for i in range(minutes):
+    tag, minutes = sys.argv[2], int(sys.argv[3]); step = int(sys.argv[4]) if len(sys.argv) > 4 else 1
+    for i in range(minutes // step):
         t0 = time.time()
-        fk("sim", "run", "1m", "--folder", B)
+        fk("sim", "run", f"{step}m", "--folder", B)
         r = json.loads(lua("whole_stat.lua").strip().split("\n")[-1]); r["tag"] = tag
         open(os.path.join(B, "read.jsonl"), "a").write(json.dumps(r) + "\n")
         print(tag, i + 1, "tick", r["tick"], "wall %.1f s" % (time.time() - t0), "units", round(r["units"], 1), "MW %.1f" % r["MW"], flush=True)
+elif cmd in ("cut", "join"):     # the plant's coal at the field
+    print(lua("power_stat.lua", cmd).strip())
 elif cmd == "stop":
     fk("sim", "stop", "--folder", B, ok=False); print("stopped")

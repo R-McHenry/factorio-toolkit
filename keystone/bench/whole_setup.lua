@@ -2,8 +2,8 @@
 -- touched: the paste itself takes the trees that stand in its way. ARGS: none. Then the recipes and research the core was run with, the study rocket-silo; the kit's own
 -- things (its solar field among them) are taken away, so that nothing here is free.
 local s = game.surfaces.nauvis
-for cx = math.floor(-192 / 32), math.floor(640 / 32) do
-  for cy = math.floor(-512 / 32), math.floor(512 / 32) do s.request_to_generate_chunks({cx * 32 + 16, cy * 32 + 16}, 0) end
+for cx = math.floor(-384 / 32), math.floor(640 / 32) do
+  for cy = math.floor(-736 / 32), math.floor(512 / 32) do s.request_to_generate_chunks({cx * 32 + 16, cy * 32 + 16}, 0) end
 end
 s.force_generate_chunk_requests()
 game.map_settings.pollution.enabled = false

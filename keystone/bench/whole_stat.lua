@@ -85,12 +85,12 @@ for _, e in pairs(s.find_entities_filtered{type = "assembling-machine"}) do
 end
 out.fill = n > 0 and sum / n or -1
 local areas = {iron = {{440, -106}, {580, -36}}, copper = {{440, -190}, {580, -119}}, coalmine = {{380, -168}, {416, -126}},
-  plant = {{130, -230}, {420, -143}}, wells = {{160, 228}, {200, 250}}, stone = {{40, -40}, {76, -4}}, kitcoal = {{40, 40}, {66, 62}},
+  plant = {{130, -230}, {420, -143}}, wells = {{160, 228}, {200, 250}}, north = {{-215, -630}, {-170, -585}}, kitwells = {{0, -16}, {22, -4}}, stone = {{40, -40}, {76, -4}}, kitcoal = {{40, 40}, {66, 62}},
   core = {{66, -255}, {422, 281}}}
 out.where = {}
 for a, box in pairs(areas) do
   local t = {}
-  local kinds = {"mining-drill", "furnace", "boiler", "generator", "offshore-pump", "pump"}
+  local kinds = {"mining-drill", "furnace", "boiler", "reactor", "generator", "offshore-pump", "pump"}
   for _, e in pairs(s.find_entities_filtered{area = box, type = kinds}) do
     local k = e.type:sub(1, 3) .. ":" .. (name[e.status] or "?") t[k] = (t[k] or 0) + 1
   end
@@ -105,8 +105,12 @@ end
 out.kiln = 0
 for _, i in pairs({"water", "crude-oil", "petroleum-gas", "light-oil", "heavy-oil", "steam"}) do
   out.made[i] = math.floor(fs.get_input_count(i)) out.used[i] = math.floor(fs.get_output_count(i)) end
-local wells = 0
-for _, r in pairs(s.find_entities_filtered{name = "crude-oil", area = {{160, 228}, {200, 250}}}) do wells = wells + r.amount / 30000 end
+local wells = {}
+for a, box in pairs({south = areas.wells, north = areas.north, kit = areas.kitwells}) do
+  local w = 0
+  for _, r in pairs(s.find_entities_filtered{name = "crude-oil", area = box}) do w = w + r.amount / 30000 end
+  wells[a] = w
+end
 out.wells = wells    -- crude a second at full yield: each well gives 10 a second per 100 %
 -- what lies now on the belt at each head (both lanes), and the fluid at the core's two ports
 out.head = {}

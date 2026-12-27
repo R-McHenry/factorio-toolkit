@@ -22,7 +22,7 @@ def counters(green=1):
             c[f"{g}.head{k}"] = (x + k, y + 21) if how == "join" else (x + k, y)
         mine = sorted((t for t in G.TAPS if t[0] == g), key=lambda t: t[2])
         for _, user, ty, _ in mine: c[f"take.{g}_{user}"] = (x + 4, ty + 4)
-        for k in range(lanes): c[f"{g}.south{k}"] = (x + k, G.SOUTH - 3)
+        for k in range(lanes): c[f"{g}.south{k}"] = (x + k, G.end_row(g) - 1)
     return c
 
 def state(): return os.path.join(B, "state.json")

@@ -41,10 +41,12 @@ GROWTH = {"acid 2": (178, -50, 183, -40), "lube 2": (178, -38, 183, -32), "batte
 ROOM = {"circuits row 2": (164, -214, 232, -193), "plastic row 2": (162, -134, 208, -123), "red row 2": (172, -69, 310, -52),
         "refinery +4": (235, -171, 370, -151), "plastic +5": (181, -149, 195, -137), **GROWTH}
 # what else stands on this ground, drawn by others and compiled on its own (layouts in world cells, where they have been compiled
-# here): the trunks from the fields and the power plant. The core keeps off every cell of them
-NEIGHBOURS = (".game/mod/trunks-east.fkp", ".game/mod/power-4-4.fkp")
-# the oil wells' pumpjacks (3 x 3 on each well): no pipe or belt over them
-WELLS = (168, 234, 192, 244)
+# here): the trunks from the fields and the power plant, at its six segments (its fifth and sixth grow west, into what was
+# once core ground). The core keeps off every cell of them
+NEIGHBOURS = (".game/mod/trunks-east.fkp", ".game/mod/power-6-4.fkp")
+# the seven oil wells' pumpjacks (3 x 3 on each, the outermost wells at x 168 and 192, y 234 and 244): no piece of the
+# core within
+WELLS = (167, 233, 193, 245)
 # the bench's roboports, cell of the north-west corner: a chain from the row under the works up to the robot works, which keeps
 # its hands in the logistic network
 PORTS = ((190, 11), (190, 59), (190, 105), (156, 150)) + tuple((182 + 46 * k, 178) for k in range(6))   # ... and six under the works
@@ -63,6 +65,13 @@ IMPORTS = {"circuits.fk": "Circuits", "oil.fk": "Refinery", "plastic.fk": "Plast
 
 # module instances routed by themselves before the links (SPEC M15): none needed
 UNITS = ()
+
+def end_row(g):
+    """the row where the lanes of group g end: just past its last tap. A lane is laid on when the next user comes (PLAN.md:
+    a long belt is a store that fills before anybody is served)"""
+    for x in os.environ.get("EXTEND", "").split(","):     # a lane laid on further: EXTEND=su=270
+        if x.startswith(g + "="): return int(x.split("=")[1])
+    return max(t[2] for t in TAPS if t[0] == g) + 15
 
 def works(path):
     """module GroundWorks: blocks/works.fk's Works with its benches at WORKS_AT"""
@@ -88,21 +97,21 @@ def write(out, red=2, green=1, only=None, imports="blocks/"):  # only: a part of
         if how == "join":
             o.append(f"{g}_join = JoinE2to{lanes}<item={item}> @({x - 4}, {y})")
             prev = [f"{g}_join.p{k}" for k in range(lanes)]
-            last = y + 22
+            last = y + 22          # the join's own south edge, where a group with no user ends
         else:
             prev = []
             for k in range(lanes):
                 o.append(f"port {g}_head{k}: in {item} @({x + k}, {y}, n) rate={rate}/s"); prev.append(f"{g}_head{k}")
-            last = y
+            last = y + 1
         for _, user, ty, port in sorted((t for t in TAPS if t[0] == g and have(t[3])), key=lambda t: t[2]):
             tap = f"{g}_{user}"
             o.append(f"{tap} = TapE{lanes}<item={item}> @({x}, {ty})")
             for k in range(lanes):
                 nets.append(f"net {g}{k}_to_{user}: {prev[k]} -> {tap}.i{k}"); prev[k] = f"{tap}.o{k}"
             nets.append(f"net {tap}_taken: {tap}.tap -> {port}")
-            last = ty + 16
+            last = ty + 15
         for k in range(lanes):
-            o.append(f"port {g}_end{k}: out {item} @({x + k}, {SOUTH}, s) rate=0/s")
+            o.append(f"port {g}_end{k}: out {item} @({x + k}, {end_row(g) if only is None else last}, s) rate=0/s")
             nets.append(f"net {g}{k}_end: {prev[k]} -> {g}_end{k}")
     # one maker to a join: its belt feeds one way in
     nets += ["net green_made: circuits.out -> gc_join.a0", "net plastic_made: plastic.out -> pl_join.a0",

@@ -300,10 +300,10 @@ fe_circuits = TapE4<item=iron-plate> @(72, -231)
 fe_chem = TapE4<item=iron-plate> @(72, -65)
 fe_works = TapE4<item=iron-plate> @(72, 41)
 fe_science = TapE4<item=iron-plate> @(72, 201)
-port fe_end0: out iron-plate @(72, 281, s) rate=0/s
-port fe_end1: out iron-plate @(73, 281, s) rate=0/s
-port fe_end2: out iron-plate @(74, 281, s) rate=0/s
-port fe_end3: out iron-plate @(75, 281, s) rate=0/s
+port fe_end0: out iron-plate @(72, 216, s) rate=0/s
+port fe_end1: out iron-plate @(73, 216, s) rate=0/s
+port fe_end2: out iron-plate @(74, 216, s) rate=0/s
+port fe_end3: out iron-plate @(75, 216, s) rate=0/s
 port cu_head0: in copper-plate @(78, -255, n) rate=30/s
 port cu_head1: in copper-plate @(79, -255, n) rate=30/s
 cu_circuits = TapE2<item=copper-plate> @(78, -247)
@@ -312,43 +312,43 @@ cu_red = TapE2<item=copper-plate> @(78, -145)
 cu_battery = TapE2<item=copper-plate> @(78, -33)
 cu_works = TapE2<item=copper-plate> @(78, 89)
 cu_science = TapE2<item=copper-plate> @(78, 169)
-port cu_end0: out copper-plate @(78, 281, s) rate=0/s
-port cu_end1: out copper-plate @(79, 281, s) rate=0/s
+port cu_end0: out copper-plate @(78, 184, s) rate=0/s
+port cu_end1: out copper-plate @(79, 184, s) rate=0/s
 gc_join = JoinE2to2<item=electronic-circuit> @(80, -247)
 gc_red = TapE2<item=electronic-circuit> @(84, -129)
 gc_robots = TapE2<item=electronic-circuit> @(84, -1)
 gc_works = TapE2<item=electronic-circuit> @(84, 57)
 gc_science = TapE2<item=electronic-circuit> @(84, 185)
-port gc_end0: out electronic-circuit @(84, 281, s) rate=0/s
-port gc_end1: out electronic-circuit @(85, 281, s) rate=0/s
+port gc_end0: out electronic-circuit @(84, 200, s) rate=0/s
+port gc_end1: out electronic-circuit @(85, 200, s) rate=0/s
 port st_head0: in steel-plate @(90, -255, n) rate=8/s
 st_robots = TapE1<item=steel-plate> @(90, -17)
 st_works = TapE1<item=steel-plate> @(90, 73)
 st_science = TapE1<item=steel-plate> @(90, 217)
-port st_end0: out steel-plate @(90, 281, s) rate=0/s
+port st_end0: out steel-plate @(90, 232, s) rate=0/s
 pl_join = JoinE2to1<item=plastic-bar> @(92, -165)
 pl_red = TapE1<item=plastic-bar> @(96, -113)
-port pl_end0: out plastic-bar @(96, 281, s) rate=0/s
+port pl_end0: out plastic-bar @(96, -98, s) rate=0/s
 rc_join = JoinE2to1<item=advanced-circuit> @(98, -155)
 rc_robots = TapE1<item=advanced-circuit> @(102, 15)
 rc_works = TapE1<item=advanced-circuit> @(102, 105)
 rc_science = TapE1<item=advanced-circuit> @(102, 261)
-port rc_end0: out advanced-circuit @(102, 281, s) rate=0/s
+port rc_end0: out advanced-circuit @(102, 276, s) rate=0/s
 port br_head0: in stone-brick @(108, -255, n) rate=30/s
 br_works = TapE1<item=stone-brick> @(108, 121)
-port br_end0: out stone-brick @(108, 281, s) rate=0/s
+port br_end0: out stone-brick @(108, 136, s) rate=0/s
 port co_head0: in coal @(114, -255, n) rate=30/s
 co_plastic = TapE1<item=coal> @(114, -191)
 co_works = TapE1<item=coal> @(114, 137)
-port co_end0: out coal @(114, 281, s) rate=0/s
+port co_end0: out coal @(114, 152, s) rate=0/s
 su_join = JoinE2to1<item=sulfur> @(116, -175)
 su_acid = TapE1<item=sulfur> @(120, -49)
 su_works = TapE1<item=sulfur> @(120, 153)
 su_science = TapE1<item=sulfur> @(120, 233)
-port su_end0: out sulfur @(120, 281, s) rate=0/s
+port su_end0: out sulfur @(120, 248, s) rate=0/s
 ba_join = JoinE2to1<item=battery> @(122, -105)
 ba_robots = TapE1<item=battery> @(126, -81)
-port ba_end0: out battery @(126, 281, s) rate=0/s
+port ba_end0: out battery @(126, -66, s) rate=0/s
 port water: in water @(250, -255, n) rate=412/s
 port crude: in crude-oil @(160, 281, s) rate=160/s
 

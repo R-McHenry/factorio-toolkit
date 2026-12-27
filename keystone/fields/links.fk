@@ -7,7 +7,6 @@
 #   brick: 12 drills on the stone field by the kit, four steel furnaces, coal from 4 drills on the kit's coal field
 #   roboports: the ten the core was run with, under the works and up to the robot works
 import OffshorePump from "power.fk"
-import Pumpjack, Drill from "machines.fk"
 import Furnace from "machines.fk"
 import Mine from "../blocks/mine.fk"
 
@@ -31,12 +30,6 @@ module Port4 box (-2, -2) (1, 1) {
 }
 
 lake = OffshorePump @(336, -282, rot 1)
-j0 = Pumpjack @(168, 239, rot 2)
-j1 = Pumpjack @(173, 244, rot 2)
-j2 = Pumpjack @(176, 236, rot 2)
-j3 = Pumpjack @(176, 241, rot 2)
-j4 = Pumpjack @(186, 240, rot 2)
-j5 = Pumpjack @(192, 238, rot 2)
 
 st0 = Mine<ore=stone, n=2> @(55, -21)
 st1 = Mine<ore=stone, n=1> @(55, -14)
@@ -55,11 +48,9 @@ r8 = Port4 @(368, 180)
 r9 = Port4 @(414, 180)
 
 port water: out water @(251, -255, w) rate=412/s
-port crude: out crude-oil @(160, 282, n) rate=78/s
 port brick: out stone-brick @(107, -255, e) rate=2.5/s
 
 net water: lake.out -> water
-net crude: j0.out, j1.out, j2.out, j3.out, j4.out, j5.out -> crude
 net more: st1.out -> st0.more
 net stone: st0.out -> kiln[0].ore_in
 net fuel: kc.out -> kiln[0].fuel_in
