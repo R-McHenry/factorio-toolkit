@@ -1,0 +1,10 @@
+$belt 0,0 E
+$belt 1,0 S
+$belt 1,1 S
+$belt 1,2 S
+$belt 1,3 S
+$hand 2,3 W
+$belt 0,5 E
+$belt 1,5 E
+$hand 2,5 W
+h1: $hand 4,6 N

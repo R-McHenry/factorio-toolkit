@@ -1,0 +1,2614 @@
+$hand 3,39 W
+$hand 7,40 W
+$hand 3,43 W
+$hand 7,44 W
+$hand 3,47 W
+$hand 7,48 W
+$hand 12,39 W
+$hand 16,40 W
+$hand 12,43 W
+$hand 16,44 W
+$hand 21,39 W
+long-handed-inserter 21,41 W
+$hand 25,40 W
+pipe-to-ground 23,34 N
+pipe-to-ground 23,38 S
+$hand 30,39 W
+long-handed-inserter 30,41 W
+$hand 34,40 W
+pipe-to-ground 32,34 N
+pipe-to-ground 32,38 S
+h1: $hand 39,39 W
+$hand 44,39 W
+long-handed-inserter 44,41 W
+long-handed-inserter 48,41 E
+$hand 48,43 E
+$hand 46,42 N
+h2: $hand 46,38 S
+h3: $hand 46,46 N
+$belt 46,47 E
+$belt 47,47 E
+$belt 48,47 E
+$belt 49,47 E
+$belt 50,47 E
+h4: $hand 48,48 N
+pipe-to-ground 44,37 N
+pipe-to-ground 44,43 S
+pipe 44,44
+h5: $hand 59,39 E
+h6: long-handed-inserter 55,41 W
+h7: $hand 55,39 W
+h8: long-handed-inserter 59,41 E
+h9: $hand 57,38 N
+h10: $hand 57,42 N
+h11: $hand 65,39 W
+h12: $hand 69,39 E
+h13: long-handed-inserter 69,41 E
+h14: long-handed-inserter 65,41 W
+h15: $hand 67,42 N
+h16: long-handed-inserter 75,41 W
+h17: $hand 75,39 W
+h18: $hand 79,39 E
+h19: long-handed-inserter 79,41 E
+h20: $hand 77,42 N
+h21: $hand 85,39 W
+h22: long-handed-inserter 89,41 E
+h23: $hand 89,39 E
+h24: $hand 87,42 N
+h25: $hand 95,39 W
+h26: long-handed-inserter 95,41 W
+h27: $hand 99,39 E
+h28: $hand 97,42 N
+$hand 105,39 W
+long-handed-inserter 109,41 E
+$hand 109,39 E
+$hand 105,43 W
+$hand 109,43 E
+$hand 107,42 N
+h29: $hand 107,46 N
+$hand 115,39 W
+h30: $hand 117,42 N
+h31: $hand 129,39 E
+h32: $hand 125,39 W
+h33: long-handed-inserter 125,41 W
+h34: $hand 127,42 N
+$hand 135,39 W
+$hand 139,39 E
+h35: $hand 137,42 N
+$hand 145,39 W
+$hand 149,39 E
+h36: $hand 147,42 N
+$hand 155,39 W
+$hand 159,39 E
+$hand 155,43 W
+$hand 157,42 N
+$hand 159,47 E
+$hand 157,46 N
+h37: $hand 157,50 N
+long-handed-inserter 169,41 E
+$hand 165,39 W
+long-handed-inserter 169,45 E
+$hand 169,43 E
+$hand 167,42 N
+$hand 165,47 W
+$hand 169,47 E
+$hand 167,46 N
+h38: $hand 167,50 N
+$hand 175,39 W
+$hand 179,39 E
+long-handed-inserter 175,41 W
+$hand 175,43 W
+$hand 179,43 E
+$hand 177,42 N
+h39: $hand 177,46 N
+$hand 185,39 W
+$hand 189,43 E
+$hand 187,42 N
+h40: $hand 187,46 N
+$hand 195,39 W
+$hand 199,43 E
+$hand 197,42 N
+h41: $hand 197,46 N
+pipe 0,33
+pipe 1,33
+pipe 2,33
+pipe 3,33
+pipe 4,33
+pipe 5,33
+pipe 6,33
+pipe 7,33
+pipe 8,33
+pipe 9,33
+pipe 10,33
+pipe 11,33
+pipe 12,33
+pipe 13,33
+pipe 14,33
+pipe 15,33
+pipe 16,33
+pipe 17,33
+pipe 18,33
+pipe 19,33
+pipe 20,33
+pipe 21,33
+pipe 22,33
+pipe 23,33
+pipe 24,33
+pipe 25,33
+pipe 26,33
+pipe 27,33
+pipe 28,33
+pipe 29,33
+pipe 30,33
+pipe 31,33
+pipe 32,33
+pipe 0,36
+pipe 1,36
+pipe 2,36
+pipe 3,36
+pipe 4,36
+pipe 5,36
+pipe 6,36
+pipe 7,36
+pipe 8,36
+pipe 9,36
+pipe 10,36
+pipe 11,36
+pipe 12,36
+pipe 13,36
+pipe 14,36
+pipe 15,36
+pipe 16,36
+pipe 17,36
+pipe 18,36
+pipe 19,36
+pipe 20,36
+pipe 21,36
+pipe 22,36
+pipe 23,36
+pipe 24,36
+pipe 25,36
+pipe 26,36
+pipe 27,36
+pipe 28,36
+pipe 29,36
+pipe 30,36
+pipe 31,36
+pipe 32,36
+pipe 33,36
+pipe 34,36
+pipe 35,36
+pipe 36,36
+pipe 37,36
+pipe 38,36
+pipe 39,36
+pipe 40,36
+pipe 41,36
+pipe 42,36
+pipe 43,36
+pipe 44,36
+$split 1,1 E
+$split 10,1 E
+$split 19,10 E
+$split 18,13 E
+$belt 29,9 S
+$belt 28,12 S
+$split 37,19 E
+$split 42,4 E
+$split 41,31 E
+$split 48,22 E
+$split 49,7 E
+$split 59,31 E
+$split 52,19 E
+$belt 54,12 S
+$split 60,7 E
+$belt 57,24 S
+$split 63,16 E
+$split 69,31 E
+$split 70,28 E
+$split 62,19 E
+$split 72,31 E
+$split 73,4 E
+$belt 80,27 S
+$belt 81,18 S
+$split 83,16 E
+$split 90,16 E
+$split 89,31 E
+$split 93,16 E
+$split 92,31 E
+$split 99,7 E
+$split 103,31 E
+$split 110,4 E
+$split 109,7 E
+$belt 114,30 S
+$split 129,16 E
+$split 123,4 E
+$split 122,7 E
+$split 133,1 E
+$split 139,7 E
+$split 143,4 E
+$belt 150,6 S
+$split 153,1 E
+$split 159,4 E
+$split 170,1 E
+$split 163,4 E
+$split 169,22 E
+$belt 174,0 S
+$belt 180,3 S
+$split 172,22 E
+$split 183,16 E
+$split 189,22 E
+$belt 194,15 S
+$belt 200,21 S
+$belt 2,1 S
+$under 2,2 S ug=in
+$under 2,4 S ug=out
+$under 2,5 S ug=in
+$under 2,7 S ug=out
+$under 2,8 S ug=in
+$under 2,10 S ug=out
+$under 2,11 S ug=in
+$under 2,13 S ug=out
+$under 2,14 S ug=in
+$under 2,16 S ug=out
+$under 2,17 S ug=in
+$under 2,19 S ug=out
+$under 2,20 S ug=in
+$under 2,22 S ug=out
+$under 2,23 S ug=in
+$under 2,25 S ug=out
+$under 2,26 S ug=in
+$under 2,28 S ug=out
+$under 2,29 S ug=in
+$under 2,31 S ug=out
+$under 2,32 S ug=in
+$under 2,34 S ug=out
+$under 2,35 S ug=in
+$under 2,37 S ug=out
+$belt 2,38 S
+$belt 2,39 S
+$belt 2,40 S
+$belt 2,41 S
+$belt 2,42 S
+$belt 2,43 S
+$belt 2,44 S
+$belt 2,45 S
+$belt 2,46 S
+$belt 2,47 S
+$belt 11,1 S
+$under 11,2 S ug=in
+$under 11,4 S ug=out
+$under 11,5 S ug=in
+$under 11,7 S ug=out
+$under 11,8 S ug=in
+$under 11,10 S ug=out
+$under 11,11 S ug=in
+$under 11,13 S ug=out
+$under 11,14 S ug=in
+$under 11,16 S ug=out
+$under 11,17 S ug=in
+$under 11,19 S ug=out
+$under 11,20 S ug=in
+$under 11,22 S ug=out
+$under 11,23 S ug=in
+$under 11,25 S ug=out
+$under 11,26 S ug=in
+$under 11,28 S ug=out
+$under 11,29 S ug=in
+$under 11,31 S ug=out
+$under 11,32 S ug=in
+$under 11,34 S ug=out
+$under 11,35 S ug=in
+$under 11,37 S ug=out
+$belt 11,38 S
+$belt 11,39 S
+$belt 11,40 S
+$belt 11,41 S
+$belt 11,42 S
+$belt 11,43 S
+$belt 20,10 S
+$under 20,11 S ug=in
+$under 20,13 S ug=out
+$under 20,14 S ug=in
+$under 20,16 S ug=out
+$under 20,17 S ug=in
+$under 20,19 S ug=out
+$under 20,20 S ug=in
+$under 20,22 S ug=out
+$under 20,23 S ug=in
+$under 20,25 S ug=out
+$under 20,26 S ug=in
+$under 20,28 S ug=out
+$under 20,29 S ug=in
+$under 20,31 S ug=out
+$under 20,32 S ug=in
+$under 20,34 S ug=out
+$under 20,35 S ug=in
+$under 20,37 S ug=out
+$belt 20,38 S
+$belt 20,39 S
+$belt 19,13 S
+$under 19,14 S ug=in
+$under 19,16 S ug=out
+$under 19,17 S ug=in
+$under 19,19 S ug=out
+$under 19,20 S ug=in
+$under 19,22 S ug=out
+$under 19,23 S ug=in
+$under 19,25 S ug=out
+$under 19,26 S ug=in
+$under 19,28 S ug=out
+$under 19,29 S ug=in
+$under 19,31 S ug=out
+$under 19,32 S ug=in
+$under 19,34 S ug=out
+$under 19,35 S ug=in
+$under 19,37 S ug=out
+$belt 19,38 S
+$belt 19,39 S
+$belt 19,40 S
+$belt 19,41 S
+$belt 29,10 S
+$under 29,11 S ug=in
+$under 29,13 S ug=out
+$under 29,14 S ug=in
+$under 29,16 S ug=out
+$under 29,17 S ug=in
+$under 29,19 S ug=out
+$under 29,20 S ug=in
+$under 29,22 S ug=out
+$under 29,23 S ug=in
+$under 29,25 S ug=out
+$under 29,26 S ug=in
+$under 29,28 S ug=out
+$under 29,29 S ug=in
+$under 29,31 S ug=out
+$under 29,32 S ug=in
+$under 29,34 S ug=out
+$under 29,35 S ug=in
+$under 29,37 S ug=out
+$belt 29,38 S
+$belt 29,39 S
+$belt 28,13 S
+$under 28,14 S ug=in
+$under 28,16 S ug=out
+$under 28,17 S ug=in
+$under 28,19 S ug=out
+$under 28,20 S ug=in
+$under 28,22 S ug=out
+$under 28,23 S ug=in
+$under 28,25 S ug=out
+$under 28,26 S ug=in
+$under 28,28 S ug=out
+$under 28,29 S ug=in
+$under 28,31 S ug=out
+$under 28,32 S ug=in
+$under 28,34 S ug=out
+$under 28,35 S ug=in
+$under 28,37 S ug=out
+$belt 28,38 S
+$belt 28,39 S
+$belt 28,40 S
+$belt 28,41 S
+$belt 38,19 S
+$under 38,20 S ug=in
+$under 38,22 S ug=out
+$under 38,23 S ug=in
+$under 38,25 S ug=out
+$under 38,26 S ug=in
+$under 38,28 S ug=out
+$under 38,29 S ug=in
+$under 38,31 S ug=out
+$under 38,32 S ug=in
+$under 38,34 S ug=out
+$under 38,35 S ug=in
+$under 38,37 S ug=out
+$belt 38,38 S
+$belt 38,39 S
+$belt 43,4 S
+$under 43,5 S ug=in
+$under 43,7 S ug=out
+$under 43,8 S ug=in
+$under 43,10 S ug=out
+$under 43,11 S ug=in
+$under 43,13 S ug=out
+$under 43,14 S ug=in
+$under 43,16 S ug=out
+$under 43,17 S ug=in
+$under 43,19 S ug=out
+$under 43,20 S ug=in
+$under 43,22 S ug=out
+$under 43,23 S ug=in
+$under 43,25 S ug=out
+$under 43,26 S ug=in
+$under 43,28 S ug=out
+$under 43,29 S ug=in
+$under 43,31 S ug=out
+$under 43,32 S ug=in
+$under 43,34 S ug=out
+$under 43,35 S ug=in
+$under 43,37 S ug=out
+$belt 43,38 S
+$belt 43,39 S
+$belt 42,31 S
+$under 42,32 S ug=in
+$under 42,34 S ug=out
+$under 42,35 S ug=in
+$under 42,37 S ug=out
+$belt 42,38 S
+$belt 42,39 S
+$belt 42,40 S
+$belt 42,41 S
+$belt 49,22 S
+$under 49,23 S ug=in
+$under 49,25 S ug=out
+$under 49,26 S ug=in
+$under 49,28 S ug=out
+$under 49,29 S ug=in
+$under 49,31 S ug=out
+$under 49,32 S ug=in
+$under 49,34 S ug=out
+$under 49,35 S ug=in
+$under 49,37 S ug=out
+$belt 49,38 S
+$belt 49,39 S
+$belt 49,40 S
+$belt 49,41 S
+$belt 49,42 S
+$belt 49,43 S
+$belt 50,7 S
+$under 50,8 S ug=in
+$under 50,10 S ug=out
+$under 50,11 S ug=in
+$under 50,13 S ug=out
+$under 50,14 S ug=in
+$under 50,16 S ug=out
+$under 50,17 S ug=in
+$under 50,19 S ug=out
+$under 50,20 S ug=in
+$under 50,22 S ug=out
+$under 50,23 S ug=in
+$under 50,25 S ug=out
+$under 50,26 S ug=in
+$under 50,28 S ug=out
+$under 50,29 S ug=in
+$under 50,31 S ug=out
+$under 50,32 S ug=in
+$under 50,34 S ug=out
+$under 50,35 S ug=in
+$under 50,37 S ug=out
+$belt 50,38 S
+$belt 50,39 S
+$belt 50,40 S
+$belt 50,41 S
+$belt 60,31 S
+$under 60,32 S ug=in
+$under 60,34 S ug=out
+$under 60,35 S ug=in
+$under 60,37 S ug=out
+$belt 60,38 S
+$belt 60,39 S
+$belt 53,19 S
+$under 53,20 S ug=in
+$under 53,22 S ug=out
+$under 53,23 S ug=in
+$under 53,25 S ug=out
+$under 53,26 S ug=in
+$under 53,28 S ug=out
+$under 53,29 S ug=in
+$under 53,31 S ug=out
+$under 53,32 S ug=in
+$under 53,34 S ug=out
+$under 53,35 S ug=in
+$under 53,37 S ug=out
+$belt 53,38 S
+$belt 53,39 S
+$belt 53,40 S
+$belt 53,41 S
+$belt 54,13 S
+$under 54,14 S ug=in
+$under 54,16 S ug=out
+$under 54,17 S ug=in
+$under 54,19 S ug=out
+$under 54,20 S ug=in
+$under 54,22 S ug=out
+$under 54,23 S ug=in
+$under 54,25 S ug=out
+$under 54,26 S ug=in
+$under 54,28 S ug=out
+$under 54,29 S ug=in
+$under 54,31 S ug=out
+$under 54,32 S ug=in
+$under 54,34 S ug=out
+$under 54,35 S ug=in
+$under 54,37 S ug=out
+$belt 54,38 S
+$belt 54,39 S
+$belt 61,7 S
+$under 61,8 S ug=in
+$under 61,10 S ug=out
+$under 61,11 S ug=in
+$under 61,13 S ug=out
+$under 61,14 S ug=in
+$under 61,16 S ug=out
+$under 61,17 S ug=in
+$under 61,19 S ug=out
+$under 61,20 S ug=in
+$under 61,22 S ug=out
+$under 61,23 S ug=in
+$under 61,25 S ug=out
+$under 61,26 S ug=in
+$under 61,28 S ug=out
+$under 61,29 S ug=in
+$under 61,31 S ug=out
+$under 61,32 S ug=in
+$under 61,34 S ug=out
+$under 61,35 S ug=in
+$under 61,37 S ug=out
+$belt 61,38 S
+$belt 61,39 S
+$belt 61,40 S
+$belt 61,41 S
+$belt 57,25 S
+$under 57,26 S ug=in
+$under 57,28 S ug=out
+$under 57,29 S ug=in
+$under 57,31 S ug=out
+$under 57,32 S ug=in
+$under 57,34 S ug=out
+$under 57,35 S ug=in
+$under 57,37 S ug=out
+$belt 64,16 S
+$under 64,17 S ug=in
+$under 64,19 S ug=out
+$under 64,20 S ug=in
+$under 64,22 S ug=out
+$under 64,23 S ug=in
+$under 64,25 S ug=out
+$under 64,26 S ug=in
+$under 64,28 S ug=out
+$under 64,29 S ug=in
+$under 64,31 S ug=out
+$under 64,32 S ug=in
+$under 64,34 S ug=out
+$under 64,35 S ug=in
+$under 64,37 S ug=out
+$belt 64,38 S
+$belt 64,39 S
+$belt 70,31 S
+$under 70,32 S ug=in
+$under 70,34 S ug=out
+$under 70,35 S ug=in
+$under 70,37 S ug=out
+$belt 70,38 S
+$belt 70,39 S
+$belt 71,28 S
+$under 71,29 S ug=in
+$under 71,31 S ug=out
+$under 71,32 S ug=in
+$under 71,34 S ug=out
+$under 71,35 S ug=in
+$under 71,37 S ug=out
+$belt 71,38 S
+$belt 71,39 S
+$belt 71,40 S
+$belt 71,41 S
+$belt 63,19 S
+$under 63,20 S ug=in
+$under 63,22 S ug=out
+$under 63,23 S ug=in
+$under 63,25 S ug=out
+$under 63,26 S ug=in
+$under 63,28 S ug=out
+$under 63,29 S ug=in
+$under 63,31 S ug=out
+$under 63,32 S ug=in
+$under 63,34 S ug=out
+$under 63,35 S ug=in
+$under 63,37 S ug=out
+$belt 63,38 S
+$belt 63,39 S
+$belt 63,40 S
+$belt 63,41 S
+$belt 73,31 S
+$under 73,32 S ug=in
+$under 73,34 S ug=out
+$under 73,35 S ug=in
+$under 73,37 S ug=out
+$belt 73,38 S
+$belt 73,39 S
+$belt 73,40 S
+$belt 73,41 S
+$belt 74,4 S
+$under 74,5 S ug=in
+$under 74,7 S ug=out
+$under 74,8 S ug=in
+$under 74,10 S ug=out
+$under 74,11 S ug=in
+$under 74,13 S ug=out
+$under 74,14 S ug=in
+$under 74,16 S ug=out
+$under 74,17 S ug=in
+$under 74,19 S ug=out
+$under 74,20 S ug=in
+$under 74,22 S ug=out
+$under 74,23 S ug=in
+$under 74,25 S ug=out
+$under 74,26 S ug=in
+$under 74,28 S ug=out
+$under 74,29 S ug=in
+$under 74,31 S ug=out
+$under 74,32 S ug=in
+$under 74,34 S ug=out
+$under 74,35 S ug=in
+$under 74,37 S ug=out
+$belt 74,38 S
+$belt 74,39 S
+$belt 80,28 S
+$under 80,29 S ug=in
+$under 80,31 S ug=out
+$under 80,32 S ug=in
+$under 80,34 S ug=out
+$under 80,35 S ug=in
+$under 80,37 S ug=out
+$belt 80,38 S
+$belt 80,39 S
+$belt 81,19 S
+$under 81,20 S ug=in
+$under 81,22 S ug=out
+$under 81,23 S ug=in
+$under 81,25 S ug=out
+$under 81,26 S ug=in
+$under 81,28 S ug=out
+$under 81,29 S ug=in
+$under 81,31 S ug=out
+$under 81,32 S ug=in
+$under 81,34 S ug=out
+$under 81,35 S ug=in
+$under 81,37 S ug=out
+$belt 81,38 S
+$belt 81,39 S
+$belt 81,40 S
+$belt 81,41 S
+$belt 84,16 S
+$under 84,17 S ug=in
+$under 84,19 S ug=out
+$under 84,20 S ug=in
+$under 84,22 S ug=out
+$under 84,23 S ug=in
+$under 84,25 S ug=out
+$under 84,26 S ug=in
+$under 84,28 S ug=out
+$under 84,29 S ug=in
+$under 84,31 S ug=out
+$under 84,32 S ug=in
+$under 84,34 S ug=out
+$under 84,35 S ug=in
+$under 84,37 S ug=out
+$belt 84,38 S
+$belt 84,39 S
+$belt 91,16 S
+$under 91,17 S ug=in
+$under 91,19 S ug=out
+$under 91,20 S ug=in
+$under 91,22 S ug=out
+$under 91,23 S ug=in
+$under 91,25 S ug=out
+$under 91,26 S ug=in
+$under 91,28 S ug=out
+$under 91,29 S ug=in
+$under 91,31 S ug=out
+$under 91,32 S ug=in
+$under 91,34 S ug=out
+$under 91,35 S ug=in
+$under 91,37 S ug=out
+$belt 91,38 S
+$belt 91,39 S
+$belt 91,40 S
+$belt 91,41 S
+$belt 90,31 S
+$under 90,32 S ug=in
+$under 90,34 S ug=out
+$under 90,35 S ug=in
+$under 90,37 S ug=out
+$belt 90,38 S
+$belt 90,39 S
+$belt 94,16 S
+$under 94,17 S ug=in
+$under 94,19 S ug=out
+$under 94,20 S ug=in
+$under 94,22 S ug=out
+$under 94,23 S ug=in
+$under 94,25 S ug=out
+$under 94,26 S ug=in
+$under 94,28 S ug=out
+$under 94,29 S ug=in
+$under 94,31 S ug=out
+$under 94,32 S ug=in
+$under 94,34 S ug=out
+$under 94,35 S ug=in
+$under 94,37 S ug=out
+$belt 94,38 S
+$belt 94,39 S
+$belt 93,31 S
+$under 93,32 S ug=in
+$under 93,34 S ug=out
+$under 93,35 S ug=in
+$under 93,37 S ug=out
+$belt 93,38 S
+$belt 93,39 S
+$belt 93,40 S
+$belt 93,41 S
+$belt 100,7 S
+$under 100,8 S ug=in
+$under 100,10 S ug=out
+$under 100,11 S ug=in
+$under 100,13 S ug=out
+$under 100,14 S ug=in
+$under 100,16 S ug=out
+$under 100,17 S ug=in
+$under 100,19 S ug=out
+$under 100,20 S ug=in
+$under 100,22 S ug=out
+$under 100,23 S ug=in
+$under 100,25 S ug=out
+$under 100,26 S ug=in
+$under 100,28 S ug=out
+$under 100,29 S ug=in
+$under 100,31 S ug=out
+$under 100,32 S ug=in
+$under 100,34 S ug=out
+$under 100,35 S ug=in
+$under 100,37 S ug=out
+$belt 100,38 S
+$belt 100,39 S
+$belt 104,31 S
+$under 104,32 S ug=in
+$under 104,34 S ug=out
+$under 104,35 S ug=in
+$under 104,37 S ug=out
+$belt 104,38 S
+$belt 104,39 S
+$belt 104,40 S
+$belt 104,41 S
+$belt 104,42 S
+$belt 104,43 S
+$belt 111,4 S
+$under 111,5 S ug=in
+$under 111,7 S ug=out
+$under 111,8 S ug=in
+$under 111,10 S ug=out
+$under 111,11 S ug=in
+$under 111,13 S ug=out
+$under 111,14 S ug=in
+$under 111,16 S ug=out
+$under 111,17 S ug=in
+$under 111,19 S ug=out
+$under 111,20 S ug=in
+$under 111,22 S ug=out
+$under 111,23 S ug=in
+$under 111,25 S ug=out
+$under 111,26 S ug=in
+$under 111,28 S ug=out
+$under 111,29 S ug=in
+$under 111,31 S ug=out
+$under 111,32 S ug=in
+$under 111,34 S ug=out
+$under 111,35 S ug=in
+$under 111,37 S ug=out
+$belt 111,38 S
+$belt 111,39 S
+$belt 111,40 S
+$belt 111,41 S
+$belt 110,7 S
+$under 110,8 S ug=in
+$under 110,10 S ug=out
+$under 110,11 S ug=in
+$under 110,13 S ug=out
+$under 110,14 S ug=in
+$under 110,16 S ug=out
+$under 110,17 S ug=in
+$under 110,19 S ug=out
+$under 110,20 S ug=in
+$under 110,22 S ug=out
+$under 110,23 S ug=in
+$under 110,25 S ug=out
+$under 110,26 S ug=in
+$under 110,28 S ug=out
+$under 110,29 S ug=in
+$under 110,31 S ug=out
+$under 110,32 S ug=in
+$under 110,34 S ug=out
+$under 110,35 S ug=in
+$under 110,37 S ug=out
+$belt 110,38 S
+$belt 110,39 S
+$belt 110,40 S
+$belt 110,41 S
+$belt 110,42 S
+$belt 110,43 S
+$belt 114,31 S
+$under 114,32 S ug=in
+$under 114,34 S ug=out
+$under 114,35 S ug=in
+$under 114,37 S ug=out
+$belt 114,38 S
+$belt 114,39 S
+$belt 130,16 S
+$under 130,17 S ug=in
+$under 130,19 S ug=out
+$under 130,20 S ug=in
+$under 130,22 S ug=out
+$under 130,23 S ug=in
+$under 130,25 S ug=out
+$under 130,26 S ug=in
+$under 130,28 S ug=out
+$under 130,29 S ug=in
+$under 130,31 S ug=out
+$under 130,32 S ug=in
+$under 130,34 S ug=out
+$under 130,35 S ug=in
+$under 130,37 S ug=out
+$belt 130,38 S
+$belt 130,39 S
+$belt 124,4 S
+$under 124,5 S ug=in
+$under 124,7 S ug=out
+$under 124,8 S ug=in
+$under 124,10 S ug=out
+$under 124,11 S ug=in
+$under 124,13 S ug=out
+$under 124,14 S ug=in
+$under 124,16 S ug=out
+$under 124,17 S ug=in
+$under 124,19 S ug=out
+$under 124,20 S ug=in
+$under 124,22 S ug=out
+$under 124,23 S ug=in
+$under 124,25 S ug=out
+$under 124,26 S ug=in
+$under 124,28 S ug=out
+$under 124,29 S ug=in
+$under 124,31 S ug=out
+$under 124,32 S ug=in
+$under 124,34 S ug=out
+$under 124,35 S ug=in
+$under 124,37 S ug=out
+$belt 124,38 S
+$belt 124,39 S
+$belt 123,7 S
+$under 123,8 S ug=in
+$under 123,10 S ug=out
+$under 123,11 S ug=in
+$under 123,13 S ug=out
+$under 123,14 S ug=in
+$under 123,16 S ug=out
+$under 123,17 S ug=in
+$under 123,19 S ug=out
+$under 123,20 S ug=in
+$under 123,22 S ug=out
+$under 123,23 S ug=in
+$under 123,25 S ug=out
+$under 123,26 S ug=in
+$under 123,28 S ug=out
+$under 123,29 S ug=in
+$under 123,31 S ug=out
+$under 123,32 S ug=in
+$under 123,34 S ug=out
+$under 123,35 S ug=in
+$under 123,37 S ug=out
+$belt 123,38 S
+$belt 123,39 S
+$belt 123,40 S
+$belt 123,41 S
+$belt 134,1 S
+$under 134,2 S ug=in
+$under 134,4 S ug=out
+$under 134,5 S ug=in
+$under 134,7 S ug=out
+$under 134,8 S ug=in
+$under 134,10 S ug=out
+$under 134,11 S ug=in
+$under 134,13 S ug=out
+$under 134,14 S ug=in
+$under 134,16 S ug=out
+$under 134,17 S ug=in
+$under 134,19 S ug=out
+$under 134,20 S ug=in
+$under 134,22 S ug=out
+$under 134,23 S ug=in
+$under 134,25 S ug=out
+$under 134,26 S ug=in
+$under 134,28 S ug=out
+$under 134,29 S ug=in
+$under 134,31 S ug=out
+$under 134,32 S ug=in
+$under 134,34 S ug=out
+$under 134,35 S ug=in
+$under 134,37 S ug=out
+$belt 134,38 S
+$belt 134,39 S
+$belt 140,7 S
+$under 140,8 S ug=in
+$under 140,10 S ug=out
+$under 140,11 S ug=in
+$under 140,13 S ug=out
+$under 140,14 S ug=in
+$under 140,16 S ug=out
+$under 140,17 S ug=in
+$under 140,19 S ug=out
+$under 140,20 S ug=in
+$under 140,22 S ug=out
+$under 140,23 S ug=in
+$under 140,25 S ug=out
+$under 140,26 S ug=in
+$under 140,28 S ug=out
+$under 140,29 S ug=in
+$under 140,31 S ug=out
+$under 140,32 S ug=in
+$under 140,34 S ug=out
+$under 140,35 S ug=in
+$under 140,37 S ug=out
+$belt 140,38 S
+$belt 140,39 S
+$belt 144,4 S
+$under 144,5 S ug=in
+$under 144,7 S ug=out
+$under 144,8 S ug=in
+$under 144,10 S ug=out
+$under 144,11 S ug=in
+$under 144,13 S ug=out
+$under 144,14 S ug=in
+$under 144,16 S ug=out
+$under 144,17 S ug=in
+$under 144,19 S ug=out
+$under 144,20 S ug=in
+$under 144,22 S ug=out
+$under 144,23 S ug=in
+$under 144,25 S ug=out
+$under 144,26 S ug=in
+$under 144,28 S ug=out
+$under 144,29 S ug=in
+$under 144,31 S ug=out
+$under 144,32 S ug=in
+$under 144,34 S ug=out
+$under 144,35 S ug=in
+$under 144,37 S ug=out
+$belt 144,38 S
+$belt 144,39 S
+$belt 150,7 S
+$under 150,8 S ug=in
+$under 150,10 S ug=out
+$under 150,11 S ug=in
+$under 150,13 S ug=out
+$under 150,14 S ug=in
+$under 150,16 S ug=out
+$under 150,17 S ug=in
+$under 150,19 S ug=out
+$under 150,20 S ug=in
+$under 150,22 S ug=out
+$under 150,23 S ug=in
+$under 150,25 S ug=out
+$under 150,26 S ug=in
+$under 150,28 S ug=out
+$under 150,29 S ug=in
+$under 150,31 S ug=out
+$under 150,32 S ug=in
+$under 150,34 S ug=out
+$under 150,35 S ug=in
+$under 150,37 S ug=out
+$belt 150,38 S
+$belt 150,39 S
+$belt 154,1 S
+$under 154,2 S ug=in
+$under 154,4 S ug=out
+$under 154,5 S ug=in
+$under 154,7 S ug=out
+$under 154,8 S ug=in
+$under 154,10 S ug=out
+$under 154,11 S ug=in
+$under 154,13 S ug=out
+$under 154,14 S ug=in
+$under 154,16 S ug=out
+$under 154,17 S ug=in
+$under 154,19 S ug=out
+$under 154,20 S ug=in
+$under 154,22 S ug=out
+$under 154,23 S ug=in
+$under 154,25 S ug=out
+$under 154,26 S ug=in
+$under 154,28 S ug=out
+$under 154,29 S ug=in
+$under 154,31 S ug=out
+$under 154,32 S ug=in
+$under 154,34 S ug=out
+$under 154,35 S ug=in
+$under 154,37 S ug=out
+$belt 154,38 S
+$belt 154,39 S
+$belt 154,40 S
+$belt 154,41 S
+$belt 154,42 S
+$belt 154,43 S
+$belt 160,4 S
+$under 160,5 S ug=in
+$under 160,7 S ug=out
+$under 160,8 S ug=in
+$under 160,10 S ug=out
+$under 160,11 S ug=in
+$under 160,13 S ug=out
+$under 160,14 S ug=in
+$under 160,16 S ug=out
+$under 160,17 S ug=in
+$under 160,19 S ug=out
+$under 160,20 S ug=in
+$under 160,22 S ug=out
+$under 160,23 S ug=in
+$under 160,25 S ug=out
+$under 160,26 S ug=in
+$under 160,28 S ug=out
+$under 160,29 S ug=in
+$under 160,31 S ug=out
+$under 160,32 S ug=in
+$under 160,34 S ug=out
+$under 160,35 S ug=in
+$under 160,37 S ug=out
+$belt 160,38 S
+$belt 160,39 S
+$belt 160,40 S
+$belt 160,41 S
+$belt 160,42 S
+$belt 160,43 S
+$belt 160,44 S
+$belt 160,45 S
+$belt 160,46 S
+$belt 160,47 S
+$belt 171,1 S
+$under 171,2 S ug=in
+$under 171,4 S ug=out
+$under 171,5 S ug=in
+$under 171,7 S ug=out
+$under 171,8 S ug=in
+$under 171,10 S ug=out
+$under 171,11 S ug=in
+$under 171,13 S ug=out
+$under 171,14 S ug=in
+$under 171,16 S ug=out
+$under 171,17 S ug=in
+$under 171,19 S ug=out
+$under 171,20 S ug=in
+$under 171,22 S ug=out
+$under 171,23 S ug=in
+$under 171,25 S ug=out
+$under 171,26 S ug=in
+$under 171,28 S ug=out
+$under 171,29 S ug=in
+$under 171,31 S ug=out
+$under 171,32 S ug=in
+$under 171,34 S ug=out
+$under 171,35 S ug=in
+$under 171,37 S ug=out
+$belt 171,38 S
+$belt 171,39 S
+$belt 171,40 S
+$belt 171,41 S
+$belt 171,42 S
+$belt 171,43 S
+$belt 171,44 S
+$belt 171,45 S
+$belt 164,4 S
+$under 164,5 S ug=in
+$under 164,7 S ug=out
+$under 164,8 S ug=in
+$under 164,10 S ug=out
+$under 164,11 S ug=in
+$under 164,13 S ug=out
+$under 164,14 S ug=in
+$under 164,16 S ug=out
+$under 164,17 S ug=in
+$under 164,19 S ug=out
+$under 164,20 S ug=in
+$under 164,22 S ug=out
+$under 164,23 S ug=in
+$under 164,25 S ug=out
+$under 164,26 S ug=in
+$under 164,28 S ug=out
+$under 164,29 S ug=in
+$under 164,31 S ug=out
+$under 164,32 S ug=in
+$under 164,34 S ug=out
+$under 164,35 S ug=in
+$under 164,37 S ug=out
+$belt 164,38 S
+$belt 164,39 S
+$belt 164,40 S
+$belt 164,41 S
+$belt 164,42 S
+$belt 164,43 S
+$belt 164,44 S
+$belt 164,45 S
+$belt 164,46 S
+$belt 164,47 S
+$belt 170,22 S
+$under 170,23 S ug=in
+$under 170,25 S ug=out
+$under 170,26 S ug=in
+$under 170,28 S ug=out
+$under 170,29 S ug=in
+$under 170,31 S ug=out
+$under 170,32 S ug=in
+$under 170,34 S ug=out
+$under 170,35 S ug=in
+$under 170,37 S ug=out
+$belt 170,38 S
+$belt 170,39 S
+$belt 170,40 S
+$belt 170,41 S
+$belt 170,42 S
+$belt 170,43 S
+$belt 170,44 S
+$belt 170,45 S
+$belt 170,46 S
+$belt 170,47 S
+$belt 174,1 S
+$under 174,2 S ug=in
+$under 174,4 S ug=out
+$under 174,5 S ug=in
+$under 174,7 S ug=out
+$under 174,8 S ug=in
+$under 174,10 S ug=out
+$under 174,11 S ug=in
+$under 174,13 S ug=out
+$under 174,14 S ug=in
+$under 174,16 S ug=out
+$under 174,17 S ug=in
+$under 174,19 S ug=out
+$under 174,20 S ug=in
+$under 174,22 S ug=out
+$under 174,23 S ug=in
+$under 174,25 S ug=out
+$under 174,26 S ug=in
+$under 174,28 S ug=out
+$under 174,29 S ug=in
+$under 174,31 S ug=out
+$under 174,32 S ug=in
+$under 174,34 S ug=out
+$under 174,35 S ug=in
+$under 174,37 S ug=out
+$belt 174,38 S
+$belt 174,39 S
+$belt 174,40 S
+$belt 174,41 S
+$belt 174,42 S
+$belt 174,43 S
+$belt 180,4 S
+$under 180,5 S ug=in
+$under 180,7 S ug=out
+$under 180,8 S ug=in
+$under 180,10 S ug=out
+$under 180,11 S ug=in
+$under 180,13 S ug=out
+$under 180,14 S ug=in
+$under 180,16 S ug=out
+$under 180,17 S ug=in
+$under 180,19 S ug=out
+$under 180,20 S ug=in
+$under 180,22 S ug=out
+$under 180,23 S ug=in
+$under 180,25 S ug=out
+$under 180,26 S ug=in
+$under 180,28 S ug=out
+$under 180,29 S ug=in
+$under 180,31 S ug=out
+$under 180,32 S ug=in
+$under 180,34 S ug=out
+$under 180,35 S ug=in
+$under 180,37 S ug=out
+$belt 180,38 S
+$belt 180,39 S
+$belt 180,40 S
+$belt 180,41 S
+$belt 180,42 S
+$belt 180,43 S
+$belt 173,22 S
+$under 173,23 S ug=in
+$under 173,25 S ug=out
+$under 173,26 S ug=in
+$under 173,28 S ug=out
+$under 173,29 S ug=in
+$under 173,31 S ug=out
+$under 173,32 S ug=in
+$under 173,34 S ug=out
+$under 173,35 S ug=in
+$under 173,37 S ug=out
+$belt 173,38 S
+$belt 173,39 S
+$belt 173,40 S
+$belt 173,41 S
+$belt 184,16 S
+$under 184,17 S ug=in
+$under 184,19 S ug=out
+$under 184,20 S ug=in
+$under 184,22 S ug=out
+$under 184,23 S ug=in
+$under 184,25 S ug=out
+$under 184,26 S ug=in
+$under 184,28 S ug=out
+$under 184,29 S ug=in
+$under 184,31 S ug=out
+$under 184,32 S ug=in
+$under 184,34 S ug=out
+$under 184,35 S ug=in
+$under 184,37 S ug=out
+$belt 184,38 S
+$belt 184,39 S
+$belt 190,22 S
+$under 190,23 S ug=in
+$under 190,25 S ug=out
+$under 190,26 S ug=in
+$under 190,28 S ug=out
+$under 190,29 S ug=in
+$under 190,31 S ug=out
+$under 190,32 S ug=in
+$under 190,34 S ug=out
+$under 190,35 S ug=in
+$under 190,37 S ug=out
+$belt 190,38 S
+$belt 190,39 S
+$belt 190,40 S
+$belt 190,41 S
+$belt 190,42 S
+$belt 190,43 S
+$belt 194,16 S
+$under 194,17 S ug=in
+$under 194,19 S ug=out
+$under 194,20 S ug=in
+$under 194,22 S ug=out
+$under 194,23 S ug=in
+$under 194,25 S ug=out
+$under 194,26 S ug=in
+$under 194,28 S ug=out
+$under 194,29 S ug=in
+$under 194,31 S ug=out
+$under 194,32 S ug=in
+$under 194,34 S ug=out
+$under 194,35 S ug=in
+$under 194,37 S ug=out
+$belt 194,38 S
+$belt 194,39 S
+$belt 200,22 S
+$under 200,23 S ug=in
+$under 200,25 S ug=out
+$under 200,26 S ug=in
+$under 200,28 S ug=out
+$under 200,29 S ug=in
+$under 200,31 S ug=out
+$under 200,32 S ug=in
+$under 200,34 S ug=out
+$under 200,35 S ug=in
+$under 200,37 S ug=out
+$belt 200,38 S
+$belt 200,39 S
+$belt 200,40 S
+$belt 200,41 S
+$belt 200,42 S
+$belt 200,43 S
+$belt 8,48 N
+$belt 8,47 N
+$belt 8,46 N
+$belt 8,45 N
+$belt 8,44 N
+$belt 8,43 N
+$belt 8,42 N
+$belt 8,41 N
+$belt 8,40 N
+$belt 8,39 N
+$belt 8,38 N
+$under 8,37 N ug=in
+$under 8,35 N ug=out
+$under 8,34 N ug=in
+$under 8,32 N ug=out
+$under 8,31 N ug=in
+$under 8,29 N ug=out
+$under 8,28 N ug=in
+$under 8,26 N ug=out
+$under 8,25 N ug=in
+$under 8,23 N ug=out
+$under 8,22 N ug=in
+$under 8,20 N ug=out
+$under 8,19 N ug=in
+$under 8,17 N ug=out
+$under 8,16 N ug=in
+$under 8,14 N ug=out
+$under 8,13 N ug=in
+$under 8,11 N ug=out
+$under 8,10 N ug=in
+$under 8,8 N ug=out
+$under 8,7 N ug=in
+$under 8,5 N ug=out
+$belt 8,4 N
+$belt 8,3 E
+$belt 17,44 N
+$belt 17,43 N
+$belt 17,42 N
+$belt 17,41 N
+$belt 17,40 N
+$belt 17,39 N
+$belt 17,38 N
+$under 17,37 N ug=in
+$under 17,35 N ug=out
+$under 17,34 N ug=in
+$under 17,32 N ug=out
+$under 17,31 N ug=in
+$under 17,29 N ug=out
+$under 17,28 N ug=in
+$under 17,26 N ug=out
+$under 17,25 N ug=in
+$under 17,23 N ug=out
+$under 17,22 N ug=in
+$under 17,20 N ug=out
+$under 17,19 N ug=in
+$under 17,17 N ug=out
+$under 17,16 N ug=in
+$under 17,14 N ug=out
+$under 17,13 N ug=in
+$under 17,11 N ug=out
+$under 17,10 N ug=in
+$under 17,8 N ug=out
+$belt 17,7 N
+$belt 17,6 E
+$belt 26,40 N
+$belt 26,39 N
+$belt 26,38 N
+$under 26,37 N ug=in
+$under 26,35 N ug=out
+$under 26,34 N ug=in
+$under 26,32 N ug=out
+$under 26,31 N ug=in
+$under 26,29 N ug=out
+$under 26,28 N ug=in
+$under 26,26 N ug=out
+$under 26,25 N ug=in
+$under 26,23 N ug=out
+$under 26,22 N ug=in
+$under 26,20 N ug=out
+$belt 26,19 N
+$belt 26,18 E
+$belt 35,40 N
+$belt 35,39 N
+$belt 35,38 N
+$under 35,37 N ug=in
+$under 35,35 N ug=out
+$under 35,34 N ug=in
+$under 35,32 N ug=out
+$under 35,31 N ug=in
+$under 35,29 N ug=out
+$under 35,28 N ug=in
+$under 35,26 N ug=out
+$under 35,25 N ug=in
+$under 35,23 N ug=out
+$under 35,22 N ug=in
+$under 35,20 N ug=out
+$belt 35,19 N
+$belt 51,47 N
+$belt 51,46 N
+$belt 51,45 N
+$belt 51,44 N
+$belt 51,43 N
+$belt 51,42 N
+$belt 51,41 N
+$belt 51,40 N
+$belt 51,39 N
+$belt 51,38 N
+$under 51,37 N ug=in
+$under 51,35 N ug=out
+$under 51,34 N ug=in
+$under 51,32 N ug=out
+$under 51,31 N ug=in
+$under 51,29 N ug=out
+$under 51,28 N ug=in
+$under 51,26 N ug=out
+$under 51,25 N ug=in
+$under 51,23 N ug=out
+$under 51,22 N ug=in
+$under 51,20 N ug=out
+$under 51,19 N ug=in
+$under 51,17 N ug=out
+$under 51,16 N ug=in
+$under 51,14 N ug=out
+$belt 51,13 N
+$belt 51,12 E
+$belt 0,0 E
+$belt 2,0 E
+$belt 3,0 E
+$belt 4,0 E
+$belt 5,0 E
+$belt 6,0 E
+$belt 7,0 E
+$belt 8,0 E
+$belt 9,0 E
+$belt 11,0 E
+$belt 12,0 E
+$belt 13,0 E
+$belt 14,0 E
+$belt 15,0 E
+$belt 16,0 E
+$belt 17,0 E
+$belt 18,0 E
+$belt 19,0 E
+$belt 20,0 E
+$belt 21,0 E
+$belt 22,0 E
+$belt 23,0 E
+$belt 24,0 E
+$belt 25,0 E
+$belt 26,0 E
+$belt 27,0 E
+$belt 28,0 E
+$belt 29,0 E
+$belt 30,0 E
+$belt 31,0 E
+$belt 32,0 E
+$belt 33,0 E
+$belt 34,0 E
+$belt 35,0 E
+$belt 36,0 E
+$belt 37,0 E
+$belt 38,0 E
+$belt 39,0 E
+$belt 40,0 E
+$belt 41,0 E
+$belt 42,0 E
+$belt 43,0 E
+$belt 44,0 E
+$belt 45,0 E
+$belt 46,0 E
+$belt 47,0 E
+$belt 48,0 E
+$belt 49,0 E
+$belt 50,0 E
+$belt 51,0 E
+$belt 52,0 E
+$belt 53,0 E
+$belt 54,0 E
+$belt 55,0 E
+$belt 56,0 E
+$belt 57,0 E
+$belt 58,0 E
+$belt 59,0 E
+$belt 60,0 E
+$belt 61,0 E
+$belt 62,0 E
+$belt 63,0 E
+$belt 64,0 E
+$belt 65,0 E
+$belt 66,0 E
+$belt 67,0 E
+$belt 68,0 E
+$belt 69,0 E
+$belt 70,0 E
+$belt 71,0 E
+$belt 72,0 E
+$belt 73,0 E
+$belt 74,0 E
+$belt 75,0 E
+$belt 76,0 E
+$belt 77,0 E
+$belt 78,0 E
+$belt 79,0 E
+$belt 80,0 E
+$belt 81,0 E
+$belt 82,0 E
+$belt 83,0 E
+$belt 84,0 E
+$belt 85,0 E
+$belt 86,0 E
+$belt 87,0 E
+$belt 88,0 E
+$belt 89,0 E
+$belt 90,0 E
+$belt 91,0 E
+$belt 92,0 E
+$belt 93,0 E
+$belt 94,0 E
+$belt 95,0 E
+$belt 96,0 E
+$belt 97,0 E
+$belt 98,0 E
+$belt 99,0 E
+$belt 100,0 E
+$belt 101,0 E
+$belt 102,0 E
+$belt 103,0 E
+$belt 104,0 E
+$belt 105,0 E
+$belt 106,0 E
+$belt 107,0 E
+$belt 108,0 E
+$belt 109,0 E
+$belt 110,0 E
+$belt 111,0 E
+$belt 112,0 E
+$belt 113,0 E
+$belt 114,0 E
+$belt 115,0 E
+$belt 116,0 E
+$belt 117,0 E
+$belt 118,0 E
+$belt 119,0 E
+$belt 120,0 E
+$belt 121,0 E
+$belt 122,0 E
+$belt 123,0 E
+$belt 124,0 E
+$belt 125,0 E
+$belt 126,0 E
+$belt 127,0 E
+$belt 128,0 E
+$belt 129,0 E
+$belt 130,0 E
+$belt 131,0 E
+$belt 132,0 E
+$belt 134,0 E
+$belt 135,0 E
+$belt 136,0 E
+$belt 137,0 E
+$belt 138,0 E
+$belt 139,0 E
+$belt 140,0 E
+$belt 141,0 E
+$belt 142,0 E
+$belt 143,0 E
+$belt 144,0 E
+$belt 145,0 E
+$belt 146,0 E
+$belt 147,0 E
+$belt 148,0 E
+$belt 149,0 E
+$belt 150,0 E
+$belt 151,0 E
+$belt 152,0 E
+$belt 154,0 E
+$belt 155,0 E
+$belt 156,0 E
+$belt 157,0 E
+$belt 158,0 E
+$belt 159,0 E
+$belt 160,0 E
+$belt 161,0 E
+$belt 162,0 E
+$belt 163,0 E
+$belt 164,0 E
+$belt 165,0 E
+$belt 166,0 E
+$belt 167,0 E
+$belt 168,0 E
+$belt 169,0 E
+$belt 171,0 E
+$belt 172,0 E
+$belt 173,0 E
+$belt 0,9 E
+$belt 1,9 E
+$belt 2,9 E
+$belt 3,9 E
+$belt 4,9 E
+$belt 5,9 E
+$belt 6,9 E
+$belt 7,9 E
+$belt 8,9 E
+$belt 9,9 E
+$belt 10,9 E
+$belt 11,9 E
+$belt 12,9 E
+$belt 13,9 E
+$belt 14,9 E
+$belt 15,9 E
+$belt 16,9 E
+$belt 17,9 E
+$belt 18,9 E
+$belt 20,9 E
+$belt 21,9 E
+$belt 22,9 E
+$belt 23,9 E
+$belt 24,9 E
+$belt 25,9 E
+$belt 26,9 E
+$belt 27,9 E
+$belt 28,9 E
+$belt 0,12 E
+$belt 1,12 E
+$belt 2,12 E
+$belt 3,12 E
+$belt 4,12 E
+$belt 5,12 E
+$belt 6,12 E
+$belt 7,12 E
+$belt 8,12 E
+$belt 9,12 E
+$belt 10,12 E
+$belt 11,12 E
+$belt 12,12 E
+$belt 13,12 E
+$belt 14,12 E
+$belt 15,12 E
+$belt 16,12 E
+$belt 17,12 E
+$belt 19,12 E
+$belt 20,12 E
+$belt 21,12 E
+$belt 22,12 E
+$belt 23,12 E
+$belt 24,12 E
+$belt 25,12 E
+$belt 26,12 E
+$belt 27,12 E
+$belt 0,15 E
+$belt 1,15 E
+$belt 2,15 E
+$belt 3,15 E
+$belt 4,15 E
+$belt 5,15 E
+$belt 6,15 E
+$belt 7,15 E
+$belt 8,15 E
+$belt 9,15 E
+$belt 10,15 E
+$belt 11,15 E
+$belt 12,15 E
+$belt 13,15 E
+$belt 14,15 E
+$belt 15,15 E
+$belt 16,15 E
+$belt 17,15 E
+$belt 18,15 E
+$belt 19,15 E
+$belt 20,15 E
+$belt 21,15 E
+$belt 22,15 E
+$belt 23,15 E
+$belt 24,15 E
+$belt 25,15 E
+$belt 26,15 E
+$belt 27,15 E
+$belt 28,15 E
+$belt 29,15 E
+$belt 30,15 E
+$belt 31,15 E
+$belt 32,15 E
+$belt 33,15 E
+$belt 34,15 E
+$belt 35,15 E
+$belt 36,15 E
+$belt 37,15 E
+$belt 38,15 E
+$belt 39,15 E
+$belt 40,15 E
+$belt 41,15 E
+$belt 42,15 E
+$belt 43,15 E
+$belt 44,15 E
+$belt 45,15 E
+$belt 46,15 E
+$belt 47,15 E
+$belt 48,15 E
+$belt 49,15 E
+$belt 50,15 E
+$belt 51,15 E
+$belt 52,15 E
+$belt 53,15 E
+$belt 54,15 E
+$belt 55,15 E
+$belt 56,15 E
+$belt 57,15 E
+$belt 58,15 E
+$belt 59,15 E
+$belt 60,15 E
+$belt 61,15 E
+$belt 62,15 E
+$belt 64,15 E
+$belt 65,15 E
+$belt 66,15 E
+$belt 67,15 E
+$belt 68,15 E
+$belt 69,15 E
+$belt 70,15 E
+$belt 71,15 E
+$belt 72,15 E
+$belt 73,15 E
+$belt 74,15 E
+$belt 75,15 E
+$belt 76,15 E
+$belt 77,15 E
+$belt 78,15 E
+$belt 79,15 E
+$belt 80,15 E
+$belt 81,15 E
+$belt 82,15 E
+$belt 84,15 E
+$belt 85,15 E
+$belt 86,15 E
+$belt 87,15 E
+$belt 88,15 E
+$belt 89,15 E
+$belt 91,15 E
+$belt 92,15 E
+$belt 94,15 E
+$belt 95,15 E
+$belt 96,15 E
+$belt 97,15 E
+$belt 98,15 E
+$belt 99,15 E
+$belt 100,15 E
+$belt 101,15 E
+$belt 102,15 E
+$belt 103,15 E
+$belt 104,15 E
+$belt 105,15 E
+$belt 106,15 E
+$belt 107,15 E
+$belt 108,15 E
+$belt 109,15 E
+$belt 110,15 E
+$belt 111,15 E
+$belt 112,15 E
+$belt 113,15 E
+$belt 114,15 E
+$belt 115,15 E
+$belt 116,15 E
+$belt 117,15 E
+$belt 118,15 E
+$belt 119,15 E
+$belt 120,15 E
+$belt 121,15 E
+$belt 122,15 E
+$belt 123,15 E
+$belt 124,15 E
+$belt 125,15 E
+$belt 126,15 E
+$belt 127,15 E
+$belt 128,15 E
+$belt 130,15 E
+$belt 131,15 E
+$belt 132,15 E
+$belt 133,15 E
+$belt 134,15 E
+$belt 135,15 E
+$belt 136,15 E
+$belt 137,15 E
+$belt 138,15 E
+$belt 139,15 E
+$belt 140,15 E
+$belt 141,15 E
+$belt 142,15 E
+$belt 143,15 E
+$belt 144,15 E
+$belt 145,15 E
+$belt 146,15 E
+$belt 147,15 E
+$belt 148,15 E
+$belt 149,15 E
+$belt 150,15 E
+$belt 151,15 E
+$belt 152,15 E
+$belt 153,15 E
+$belt 154,15 E
+$belt 155,15 E
+$belt 156,15 E
+$belt 157,15 E
+$belt 158,15 E
+$belt 159,15 E
+$belt 160,15 E
+$belt 161,15 E
+$belt 162,15 E
+$belt 163,15 E
+$belt 164,15 E
+$belt 165,15 E
+$belt 166,15 E
+$belt 167,15 E
+$belt 168,15 E
+$belt 169,15 E
+$belt 170,15 E
+$belt 171,15 E
+$belt 172,15 E
+$belt 173,15 E
+$belt 174,15 E
+$belt 175,15 E
+$belt 176,15 E
+$belt 177,15 E
+$belt 178,15 E
+$belt 179,15 E
+$belt 180,15 E
+$belt 181,15 E
+$belt 182,15 E
+$belt 184,15 E
+$belt 185,15 E
+$belt 186,15 E
+$belt 187,15 E
+$belt 188,15 E
+$belt 189,15 E
+$belt 190,15 E
+$belt 191,15 E
+$belt 192,15 E
+$belt 193,15 E
+$belt 0,21 E
+$belt 1,21 E
+$belt 2,21 E
+$belt 3,21 E
+$belt 4,21 E
+$belt 5,21 E
+$belt 6,21 E
+$belt 7,21 E
+$belt 8,21 E
+$belt 9,21 E
+$belt 10,21 E
+$belt 11,21 E
+$belt 12,21 E
+$belt 13,21 E
+$belt 14,21 E
+$belt 15,21 E
+$belt 16,21 E
+$belt 17,21 E
+$belt 18,21 E
+$belt 19,21 E
+$belt 20,21 E
+$belt 21,21 E
+$belt 22,21 E
+$belt 23,21 E
+$belt 24,21 E
+$belt 25,21 E
+$belt 26,21 E
+$belt 27,21 E
+$belt 28,21 E
+$belt 29,21 E
+$belt 30,21 E
+$belt 31,21 E
+$belt 32,21 E
+$belt 33,21 E
+$belt 34,21 E
+$belt 35,21 E
+$belt 36,21 E
+$belt 37,21 E
+$belt 38,21 E
+$belt 39,21 E
+$belt 40,21 E
+$belt 41,21 E
+$belt 42,21 E
+$belt 43,21 E
+$belt 44,21 E
+$belt 45,21 E
+$belt 46,21 E
+$belt 47,21 E
+$belt 49,21 E
+$belt 50,21 E
+$belt 51,21 E
+$belt 52,21 E
+$belt 53,21 E
+$belt 54,21 E
+$belt 55,21 E
+$belt 56,21 E
+$belt 57,21 E
+$belt 58,21 E
+$belt 59,21 E
+$belt 60,21 E
+$belt 61,21 E
+$belt 62,21 E
+$belt 63,21 E
+$belt 64,21 E
+$belt 65,21 E
+$belt 66,21 E
+$belt 67,21 E
+$belt 68,21 E
+$belt 69,21 E
+$belt 70,21 E
+$belt 71,21 E
+$belt 72,21 E
+$belt 73,21 E
+$belt 74,21 E
+$belt 75,21 E
+$belt 76,21 E
+$belt 77,21 E
+$belt 78,21 E
+$belt 79,21 E
+$belt 80,21 E
+$belt 81,21 E
+$belt 82,21 E
+$belt 83,21 E
+$belt 84,21 E
+$belt 85,21 E
+$belt 86,21 E
+$belt 87,21 E
+$belt 88,21 E
+$belt 89,21 E
+$belt 90,21 E
+$belt 91,21 E
+$belt 92,21 E
+$belt 93,21 E
+$belt 94,21 E
+$belt 95,21 E
+$belt 96,21 E
+$belt 97,21 E
+$belt 98,21 E
+$belt 99,21 E
+$belt 100,21 E
+$belt 101,21 E
+$belt 102,21 E
+$belt 103,21 E
+$belt 104,21 E
+$belt 105,21 E
+$belt 106,21 E
+$belt 107,21 E
+$belt 108,21 E
+$belt 109,21 E
+$belt 110,21 E
+$belt 111,21 E
+$belt 112,21 E
+$belt 113,21 E
+$belt 114,21 E
+$belt 115,21 E
+$belt 116,21 E
+$belt 117,21 E
+$belt 118,21 E
+$belt 119,21 E
+$belt 120,21 E
+$belt 121,21 E
+$belt 122,21 E
+$belt 123,21 E
+$belt 124,21 E
+$belt 125,21 E
+$belt 126,21 E
+$belt 127,21 E
+$belt 128,21 E
+$belt 129,21 E
+$belt 130,21 E
+$belt 131,21 E
+$belt 132,21 E
+$belt 133,21 E
+$belt 134,21 E
+$belt 135,21 E
+$belt 136,21 E
+$belt 137,21 E
+$belt 138,21 E
+$belt 139,21 E
+$belt 140,21 E
+$belt 141,21 E
+$belt 142,21 E
+$belt 143,21 E
+$belt 144,21 E
+$belt 145,21 E
+$belt 146,21 E
+$belt 147,21 E
+$belt 148,21 E
+$belt 149,21 E
+$belt 150,21 E
+$belt 151,21 E
+$belt 152,21 E
+$belt 153,21 E
+$belt 154,21 E
+$belt 155,21 E
+$belt 156,21 E
+$belt 157,21 E
+$belt 158,21 E
+$belt 159,21 E
+$belt 160,21 E
+$belt 161,21 E
+$belt 162,21 E
+$belt 163,21 E
+$belt 164,21 E
+$belt 165,21 E
+$belt 166,21 E
+$belt 167,21 E
+$belt 168,21 E
+$belt 170,21 E
+$belt 171,21 E
+$belt 173,21 E
+$belt 174,21 E
+$belt 175,21 E
+$belt 176,21 E
+$belt 177,21 E
+$belt 178,21 E
+$belt 179,21 E
+$belt 180,21 E
+$belt 181,21 E
+$belt 182,21 E
+$belt 183,21 E
+$belt 184,21 E
+$belt 185,21 E
+$belt 186,21 E
+$belt 187,21 E
+$belt 188,21 E
+$belt 190,21 E
+$belt 191,21 E
+$belt 192,21 E
+$belt 193,21 E
+$belt 194,21 E
+$belt 195,21 E
+$belt 196,21 E
+$belt 197,21 E
+$belt 198,21 E
+$belt 199,21 E
+$belt 0,24 E
+$belt 1,24 E
+$belt 2,24 E
+$belt 3,24 E
+$belt 4,24 E
+$belt 5,24 E
+$belt 6,24 E
+$belt 7,24 E
+$belt 8,24 E
+$belt 9,24 E
+$belt 10,24 E
+$belt 11,24 E
+$belt 12,24 E
+$belt 13,24 E
+$belt 14,24 E
+$belt 15,24 E
+$belt 16,24 E
+$belt 17,24 E
+$belt 18,24 E
+$belt 19,24 E
+$belt 20,24 E
+$belt 21,24 E
+$belt 22,24 E
+$belt 23,24 E
+$belt 24,24 E
+$belt 25,24 E
+$belt 26,24 E
+$belt 27,24 E
+$belt 28,24 E
+$belt 29,24 E
+$belt 30,24 E
+$belt 31,24 E
+$belt 32,24 E
+$belt 33,24 E
+$belt 34,24 E
+$belt 35,24 E
+$belt 36,24 E
+$belt 37,24 E
+$belt 38,24 E
+$belt 39,24 E
+$belt 40,24 E
+$belt 41,24 E
+$belt 42,24 E
+$belt 43,24 E
+$belt 44,24 E
+$belt 45,24 E
+$belt 46,24 E
+$belt 47,24 E
+$belt 48,24 E
+$belt 49,24 E
+$belt 50,24 E
+$belt 51,24 E
+$belt 52,24 E
+$belt 53,24 E
+$belt 54,24 E
+$belt 55,24 E
+$belt 56,24 E
+$belt 0,27 E
+$belt 1,27 E
+$belt 2,27 E
+$belt 3,27 E
+$belt 4,27 E
+$belt 5,27 E
+$belt 6,27 E
+$belt 7,27 E
+$belt 8,27 E
+$belt 9,27 E
+$belt 10,27 E
+$belt 11,27 E
+$belt 12,27 E
+$belt 13,27 E
+$belt 14,27 E
+$belt 15,27 E
+$belt 16,27 E
+$belt 17,27 E
+$belt 18,27 E
+$belt 19,27 E
+$belt 20,27 E
+$belt 21,27 E
+$belt 22,27 E
+$belt 23,27 E
+$belt 24,27 E
+$belt 25,27 E
+$belt 26,27 E
+$belt 27,27 E
+$belt 28,27 E
+$belt 29,27 E
+$belt 30,27 E
+$belt 31,27 E
+$belt 32,27 E
+$belt 33,27 E
+$belt 34,27 E
+$belt 35,27 E
+$belt 36,27 E
+$belt 37,27 E
+$belt 38,27 E
+$belt 39,27 E
+$belt 40,27 E
+$belt 41,27 E
+$belt 42,27 E
+$belt 43,27 E
+$belt 44,27 E
+$belt 45,27 E
+$belt 46,27 E
+$belt 47,27 E
+$belt 48,27 E
+$belt 49,27 E
+$belt 50,27 E
+$belt 51,27 E
+$belt 52,27 E
+$belt 53,27 E
+$belt 54,27 E
+$belt 55,27 E
+$belt 56,27 E
+$belt 57,27 E
+$belt 58,27 E
+$belt 59,27 E
+$belt 60,27 E
+$belt 61,27 E
+$belt 62,27 E
+$belt 63,27 E
+$belt 64,27 E
+$belt 65,27 E
+$belt 66,27 E
+$belt 67,27 E
+$belt 68,27 E
+$belt 69,27 E
+$belt 71,27 E
+$belt 72,27 E
+$belt 73,27 E
+$belt 74,27 E
+$belt 75,27 E
+$belt 76,27 E
+$belt 77,27 E
+$belt 78,27 E
+$belt 79,27 E
+$belt 0,30 E
+$belt 1,30 E
+$belt 2,30 E
+$belt 3,30 E
+$belt 4,30 E
+$belt 5,30 E
+$belt 6,30 E
+$belt 7,30 E
+$belt 8,30 E
+$belt 9,30 E
+$belt 10,30 E
+$belt 11,30 E
+$belt 12,30 E
+$belt 13,30 E
+$belt 14,30 E
+$belt 15,30 E
+$belt 16,30 E
+$belt 17,30 E
+$belt 18,30 E
+$belt 19,30 E
+$belt 20,30 E
+$belt 21,30 E
+$belt 22,30 E
+$belt 23,30 E
+$belt 24,30 E
+$belt 25,30 E
+$belt 26,30 E
+$belt 27,30 E
+$belt 28,30 E
+$belt 29,30 E
+$belt 30,30 E
+$belt 31,30 E
+$belt 32,30 E
+$belt 33,30 E
+$belt 34,30 E
+$belt 35,30 E
+$belt 36,30 E
+$belt 37,30 E
+$belt 38,30 E
+$belt 39,30 E
+$belt 40,30 E
+$belt 42,30 E
+$belt 43,30 E
+$belt 44,30 E
+$belt 45,30 E
+$belt 46,30 E
+$belt 47,30 E
+$belt 48,30 E
+$belt 49,30 E
+$belt 50,30 E
+$belt 51,30 E
+$belt 52,30 E
+$belt 53,30 E
+$belt 54,30 E
+$belt 55,30 E
+$belt 56,30 E
+$belt 57,30 E
+$belt 58,30 E
+$belt 60,30 E
+$belt 61,30 E
+$belt 62,30 E
+$belt 63,30 E
+$belt 64,30 E
+$belt 65,30 E
+$belt 66,30 E
+$belt 67,30 E
+$belt 68,30 E
+$belt 70,30 E
+$belt 71,30 E
+$belt 73,30 E
+$belt 74,30 E
+$belt 75,30 E
+$belt 76,30 E
+$belt 77,30 E
+$belt 78,30 E
+$belt 79,30 E
+$belt 80,30 E
+$belt 81,30 E
+$belt 82,30 E
+$belt 83,30 E
+$belt 84,30 E
+$belt 85,30 E
+$belt 86,30 E
+$belt 87,30 E
+$belt 88,30 E
+$belt 90,30 E
+$belt 91,30 E
+$belt 93,30 E
+$belt 94,30 E
+$belt 95,30 E
+$belt 96,30 E
+$belt 97,30 E
+$belt 98,30 E
+$belt 99,30 E
+$belt 100,30 E
+$belt 101,30 E
+$belt 102,30 E
+$belt 104,30 E
+$belt 105,30 E
+$belt 106,30 E
+$belt 107,30 E
+$belt 108,30 E
+$belt 109,30 E
+$belt 110,30 E
+$belt 111,30 E
+$belt 112,30 E
+$belt 113,30 E
+$belt 9,3 E
+$belt 10,3 E
+$belt 11,3 E
+$belt 12,3 E
+$belt 13,3 E
+$belt 14,3 E
+$belt 15,3 E
+$belt 16,3 E
+$belt 17,3 E
+$belt 18,3 E
+$belt 19,3 E
+$belt 20,3 E
+$belt 21,3 E
+$belt 22,3 E
+$belt 23,3 E
+$belt 24,3 E
+$belt 25,3 E
+$belt 26,3 E
+$belt 27,3 E
+$belt 28,3 E
+$belt 29,3 E
+$belt 30,3 E
+$belt 31,3 E
+$belt 32,3 E
+$belt 33,3 E
+$belt 34,3 E
+$belt 35,3 E
+$belt 36,3 E
+$belt 37,3 E
+$belt 38,3 E
+$belt 39,3 E
+$belt 40,3 E
+$belt 41,3 E
+$belt 43,3 E
+$belt 44,3 E
+$belt 45,3 E
+$belt 46,3 E
+$belt 47,3 E
+$belt 48,3 E
+$belt 49,3 E
+$belt 50,3 E
+$belt 51,3 E
+$belt 52,3 E
+$belt 53,3 E
+$belt 54,3 E
+$belt 55,3 E
+$belt 56,3 E
+$belt 57,3 E
+$belt 58,3 E
+$belt 59,3 E
+$belt 60,3 E
+$belt 61,3 E
+$belt 62,3 E
+$belt 63,3 E
+$belt 64,3 E
+$belt 65,3 E
+$belt 66,3 E
+$belt 67,3 E
+$belt 68,3 E
+$belt 69,3 E
+$belt 70,3 E
+$belt 71,3 E
+$belt 72,3 E
+$belt 74,3 E
+$belt 75,3 E
+$belt 76,3 E
+$belt 77,3 E
+$belt 78,3 E
+$belt 79,3 E
+$belt 80,3 E
+$belt 81,3 E
+$belt 82,3 E
+$belt 83,3 E
+$belt 84,3 E
+$belt 85,3 E
+$belt 86,3 E
+$belt 87,3 E
+$belt 88,3 E
+$belt 89,3 E
+$belt 90,3 E
+$belt 91,3 E
+$belt 92,3 E
+$belt 93,3 E
+$belt 94,3 E
+$belt 95,3 E
+$belt 96,3 E
+$belt 97,3 E
+$belt 98,3 E
+$belt 99,3 E
+$belt 100,3 E
+$belt 101,3 E
+$belt 102,3 E
+$belt 103,3 E
+$belt 104,3 E
+$belt 105,3 E
+$belt 106,3 E
+$belt 107,3 E
+$belt 108,3 E
+$belt 109,3 E
+$belt 111,3 E
+$belt 112,3 E
+$belt 113,3 E
+$belt 114,3 E
+$belt 115,3 E
+$belt 116,3 E
+$belt 117,3 E
+$belt 118,3 E
+$belt 119,3 E
+$belt 120,3 E
+$belt 121,3 E
+$belt 122,3 E
+$belt 124,3 E
+$belt 125,3 E
+$belt 126,3 E
+$belt 127,3 E
+$belt 128,3 E
+$belt 129,3 E
+$belt 130,3 E
+$belt 131,3 E
+$belt 132,3 E
+$belt 133,3 E
+$belt 134,3 E
+$belt 135,3 E
+$belt 136,3 E
+$belt 137,3 E
+$belt 138,3 E
+$belt 139,3 E
+$belt 140,3 E
+$belt 141,3 E
+$belt 142,3 E
+$belt 144,3 E
+$belt 145,3 E
+$belt 146,3 E
+$belt 147,3 E
+$belt 148,3 E
+$belt 149,3 E
+$belt 150,3 E
+$belt 151,3 E
+$belt 152,3 E
+$belt 153,3 E
+$belt 154,3 E
+$belt 155,3 E
+$belt 156,3 E
+$belt 157,3 E
+$belt 158,3 E
+$belt 160,3 E
+$belt 161,3 E
+$belt 162,3 E
+$belt 164,3 E
+$belt 165,3 E
+$belt 166,3 E
+$belt 167,3 E
+$belt 168,3 E
+$belt 169,3 E
+$belt 170,3 E
+$belt 171,3 E
+$belt 172,3 E
+$belt 173,3 E
+$belt 174,3 E
+$belt 175,3 E
+$belt 176,3 E
+$belt 177,3 E
+$belt 178,3 E
+$belt 179,3 E
+$belt 18,6 E
+$belt 19,6 E
+$belt 20,6 E
+$belt 21,6 E
+$belt 22,6 E
+$belt 23,6 E
+$belt 24,6 E
+$belt 25,6 E
+$belt 26,6 E
+$belt 27,6 E
+$belt 28,6 E
+$belt 29,6 E
+$belt 30,6 E
+$belt 31,6 E
+$belt 32,6 E
+$belt 33,6 E
+$belt 34,6 E
+$belt 35,6 E
+$belt 36,6 E
+$belt 37,6 E
+$belt 38,6 E
+$belt 39,6 E
+$belt 40,6 E
+$belt 41,6 E
+$belt 42,6 E
+$belt 43,6 E
+$belt 44,6 E
+$belt 45,6 E
+$belt 46,6 E
+$belt 47,6 E
+$belt 48,6 E
+$belt 50,6 E
+$belt 51,6 E
+$belt 52,6 E
+$belt 53,6 E
+$belt 54,6 E
+$belt 55,6 E
+$belt 56,6 E
+$belt 57,6 E
+$belt 58,6 E
+$belt 59,6 E
+$belt 61,6 E
+$belt 62,6 E
+$belt 63,6 E
+$belt 64,6 E
+$belt 65,6 E
+$belt 66,6 E
+$belt 67,6 E
+$belt 68,6 E
+$belt 69,6 E
+$belt 70,6 E
+$belt 71,6 E
+$belt 72,6 E
+$belt 73,6 E
+$belt 74,6 E
+$belt 75,6 E
+$belt 76,6 E
+$belt 77,6 E
+$belt 78,6 E
+$belt 79,6 E
+$belt 80,6 E
+$belt 81,6 E
+$belt 82,6 E
+$belt 83,6 E
+$belt 84,6 E
+$belt 85,6 E
+$belt 86,6 E
+$belt 87,6 E
+$belt 88,6 E
+$belt 89,6 E
+$belt 90,6 E
+$belt 91,6 E
+$belt 92,6 E
+$belt 93,6 E
+$belt 94,6 E
+$belt 95,6 E
+$belt 96,6 E
+$belt 97,6 E
+$belt 98,6 E
+$belt 100,6 E
+$belt 101,6 E
+$belt 102,6 E
+$belt 103,6 E
+$belt 104,6 E
+$belt 105,6 E
+$belt 106,6 E
+$belt 107,6 E
+$belt 108,6 E
+$belt 110,6 E
+$belt 111,6 E
+$belt 112,6 E
+$belt 113,6 E
+$belt 114,6 E
+$belt 115,6 E
+$belt 116,6 E
+$belt 117,6 E
+$belt 118,6 E
+$belt 119,6 E
+$belt 120,6 E
+$belt 121,6 E
+$belt 123,6 E
+$belt 124,6 E
+$belt 125,6 E
+$belt 126,6 E
+$belt 127,6 E
+$belt 128,6 E
+$belt 129,6 E
+$belt 130,6 E
+$belt 131,6 E
+$belt 132,6 E
+$belt 133,6 E
+$belt 134,6 E
+$belt 135,6 E
+$belt 136,6 E
+$belt 137,6 E
+$belt 138,6 E
+$belt 140,6 E
+$belt 141,6 E
+$belt 142,6 E
+$belt 143,6 E
+$belt 144,6 E
+$belt 145,6 E
+$belt 146,6 E
+$belt 147,6 E
+$belt 148,6 E
+$belt 149,6 E
+$belt 27,18 E
+$belt 28,18 E
+$belt 29,18 E
+$belt 30,18 E
+$belt 31,18 E
+$belt 32,18 E
+$belt 33,18 E
+$belt 34,18 E
+$belt 35,18 E
+$belt 36,18 E
+$belt 38,18 E
+$belt 39,18 E
+$belt 40,18 E
+$belt 41,18 E
+$belt 42,18 E
+$belt 43,18 E
+$belt 44,18 E
+$belt 45,18 E
+$belt 46,18 E
+$belt 47,18 E
+$belt 48,18 E
+$belt 49,18 E
+$belt 50,18 E
+$belt 51,18 E
+$belt 53,18 E
+$belt 54,18 E
+$belt 55,18 E
+$belt 56,18 E
+$belt 57,18 E
+$belt 58,18 E
+$belt 59,18 E
+$belt 60,18 E
+$belt 61,18 E
+$belt 63,18 E
+$belt 64,18 E
+$belt 65,18 E
+$belt 66,18 E
+$belt 67,18 E
+$belt 68,18 E
+$belt 69,18 E
+$belt 70,18 E
+$belt 71,18 E
+$belt 72,18 E
+$belt 73,18 E
+$belt 74,18 E
+$belt 75,18 E
+$belt 76,18 E
+$belt 77,18 E
+$belt 78,18 E
+$belt 79,18 E
+$belt 80,18 E
+$belt 52,12 E
+$belt 53,12 E

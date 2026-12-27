@@ -1,0 +1,245 @@
+# The second works: concrete, engines, electric engines, what a reactor cluster is made of, the rocket silo and the odd
+# parts nothing else makes. Written by keystone/bench/works2_gen.py; change it there.
+# Rows of belts and two pipes run east from the west edge; below them the benches, each making one good into a chest the
+# robots take from until the network holds the limit. All it takes comes in on the west edge (rows):
+#   iron-plate 0, stone-brick 9, iron-ore 12, copper-plate 15, electronic-circuit 21, processing-unit 24, advanced-circuit 27, steel-plate 30, water 33, lubricant 36
+import Assembler, Provider from "machines.fk"
+import WetMachine from "robots.fk"
+
+# a machine that says on its wire what it holds, what is being crafted included
+module Read<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/robots_machine.ent", entity=assembling-machine-2, recipe=$recipe> @(0, 0)
+  set m: read_contents = true
+  set m: include_in_crafting = true
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+  port c: wire m.circuit
+}
+
+module Works2<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, m = assembling-machine-2> box (0, 0) (200, 51) {
+  o = Literal<file="ents/works2.ent", belt=$belt, under=$under, split=$split, hand=$hand> @(0, 0)
+  set o/h1: connect_to_logistic_network = true
+  set o/h1: logistic_condition = {first_signal: {type: item, name: concrete}, comparator: "<", constant: 100}
+  set o/h2: connect_to_logistic_network = true
+  set o/h2: logistic_condition = {first_signal: {type: item, name: engine-unit}, comparator: "<", constant: 10}
+  set o/h3: connect_to_logistic_network = true
+  set o/h3: logistic_condition = {first_signal: {type: item, name: rocket-silo}, comparator: "<", constant: 1}
+  set o/h4: connect_to_logistic_network = true
+  set o/h4: logistic_condition = {first_signal: {type: item, name: electric-engine-unit}, comparator: "<", constant: 10}
+  set o/h5: circuit_enabled = true
+  set o/h5: circuit_condition = {first_signal: {type: item, name: steel-plate}, comparator: "<", constant: 1000}
+  set o/h5: connect_to_logistic_network = true
+  set o/h5: logistic_condition = {first_signal: {type: item, name: rocket-silo}, comparator: "<", constant: 1}
+  set o/h6: circuit_enabled = true
+  set o/h6: circuit_condition = {first_signal: {type: item, name: concrete}, comparator: "<", constant: 1000}
+  set o/h6: connect_to_logistic_network = true
+  set o/h6: logistic_condition = {first_signal: {type: item, name: rocket-silo}, comparator: "<", constant: 1}
+  set o/h7: circuit_enabled = true
+  set o/h7: circuit_condition = {first_signal: {type: item, name: electric-engine-unit}, comparator: "<", constant: 200}
+  set o/h7: connect_to_logistic_network = true
+  set o/h7: logistic_condition = {first_signal: {type: item, name: rocket-silo}, comparator: "<", constant: 1}
+  set o/h8: circuit_enabled = true
+  set o/h8: circuit_condition = {first_signal: {type: item, name: pipe}, comparator: "<", constant: 100}
+  set o/h8: connect_to_logistic_network = true
+  set o/h8: logistic_condition = {first_signal: {type: item, name: rocket-silo}, comparator: "<", constant: 1}
+  set o/h9: circuit_enabled = true
+  set o/h9: circuit_condition = {first_signal: {type: item, name: processing-unit}, comparator: "<", constant: 200}
+  set o/h9: connect_to_logistic_network = true
+  set o/h9: logistic_condition = {first_signal: {type: item, name: rocket-silo}, comparator: "<", constant: 1}
+  set o/h10: connect_to_logistic_network = true
+  set o/h10: logistic_condition = {first_signal: {type: item, name: rocket-silo}, comparator: "<", constant: 1}
+  set o/h11: circuit_enabled = true
+  set o/h11: circuit_condition = {first_signal: {type: item, name: copper-plate}, comparator: "<", constant: 500}
+  set o/h11: connect_to_logistic_network = true
+  set o/h11: logistic_condition = {first_signal: {type: item, name: nuclear-reactor}, comparator: "<", constant: 4}
+  set o/h12: circuit_enabled = true
+  set o/h12: circuit_condition = {first_signal: {type: item, name: steel-plate}, comparator: "<", constant: 500}
+  set o/h12: connect_to_logistic_network = true
+  set o/h12: logistic_condition = {first_signal: {type: item, name: nuclear-reactor}, comparator: "<", constant: 4}
+  set o/h13: circuit_enabled = true
+  set o/h13: circuit_condition = {first_signal: {type: item, name: advanced-circuit}, comparator: "<", constant: 500}
+  set o/h13: connect_to_logistic_network = true
+  set o/h13: logistic_condition = {first_signal: {type: item, name: nuclear-reactor}, comparator: "<", constant: 4}
+  set o/h14: circuit_enabled = true
+  set o/h14: circuit_condition = {first_signal: {type: item, name: concrete}, comparator: "<", constant: 500}
+  set o/h14: connect_to_logistic_network = true
+  set o/h14: logistic_condition = {first_signal: {type: item, name: nuclear-reactor}, comparator: "<", constant: 4}
+  set o/h15: connect_to_logistic_network = true
+  set o/h15: logistic_condition = {first_signal: {type: item, name: nuclear-reactor}, comparator: "<", constant: 4}
+  set o/h16: circuit_enabled = true
+  set o/h16: circuit_condition = {first_signal: {type: item, name: steel-plate}, comparator: "<", constant: 50}
+  set o/h16: connect_to_logistic_network = true
+  set o/h16: logistic_condition = {first_signal: {type: item, name: centrifuge}, comparator: "<", constant: 4}
+  set o/h17: circuit_enabled = true
+  set o/h17: circuit_condition = {first_signal: {type: item, name: iron-gear-wheel}, comparator: "<", constant: 100}
+  set o/h17: connect_to_logistic_network = true
+  set o/h17: logistic_condition = {first_signal: {type: item, name: centrifuge}, comparator: "<", constant: 4}
+  set o/h18: circuit_enabled = true
+  set o/h18: circuit_condition = {first_signal: {type: item, name: advanced-circuit}, comparator: "<", constant: 100}
+  set o/h18: connect_to_logistic_network = true
+  set o/h18: logistic_condition = {first_signal: {type: item, name: centrifuge}, comparator: "<", constant: 4}
+  set o/h19: circuit_enabled = true
+  set o/h19: circuit_condition = {first_signal: {type: item, name: concrete}, comparator: "<", constant: 100}
+  set o/h19: connect_to_logistic_network = true
+  set o/h19: logistic_condition = {first_signal: {type: item, name: centrifuge}, comparator: "<", constant: 4}
+  set o/h20: connect_to_logistic_network = true
+  set o/h20: logistic_condition = {first_signal: {type: item, name: centrifuge}, comparator: "<", constant: 4}
+  set o/h21: connect_to_logistic_network = true
+  set o/h21: logistic_condition = {first_signal: {type: item, name: heat-pipe}, comparator: "<", constant: 500}
+  set o/h22: connect_to_logistic_network = true
+  set o/h22: logistic_condition = {first_signal: {type: item, name: heat-pipe}, comparator: "<", constant: 500}
+  set o/h23: connect_to_logistic_network = true
+  set o/h23: logistic_condition = {first_signal: {type: item, name: heat-pipe}, comparator: "<", constant: 500}
+  set o/h24: connect_to_logistic_network = true
+  set o/h24: logistic_condition = {first_signal: {type: item, name: heat-pipe}, comparator: "<", constant: 500}
+  set o/h25: connect_to_logistic_network = true
+  set o/h25: logistic_condition = {first_signal: {type: item, name: heat-exchanger}, comparator: "<", constant: 50}
+  set o/h26: connect_to_logistic_network = true
+  set o/h26: logistic_condition = {first_signal: {type: item, name: heat-exchanger}, comparator: "<", constant: 50}
+  set o/h27: connect_to_logistic_network = true
+  set o/h27: logistic_condition = {first_signal: {type: item, name: heat-exchanger}, comparator: "<", constant: 50}
+  set o/h28: connect_to_logistic_network = true
+  set o/h28: logistic_condition = {first_signal: {type: item, name: heat-exchanger}, comparator: "<", constant: 50}
+  set o/h29: connect_to_logistic_network = true
+  set o/h29: logistic_condition = {first_signal: {type: item, name: pump}, comparator: "<", constant: 10}
+  set o/h30: connect_to_logistic_network = true
+  set o/h30: logistic_condition = {first_signal: {type: item, name: steel-chest}, comparator: "<", constant: 50}
+  set o/h31: connect_to_logistic_network = true
+  set o/h31: logistic_condition = {first_signal: {type: item, name: steam-turbine}, comparator: "<", constant: 90}
+  set o/h32: connect_to_logistic_network = true
+  set o/h32: logistic_condition = {first_signal: {type: item, name: steam-turbine}, comparator: "<", constant: 90}
+  set o/h33: connect_to_logistic_network = true
+  set o/h33: logistic_condition = {first_signal: {type: item, name: steam-turbine}, comparator: "<", constant: 90}
+  set o/h34: connect_to_logistic_network = true
+  set o/h34: logistic_condition = {first_signal: {type: item, name: steam-turbine}, comparator: "<", constant: 90}
+  set o/h35: connect_to_logistic_network = true
+  set o/h35: logistic_condition = {first_signal: {type: item, name: pipe-to-ground}, comparator: "<", constant: 150}
+  set o/h36: connect_to_logistic_network = true
+  set o/h36: logistic_condition = {first_signal: {type: item, name: offshore-pump}, comparator: "<", constant: 4}
+  set o/h37: connect_to_logistic_network = true
+  set o/h37: logistic_condition = {first_signal: {type: item, name: fast-underground-belt}, comparator: "<", constant: 50}
+  set o/h38: connect_to_logistic_network = true
+  set o/h38: logistic_condition = {first_signal: {type: item, name: fast-splitter}, comparator: "<", constant: 20}
+  set o/h39: connect_to_logistic_network = true
+  set o/h39: logistic_condition = {first_signal: {type: item, name: long-handed-inserter}, comparator: "<", constant: 50}
+  set o/h40: connect_to_logistic_network = true
+  set o/h40: logistic_condition = {first_signal: {type: item, name: arithmetic-combinator}, comparator: "<", constant: 10}
+  set o/h41: connect_to_logistic_network = true
+  set o/h41: logistic_condition = {first_signal: {type: item, name: decider-combinator}, comparator: "<", constant: 10}
+  gear0 = Assembler<entity=$m, recipe=iron-gear-wheel> @(5, 40)
+  gear1 = Assembler<entity=$m, recipe=iron-gear-wheel> @(5, 44)
+  gear2 = Assembler<entity=$m, recipe=iron-gear-wheel> @(5, 48)
+  pipe0 = Assembler<entity=$m, recipe=pipe> @(14, 40)
+  pipe1 = Assembler<entity=$m, recipe=pipe> @(14, 44)
+  conc00 = WetMachine<recipe=concrete> @(23, 40)
+  conc10 = WetMachine<recipe=concrete> @(32, 40)
+  c_concrete = Provider @(40, 39)
+  eng0 = Assembler<entity=$m, recipe=engine-unit> @(46, 40)
+  eng1 = WetMachine<recipe=electric-engine-unit> @(46, 44, rot 3)
+  c_engine = Provider @(46, 37)
+  c_electric = Provider @(48, 49)
+  silo0 = Read<recipe=rocket-silo> @(57, 40)
+  c_silo = Provider @(57, 43)
+  reactor0 = Read<recipe=nuclear-reactor> @(67, 40)
+  c_reactor = Provider @(67, 43)
+  centri0 = Read<recipe=centrifuge> @(77, 40)
+  c_centri = Provider @(77, 43)
+  heatp0 = Assembler<entity=$m, recipe=heat-pipe> @(87, 40)
+  c_heatp = Provider @(87, 43)
+  exch0 = Assembler<entity=$m, recipe=heat-exchanger> @(97, 40)
+  c_exch = Provider @(97, 43)
+  pump0 = Assembler<entity=$m, recipe=engine-unit> @(107, 40)
+  pump1 = Assembler<entity=$m, recipe=pump> @(107, 44)
+  c_pump = Provider @(107, 47)
+  schest0 = Assembler<entity=$m, recipe=steel-chest> @(117, 40)
+  c_schest = Provider @(117, 43)
+  turb0 = Assembler<entity=$m, recipe=steam-turbine> @(127, 40)
+  c_turb = Provider @(127, 43)
+  ptg0 = Assembler<entity=$m, recipe=pipe-to-ground> @(137, 40)
+  c_ptg = Provider @(137, 43)
+  offsh0 = Assembler<entity=$m, recipe=offshore-pump> @(147, 40)
+  c_offsh = Provider @(147, 43)
+  fug0 = Assembler<entity=$m, recipe=transport-belt> @(157, 40)
+  fug1 = Assembler<entity=$m, recipe=underground-belt> @(157, 44)
+  fug2 = Assembler<entity=$m, recipe=fast-underground-belt> @(157, 48)
+  c_fug = Provider @(157, 51)
+  fsplit0 = Assembler<entity=$m, recipe=transport-belt> @(167, 40)
+  fsplit1 = Assembler<entity=$m, recipe=splitter> @(167, 44)
+  fsplit2 = Assembler<entity=$m, recipe=fast-splitter> @(167, 48)
+  c_fsplit = Provider @(167, 51)
+  longh0 = Assembler<entity=$m, recipe=inserter> @(177, 40)
+  longh1 = Assembler<entity=$m, recipe=long-handed-inserter> @(177, 44)
+  c_longh = Provider @(177, 47)
+  comb00 = Assembler<entity=$m, recipe=copper-cable> @(187, 40)
+  comb01 = Assembler<entity=$m, recipe=arithmetic-combinator> @(187, 44)
+  c_comb0 = Provider @(187, 47)
+  comb10 = Assembler<entity=$m, recipe=copper-cable> @(197, 40)
+  comb11 = Assembler<entity=$m, recipe=decider-combinator> @(197, 44)
+  c_comb1 = Provider @(197, 47)
+  wire has0 red: silo0.c -> o/h5, o/h6, o/h7, o/h8, o/h9
+  wire has1 red: reactor0.c -> o/h11, o/h12, o/h13, o/h14
+  wire has2 red: centri0.c -> o/h16, o/h17, o/h18, o/h19
+  port p_iron_plate: in iron-plate @(0, 0, w)
+  port p_stone_brick: in stone-brick @(0, 9, w)
+  port p_iron_ore: in iron-ore @(0, 12, w)
+  port p_copper_plate: in copper-plate @(0, 15, w)
+  port p_electronic_circuit: in electronic-circuit @(0, 21, w)
+  port p_processing_unit: in processing-unit @(0, 24, w)
+  port p_advanced_circuit: in advanced-circuit @(0, 27, w)
+  port p_steel_plate: in steel-plate @(0, 30, w)
+  port p_water: in water @(0, 33, w)
+  port p_lubricant: in lubricant @(0, 36, w)
+  net n_p_iron_plate: p_iron_plate -> gear0.feed rate=2/s, gear1.feed rate=2/s, gear2.feed rate=2/s, pipe0.feed rate=1.2/s, pipe1.feed rate=1.2/s, ptg0.feed rate=0.3/s, fug0.feed rate=0.2/s, fug1.feed rate=0.2/s, fsplit0.feed rate=0.1/s, fsplit1.feed rate=0.1/s, longh0.feed rate=0.1/s, longh1.feed rate=0.1/s
+  net n_p_iron_gear_wheel: gear0.take, gear1.take, gear2.take -> eng0.feed rate=0.08/s, centri0.feed rate=0.14/s, pump0.feed rate=0.01/s, turb0.feed rate=1.6/s, offsh0.feed rate=0.02/s, fug0.feed rate=0.4/s, fug2.feed rate=0.4/s, fsplit0.feed rate=0.15/s, fsplit2.feed rate=0.15/s, longh0.feed rate=0.1/s, longh1.feed rate=0.1/s
+  net n_p_pipe: pipe0.take, pipe1.take -> eng0.feed rate=0.15/s, silo0.feed rate=0.04/s, exch0.feed rate=0.18/s, pump0.feed rate=0.015/s, pump1.feed rate=0.015/s, turb0.feed rate=0.6/s, ptg0.feed rate=0.6/s, offsh0.feed rate=0.03/s
+  net n_p_stone_brick: p_stone_brick -> conc00.feed rate=0.375/s, conc10.feed rate=0.375/s
+  net n_p_iron_ore: p_iron_ore -> conc00.feed rate=0.075/s, conc10.feed rate=0.075/s
+  net n_p_electric_engine_unit: eng1.take -> c_electric.fill rate=0.01/s, silo0.feed rate=0.07/s
+  net n_p_copper_plate: p_copper_plate -> reactor0.feed rate=0.7/s, heatp0.feed rate=1.25/s, heatp0.feed rate=1.25/s, exch0.feed rate=1.8/s, turb0.feed rate=1.6/s, comb00.feed rate=0.1/s, comb10.feed rate=0.1/s
+  net n_p_concrete: conc00.take, conc10.take -> c_concrete.fill rate=0.2/s, silo0.feed rate=0.4/s, reactor0.feed rate=0.7/s, centri0.feed rate=0.14/s
+  net n_p_electronic_circuit: p_electronic_circuit -> eng1.feed rate=0.15/s, fsplit1.feed rate=0.15/s, fsplit2.feed rate=0.15/s, longh0.feed rate=0.1/s, comb01.feed rate=0.1/s, comb11.feed rate=0.1/s
+  net n_p_processing_unit: p_processing_unit -> silo0.feed rate=0.07/s
+  net n_p_advanced_circuit: p_advanced_circuit -> reactor0.feed rate=0.7/s, centri0.feed rate=0.14/s
+  net n_p_steel_plate: p_steel_plate -> eng0.feed rate=0.08/s, silo0.feed rate=0.4/s, reactor0.feed rate=0.7/s, centri0.feed rate=0.07/s, heatp0.feed rate=1.25/s, exch0.feed rate=0.18/s, pump0.feed rate=0.01/s, pump1.feed rate=0.01/s, schest0.feed rate=0.4/s
+  net n_p_water: p_water -> conc00.wet rate=10/s, conc10.wet rate=10/s
+  net n_p_lubricant: p_lubricant -> eng1.wet rate=1.2/s
+  net eng_in: eng0.take -> eng1.feed rate=0.075/s
+  net eng_stock: eng0.take -> c_engine.fill rate=0.01/s
+  net silo_made: silo0.take -> c_silo.fill rate=0.0004/s
+  net reactor_made: reactor0.take -> c_reactor.fill rate=0.0015/s
+  net centri_made: centri0.take -> c_centri.fill rate=0.0015/s
+  net heatp_made: heatp0.take -> c_heatp.fill rate=0.12/s
+  net exch_made: exch0.take -> c_exch.fill rate=0.017/s
+  net pump1in: pump0.take -> pump1.feed rate=0.005/s
+  net pump_made: pump1.take -> c_pump.fill rate=0.005/s
+  net schest_made: schest0.take -> c_schest.fill rate=0.05/s
+  net turb_made: turb0.take -> c_turb.fill rate=0.03/s
+  net ptg_made: ptg0.take -> c_ptg.fill rate=0.1/s
+  net offsh_made: offsh0.take -> c_offsh.fill rate=0.01/s
+  net fug1in: fug0.take -> fug1.feed rate=0.1/s
+  net fug2in: fug1.take -> fug2.feed rate=0.04/s
+  net fug_made: fug2.take -> c_fug.fill rate=0.04/s
+  net fsplit1in: fsplit0.take -> fsplit1.feed rate=0.08/s
+  net fsplit2in: fsplit1.take -> fsplit2.feed rate=0.02/s
+  net fsplit_made: fsplit2.take -> c_fsplit.fill rate=0.02/s
+  net longh1in: longh0.take -> longh1.feed rate=0.05/s
+  net longh_made: longh1.take -> c_longh.fill rate=0.05/s
+  net comb01in: comb00.take -> comb01.feed rate=0.1/s
+  net comb0_made: comb01.take -> c_comb0.fill rate=0.02/s
+  net comb11in: comb10.take -> comb11.feed rate=0.1/s
+  net comb1_made: comb11.take -> c_comb1.fill rate=0.02/s
+}
+
+# accumulators stand apart, by the battery works: iron plate and battery come in on the west edge
+module Accumulators box (0, 0) (5, 7) {
+  o = Literal<file="ents/works2_accu.ent", belt=fast-transport-belt, hand=fast-inserter> @(0, 0)
+  set o/h1: connect_to_logistic_network = true
+  set o/h1: logistic_condition = {first_signal: {type: item, name: accumulator}, comparator: "<", constant: 20}
+  a = Assembler<entity=assembling-machine-2, recipe=accumulator> @(4, 4)
+  c = Provider @(4, 7)
+  port iron: in iron-plate @(0, 0, w)
+  port battery: in battery @(0, 5, w)
+  net i: iron -> a.feed rate=0.15/s
+  net b: battery -> a.feed rate=0.375/s
+  net made: a.take -> c.fill rate=0.075/s
+}
