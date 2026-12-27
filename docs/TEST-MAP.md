@@ -8,8 +8,8 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 217 |
-| Tests | 2304 |
+| Test files | 218 |
+| Tests | 2306 |
 | Of them xfail | 1 |
 | Tests naming no id | 57 |
 | Promises in SPEC.md | 300 |
@@ -28,7 +28,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 6. Judging and the verdict | 10 | 10 | 0 | 129 |
 | 7. What stands | 7 | 7 | 0 | 68 |
 | 8. Sharing a belt | 4 | 4 | 0 | 50 |
-| 9. Reuse | 6 | 6 | 0 | 43 |
+| 9. Reuse | 6 | 6 | 0 | 45 |
 | 10. The make script | 33 | 30 | 3 | 249 |
 | 11. Default policies | 2 | 2 | 0 | 59 |
 | 12. The corpus | 7 | 7 | 0 | 108 |
@@ -173,7 +173,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | U2 | 13 | test_compile_store.py (8), test_covers_power.py (1), test_covers_robots_beacons.py (1), test_router_calls.py (3) |
 | U3 | 4 | test_compile_store.py (4) |
 | U4 | 4 | test_asks.py (1), test_circuits.py (1), test_compile_store.py (2) |
-| U5 | 3 | test_compile_store.py (3) |
+| U5 | 5 | test_compile_store.py (3), test_router_long_leg.py (2) |
 | U6 | 4 | test_compile_context.py (2), test_compile_store.py (2) |
 
 ### 10. The make script
@@ -618,6 +618,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_router_hand_line.py | 1 | 0 | M17 S3 | M17 N1 S3 |
 | test_router_join_place.py | 1 | 0 | - | N6 |
 | test_router_keep_off_ends.py | 8 | 0 | S6 Z5 | S6 Z5 |
+| test_router_long_leg.py | 2 | 0 | U5 | U5 |
 | test_router_obstacles.py | 3 | 0 | - | - |
 | test_router_open_exit.py | 1 | 0 | A9 | A9 |
 | test_router_p26_balance_lane.py | 5 | 0 | C2 G1 N3 | C2 N2 N3 N4 |

@@ -3000,6 +3000,28 @@ def _hows(rows):
     return out
 
 
+#: The states a leg may close where the player states no bound (``Options.work``), and for each tile
+#: between its nearest start and target where that comes to more: at 60,000 flat a trunk of some
+#: seven hundred tiles through broken ground "could not reach" an end that a way led to.
+WORK, WORK_PER_TILE = 60000, 400
+
+
+def span_work(limit, tiles):
+    """The bound of a search over ``tiles``: the router's own grows with them, a stated one stands."""
+    return max(limit, int(WORK_PER_TILE * tiles)) if limit == WORK else limit
+
+
+def _leg_tiles(starts, goals, targets):
+    """The tiles between the nearest start and the farthest target (each by its nearest start)."""
+    at = [(st[0], st[1]) for st, _g in starts]
+    far = 0
+    for i in targets:
+        g = goals[i]
+        x0, y0, x1, y1 = g.rect if isinstance(g, Tap) else (*g.tile, *g.tile)
+        far = max(far, min((max(x0 - x, 0, x - x1) + max(y0 - y, 0, y - y1) for x, y in at), default=0))
+    return far
+
+
 def _leg_clear(sp, starts, hows, targets, limit=60000):
     """``_leg``, refusing a path that runs over its own start's inserter (a drop's hand tile is
     not placed until the leg is: the mall's mall_out looped back over it, a belt and an inserter
@@ -3008,6 +3030,7 @@ def _leg_clear(sp, starts, hows, targets, limit=60000):
     tree (``_tree_starts``): its half beside the belt is not placed until the leg is either, and a
     leg out of it that turns back over that half placed a belt and a splitter on one tile
     (redgreen's iron once template frames were ground)."""
+    limit = span_work(limit, _leg_tiles(starts, sp.goals, targets) if limit == WORK else 0)
     starts = [s for s in starts if not _on_front(sp, s[0], hows.get(s[0]))]
 
     def over(got):

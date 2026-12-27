@@ -446,6 +446,7 @@ Rails are left out.
 - **U4.** The same inputs give the same result. No step reads a clock.
 - **U5.** Effort inside a step is counted in work units. A wall-clock limit can stop a step
   and report it unfinished. It never produces a different stored result.
+  The router's own bound on a search grows with the distance the search has to cover.
 - **U6.** The toolkit promises nothing about how long a step takes. Each step reports its
   time.
 
