@@ -375,6 +375,8 @@ Rails are left out.
   carry is carried, and every other net is routed fresh: no route of the toolkit's is kept or
   grown. A net none of whose standing pieces is the toolkit's (nothing of its own stands, or
   only the player's seeds) is read by the same test of the judge's that `plan_routes` makes.
+  A joined net is called by the first of its nets' names; where a net added to it gives it another
+  name, its standing route is read under the new one (`standing_layout`).
   A piece two nets share (the belt of a lane pair) carries both: where one of the two is grown
   or placed again, the other is grown with it from what stands, and none of its pieces is lost.
   In `plan_routes` (and, for such a net, in `route` without a plan), before anything is placed

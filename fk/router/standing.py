@@ -247,7 +247,9 @@ def standing_layout(design, committed=None):
     """The layout a route step starts from (S2, U1): the design's own entities as they are now,
     with the routes that stand in the committed layout (a ``Layout``, a ``.fkp`` path, or None
     for nothing standing). A route piece of a net the design no longer has is left out; a
-    player's entity is taken from the design, never from the committed file (S3)."""
+    player's entity is taken from the design, never from the committed file (S3). A joined net is
+    called by the first of its nets' names, so a net added to it can rename it: what stands is
+    called by the name the group has now, where both names are nets of one module."""
     base = design.layout
     if committed is None:
         return base
@@ -258,9 +260,13 @@ def standing_layout(design, committed=None):
         from ..layout import text
         committed = text.load(committed)
     valid = set(design.nets) | {n.joined for n in design.nets.values() if n.joined}
-    valid |= set(net_names_of(design))
+    names = net_names_of(design)
+    valid |= set(names)
     node = base.node
-    add = []
+    # (nets of two modules may be two units' groups with a name each, U3: those are left)
+    names = {n: g for n, g in names.items()
+             if g in design.nets and design.nets[g].scope == design.nets[n].scope}
+    add, taken = [], set(base.entities) | set(committed.entities)
     for k, e in sorted(committed.entities.items()):
         if owner_kind(e.owner) != "net" or k in base.entities:
             continue
@@ -270,11 +276,32 @@ def standing_layout(design, committed=None):
         # a root of its own, so the numbers are carried across, not transformed
         own = e.piece.node
         piece = e.piece if own is node else node.piece(*e.piece.xy(own), e.piece.dir(own))
-        add.append(Entity(k, e.name, piece, e.attrs))
+        key, attrs = _named_now(k, e, names)
+        if key != k:
+            n, free = 1, key
+            while free in taken:            # two groups that stood apart and are one now
+                n += 1
+                free = f"{key}m{n}"
+            taken.add(free)
+            key = free
+        add.append(Entity(key, e.name, piece, attrs))
     if not add:
         return base
     nets = tuple(sorted(set(base.nets) | {n for e in add for n in _owner_nets(e.owner)}))
     return base.with_entities(add=add)._replace(nets=nets)
+
+
+def _named_now(key, e, names) -> tuple:
+    """(key, attributes) of a standing route piece with its nets called as ``names`` has them."""
+    def now(text):
+        return "|".join("+".join(names.get(n, n) for n in lane.split("+"))
+                        for lane in text.split("|"))
+    owner, _, rest = key.rpartition("/")
+    fresh = "~" + now(owner[1:])
+    if fresh == owner:
+        return key, e.attrs
+    return f"{fresh}/{rest}", tuple(sorted(
+        (k, now(v) if k in ("net", "host") and isinstance(v, str) else v) for k, v in e.attrs))
 
 
 def _owner_nets(owner: str) -> list:
