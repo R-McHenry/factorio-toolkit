@@ -3,6 +3,9 @@
 # 12 drills dig 3, 4 centrifuges take 3.33 (84 cells an hour).
 #   UraniumMine<n>   1 + 7n x 7, four drills a segment (1 ore a second a segment): n = 4 for 16 drills, 4 a second.
 #       in  acid on the west edge row 1, out ore on the east edge row 3. Grows east. Stands on ore only.
+#       The cells under way are limited to $loop (150: the 80 a first start wants and an hour's 72, for one cluster):
+#       cells the output hand has put out, less used cells that came back, counted on a combinator; at $loop the hand
+#       stops, the maker stands, the U-235 chest fills to $spare and the digging stops. 72 more for each further cluster.
 #   UraniumPlant     40 x 21. in: ore west row 0, iron plates west row 13 (72 an hour), used cells east row 14.
 #                    out: cells east row 10. The U-238 leaves row 6 at (30, 6) for a UraniumStore placed @(30, -13)
 #                    (its bottom hand at (30, 6 - 1) lifts from the belt), the next store above that one (@(30, -33)), and so on.
@@ -33,8 +36,20 @@ module UraniumMine4 box (0, 0) (28, 6) {
 module UraniumStore box (0, 0) (1, 19) {
   b = Literal<file="ents/uranium_store.ent"> @(0, 0)
 }
-module UraniumPlant<spare = 20> box (0, 0) (39, 20) {
+module UraniumPlant<spare = 20, loop = 150> box (0, 0) (39, 20) {
   b = Literal<file="ents/uranium_plant.ent"> @(0, 0)
+  set hc: override_stack_size = 1
+  set hc: circuit_read_hand_contents = true
+  set hc: circuit_enabled = true
+  set hc: circuit_condition = {first_signal: {type: virtual, name: signal-C}, comparator: "<", constant: $loop}
+  set hr: override_stack_size = 1
+  set hr: circuit_read_hand_contents = true
+  set co: arithmetic_conditions = {first_signal: {type: item, name: uranium-fuel-cell}, second_constant: 1, operation: "*", output_signal: {type: virtual, name: signal-C}}
+  set cr: arithmetic_conditions = {first_signal: {type: item, name: depleted-uranium-fuel-cell}, second_constant: -1, operation: "*", output_signal: {type: virtual, name: signal-C}}
+  set acc: arithmetic_conditions = {first_signal: {type: virtual, name: signal-each}, second_constant: 0, operation: "+", output_signal: {type: virtual, name: signal-each}}
+  wire sent green: hc -> co.in
+  wire back green: hr -> cr.in
+  wire count red: co.out, cr.out, acc.out -> acc.in, hc
   set sp: output_priority = "right"
   set sp: filter = {name: uranium-235, quality: normal, comparator: "="}
   set h1: circuit_enabled = true

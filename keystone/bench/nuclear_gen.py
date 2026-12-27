@@ -25,7 +25,7 @@ def hand(key, x, y, d, long=False):
 for x in range(W): belt(x, 0, "W")
 for x in range(W):
     if x != 1: belt(x, 2, "E")
-put(1, 3, "fast-splitter 1,3 E", 1, 2)
+put(1, 3, "fast-splitter 1,3 E", 1, 2, key="sp1")    # takes its own cluster first (ReactorSeg)
 belt(2, 3, "S")
 for y in range(4, 39): belt(2, y, "S")
 c[(2, 39)] = c[(3, 39)] = "split"; lines.append("fast-splitter 2,39 S")

@@ -1,0 +1,47 @@
+# The second power supply on the real ground: nuclear (PLAN.md, "so the second power supply is nuclear"), joined to phase
+# one as it stands (.game/mod/whole2.fkp) and laid beside it. World cells: paste at @0,0. Compiled by
+# keystone/bench/nuclear_site_make.py, which keeps the router off every cell of phase one, off the neighbours of its pipes
+# and off the ground kept for a second cluster. Ground: keystone/fields/nuclear.ground (read with full rocks).
+#   Reactor<1> (480 MW)       x 279..326, y 32..124, turned: fuel, used cells and water all on its east side.
+#   a second cluster          kept: x 231..278, y -36..56.
+#   uranium mine              16 drills, x 417..445, y 101..107, ore north to the plant.
+#   uranium plant             x 400..439, y 52..72, its U-238 stores above it at x 430..431, y 18..57.
+#   water                     one offshore pump on the west shore of the lake at (485, 66).
+#   acid                      tapped off the west side of the core's acid at (172, -44), and piped to the mine, three pumps on the way.
+#   iron plate                72 an hour: a hand off the eastern iron trunk at (438, -73), a yellow belt south.
+import Reactor from "../blocks/nuclear.fk"
+import UraniumMine4, UraniumPlant, UraniumStore from "../blocks/uranium.fk"
+import OffshorePump, Pump from "power.fk"
+
+box (140, -80) (500, 140)
+
+module IronTap box (0, 0) (0, 1) {
+  b = Literal<file="nuclear_irontap.ent"> @(0, 0)
+  port iron: out iron-plate @(0, 1, s) rate=0.83/s
+}
+
+r = Reactor<n=1> @(326, 124, rot 2)
+m = UraniumMine4 @(417, 101)
+p = UraniumPlant @(400, 52)
+s1 = UraniumStore @(430, 38)
+s2 = UraniumStore @(430, 18)
+tap = IronTap @(438, -72)
+lake = OffshorePump @(485, 66, rot 1)
+a1 = Pump<fluid=sulfuric-acid> @(202, -14, rot 1)
+a2 = Pump<fluid=sulfuric-acid> @(292, -14, rot 1)
+a3 = Pump<fluid=sulfuric-acid> @(372, -5, rot 2)
+# the water goes by a pump 25 cells short of the reactors: the router does not find a long run to their port
+w1 = Pump<fluid=water> @(342, 42, rot 3)
+
+port acid: in sulfuric-acid @(171, -44, e) rate=4/s
+
+net water0: lake.out -> w1.back
+net water: w1.front -> r.water
+net acid0: acid -> a1.back
+net acid1: a1.front -> a2.back
+net acid2: a2.front -> a3.back
+net acid3: a3.front -> m.acid
+net ore: m.ore -> p.ore
+net iron: tap.iron -> p.iron
+net cells: p.cells -> r.fuel
+net spent: r.spent -> p.spent

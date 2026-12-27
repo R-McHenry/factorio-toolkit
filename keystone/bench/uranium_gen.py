@@ -29,10 +29,12 @@ L += ["a: assembling-machine-2 26,10 recipe=uranium-fuel-cell", hand(26, 8, "N",
 L += [belt(x, 14, "E") for x in range(0, 0)]
 L += [belt(x, 13, "E") for x in range(0, 27)]                           # iron from the west
 L += [hand(26, 12, "S")]
-L += [hand(28, 10, "W")] + [belt(x, 10, "E") for x in range(29, 40)]    # the cells, out east
+L += [hand(28, 10, "W", "hc")] + [belt(x, 10, "E") for x in range(29, 40)]    # the cells, out east
 L += [belt(x, 14, "W") for x in range(33, 40)]                          # spent cells in from the east
-L += [hand(33, 15, "N"), "steel-chest 33,16", hand(33, 17, "N"), "steel-chest 33,18", hand(33, 19, "N"), "steel-chest 33,20"]
+L += [hand(33, 15, "N", "hr"), "steel-chest 33,16", hand(33, 17, "N"), "steel-chest 33,18", hand(33, 19, "N"), "steel-chest 33,20"]
 L += [pole(x, y) for x, y in ((20, 4), (24, 8), (29, 8), (25, 12), (29, 12), (31, 16), (31, 20))]
+# the count of the cells under way (uranium.fk): two that turn the hands' pulses into signal-C, one that sums them
+L += ["co: arithmetic-combinator 30,9 N", "cr: arithmetic-combinator 31,9 N", "acc: arithmetic-combinator 32,9 N"]
 write("uranium_plant", "ore in row 0 west, iron in row 13 west, cells out row 10 east, spent cells in row 14 east", L)
 # -- the U-238 store: ten steel chests in a column (2 x 20), each hand lifting from the chest below into the next
 L = []

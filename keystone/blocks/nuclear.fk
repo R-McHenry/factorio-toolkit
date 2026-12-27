@@ -17,7 +17,7 @@
 # load none for an hour. Cold under full load: first power after 12 minutes, 450 MW at 21, 478 at 27. Fuel cut: full
 # power three minutes more, then dark, the reactors keeping 509 degrees; back, 450 MW in nine minutes. The first batch
 # from empty belts may go to one reactor alone (cells still on their way): once, some 16 GJ.
-# Before the first start some 80 cells must be delivered (half go east along the through belt).
+# Before the first start 40 cells must be delivered ($stock); the splitter keeps them in this cluster.
 # Why 2 x 2 clusters and not a longer row of reactors: a row gives 160 MW a reactor against 120, but each further pair
 # wants 32 exchangers on heat that has come the length of the row, and the far exchangers here already sit at 500.
 
@@ -38,6 +38,9 @@ module ReactorSeg<hot = 700, stock = 40> box (0, 0) (47, 92) {
   r2 = CReactor @(14, 45)
   r3 = CReactor @(9, 50)
   r4 = CReactor @(14, 50)
+  # the splitter off the through belt fills this cluster first: only what stands over goes on east (with one cluster the
+  # through belt is a dead end, and half of every delivery would lie on it)
+  set sp1: output_priority = "right"
   set bn: circuit_read_hand_contents = true
   set bn: circuit_contents_read_mode = 2
   set bs: circuit_read_hand_contents = true
