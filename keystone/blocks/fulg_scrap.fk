@@ -1,0 +1,25 @@
+# The scrap sorter of Fulgora. A segment (36 x 54) takes one fast belt of scrap (30 a second) from the north at column 18
+# and gives each good on a lane of its own running WEST through every segment. A segment stands east of the last and nothing
+# standing is touched; open lanes simply end.
+# Rows: 0-6 two void loops (recyclers fed by their own return, merged with priority) | 7-13 scrap belt, 12 recyclers and one
+# for red circuits (its plastic, cable and green go back onto the mixed belt) | 14-16 the two mixed belts, one a lane |
+# 17 the sorter, a filtered splitter a good | 20 an overflow splitter a good: its priority side to the lane, the rest to a
+# void, so no full good ever stops the others | 22 the two collect belts | 25 on: the lanes, a free row under each.
+# Every lane is fed on its north side only (15 a second). Fed by bench/fulg_gen.py (ents/fulg_scrap.ent).
+module ScrapSeg box (0, 0) (35, 53) {
+  b = Literal<file="ents/fulg_scrap.ent"> @(0, 0)
+  port scrap: in scrap @(18, 0, n)
+  port p0: out iron-gear-wheel @(0, 25, w) rate=1/s
+  port p1: out ice @(0, 27, w) rate=1/s
+  port p2: out stone @(0, 29, w) rate=1/s
+  port p3: out copper-cable @(0, 32, w) rate=1/s
+  port p4: out holmium-ore @(0, 34, w) rate=1/s
+  port p5: out low-density-structure @(0, 36, w) rate=1/s
+  port p6: out solid-fuel @(0, 39, w) rate=1/s
+  port p7: out concrete @(0, 41, w) rate=1/s
+  port p8: out steel-plate @(0, 43, w) rate=1/s
+  port p9: out battery @(0, 46, w) rate=1/s
+  port p10: out processing-unit @(0, 48, w) rate=1/s
+  port p11: out electronic-circuit @(0, 50, w) rate=1/s
+  port p12: out plastic-bar @(0, 53, w) rate=1/s
+}

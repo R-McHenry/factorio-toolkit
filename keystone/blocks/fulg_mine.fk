@@ -1,0 +1,20 @@
+# Scrap mines: the big drills' strip of vulc_mine.fk, unchanged, on scrap. A segment is 6 x 11, two drills: 10 scrap a
+# second (5 a drill: speed 2.5 over mining time 0.5, and half the ore stays in the ground). Three segments fill a fast
+# belt, which is one segment of the sorter (fulg_scrap.fk). One strip of 3 a sorter segment.
+# Every segment has a lightning rod of its own (without one the strikes take poles and drills: seen on the bench).
+import BigSeg from "vulc_mine.fk"
+
+module ScrapSeg box (0, 0) (5, 10) {
+  d = BigSeg<ore=scrap> @(0, 0)
+  r = Literal<file="ents/fulg_mine_rod.ent"> @(0, 0)
+  port i: in scrap @(5, 5, e)
+  port o: out scrap @(0, 5, w)
+  net a: i -> d.i
+  net b: d.o -> o
+}
+
+module ScrapMine<n = 1> box (0, 0) (6 * $n - 1, 10) {
+  row = Stack<cell=ScrapSeg, n=$n, along=i> @(0, 0)
+  port out: out scrap @(0, 5, w)
+  net m: row[0].o -> out
+}

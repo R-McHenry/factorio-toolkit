@@ -1,0 +1,9 @@
+# Lightning power for Fulgora. A segment is 18 x 18: a substation, two attractors and 77 accumulators (385 MJ). Segments
+# stand side by side and in rows; neighbouring substations join with one wire each (the plan's line: a pasted pole has only
+# the wires its file lists). Rod<n> needs only the planet's discovery; Collector<n> the collector study (1,000 EM packs).
+module RodSeg box (0, 0) (17, 17) {
+  b = Literal<file="ents/fulg_power_rod.ent"> @(0, 0)
+}
+module CollectorSeg box (0, 0) (17, 17) {
+  b = Literal<file="ents/fulg_power.ent"> @(0, 0)
+}

@@ -1,0 +1,98 @@
+# Electromagnetic science packs on Fulgora from the scrap sorter's lanes. A segment (44 x 40) makes 30 packs a minute;
+# two make the base's 60. Goods come on lanes from the EAST and pass through to the WEST, so a segment stands west of the last.
+#   in (east edge)  rows 0..14: gear, cable, ice, holmium ore, stone, battery, green, plastic; heavy oil by pipe at row 16
+#   out packs (belt, west, row 38); everything else passes on at the west edge in the same rows.
+# Gears are recycled to iron plate and cable to copper plate inside the segment (recyclers give a quarter back).
+# Holmium plate is cast in a foundry (half as much again), shipped from Vulcanus.
+module Em<recipe> box (-2, -2) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=electromagnetic-plant, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-2, -2) (1, 1)
+  port take: out @cells box (-2, -2) (1, 1)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port out1: out @m.fluid3
+}
+module Chem<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=chemical-plant, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port out1: out @m.fluid3
+}
+module Cast box (-2, -2) (2, 2) {
+  m = Literal<file="ents/crafter.ent", entity=foundry, recipe=holmium-plate> @(0, 0)
+  port take: out @cells box (-2, -2) (2, 2)
+  port in1: in @m.fluid1
+}
+module Recyc<src, dst, r = 1> box (-1, -2) (0, 1) {
+  m = Literal<file="ents/single.ent", entity=recycler> @(0, 0)
+  port feed: in $src @cells box (-1, -2) (0, 1)
+  port take: out $dst @cells box (-1, -2) (0, 1) rate=($r)/s
+}
+
+module PackSeg box (0, 0) (43, 42) {
+  rods = Literal<file="ents/fulg_packs_rods.ent"> @(0, 0)
+  gearrec = Recyc<src=iron-gear-wheel, dst=iron-plate, r=1> @(2, 9)
+  cabrec = Recyc<src=copper-cable, dst=copper-plate, r=1> @(2, 19)
+
+  acc1 = Em<recipe=accumulator> @(10, 10)
+  acc2 = Em<recipe=accumulator> @(18, 10)
+  pk1 = Em<recipe=electromagnetic-science-pack> @(30, 10)
+  pk2 = Em<recipe=electromagnetic-science-pack> @(38, 10)
+
+  sc = Em<recipe=superconductor> @(10, 20)
+  cap1 = Em<recipe=supercapacitor> @(22, 20)
+  cap2 = Em<recipe=supercapacitor> @(32, 20)
+
+  plate = Cast @(6, 29)
+  el1 = Em<recipe=electrolyte> @(18, 29)
+  el2 = Em<recipe=electrolyte> @(28, 29)
+
+  ice = Chem<recipe=ice-melting> @(4, 36)
+  crack = Chem<recipe=heavy-oil-cracking> @(12, 36)
+  sol1 = Chem<recipe=holmium-solution> @(22, 36)
+  sol2 = Chem<recipe=holmium-solution> @(30, 36)
+  sol3 = Chem<recipe=holmium-solution> @(38, 36)
+
+  port g_i: in iron-gear-wheel @(43, 0, e)
+  port g_o: out iron-gear-wheel @(0, 0, w)
+  port c_i: in copper-cable @(43, 2, e)
+  port c_o: out copper-cable @(0, 2, w)
+  port ic_i: in ice @(43, 4, e)
+  port ic_o: out ice @(0, 4, w)
+  port h_i: in holmium-ore @(43, 6, e)
+  port h_o: out holmium-ore @(0, 6, w)
+  port s_i: in stone @(43, 8, e)
+  port s_o: out stone @(0, 8, w)
+  port b_i: in battery @(43, 14, e)
+  port b_o: out battery @(0, 14, w)
+  port gr_i: in electronic-circuit @(43, 16, e)
+  port gr_o: out electronic-circuit @(0, 16, w)
+  port p_i: in plastic-bar @(43, 24, e)
+  port p_o: out plastic-bar @(0, 24, w)
+  port o_i: in heavy-oil @(43, 33, e)
+  port o_o: out heavy-oil @(0, 33, w)
+  port k_i: in electromagnetic-science-pack @(43, 39, e)
+  port k_o: out electromagnetic-science-pack @(0, 39, w)
+
+  net g: g_i -> g_o, gearrec.feed
+  net cb: c_i -> c_o, cabrec.feed
+  net ic: ic_i -> ic_o, ice.feed
+  net ho: h_i -> h_o, sol1.feed, sol2.feed, sol3.feed
+  net st: s_i -> s_o, sol1.feed, sol2.feed, sol3.feed, el1.feed, el2.feed
+  net ba: b_i -> b_o, acc1.feed, acc2.feed, cap1.feed, cap2.feed
+  net gr: gr_i -> gr_o, cap1.feed, cap2.feed
+  net pl: p_i -> p_o, sc.feed
+  net iron: gearrec.take -> acc1.feed, acc2.feed
+  net cop: cabrec.take -> sc.feed
+  net oil: o_i -> o_o, crack.in2, el1.in1, el2.in1
+  net wat: ice.out1 -> crack.in1, sol1.in1, sol2.in1, sol3.in1
+  net lt: crack.out1 -> sc.in1
+  net sol: sol1.out1, sol2.out1, sol3.out1 -> plate.in1, el1.in2, el2.in2, pk1.in2, pk2.in2
+  net hp: plate.take -> sc.feed, cap1.feed, cap2.feed
+  net su: sc.take -> cap1.feed, cap2.feed
+  net elec: el1.out1, el2.out1 -> cap1.in1, cap2.in1, pk1.in1, pk2.in1
+  net acc: acc1.take, acc2.take -> pk1.feed, pk2.feed
+  net cap: cap1.take, cap2.take -> pk1.feed, pk2.feed
+  net pk: k_i, pk1.take, pk2.take -> k_o
+}

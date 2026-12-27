@@ -183,6 +183,28 @@ No ground there takes them whole: works 110 x 66, yard 206 x 136. On the site th
 
 The home mines need not wait for all of it. A row of furnaces is changed for foundries where it stands closest to running short: iron first, the eastern trio falling fastest.
 
+## Fulgora, and what comes home from it
+
+Scrap is one part in a hundred holmium, so sixty packs a minute want some 7,000 to 9,000 scrap, and everything else follows from that: four segments of the sorter, 24 large drills, two pack segments. **Joined end to end on flat ground there, under its lightning, it gave sixty packs a minute for three hours** (my run; the helper's two hours before it), and beside them **8,300 processing units and 4,100 structures an hour**. That is twice the units home needs and most of its structures; the first attempt threw them away.
+
+- **Nothing that is full may stop the sorter.** Every good has an overflow into two loops of recyclers: with all outputs shut it took its 3,600 scrap a minute as before.
+- **The first base runs on lightning rods.** Collectors are studied with its own packs. 48 rod segments carried it from empty accumulators and never fell below three quarters full when looked at; it draws 51 MW on average. With collectors 22 segments do, half again in hand.
+- Plastic, green circuits and cable come out of recycled red circuits, iron out of gears; water out of the ice in the scrap; holmium plate is cast in a foundry from Vulcanus. Only heavy oil is wanted besides, from the ocean by one pump.
+- **What home wants made there: electromagnetic plants**, by the helper's sum 76 for all circuits of phase two, sixteen rockets and three quarters of an hour of its holmium.
+- Every block carries lightning rods of its own: without them poles and chests went.
+- Rockets: 28 an hour carry the units, half the structures and the packs; fuel comes out of the scrap's solid fuel.
+
+| block | 1 segment | grown |
+|---|---|---|
+| `blocks/fulg_scrap.fk` `ScrapSeg`, 36 x 54 | 1,800 scrap a minute | 2: 3,600; 4 in the joined run |
+| `blocks/fulg_packs.fk` `PackSeg`, 44 x 43 | 33 packs a minute | 2: 69 |
+| `blocks/fulg_mine.fk` `ScrapMine<n>` | 600 scrap a minute | 3: 1,800 |
+| `blocks/fulg_power.fk` rods or collectors, 18 x 18 | 1.75 or 3.6 MW through the calm | |
+
+**The ground of our seed:** the landing island has only 4M scrap in small patches. A small one fifty tiles north, 118 x 130, has **48M and a vault**, across two to four tiles of oil; another of 26M lies at 333. Nothing but rails stands on the oil; big poles span it, tunnels under it are not tried.
+
+Not made yet: the plants' maker, the yard, the pump, the real ground, the start.
+
 ## Ships gather as they fly
 
 Measured (`bench/chunks_*`; five of the cases asked again by me and alike within a few in a hundred). Chunks a minute, all kinds, rocks shot:

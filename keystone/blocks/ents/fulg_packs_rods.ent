@@ -1,0 +1,10 @@
+# lightning rods of a pack segment
+lightning-rod 4,13
+lightning-rod 22,13
+lightning-rod 40,13
+lightning-rod 14,24
+lightning-rod 36,24
+lightning-rod 16,33
+lightning-rod 40,33
+medium-electric-pole 0,12
+medium-electric-pole 43,12

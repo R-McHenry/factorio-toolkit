@@ -1,0 +1,968 @@
+# written by bench/fulg_gen.py: one scrap segment, 36 x 54
+recycler 2,3 S
+bulk-inserter 2,1 N
+recycler 4,3 S
+bulk-inserter 4,1 N
+recycler 6,3 S
+bulk-inserter 6,1 N
+recycler 8,3 S
+bulk-inserter 8,1 N
+recycler 10,3 S
+bulk-inserter 10,1 N
+recycler 12,3 S
+bulk-inserter 12,1 N
+recycler 14,3 S
+bulk-inserter 14,1 N
+recycler 20,3 S
+bulk-inserter 20,1 N
+recycler 22,3 S
+bulk-inserter 22,1 N
+recycler 24,3 S
+bulk-inserter 24,1 N
+recycler 26,3 S
+bulk-inserter 26,1 N
+recycler 28,3 S
+bulk-inserter 28,1 N
+recycler 30,3 S
+bulk-inserter 30,1 N
+recycler 32,3 S
+bulk-inserter 32,1 N
+fast-splitter 1,1 N input_priority=right output_priority=right
+fast-transport-belt 1,0 E
+fast-transport-belt 2,0 E
+fast-transport-belt 3,0 E
+fast-transport-belt 4,0 E
+fast-transport-belt 5,0 E
+fast-transport-belt 6,0 E
+fast-transport-belt 7,0 E
+fast-transport-belt 8,0 E
+fast-transport-belt 9,0 E
+fast-transport-belt 10,0 E
+fast-transport-belt 11,0 E
+fast-transport-belt 12,0 E
+fast-transport-belt 13,0 E
+fast-transport-belt 14,0 E
+fast-transport-belt 2,6 W
+fast-transport-belt 3,6 W
+fast-transport-belt 4,6 W
+fast-transport-belt 5,6 W
+fast-transport-belt 6,6 W
+fast-transport-belt 7,6 W
+fast-transport-belt 8,6 W
+fast-transport-belt 9,6 W
+fast-transport-belt 10,6 W
+fast-transport-belt 11,6 W
+fast-transport-belt 12,6 W
+fast-transport-belt 13,6 W
+fast-transport-belt 14,6 W
+fast-transport-belt 15,6 W
+fast-transport-belt 1,6 N
+fast-transport-belt 1,2 N
+fast-transport-belt 1,3 N
+fast-transport-belt 1,4 N
+fast-transport-belt 1,5 N
+fast-splitter 35,1 N input_priority=left output_priority=left
+fast-transport-belt 20,0 W
+fast-transport-belt 21,0 W
+fast-transport-belt 22,0 W
+fast-transport-belt 23,0 W
+fast-transport-belt 24,0 W
+fast-transport-belt 25,0 W
+fast-transport-belt 26,0 W
+fast-transport-belt 27,0 W
+fast-transport-belt 28,0 W
+fast-transport-belt 29,0 W
+fast-transport-belt 30,0 W
+fast-transport-belt 31,0 W
+fast-transport-belt 32,0 W
+fast-transport-belt 33,0 W
+fast-transport-belt 34,0 W
+fast-transport-belt 21,6 E
+fast-transport-belt 22,6 E
+fast-transport-belt 23,6 E
+fast-transport-belt 24,6 E
+fast-transport-belt 25,6 E
+fast-transport-belt 26,6 E
+fast-transport-belt 27,6 E
+fast-transport-belt 28,6 E
+fast-transport-belt 29,6 E
+fast-transport-belt 30,6 E
+fast-transport-belt 31,6 E
+fast-transport-belt 32,6 E
+fast-transport-belt 33,6 E
+fast-transport-belt 34,6 N
+fast-transport-belt 34,2 N
+fast-transport-belt 34,3 N
+fast-transport-belt 34,4 N
+fast-transport-belt 34,5 N
+fast-transport-belt 0,2 N
+fast-transport-belt 0,3 N
+fast-transport-belt 0,4 N
+fast-transport-belt 0,5 N
+fast-transport-belt 0,6 N
+fast-transport-belt 0,7 N
+fast-transport-belt 0,8 N
+fast-transport-belt 0,9 N
+fast-transport-belt 0,10 N
+fast-transport-belt 0,11 N
+fast-transport-belt 0,12 N
+fast-transport-belt 0,13 N
+fast-transport-belt 0,14 N
+fast-transport-belt 0,15 N
+fast-transport-belt 0,16 N
+fast-transport-belt 0,17 N
+fast-transport-belt 0,18 N
+fast-transport-belt 0,19 N
+fast-transport-belt 0,20 N
+fast-transport-belt 0,21 N
+fast-transport-belt 35,2 N
+fast-transport-belt 35,3 N
+fast-transport-belt 35,4 N
+fast-transport-belt 35,5 N
+fast-transport-belt 35,6 N
+fast-transport-belt 35,7 N
+fast-transport-belt 35,8 N
+fast-transport-belt 35,9 N
+fast-transport-belt 35,10 N
+fast-transport-belt 35,11 N
+fast-transport-belt 35,12 N
+fast-transport-belt 35,13 N
+fast-transport-belt 35,14 N
+fast-transport-belt 35,15 N
+fast-transport-belt 35,16 N
+fast-transport-belt 35,17 N
+fast-transport-belt 35,18 N
+fast-transport-belt 35,19 N
+fast-transport-belt 35,20 N
+fast-transport-belt 35,21 N
+fast-transport-belt 18,0 S
+fast-transport-belt 18,1 S
+fast-transport-belt 18,2 S
+fast-transport-belt 18,3 S
+fast-transport-belt 18,4 S
+fast-transport-belt 18,5 S
+fast-transport-belt 18,6 S
+fast-transport-belt 7,7 W
+fast-transport-belt 8,7 W
+fast-transport-belt 9,7 W
+fast-transport-belt 10,7 W
+fast-transport-belt 11,7 W
+fast-transport-belt 12,7 W
+fast-transport-belt 13,7 W
+fast-transport-belt 14,7 W
+fast-transport-belt 15,7 W
+fast-transport-belt 16,7 W
+fast-transport-belt 17,7 W
+fast-transport-belt 18,7 W
+fast-transport-belt 6,7 S
+fast-transport-belt 6,8 E
+fast-transport-belt 7,8 E
+fast-transport-belt 8,8 E
+fast-transport-belt 9,8 E
+fast-transport-belt 10,8 E
+fast-transport-belt 11,8 E
+fast-transport-belt 12,8 E
+fast-transport-belt 13,8 E
+fast-transport-belt 14,8 E
+fast-transport-belt 15,8 E
+fast-transport-belt 16,8 E
+fast-transport-belt 17,8 E
+fast-transport-belt 18,8 E
+fast-transport-belt 19,8 E
+fast-transport-belt 20,8 E
+fast-transport-belt 21,8 E
+fast-transport-belt 22,8 E
+fast-transport-belt 23,8 E
+fast-transport-belt 24,8 E
+fast-transport-belt 25,8 E
+fast-transport-belt 26,8 E
+fast-transport-belt 27,8 E
+fast-transport-belt 28,8 E
+recycler 6,11 S
+bulk-inserter 6,9 N
+recycler 8,11 S
+bulk-inserter 8,9 N
+recycler 10,11 S
+bulk-inserter 10,9 N
+recycler 12,11 S
+bulk-inserter 12,9 N
+recycler 14,11 S
+bulk-inserter 14,9 N
+recycler 16,11 S
+bulk-inserter 16,9 N
+recycler 18,11 S
+bulk-inserter 18,9 N
+recycler 20,11 S
+bulk-inserter 20,9 N
+recycler 22,11 S
+bulk-inserter 22,9 N
+recycler 24,11 S
+bulk-inserter 24,9 N
+recycler 26,11 S
+bulk-inserter 26,9 N
+recycler 28,11 S
+bulk-inserter 28,9 N
+recycler 2,11 S
+bulk-inserter 4,12 E
+fast-transport-belt 3,14 E
+fast-transport-belt 4,14 E
+fast-transport-belt 5,14 E
+fast-transport-belt 6,14 E
+fast-transport-belt 7,14 E
+fast-transport-belt 8,14 E
+fast-transport-belt 9,14 E
+fast-transport-belt 10,14 E
+fast-transport-belt 11,14 E
+fast-transport-belt 12,14 E
+fast-transport-belt 13,14 E
+fast-transport-belt 14,14 E
+fast-transport-belt 15,14 E
+fast-transport-belt 16,14 E
+fast-transport-belt 17,14 E
+fast-transport-belt 18,14 S
+fast-transport-belt 18,15 E
+fast-transport-belt 19,15 E
+fast-transport-belt 20,15 E
+fast-transport-belt 21,15 E
+fast-transport-belt 22,15 E
+fast-transport-belt 23,15 E
+fast-transport-belt 24,15 E
+fast-transport-belt 25,15 E
+fast-transport-belt 26,15 E
+fast-transport-belt 27,15 E
+fast-transport-belt 28,15 E
+fast-transport-belt 29,15 E
+fast-transport-belt 30,15 E
+fast-transport-belt 31,15 E
+fast-transport-belt 32,15 E
+fast-transport-belt 33,15 S
+fast-transport-belt 33,16 S
+fast-transport-belt 19,14 E
+fast-transport-belt 20,14 E
+fast-transport-belt 21,14 E
+fast-transport-belt 22,14 E
+fast-transport-belt 23,14 E
+fast-transport-belt 24,14 E
+fast-transport-belt 25,14 E
+fast-transport-belt 26,14 E
+fast-transport-belt 27,14 E
+fast-transport-belt 28,14 E
+fast-transport-belt 29,14 E
+fast-transport-belt 30,14 E
+fast-transport-belt 31,14 E
+fast-transport-belt 32,14 E
+fast-transport-belt 33,14 E
+fast-transport-belt 34,14 S
+fast-transport-belt 34,15 S
+fast-transport-belt 34,16 S
+fast-transport-belt 34,17 W
+fast-transport-belt 33,17 W
+fast-transport-belt 32,17 W
+fast-splitter 9,17 W filter=ice output_priority=left
+fast-transport-belt 8,18 S
+fast-splitter 11,17 W filter=stone output_priority=left
+fast-transport-belt 10,18 S
+fast-splitter 13,17 W filter=copper-cable output_priority=left
+fast-transport-belt 12,18 S
+fast-splitter 15,17 W filter=holmium-ore output_priority=left
+fast-transport-belt 14,18 S
+fast-splitter 17,17 W filter=low-density-structure output_priority=left
+fast-transport-belt 16,18 S
+fast-splitter 19,17 W filter=solid-fuel output_priority=left
+fast-transport-belt 18,18 S
+fast-splitter 21,17 W filter=concrete output_priority=left
+fast-transport-belt 20,18 S
+fast-splitter 23,17 W filter=steel-plate output_priority=left
+fast-transport-belt 22,18 S
+fast-splitter 25,17 W filter=battery output_priority=left
+fast-transport-belt 24,18 S
+fast-splitter 27,17 W filter=processing-unit output_priority=left
+fast-transport-belt 26,18 S
+fast-splitter 29,17 W filter=electronic-circuit output_priority=left
+fast-transport-belt 28,18 S
+fast-splitter 31,17 W filter=plastic-bar output_priority=left
+fast-transport-belt 30,18 S
+fast-splitter 7,17 W filter=advanced-circuit output_priority=left
+fast-transport-belt 6,18 S
+fast-transport-belt 3,17 W
+fast-transport-belt 4,17 W
+fast-transport-belt 5,17 W
+fast-transport-belt 6,17 W
+fast-transport-belt 8,17 W
+fast-transport-belt 10,17 W
+fast-transport-belt 12,17 W
+fast-transport-belt 14,17 W
+fast-transport-belt 16,17 W
+fast-transport-belt 18,17 W
+fast-transport-belt 20,17 W
+fast-transport-belt 22,17 W
+fast-transport-belt 24,17 W
+fast-transport-belt 26,17 W
+fast-transport-belt 28,17 W
+fast-transport-belt 30,17 W
+fast-transport-belt 2,17 S
+fast-transport-belt 2,18 S
+fast-transport-belt 2,19 S
+fast-splitter 2,20 S output_priority=right
+fast-transport-belt 3,21 S
+fast-transport-belt 8,19 S
+fast-splitter 8,20 S output_priority=right
+fast-transport-belt 9,21 S
+fast-transport-belt 10,19 S
+fast-splitter 10,20 S output_priority=right
+fast-transport-belt 11,21 S
+fast-transport-belt 12,19 S
+fast-splitter 12,20 S output_priority=right
+fast-transport-belt 13,21 S
+fast-transport-belt 14,19 S
+fast-splitter 14,20 S output_priority=right
+fast-transport-belt 15,21 S
+fast-transport-belt 16,19 S
+fast-splitter 16,20 S output_priority=right
+fast-transport-belt 17,21 S
+fast-transport-belt 18,19 S
+fast-splitter 18,20 S output_priority=right
+fast-transport-belt 19,21 S
+fast-transport-belt 20,19 S
+fast-splitter 20,20 S output_priority=right
+fast-transport-belt 21,21 S
+fast-transport-belt 22,19 S
+fast-splitter 22,20 S output_priority=right
+fast-transport-belt 23,21 S
+fast-transport-belt 24,19 S
+fast-splitter 24,20 S output_priority=right
+fast-transport-belt 25,21 S
+fast-transport-belt 26,19 S
+fast-splitter 26,20 S output_priority=right
+fast-transport-belt 27,21 S
+fast-transport-belt 28,19 S
+fast-splitter 28,20 S output_priority=right
+fast-transport-belt 29,21 S
+fast-transport-belt 30,19 S
+fast-splitter 30,20 S output_priority=right
+fast-transport-belt 31,21 S
+fast-transport-belt 6,19 S
+fast-splitter 6,20 S output_priority=right
+fast-transport-belt 7,21 S
+fast-transport-belt 1,22 W
+fast-transport-belt 2,22 W
+fast-transport-belt 3,22 W
+fast-transport-belt 4,22 W
+fast-transport-belt 5,22 W
+fast-transport-belt 6,22 W
+fast-transport-belt 7,22 W
+fast-transport-belt 8,22 W
+fast-transport-belt 9,22 W
+fast-transport-belt 10,22 W
+fast-transport-belt 11,22 W
+fast-transport-belt 12,22 W
+fast-transport-belt 13,22 W
+fast-transport-belt 14,22 W
+fast-transport-belt 15,22 W
+fast-transport-belt 16,22 W
+fast-transport-belt 17,22 W
+fast-transport-belt 0,22 N
+fast-transport-belt 19,22 E
+fast-transport-belt 20,22 E
+fast-transport-belt 21,22 E
+fast-transport-belt 22,22 E
+fast-transport-belt 23,22 E
+fast-transport-belt 24,22 E
+fast-transport-belt 25,22 E
+fast-transport-belt 26,22 E
+fast-transport-belt 27,22 E
+fast-transport-belt 28,22 E
+fast-transport-belt 29,22 E
+fast-transport-belt 30,22 E
+fast-transport-belt 31,22 E
+fast-transport-belt 32,22 E
+fast-transport-belt 33,22 E
+fast-transport-belt 34,22 E
+fast-transport-belt 35,22 N
+fast-transport-belt 6,21 W
+fast-transport-belt 5,21 N
+fast-transport-belt 5,20 N
+fast-transport-belt 5,19 N
+fast-underground-belt 5,18 N ug=in
+fast-underground-belt 5,16 N ug=out
+fast-underground-belt 5,15 N ug=in
+fast-underground-belt 5,13 N ug=out
+fast-transport-belt 5,12 N
+fast-underground-belt 2,21 S ug=in
+fast-underground-belt 2,23 S ug=out
+fast-transport-belt 2,24 S
+fast-transport-belt 0,25 W
+fast-transport-belt 1,25 W
+fast-transport-belt 2,25 W
+fast-transport-belt 3,25 W
+fast-transport-belt 4,25 W
+fast-transport-belt 5,25 W
+fast-transport-belt 6,25 W
+fast-transport-belt 7,25 W
+fast-transport-belt 8,25 W
+fast-transport-belt 9,25 W
+fast-transport-belt 10,25 W
+fast-transport-belt 11,25 W
+fast-transport-belt 12,25 W
+fast-transport-belt 13,25 W
+fast-transport-belt 14,25 W
+fast-transport-belt 15,25 W
+fast-transport-belt 16,25 W
+fast-transport-belt 17,25 W
+fast-transport-belt 18,25 W
+fast-transport-belt 19,25 W
+fast-transport-belt 20,25 W
+fast-transport-belt 21,25 W
+fast-transport-belt 22,25 W
+fast-transport-belt 23,25 W
+fast-transport-belt 24,25 W
+fast-transport-belt 25,25 W
+fast-transport-belt 26,25 W
+fast-transport-belt 27,25 W
+fast-transport-belt 28,25 W
+fast-transport-belt 29,25 W
+fast-transport-belt 30,25 W
+fast-transport-belt 31,25 W
+fast-transport-belt 32,25 W
+fast-transport-belt 33,25 W
+fast-transport-belt 34,25 W
+fast-transport-belt 35,25 W
+fast-underground-belt 8,21 S ug=in
+fast-underground-belt 8,23 S ug=out
+fast-underground-belt 8,24 S ug=in
+fast-underground-belt 8,26 S ug=out
+fast-transport-belt 0,27 W
+fast-transport-belt 1,27 W
+fast-transport-belt 2,27 W
+fast-transport-belt 3,27 W
+fast-transport-belt 4,27 W
+fast-transport-belt 5,27 W
+fast-transport-belt 6,27 W
+fast-transport-belt 7,27 W
+fast-transport-belt 8,27 W
+fast-transport-belt 9,27 W
+fast-transport-belt 10,27 W
+fast-transport-belt 11,27 W
+fast-transport-belt 12,27 W
+fast-transport-belt 13,27 W
+fast-transport-belt 14,27 W
+fast-transport-belt 15,27 W
+fast-transport-belt 16,27 W
+fast-transport-belt 17,27 W
+fast-transport-belt 18,27 W
+fast-transport-belt 19,27 W
+fast-transport-belt 20,27 W
+fast-transport-belt 21,27 W
+fast-transport-belt 22,27 W
+fast-transport-belt 23,27 W
+fast-transport-belt 24,27 W
+fast-transport-belt 25,27 W
+fast-transport-belt 26,27 W
+fast-transport-belt 27,27 W
+fast-transport-belt 28,27 W
+fast-transport-belt 29,27 W
+fast-transport-belt 30,27 W
+fast-transport-belt 31,27 W
+fast-transport-belt 32,27 W
+fast-transport-belt 33,27 W
+fast-transport-belt 34,27 W
+fast-transport-belt 35,27 W
+fast-underground-belt 10,21 S ug=in
+fast-underground-belt 10,23 S ug=out
+fast-underground-belt 10,24 S ug=in
+fast-underground-belt 10,28 S ug=out
+fast-transport-belt 0,29 W
+fast-transport-belt 1,29 W
+fast-transport-belt 2,29 W
+fast-transport-belt 3,29 W
+fast-transport-belt 4,29 W
+fast-transport-belt 5,29 W
+fast-transport-belt 6,29 W
+fast-transport-belt 7,29 W
+fast-transport-belt 8,29 W
+fast-transport-belt 9,29 W
+fast-transport-belt 10,29 W
+fast-transport-belt 11,29 W
+fast-transport-belt 12,29 W
+fast-transport-belt 13,29 W
+fast-transport-belt 14,29 W
+fast-transport-belt 15,29 W
+fast-transport-belt 16,29 W
+fast-transport-belt 17,29 W
+fast-transport-belt 18,29 W
+fast-transport-belt 19,29 W
+fast-transport-belt 20,29 W
+fast-transport-belt 21,29 W
+fast-transport-belt 22,29 W
+fast-transport-belt 23,29 W
+fast-transport-belt 24,29 W
+fast-transport-belt 25,29 W
+fast-transport-belt 26,29 W
+fast-transport-belt 27,29 W
+fast-transport-belt 28,29 W
+fast-transport-belt 29,29 W
+fast-transport-belt 30,29 W
+fast-transport-belt 31,29 W
+fast-transport-belt 32,29 W
+fast-transport-belt 33,29 W
+fast-transport-belt 34,29 W
+fast-transport-belt 35,29 W
+fast-underground-belt 12,21 S ug=in
+fast-underground-belt 12,23 S ug=out
+fast-underground-belt 12,24 S ug=in
+fast-underground-belt 12,30 S ug=out
+fast-transport-belt 12,31 S
+fast-transport-belt 0,32 W
+fast-transport-belt 1,32 W
+fast-transport-belt 2,32 W
+fast-transport-belt 3,32 W
+fast-transport-belt 4,32 W
+fast-transport-belt 5,32 W
+fast-transport-belt 6,32 W
+fast-transport-belt 7,32 W
+fast-transport-belt 8,32 W
+fast-transport-belt 9,32 W
+fast-transport-belt 10,32 W
+fast-transport-belt 11,32 W
+fast-transport-belt 12,32 W
+fast-transport-belt 13,32 W
+fast-transport-belt 14,32 W
+fast-transport-belt 15,32 W
+fast-transport-belt 16,32 W
+fast-transport-belt 17,32 W
+fast-transport-belt 18,32 W
+fast-transport-belt 19,32 W
+fast-transport-belt 20,32 W
+fast-transport-belt 21,32 W
+fast-transport-belt 22,32 W
+fast-transport-belt 23,32 W
+fast-transport-belt 24,32 W
+fast-transport-belt 25,32 W
+fast-transport-belt 26,32 W
+fast-transport-belt 27,32 W
+fast-transport-belt 28,32 W
+fast-transport-belt 29,32 W
+fast-transport-belt 30,32 W
+fast-transport-belt 31,32 W
+fast-transport-belt 32,32 W
+fast-transport-belt 33,32 W
+fast-transport-belt 34,32 W
+fast-transport-belt 35,32 W
+fast-underground-belt 14,21 S ug=in
+fast-underground-belt 14,23 S ug=out
+fast-underground-belt 14,24 S ug=in
+fast-underground-belt 14,30 S ug=out
+fast-underground-belt 14,31 S ug=in
+fast-underground-belt 14,33 S ug=out
+fast-transport-belt 0,34 W
+fast-transport-belt 1,34 W
+fast-transport-belt 2,34 W
+fast-transport-belt 3,34 W
+fast-transport-belt 4,34 W
+fast-transport-belt 5,34 W
+fast-transport-belt 6,34 W
+fast-transport-belt 7,34 W
+fast-transport-belt 8,34 W
+fast-transport-belt 9,34 W
+fast-transport-belt 10,34 W
+fast-transport-belt 11,34 W
+fast-transport-belt 12,34 W
+fast-transport-belt 13,34 W
+fast-transport-belt 14,34 W
+fast-transport-belt 15,34 W
+fast-transport-belt 16,34 W
+fast-transport-belt 17,34 W
+fast-transport-belt 18,34 W
+fast-transport-belt 19,34 W
+fast-transport-belt 20,34 W
+fast-transport-belt 21,34 W
+fast-transport-belt 22,34 W
+fast-transport-belt 23,34 W
+fast-transport-belt 24,34 W
+fast-transport-belt 25,34 W
+fast-transport-belt 26,34 W
+fast-transport-belt 27,34 W
+fast-transport-belt 28,34 W
+fast-transport-belt 29,34 W
+fast-transport-belt 30,34 W
+fast-transport-belt 31,34 W
+fast-transport-belt 32,34 W
+fast-transport-belt 33,34 W
+fast-transport-belt 34,34 W
+fast-transport-belt 35,34 W
+fast-underground-belt 16,21 S ug=in
+fast-underground-belt 16,23 S ug=out
+fast-underground-belt 16,24 S ug=in
+fast-underground-belt 16,30 S ug=out
+fast-underground-belt 16,31 S ug=in
+fast-underground-belt 16,35 S ug=out
+fast-transport-belt 0,36 W
+fast-transport-belt 1,36 W
+fast-transport-belt 2,36 W
+fast-transport-belt 3,36 W
+fast-transport-belt 4,36 W
+fast-transport-belt 5,36 W
+fast-transport-belt 6,36 W
+fast-transport-belt 7,36 W
+fast-transport-belt 8,36 W
+fast-transport-belt 9,36 W
+fast-transport-belt 10,36 W
+fast-transport-belt 11,36 W
+fast-transport-belt 12,36 W
+fast-transport-belt 13,36 W
+fast-transport-belt 14,36 W
+fast-transport-belt 15,36 W
+fast-transport-belt 16,36 W
+fast-transport-belt 17,36 W
+fast-transport-belt 18,36 W
+fast-transport-belt 19,36 W
+fast-transport-belt 20,36 W
+fast-transport-belt 21,36 W
+fast-transport-belt 22,36 W
+fast-transport-belt 23,36 W
+fast-transport-belt 24,36 W
+fast-transport-belt 25,36 W
+fast-transport-belt 26,36 W
+fast-transport-belt 27,36 W
+fast-transport-belt 28,36 W
+fast-transport-belt 29,36 W
+fast-transport-belt 30,36 W
+fast-transport-belt 31,36 W
+fast-transport-belt 32,36 W
+fast-transport-belt 33,36 W
+fast-transport-belt 34,36 W
+fast-transport-belt 35,36 W
+fast-underground-belt 18,21 S ug=in
+fast-underground-belt 18,23 S ug=out
+fast-underground-belt 18,24 S ug=in
+fast-underground-belt 18,30 S ug=out
+fast-underground-belt 18,31 S ug=in
+fast-underground-belt 18,37 S ug=out
+fast-transport-belt 18,38 S
+fast-transport-belt 0,39 W
+fast-transport-belt 1,39 W
+fast-transport-belt 2,39 W
+fast-transport-belt 3,39 W
+fast-transport-belt 4,39 W
+fast-transport-belt 5,39 W
+fast-transport-belt 6,39 W
+fast-transport-belt 7,39 W
+fast-transport-belt 8,39 W
+fast-transport-belt 9,39 W
+fast-transport-belt 10,39 W
+fast-transport-belt 11,39 W
+fast-transport-belt 12,39 W
+fast-transport-belt 13,39 W
+fast-transport-belt 14,39 W
+fast-transport-belt 15,39 W
+fast-transport-belt 16,39 W
+fast-transport-belt 17,39 W
+fast-transport-belt 18,39 W
+fast-transport-belt 19,39 W
+fast-transport-belt 20,39 W
+fast-transport-belt 21,39 W
+fast-transport-belt 22,39 W
+fast-transport-belt 23,39 W
+fast-transport-belt 24,39 W
+fast-transport-belt 25,39 W
+fast-transport-belt 26,39 W
+fast-transport-belt 27,39 W
+fast-transport-belt 28,39 W
+fast-transport-belt 29,39 W
+fast-transport-belt 30,39 W
+fast-transport-belt 31,39 W
+fast-transport-belt 32,39 W
+fast-transport-belt 33,39 W
+fast-transport-belt 34,39 W
+fast-transport-belt 35,39 W
+fast-underground-belt 20,21 S ug=in
+fast-underground-belt 20,23 S ug=out
+fast-underground-belt 20,24 S ug=in
+fast-underground-belt 20,30 S ug=out
+fast-underground-belt 20,31 S ug=in
+fast-underground-belt 20,37 S ug=out
+fast-underground-belt 20,38 S ug=in
+fast-underground-belt 20,40 S ug=out
+fast-transport-belt 0,41 W
+fast-transport-belt 1,41 W
+fast-transport-belt 2,41 W
+fast-transport-belt 3,41 W
+fast-transport-belt 4,41 W
+fast-transport-belt 5,41 W
+fast-transport-belt 6,41 W
+fast-transport-belt 7,41 W
+fast-transport-belt 8,41 W
+fast-transport-belt 9,41 W
+fast-transport-belt 10,41 W
+fast-transport-belt 11,41 W
+fast-transport-belt 12,41 W
+fast-transport-belt 13,41 W
+fast-transport-belt 14,41 W
+fast-transport-belt 15,41 W
+fast-transport-belt 16,41 W
+fast-transport-belt 17,41 W
+fast-transport-belt 18,41 W
+fast-transport-belt 19,41 W
+fast-transport-belt 20,41 W
+fast-transport-belt 21,41 W
+fast-transport-belt 22,41 W
+fast-transport-belt 23,41 W
+fast-transport-belt 24,41 W
+fast-transport-belt 25,41 W
+fast-transport-belt 26,41 W
+fast-transport-belt 27,41 W
+fast-transport-belt 28,41 W
+fast-transport-belt 29,41 W
+fast-transport-belt 30,41 W
+fast-transport-belt 31,41 W
+fast-transport-belt 32,41 W
+fast-transport-belt 33,41 W
+fast-transport-belt 34,41 W
+fast-transport-belt 35,41 W
+fast-underground-belt 22,21 S ug=in
+fast-underground-belt 22,23 S ug=out
+fast-underground-belt 22,24 S ug=in
+fast-underground-belt 22,30 S ug=out
+fast-underground-belt 22,31 S ug=in
+fast-underground-belt 22,37 S ug=out
+fast-underground-belt 22,38 S ug=in
+fast-underground-belt 22,42 S ug=out
+fast-transport-belt 0,43 W
+fast-transport-belt 1,43 W
+fast-transport-belt 2,43 W
+fast-transport-belt 3,43 W
+fast-transport-belt 4,43 W
+fast-transport-belt 5,43 W
+fast-transport-belt 6,43 W
+fast-transport-belt 7,43 W
+fast-transport-belt 8,43 W
+fast-transport-belt 9,43 W
+fast-transport-belt 10,43 W
+fast-transport-belt 11,43 W
+fast-transport-belt 12,43 W
+fast-transport-belt 13,43 W
+fast-transport-belt 14,43 W
+fast-transport-belt 15,43 W
+fast-transport-belt 16,43 W
+fast-transport-belt 17,43 W
+fast-transport-belt 18,43 W
+fast-transport-belt 19,43 W
+fast-transport-belt 20,43 W
+fast-transport-belt 21,43 W
+fast-transport-belt 22,43 W
+fast-transport-belt 23,43 W
+fast-transport-belt 24,43 W
+fast-transport-belt 25,43 W
+fast-transport-belt 26,43 W
+fast-transport-belt 27,43 W
+fast-transport-belt 28,43 W
+fast-transport-belt 29,43 W
+fast-transport-belt 30,43 W
+fast-transport-belt 31,43 W
+fast-transport-belt 32,43 W
+fast-transport-belt 33,43 W
+fast-transport-belt 34,43 W
+fast-transport-belt 35,43 W
+fast-underground-belt 24,21 S ug=in
+fast-underground-belt 24,23 S ug=out
+fast-underground-belt 24,24 S ug=in
+fast-underground-belt 24,30 S ug=out
+fast-underground-belt 24,31 S ug=in
+fast-underground-belt 24,37 S ug=out
+fast-underground-belt 24,38 S ug=in
+fast-underground-belt 24,44 S ug=out
+fast-transport-belt 24,45 S
+fast-transport-belt 0,46 W
+fast-transport-belt 1,46 W
+fast-transport-belt 2,46 W
+fast-transport-belt 3,46 W
+fast-transport-belt 4,46 W
+fast-transport-belt 5,46 W
+fast-transport-belt 6,46 W
+fast-transport-belt 7,46 W
+fast-transport-belt 8,46 W
+fast-transport-belt 9,46 W
+fast-transport-belt 10,46 W
+fast-transport-belt 11,46 W
+fast-transport-belt 12,46 W
+fast-transport-belt 13,46 W
+fast-transport-belt 14,46 W
+fast-transport-belt 15,46 W
+fast-transport-belt 16,46 W
+fast-transport-belt 17,46 W
+fast-transport-belt 18,46 W
+fast-transport-belt 19,46 W
+fast-transport-belt 20,46 W
+fast-transport-belt 21,46 W
+fast-transport-belt 22,46 W
+fast-transport-belt 23,46 W
+fast-transport-belt 24,46 W
+fast-transport-belt 25,46 W
+fast-transport-belt 26,46 W
+fast-transport-belt 27,46 W
+fast-transport-belt 28,46 W
+fast-transport-belt 29,46 W
+fast-transport-belt 30,46 W
+fast-transport-belt 31,46 W
+fast-transport-belt 32,46 W
+fast-transport-belt 33,46 W
+fast-transport-belt 34,46 W
+fast-transport-belt 35,46 W
+fast-underground-belt 26,21 S ug=in
+fast-underground-belt 26,23 S ug=out
+fast-underground-belt 26,24 S ug=in
+fast-underground-belt 26,30 S ug=out
+fast-underground-belt 26,31 S ug=in
+fast-underground-belt 26,37 S ug=out
+fast-underground-belt 26,38 S ug=in
+fast-underground-belt 26,44 S ug=out
+fast-underground-belt 26,45 S ug=in
+fast-underground-belt 26,47 S ug=out
+fast-transport-belt 0,48 W
+fast-transport-belt 1,48 W
+fast-transport-belt 2,48 W
+fast-transport-belt 3,48 W
+fast-transport-belt 4,48 W
+fast-transport-belt 5,48 W
+fast-transport-belt 6,48 W
+fast-transport-belt 7,48 W
+fast-transport-belt 8,48 W
+fast-transport-belt 9,48 W
+fast-transport-belt 10,48 W
+fast-transport-belt 11,48 W
+fast-transport-belt 12,48 W
+fast-transport-belt 13,48 W
+fast-transport-belt 14,48 W
+fast-transport-belt 15,48 W
+fast-transport-belt 16,48 W
+fast-transport-belt 17,48 W
+fast-transport-belt 18,48 W
+fast-transport-belt 19,48 W
+fast-transport-belt 20,48 W
+fast-transport-belt 21,48 W
+fast-transport-belt 22,48 W
+fast-transport-belt 23,48 W
+fast-transport-belt 24,48 W
+fast-transport-belt 25,48 W
+fast-transport-belt 26,48 W
+fast-transport-belt 27,48 W
+fast-transport-belt 28,48 W
+fast-transport-belt 29,48 W
+fast-transport-belt 30,48 W
+fast-transport-belt 31,48 W
+fast-transport-belt 32,48 W
+fast-transport-belt 33,48 W
+fast-transport-belt 34,48 W
+fast-transport-belt 35,48 W
+fast-underground-belt 28,21 S ug=in
+fast-underground-belt 28,23 S ug=out
+fast-underground-belt 28,24 S ug=in
+fast-underground-belt 28,30 S ug=out
+fast-underground-belt 28,31 S ug=in
+fast-underground-belt 28,37 S ug=out
+fast-underground-belt 28,38 S ug=in
+fast-underground-belt 28,44 S ug=out
+fast-underground-belt 28,45 S ug=in
+fast-underground-belt 28,49 S ug=out
+fast-transport-belt 0,50 W
+fast-transport-belt 1,50 W
+fast-transport-belt 2,50 W
+fast-transport-belt 3,50 W
+fast-transport-belt 4,50 W
+fast-transport-belt 5,50 W
+fast-transport-belt 6,50 W
+fast-transport-belt 7,50 W
+fast-transport-belt 8,50 W
+fast-transport-belt 9,50 W
+fast-transport-belt 10,50 W
+fast-transport-belt 11,50 W
+fast-transport-belt 12,50 W
+fast-transport-belt 13,50 W
+fast-transport-belt 14,50 W
+fast-transport-belt 15,50 W
+fast-transport-belt 16,50 W
+fast-transport-belt 17,50 W
+fast-transport-belt 18,50 W
+fast-transport-belt 19,50 W
+fast-transport-belt 20,50 W
+fast-transport-belt 21,50 W
+fast-transport-belt 22,50 W
+fast-transport-belt 23,50 W
+fast-transport-belt 24,50 W
+fast-transport-belt 25,50 W
+fast-transport-belt 26,50 W
+fast-transport-belt 27,50 W
+fast-transport-belt 28,50 W
+fast-transport-belt 29,50 W
+fast-transport-belt 30,50 W
+fast-transport-belt 31,50 W
+fast-transport-belt 32,50 W
+fast-transport-belt 33,50 W
+fast-transport-belt 34,50 W
+fast-transport-belt 35,50 W
+fast-underground-belt 30,21 S ug=in
+fast-underground-belt 30,23 S ug=out
+fast-underground-belt 30,24 S ug=in
+fast-underground-belt 30,30 S ug=out
+fast-underground-belt 30,31 S ug=in
+fast-underground-belt 30,37 S ug=out
+fast-underground-belt 30,38 S ug=in
+fast-underground-belt 30,44 S ug=out
+fast-underground-belt 30,45 S ug=in
+fast-underground-belt 30,51 S ug=out
+fast-transport-belt 30,52 S
+fast-transport-belt 0,53 W
+fast-transport-belt 1,53 W
+fast-transport-belt 2,53 W
+fast-transport-belt 3,53 W
+fast-transport-belt 4,53 W
+fast-transport-belt 5,53 W
+fast-transport-belt 6,53 W
+fast-transport-belt 7,53 W
+fast-transport-belt 8,53 W
+fast-transport-belt 9,53 W
+fast-transport-belt 10,53 W
+fast-transport-belt 11,53 W
+fast-transport-belt 12,53 W
+fast-transport-belt 13,53 W
+fast-transport-belt 14,53 W
+fast-transport-belt 15,53 W
+fast-transport-belt 16,53 W
+fast-transport-belt 17,53 W
+fast-transport-belt 18,53 W
+fast-transport-belt 19,53 W
+fast-transport-belt 20,53 W
+fast-transport-belt 21,53 W
+fast-transport-belt 22,53 W
+fast-transport-belt 23,53 W
+fast-transport-belt 24,53 W
+fast-transport-belt 25,53 W
+fast-transport-belt 26,53 W
+fast-transport-belt 27,53 W
+fast-transport-belt 28,53 W
+fast-transport-belt 29,53 W
+fast-transport-belt 30,53 W
+fast-transport-belt 31,53 W
+fast-transport-belt 32,53 W
+fast-transport-belt 33,53 W
+fast-transport-belt 34,53 W
+fast-transport-belt 35,53 W
+medium-electric-pole 3,1
+medium-electric-pole 9,1
+medium-electric-pole 15,1
+medium-electric-pole 21,1
+medium-electric-pole 27,1
+medium-electric-pole 33,1
+medium-electric-pole 3,9
+medium-electric-pole 7,9
+medium-electric-pole 13,9
+medium-electric-pole 19,9
+medium-electric-pole 25,9
+medium-electric-pole 31,9
+lightning-rod 24,7
+lightning-rod 4,31
+lightning-rod 19,31
+lightning-rod 33,31
+lightning-rod 4,47
+lightning-rod 19,47
+lightning-rod 33,47
