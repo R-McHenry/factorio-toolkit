@@ -1,5 +1,5 @@
-"""Writes the lane pieces: python3.12 keystone/bench/lanes_gen.py -> keystone/blocks/ents/lanes_*.ent. All flow south
-(makers come in heading east). Places are columns 0..3 of a group; -1,-2 and 4,5 are the free cells beside it."""
+"""Writes the lane pieces: python3.12 keystone/bench/lanes_gen.py -> keystone/blocks/ents/lanes_*.ent. All flow south.
+Places are columns 0..3 of a group and columns beside them are free cells; what x a file counts from is said in it."""
 import os
 D = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "blocks", "ents")
 B, U, S = "$belt", "$belt.underground", "$belt.splitter"
@@ -24,25 +24,35 @@ L += [split(0, 10, "S"), split(2, 10, "S")]
 write("lanes_balance4.ent", ["four places of one item balanced: in north of row 0 at x 0..3, out south of row 10 at x 0..3."], L)
 
 # maker i: in from the west on row 3i+1; its two sides evened (split, then side-loaded from both sides), then east to
-# column 4+3-i and south to row 10. The balancer stands at x 4, row 11.
+# column 4+3-i and south to row 10. The balancer stands at x 4, row 11. A maker from the east is the same, mirrored about
+# the places (x -> 11 - x: in at 11,3i+1, out south of column 4+i), so maker i of the two sides stands on different lanes.
+OTHER = {"E": "W", "W": "E", "S": "S", "N": "N"}
+def mirror(line):
+    kind, at, d, *more = line.split()
+    x, y = map(int, at.split(","))
+    if kind == S and d == "E":      # an east-facing splitter is named by its lower-on-screen cell, a west-facing by its upper
+        y -= 1
+    assert not (kind == S and d != "E")
+    return " ".join([kind, f"{11 - x},{y}", OTHER[d], *more])
 for i in range(4):
     t, c = 3 * i + 1, 4 + 3 - i
     L = [belt(0,t,"E"), split(1, t+1, "E"), belt(2,t-1,"E"), belt(2,t,"N"), belt(2,t+1,"E"),
          belt(3,t-1,"S"), belt(3,t,"E"), belt(3,t+1,"N")]
     L += [belt(x, t, "E") for x in range(4, c)] + [belt(c, t, "S")] + [belt(c, y, "S") for y in range(t + 1, 11)]
     write(f"lanes_maker{i}.ent", [f"maker {i} of a join: in at 0,{t} from the west, out south of {c},10."], L)
+    write(f"lanes_maker_e{i}.ent", [f"maker {i} of a join from the east: in at 11,{t}, out south of {11 - c},10."], [mirror(l) for l in L])
 
-# the tap's staircase: four splitters that gather the group toward the user's side and hand the user the first belt,
-# then the turn and one underground pair across the neighbour group. West: x here is 7 + place.
+# the tap's staircase: four splitters that gather the group toward the user's side and hand the user the first belt, then
+# one turn into the free cell, where the block ends: the net that takes the belt on tunnels under what lies beyond.
 L = []
 for y, hi in enumerate((3, 2, 1, 0)):
-    L.append(split(6 + hi, y, "S", " output_priority=right"))
-    L += [belt(7 + p, y, "S") for p in range(4) if p not in (hi, hi - 1)]
-L += [belt(6,4,"W"), ug(5,4,"W","in"), ug(0,4,"W","out")]
-write("lanes_tap_w.ent", ["a tap to the west: places 0..3 at x 7..10 in north of row 0, out south of row 3; the user's belt at 0,4."], L)
+    L.append(split(hi, y, "S", " output_priority=right"))
+    L += [belt(1 + p, y, "S") for p in range(4) if p not in (hi, hi - 1)]
+L += [belt(0,4,"W")]
+write("lanes_tap_w.ent", ["a tap to the west: places 0..3 at x 1..4 in north of row 0, out south of row 3; the user's belt at 0,4."], L)
 L = []
 for y, hi in enumerate((1, 2, 3, 4)):
     L.append(split(hi - 1, y, "S", " output_priority=left"))
     L += [belt(p, y, "S") for p in range(4) if p not in (hi, hi - 1)]
-L += [belt(4,4,"E"), ug(5,4,"E","in"), ug(10,4,"E","out")]
-write("lanes_tap_e.ent", ["a tap to the east: places 0..3 at x 0..3 in north of row 0, out south of row 3; the user's belt at 10,4."], L)
+L += [belt(4,4,"E")]
+write("lanes_tap_e.ent", ["a tap to the east: places 0..3 at x 0..3 in north of row 0, out south of row 3; the user's belt at 4,4."], L)

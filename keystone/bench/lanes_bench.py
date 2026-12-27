@@ -28,9 +28,9 @@ def out(n, x, y, d="s", sink=True): return dict(n=n, x=x, y=y, d=d, sink=sink)
 
 CASES = []
 def case(name, pieces, ins, outs, belts=()): CASES.append(dict(name=name, pieces=pieces, ins=ins, outs=outs, belts=list(belts)))
-def join(name, k, m, kinds=None):
+def join(name, k, m, kinds=None, side="w"):
     kinds = kinds or ["full"] * k
-    case(name, [(f"Join{k}to{m}", 0, 0)], [src(f"a{i}", 0, 3 * i + 1, kind=kinds[i]) for i in range(k)],
+    case(name, [(f"Join{'E' if side == 'e' else ''}{k}to{m}", 0, 0)], [src(f"a{i}", 11 if side == "e" else 0, 3 * i + 1, side, kind=kinds[i]) for i in range(k)],
          [out(f"p{p}", 4 + p, 21) for p in range(m)])
 join("join 2>1 full", 2, 1)
 join("join 2>2 full", 2, 2)
@@ -39,11 +39,24 @@ join("join 4>4, a0 at 15", 4, 4, ["slow", "full", "full", "full"])
 join("join 2>2, a0 stop/back", 2, 2)
 join("join 2>2, a0 one side", 2, 2, ["side", "full"])
 join("join running", 2, 2)
+join("east 2>1 full", 2, 1, side="e")
+join("east 2>2 full", 2, 2, side="e")
+join("east 4>4 full", 4, 4, side="e")
+join("east 4>4, a0 at 15", 4, 4, ["slow", "full", "full", "full"], side="e")
+join("east 2>2, a0 one side", 2, 2, ["side", "full"], side="e")
 
-def taps(name, kind, stuck=False, south=(0, 1, 2, 3)):
-    case(name, [("TapW4", 0, 0), ("TapW4", 0, 16)], [src(f"in{p}", 7 + p, 0, "n", kind) for p in range(4)],
-         [out("tap1", 0, 4, "w", not stuck), out("tap2", 0, 20, "w")] + [out(f"south{p}", 7 + p, 30, "s", p in south) for p in range(4)],
-         [(7 + p, 15) for p in range(4)])          # the lanes' row between the two taps
+def taps(name, kind, stuck=False, south=(0, 1, 2, 3), end="W", lanes=4):
+    x, out_x, d = (1, 0, "w") if end == "W" else (0, 4, "e")
+    case(name, [(f"Tap{end}{lanes}", 0, 0), (f"Tap{end}{lanes}", 0, 16)], [src(f"in{p}", x + p, 0, "n", kind) for p in range(lanes)],
+         [out("tap1", out_x, 4, d, not stuck), out("tap2", out_x, 20, d)] + [out(f"south{p}", x + p, 30, "s", p in south) for p in range(lanes)],
+         [(x + p, 15) for p in range(lanes)])          # the lanes' row between the two taps
+def beside(x):
+    """A copper group of four full lanes at places x..x+3, past both taps."""
+    c = CASES[-1]
+    c["ins"] += [src(f"cu{p}", x + p, 0, "n", item="copper-plate") for p in range(4)]
+    c["outs"] += [out(f"cu{p}", x + p, 30) for p in range(4)]
+    c["belts"] += [(x + p, y) for p in range(4) for y in range(31)]
+    return len(CASES) - 1
 taps("tap x2 full", "full")
 taps("tap x2, first user stuck", "full", stuck=True)
 taps("tap 60 in, 90 asked (30+30+south0)", "slow", south=(0,))
@@ -51,10 +64,15 @@ taps("tap 30 in on two places, 60 asked", "slow")
 for p in (0, 1): CASES[-1]["ins"][p]["kind"] = "none"
 CASES[-1]["ins"] = CASES[-1]["ins"][2:]
 taps("tap x2 beside copper group", "full")
-NEIGHBOUR = len(CASES) - 1
-CASES[NEIGHBOUR]["ins"] += [src(f"cu{p}", 1 + p, 0, "n", item="copper-plate") for p in range(4)]
-CASES[NEIGHBOUR]["outs"] += [out(f"cu{p}", 1 + p, 30) for p in range(4)]
-CASES[NEIGHBOUR]["belts"] += [(1 + p, y) for p in range(4) for y in range(31)]      # the neighbour group, past both crossings
+NEIGHBOURS = [beside(7)]                 # its places begin past the two free cells east
+taps("east tap x2 full", "full", end="E")
+taps("east tap x2, first user stuck", "full", stuck=True, end="E")
+taps("east tap x2 beside copper group", "full", end="E")
+NEIGHBOURS.append(beside(-6))            # to the west: the taken belts here leave east
+taps("east tap, one lane laid", "full", end="E", lanes=1, south=(0,))
+taps("east tap, two lanes laid", "full", end="E", lanes=2, south=(0, 1))
+taps("west tap, one lane laid", "full", lanes=1, south=(0,))
+taps("west tap, two lanes laid", "full", lanes=2, south=(0, 1))
 
 
 def origin(i): return 40 + 32 * (i % COLS), 40 + 56 * (i // COLS)
@@ -74,11 +92,11 @@ for _, c in ipairs(DATA) do
     local belt, loader = slow and "transport-belt" or "fast-transport-belt", slow and "loader" or "fast-loader"
     local px, py = c.x + p.x + .5, c.y + p.y + .5
     local chest
-    if p.kind == "side" then     -- ports facing west only
-      for k = 1, 8 do ent{name = belt, position = {px - k, py}, direction = 4} end
-      ent{name = belt, position = {px - 7, py - 1}, direction = 8}
-      ent{name = loader, position = {px - 7, py - 2.5}, direction = 8, type = "output"}
-      chest = ent{name = "steel-chest", position = {px - 7, py - 4}}
+    if p.kind == "side" then     -- ports facing west or east
+      for k = 1, 8 do ent{name = belt, position = {px + dx * k, py}, direction = dir} end
+      ent{name = belt, position = {px + dx * 7, py - 1}, direction = 8}
+      ent{name = loader, position = {px + dx * 7, py - 2.5}, direction = 8, type = "output"}
+      chest = ent{name = "steel-chest", position = {px + dx * 7, py - 4}}
     else
       for k = 1, 3 do ent{name = belt, position = {px + dx * k, py + dy * k}, direction = dir} end
       ent{name = loader, position = {px + dx * 4.5, py + dy * 4.5}, direction = dir, type = "output"}
@@ -174,9 +192,9 @@ def main():
     print("\n".join(l for l in r.stdout.splitlines() if "complete" in l or "ERR" in l))
     if not os.path.exists(os.path.join(FOLDER, "planner")): fk("sim", "start", "--kickoff", "--folder", FOLDER, keep=True)
     fk("sim", "stop", "--folder", FOLDER); fk("sim", "start", "--folder", FOLDER); fk("sim", "load", "start", "--folder", FOLDER, keep=True)
-    lua('''local s = game.surfaces.nauvis s.request_to_generate_chunks({100, 120}, 7) s.force_generate_chunk_requests()
-for _, e in pairs(s.find_entities_filtered{area = {{0, 0}, {200, 240}}, type = {"tree", "simple-entity", "resource", "cliff", "fish"}}) do e.destroy() end
-local t = {} for i = 0, 199 do for j = 0, 239 do t[#t + 1] = {name = "grass-1", position = {i, j}} end end s.set_tiles(t) rcon.print("ground")''')
+    lua('''local s = game.surfaces.nauvis s.request_to_generate_chunks({100, 200}, 9) s.force_generate_chunk_requests()
+for _, e in pairs(s.find_entities_filtered{area = {{0, 0}, {200, 400}}, type = {"tree", "simple-entity", "resource", "cliff", "fish"}}) do e.destroy() end
+local t = {} for i = 0, 199 do for j = 0, 399 do t[#t + 1] = {name = "grass-1", position = {i, j}} end end s.set_tiles(t) rcon.print("ground")''')
     for i, c in enumerate(CASES):
         X, Y = origin(i)
         for name, dx, dy in c["pieces"]: paste(name, X + dx, Y + dy)
@@ -203,13 +221,14 @@ local t = {} for i = 0, 199 do for j = 0, 239 do t[#t + 1] = {name = "grass-1", 
     print(f"two lanes added: of {len(before)} standing, gone or changed {len(before - after)}, new {len(after - before)}")
     phase("a0 back; running join has lanes 3 and 4")
 
-    print(lua('''local s = game.surfaces.nauvis local mixed, fe, cu = 0, 0, 0
-local x, y = ''' + "%d, %d" % origin(NEIGHBOUR) + '''
+    for n in NEIGHBOURS:
+        print(lua('''local s = game.surfaces.nauvis local mixed, fe, cu = 0, 0, 0
+local x, y = ''' + "%d, %d" % origin(n) + '''
 for _, e in pairs(s.find_entities_filtered{area = {{x - 8, y - 4}, {x + 12, y + 38}}, type = {"transport-belt", "underground-belt", "splitter"}}) do
   for i = 1, e.get_max_transport_line_index() do local n = 0
     for _, c in pairs(e.get_transport_line(i).get_contents()) do n = n + 1 if c.name == "iron-plate" then fe = fe + c.count else cu = cu + c.count end end
     if n > 1 then mixed = mixed + 1 end end end
-rcon.print("beside copper: lines with two items " .. mixed .. ", iron on belts " .. fe .. ", copper on belts " .. cu)'''))
+rcon.print("''' + CASES[n]["name"] + ''': lines with two items " .. mixed .. ", iron on belts " .. fe .. ", copper on belts " .. cu)'''))
     print(fk("sim", "stop", "--folder", FOLDER).strip()[-80:])
 
 

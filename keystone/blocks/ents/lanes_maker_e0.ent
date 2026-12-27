@@ -1,0 +1,22 @@
+# maker 0 of a join from the east: in at 11,1, out south of 4,10.
+$belt 11,1 W
+$belt.splitter 10,1 W
+$belt 9,0 W
+$belt 9,1 N
+$belt 9,2 W
+$belt 8,0 S
+$belt 8,1 W
+$belt 8,2 N
+$belt 7,1 W
+$belt 6,1 W
+$belt 5,1 W
+$belt 4,1 S
+$belt 4,2 S
+$belt 4,3 S
+$belt 4,4 S
+$belt 4,5 S
+$belt 4,6 S
+$belt 4,7 S
+$belt 4,8 S
+$belt 4,9 S
+$belt 4,10 S

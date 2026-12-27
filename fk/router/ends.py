@@ -121,8 +121,8 @@ def _split(design, table, layout, cat, g, graph, cellsets, handed=None):
     name, sub-group)], or [(g.name, g)] when it is not cut.
 
     A port two nets of the group meet at, where a module's own net (written inside the port's
-    module) meets a net outside it and the player's belt stands on the port's inside cell, is a
-    place the player's belts carry the net through (a hand-placed balancer, a cell's own belt).
+    module) meets a net outside it and the player's belt or splitter stands on the port's inside
+    cell, is a place the player's belts carry the net through (a hand-placed balancer, a cell's own belt).
     There the group is cut: the nets outside are routed to that belt (an end each side), the
     nets inside are left to the player's belts. The cut is made only when every part inside is
     carried whole by the player's belts: each of its consumers' belts is reached from a belt
@@ -157,9 +157,10 @@ def _split(design, table, layout, cat, g, graph, cellsets, handed=None):
         ent = cellsets.get((x, y))
         if ent is None or owner_kind(ent.owner) != "instance" or ent.key not in graph.nodes:
             continue
-        kinds = ("pipe", "pipe-to-ground") if g.fluid else ("transport-belt", "underground-belt")
+        kinds = ("pipe", "pipe-to-ground") if g.fluid else \
+            ("transport-belt", "underground-belt", "splitter")
         if not any(ent.name.endswith(k) for k in kinds):
-            continue                            # the carried form meets a one-cell carrier only
+            continue                            # nothing but a belt or a pipe carries across the edge
         cut[p] = ent
     if not cut:
         return [(g.name, g)]
