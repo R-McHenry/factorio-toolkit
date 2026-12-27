@@ -1,0 +1,14 @@
+# A repro, not part of the core: a JoinE2to1 with one maker fed, a tap and red circuits. Compiled as written its lane net
+# does not route (`search defect: its route would SPILL`); with j.a1 fed too, or with units=("red","j","tap"), it is complete.
+import RedCircuits from "blocks/red.fk"
+import TapE1, JoinE2to1 from "blocks/lanes.fk"
+box (0, 0) (110, 110)
+red = RedCircuits<n=2> @(30, 60)
+j = JoinE2to1<item=electronic-circuit> @(4, 3)
+tap = TapE1<item=electronic-circuit> @(8, 30)
+port made: in electronic-circuit @(110, 4, e) rate=30/s
+port end: out electronic-circuit @(8, 110, s) rate=0/s
+net m: made -> j.a0
+net a: j.p0 -> tap.i0
+net t: tap.tap -> red.green
+net e: tap.o0 -> end

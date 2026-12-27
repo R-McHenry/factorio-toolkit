@@ -1,0 +1,7 @@
+# A repro, not part of the core: the gas of a Refinery<n=2> netted to a port away from it. It does not route
+# (`routed, but the judge says: refinery/row/0/b/58 joins ~c:p1/g9`); with units=("refinery",) it is complete.
+import Refinery from "blocks/oil.fk"
+box (0, 0) (110, 40)
+refinery = Refinery<n=2> @(20, 5)
+port gas: out petroleum-gas @(0, 12, w)
+net c: refinery.gas -> gas

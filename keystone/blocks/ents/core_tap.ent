@@ -1,4 +1,0 @@
-# a one-lane tap inside a shared group: the user's belt is filled first, the rest goes on south.
-$belt.splitter 0,0 S output_priority=left
-$belt 0,1 S
-$belt 1,1 E

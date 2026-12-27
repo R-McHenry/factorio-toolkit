@@ -1,212 +1,153 @@
-# The joined core's bus and links (west edge of the bus x 120; blocks west edges x 178). Written by bench/core_gen.py;
-# change it there. One lane, one net: the taps and blocks are pasted, compiled by themselves, where bench/core_gen.py says.
-port fe_circuits_0_a: in iron-plate @(120, -4, n) rate=21.5/s
-port fe_circuits_0_b: out iron-plate @(120, -1, s)
-net fe_circuits_0: fe_circuits_0_a -> fe_circuits_0_b
-port fe_circuits_1_a: in iron-plate @(121, -4, n) rate=21.5/s
-port fe_circuits_1_b: out iron-plate @(121, -1, s)
-net fe_circuits_1: fe_circuits_1_a -> fe_circuits_1_b
-port fe_circuits_2_a: in iron-plate @(122, -4, n) rate=21.5/s
-port fe_circuits_2_b: out iron-plate @(122, -1, s)
-net fe_circuits_2: fe_circuits_2_a -> fe_circuits_2_b
-port fe_circuits_3_a: in iron-plate @(123, -4, n) rate=21.5/s
-port fe_circuits_3_b: out iron-plate @(123, -1, s)
-net fe_circuits_3: fe_circuits_3_a -> fe_circuits_3_b
-port fe_circuits_t_a: in iron-plate @(131, 4, w) rate=21.5/s
-port fe_circuits_t_b: out iron-plate @(177, 40, e)
-net fe_circuits_t: fe_circuits_t_a -> fe_circuits_t_b
-port fe_works_0_a: in iron-plate @(120, 15, n) rate=21.5/s
-port fe_works_0_b: out iron-plate @(120, 100, s)
-net fe_works_0: fe_works_0_a -> fe_works_0_b
-port fe_works_1_a: in iron-plate @(121, 15, n) rate=21.5/s
-port fe_works_1_b: out iron-plate @(121, 100, s)
-net fe_works_1: fe_works_1_a -> fe_works_1_b
-port fe_works_2_a: in iron-plate @(122, 15, n) rate=21.5/s
-port fe_works_2_b: out iron-plate @(122, 100, s)
-net fe_works_2: fe_works_2_a -> fe_works_2_b
-port fe_works_3_a: in iron-plate @(123, 15, n) rate=21.5/s
-port fe_works_3_b: out iron-plate @(123, 100, s)
-net fe_works_3: fe_works_3_a -> fe_works_3_b
-port fe_works_t_a: in iron-plate @(131, 105, w) rate=21.5/s
-port fe_works_t_b: out iron-plate @(177, 105, e)
-net fe_works_t: fe_works_t_a -> fe_works_t_b
-port fe_science_0_a: in iron-plate @(120, 116, n) rate=21.5/s
-port fe_science_0_b: out iron-plate @(120, 253, s)
-net fe_science_0: fe_science_0_a -> fe_science_0_b
-port fe_science_1_a: in iron-plate @(121, 116, n) rate=21.5/s
-port fe_science_1_b: out iron-plate @(121, 253, s)
-net fe_science_1: fe_science_1_a -> fe_science_1_b
-port fe_science_2_a: in iron-plate @(122, 116, n) rate=21.5/s
-port fe_science_2_b: out iron-plate @(122, 253, s)
-net fe_science_2: fe_science_2_a -> fe_science_2_b
-port fe_science_3_a: in iron-plate @(123, 116, n) rate=21.5/s
-port fe_science_3_b: out iron-plate @(123, 253, s)
-net fe_science_3: fe_science_3_a -> fe_science_3_b
-port fe_science_t_a: in iron-plate @(131, 258, w) rate=21.5/s
-port fe_science_t_b: out iron-plate @(177, 258, e)
-net fe_science_t: fe_science_t_a -> fe_science_t_b
-port fe_end0_a: in iron-plate @(120, 269, n) rate=21.5/s
-port fe_end0_b: out iron-plate @(120, 295, s)
-net fe_end0: fe_end0_a -> fe_end0_b
-port fe_end1_a: in iron-plate @(121, 269, n) rate=21.5/s
-port fe_end1_b: out iron-plate @(121, 295, s)
-net fe_end1: fe_end1_a -> fe_end1_b
-port fe_end2_a: in iron-plate @(122, 269, n) rate=21.5/s
-port fe_end2_b: out iron-plate @(122, 295, s)
-net fe_end2: fe_end2_a -> fe_end2_b
-port fe_end3_a: in iron-plate @(123, 269, n) rate=21.5/s
-port fe_end3_b: out iron-plate @(123, 295, s)
-net fe_end3: fe_end3_a -> fe_end3_b
-port cu_circuits_0_a: in copper-plate @(126, -4, n) rate=21.5/s
-port cu_circuits_0_b: out copper-plate @(126, 5, s)
-net cu_circuits_0: cu_circuits_0_a -> cu_circuits_0_b
-port cu_circuits_1_a: in copper-plate @(127, -4, n) rate=21.5/s
-port cu_circuits_1_b: out copper-plate @(127, 5, s)
-net cu_circuits_1: cu_circuits_1_a -> cu_circuits_1_b
-port cu_circuits_t_a: in copper-plate @(137, 10, w) rate=21.5/s
-port cu_circuits_t_b: out copper-plate @(177, 30, e)
-net cu_circuits_t: cu_circuits_t_a -> cu_circuits_t_b
-port cu_circuits2_0_a: in copper-plate @(126, 21, n) rate=21.5/s
-port cu_circuits2_0_b: out copper-plate @(126, 21, s)
-net cu_circuits2_0: cu_circuits2_0_a -> cu_circuits2_0_b
-port cu_circuits2_1_a: in copper-plate @(127, 21, n) rate=21.5/s
-port cu_circuits2_1_b: out copper-plate @(127, 21, s)
-net cu_circuits2_1: cu_circuits2_1_a -> cu_circuits2_1_b
-port cu_circuits2_t_a: in copper-plate @(137, 26, w) rate=21.5/s
-port cu_circuits2_t_b: out copper-plate @(177, 51, e)
-net cu_circuits2_t: cu_circuits2_t_a -> cu_circuits2_t_b
-port cu_red_0_a: in copper-plate @(126, 37, n) rate=21.5/s
-port cu_red_0_b: out copper-plate @(126, 65, s)
-net cu_red_0: cu_red_0_a -> cu_red_0_b
-port cu_red_1_a: in copper-plate @(127, 37, n) rate=21.5/s
-port cu_red_1_b: out copper-plate @(127, 65, s)
-net cu_red_1: cu_red_1_a -> cu_red_1_b
-port cu_red_t_a: in copper-plate @(137, 70, w) rate=21.5/s
-port cu_red_t_b: out copper-plate @(177, 70, e)
-net cu_red_t: cu_red_t_a -> cu_red_t_b
-port cu_works_0_a: in copper-plate @(126, 81, n) rate=21.5/s
-port cu_works_0_b: out copper-plate @(126, 121, s)
-net cu_works_0: cu_works_0_a -> cu_works_0_b
-port cu_works_1_a: in copper-plate @(127, 81, n) rate=21.5/s
-port cu_works_1_b: out copper-plate @(127, 121, s)
-net cu_works_1: cu_works_1_a -> cu_works_1_b
-port cu_works_t_a: in copper-plate @(137, 126, w) rate=21.5/s
-port cu_works_t_b: out copper-plate @(177, 117, e)
-net cu_works_t: cu_works_t_a -> cu_works_t_b
-port cu_science_0_a: in copper-plate @(126, 137, n) rate=21.5/s
-port cu_science_0_b: out copper-plate @(126, 235, s)
-net cu_science_0: cu_science_0_a -> cu_science_0_b
-port cu_science_1_a: in copper-plate @(127, 137, n) rate=21.5/s
-port cu_science_1_b: out copper-plate @(127, 235, s)
-net cu_science_1: cu_science_1_a -> cu_science_1_b
-port cu_science_t_a: in copper-plate @(137, 240, w) rate=21.5/s
-port cu_science_t_b: out copper-plate @(177, 240, e)
-net cu_science_t: cu_science_t_a -> cu_science_t_b
-port cu_end0_a: in copper-plate @(126, 251, n) rate=21.5/s
-port cu_end0_b: out copper-plate @(126, 295, s)
-net cu_end0: cu_end0_a -> cu_end0_b
-port cu_end1_a: in copper-plate @(127, 251, n) rate=21.5/s
-port cu_end1_b: out copper-plate @(127, 295, s)
-net cu_end1: cu_end1_a -> cu_end1_b
-port gc_red_0_a: in electronic-circuit @(177, 41, e) rate=12/s
-port gc_red_0_b: out electronic-circuit @(132, 74, s)
-net gc_red_0: gc_red_0_a -> gc_red_0_b
-port gc_red_t_a: in electronic-circuit @(143, 79, w) rate=12/s
-port gc_red_t_b: out electronic-circuit @(177, 79, e)
-net gc_red_t: gc_red_t_a -> gc_red_t_b
-port gc_works_0_a: in electronic-circuit @(132, 90, n) rate=12/s
-port gc_works_0_b: out electronic-circuit @(132, 106, s)
-net gc_works_0: gc_works_0_a -> gc_works_0_b
-port gc_works_t_a: in electronic-circuit @(143, 111, w) rate=12/s
-port gc_works_t_b: out electronic-circuit @(177, 111, e)
-net gc_works_t: gc_works_t_a -> gc_works_t_b
-port gc_science_0_a: in electronic-circuit @(132, 122, n) rate=12/s
-port gc_science_0_b: out electronic-circuit @(132, 244, s)
-net gc_science_0: gc_science_0_a -> gc_science_0_b
-port gc_science_t_a: in electronic-circuit @(143, 249, w) rate=12/s
-port gc_science_t_b: out electronic-circuit @(177, 249, e)
-net gc_science_t: gc_science_t_a -> gc_science_t_b
-port gc_end0_a: in electronic-circuit @(132, 260, n) rate=12/s
-port gc_end0_b: out electronic-circuit @(132, 295, s)
-net gc_end0: gc_end0_a -> gc_end0_b
-port st_works_0_a: in steel-plate @(138, -4, n) rate=8/s
-port st_works_0_b: out steel-plate @(138, 112, s)
-net st_works_0: st_works_0_a -> st_works_0_b
-port st_works_t_a: in steel-plate @(140, 114, w) rate=8/s
-port st_works_t_b: out steel-plate @(177, 114, e)
-net st_works_t: st_works_t_a -> st_works_t_b
-port st_science_0_a: in steel-plate @(138, 115, n) rate=8/s
-port st_science_0_b: out steel-plate @(138, 258, s)
-net st_science_0: st_science_0_a -> st_science_0_b
-port st_science_t_a: in steel-plate @(140, 260, w) rate=8/s
-port st_science_t_b: out steel-plate @(177, 260, e)
-net st_science_t: st_science_t_a -> st_science_t_b
-port st_end0_a: in steel-plate @(138, 261, n) rate=8/s
-port st_end0_b: out steel-plate @(138, 295, s)
-net st_end0: st_end0_a -> st_end0_b
-port pl_red_0_a: in plastic-bar @(177, 180, e) rate=12/s
-port pl_red_0_b: out plastic-bar @(140, 78, s)
-net pl_red_0: pl_red_0_a -> pl_red_0_b
-port pl_red_t_a: in plastic-bar @(142, 80, w) rate=12/s
-port pl_red_t_b: out plastic-bar @(177, 80, e)
-net pl_red_t: pl_red_t_a -> pl_red_t_b
-port pl_end0_a: in plastic-bar @(140, 81, n) rate=12/s
-port pl_end0_b: out plastic-bar @(140, 295, s)
-net pl_end0: pl_end0_a -> pl_end0_b
-port rc_works_0_a: in advanced-circuit @(177, 72, e) rate=12/s
-port rc_works_0_b: out advanced-circuit @(144, 115, s)
-net rc_works_0: rc_works_0_a -> rc_works_0_b
-port rc_works_t_a: in advanced-circuit @(155, 120, w) rate=12/s
-port rc_works_t_b: out advanced-circuit @(177, 120, e)
-net rc_works_t: rc_works_t_a -> rc_works_t_b
-port rc_science_0_a: in advanced-circuit @(144, 131, n) rate=12/s
-port rc_science_0_b: out advanced-circuit @(144, 270, s)
-net rc_science_0: rc_science_0_a -> rc_science_0_b
-port rc_science_t_a: in advanced-circuit @(155, 275, w) rate=12/s
-port rc_science_t_b: out advanced-circuit @(177, 275, e)
-net rc_science_t: rc_science_t_a -> rc_science_t_b
-port rc_end0_a: in advanced-circuit @(144, 286, n) rate=12/s
-port rc_end0_b: out advanced-circuit @(144, 295, s)
-net rc_end0: rc_end0_a -> rc_end0_b
-port br_works_0_a: in stone-brick @(150, -4, n) rate=30/s
-port br_works_0_b: out stone-brick @(150, 121, s)
-net br_works_0: br_works_0_a -> br_works_0_b
-port br_works_t_a: in stone-brick @(152, 123, w) rate=30/s
-port br_works_t_b: out stone-brick @(177, 123, e)
-net br_works_t: br_works_t_a -> br_works_t_b
-port br_end0_a: in stone-brick @(150, 124, n) rate=30/s
-port br_end0_b: out stone-brick @(150, 295, s)
-net br_end0: br_end0_a -> br_end0_b
-port co_works_0_a: in coal @(152, -4, n) rate=30/s
-port co_works_0_b: out coal @(152, 138, s)
-net co_works_0: co_works_0_a -> co_works_0_b
-port co_works_t_a: in coal @(154, 140, w) rate=30/s
-port co_works_t_b: out coal @(177, 140, e)
-net co_works_t: co_works_t_a -> co_works_t_b
-port co_plastic_0_a: in coal @(152, 141, n) rate=30/s
-port co_plastic_0_b: out coal @(152, 179, s)
-net co_plastic_0: co_plastic_0_a -> co_plastic_0_b
-port co_plastic_t_a: in coal @(154, 181, w) rate=30/s
-port co_plastic_t_b: out coal @(177, 181, e)
-net co_plastic_t: co_plastic_t_a -> co_plastic_t_b
-port co_end0_a: in coal @(152, 182, n) rate=30/s
-port co_end0_b: out coal @(152, 295, s)
-net co_end0: co_end0_a -> co_end0_b
-port su_works_0_a: in sulfur @(156, -4, n) rate=30/s
-port su_works_0_b: out sulfur @(156, 137, s)
-net su_works_0: su_works_0_a -> su_works_0_b
-port su_works_t_a: in sulfur @(167, 142, w) rate=30/s
-port su_works_t_b: out sulfur @(177, 142, e)
-net su_works_t: su_works_t_a -> su_works_t_b
-port su_science_0_a: in sulfur @(156, 153, n) rate=30/s
-port su_science_0_b: out sulfur @(156, 262, s)
-net su_science_0: su_science_0_a -> su_science_0_b
-port su_science_t_a: in sulfur @(167, 267, w) rate=30/s
-port su_science_t_b: out sulfur @(177, 267, e)
-net su_science_t: su_science_t_a -> su_science_t_b
-port su_end0_a: in sulfur @(156, 278, n) rate=30/s
-port su_end0_b: out sulfur @(156, 295, s)
-net su_end0: su_end0_a -> su_end0_b
-port gas_a: in petroleum-gas @(177, 202, e) rate=12/s
-port gas_b: out petroleum-gas @(177, 175, e)
-net gas: gas_a -> gas_b
+# The joined core: the bus of PLAN.md and its users, one design. Written by keystone/bench/core_gen.py; change it there.
+import Circuits from "blocks/circuits.fk"
+import Refinery from "blocks/oil.fk"
+import Plastic from "blocks/plastic.fk"
+import Sulfur from "blocks/sulfur.fk"
+import RedCircuits from "blocks/red.fk"
+import Works from "blocks/works.fk"
+import Science from "blocks/science.fk"
+import Labs from "blocks/labs.fk"
+import TapE1, TapE2, TapE4, JoinE2to1, JoinE2to2 from "blocks/lanes.fk"
+box (0, 0) (470, 440)
+
+circuits = Circuits<n=2> @(212, 20)
+refinery = Refinery<n=2> @(212, 70)
+plastic = Plastic<n=3> @(220, 96)
+sulfur = Sulfur<n=1> @(220, 126)
+red = RedCircuits<n=2> @(212, 150)
+works = Works @(212, 270)
+science = Science<n=2> @(212, 330)
+labs = Labs<n=30, p1=logistic-science-pack, p2=automation-science-pack> @(220, 390)
+port fe_head0: in iron-plate @(120, 0, n) rate=21.5/s
+port fe_head1: in iron-plate @(121, 0, n) rate=21.5/s
+port fe_head2: in iron-plate @(122, 0, n) rate=21.5/s
+port fe_head3: in iron-plate @(123, 0, n) rate=21.5/s
+fe_circuits = TapE4<item=iron-plate> @(120, 24)
+fe_works = TapE4<item=iron-plate> @(120, 200)
+fe_science = TapE4<item=iron-plate> @(120, 360)
+port fe_end0: out iron-plate @(120, 440, s) rate=0/s
+port fe_end1: out iron-plate @(121, 440, s) rate=0/s
+port fe_end2: out iron-plate @(122, 440, s) rate=0/s
+port fe_end3: out iron-plate @(123, 440, s) rate=0/s
+port cu_head0: in copper-plate @(126, 0, n) rate=30/s
+port cu_head1: in copper-plate @(127, 0, n) rate=30/s
+cu_circuits = TapE2<item=copper-plate> @(126, 8)
+cu_circuits2 = TapE2<item=copper-plate> @(126, 40)
+cu_red = TapE2<item=copper-plate> @(126, 110)
+cu_works = TapE2<item=copper-plate> @(126, 248)
+cu_science = TapE2<item=copper-plate> @(126, 328)
+port cu_end0: out copper-plate @(126, 440, s) rate=0/s
+port cu_end1: out copper-plate @(127, 440, s) rate=0/s
+gc_join = JoinE2to1<item=electronic-circuit> @(128, 8)
+gc_red = TapE1<item=electronic-circuit> @(132, 126)
+gc_works = TapE1<item=electronic-circuit> @(132, 216)
+gc_science = TapE1<item=electronic-circuit> @(132, 344)
+port gc_end0: out electronic-circuit @(132, 440, s) rate=0/s
+port st_head0: in steel-plate @(0, 70, w) rate=8/s
+st_works = TapE1<item=steel-plate> @(138, 232)
+st_science = TapE1<item=steel-plate> @(138, 376)
+port st_end0: out steel-plate @(138, 440, s) rate=0/s
+pl_join = JoinE2to1<item=plastic-bar> @(140, 74)
+pl_red = TapE1<item=plastic-bar> @(144, 142)
+port pl_end0: out plastic-bar @(144, 440, s) rate=0/s
+rc_join = JoinE2to1<item=advanced-circuit> @(146, 100)
+rc_works = TapE1<item=advanced-circuit> @(150, 264)
+rc_science = TapE1<item=advanced-circuit> @(150, 408)
+port rc_end0: out advanced-circuit @(150, 440, s) rate=0/s
+port br_head0: in stone-brick @(0, 190, w) rate=30/s
+br_works = TapE1<item=stone-brick> @(156, 280)
+port br_end0: out stone-brick @(156, 440, s) rate=0/s
+port co_head0: in coal @(162, 0, n) rate=30/s
+co_plastic = TapE1<item=coal> @(162, 64)
+co_works = TapE1<item=coal> @(162, 296)
+port co_end0: out coal @(162, 440, s) rate=0/s
+su_join = JoinE2to1<item=sulfur> @(164, 80)
+su_works = TapE1<item=sulfur> @(168, 312)
+su_science = TapE1<item=sulfur> @(168, 392)
+port su_end0: out sulfur @(168, 440, s) rate=0/s
+port water_ref: in water @(0, 88, w) rate=212/s
+port crude: in crude-oil @(0, 66, w) rate=160/s
+port water_su: in water @(0, 128, w) rate=60/s
+port water_works: in water @(0, 299, w) rate=40/s
+
+net fe0_to_circuits: fe_head0 -> fe_circuits.i0
+net fe1_to_circuits: fe_head1 -> fe_circuits.i1
+net fe2_to_circuits: fe_head2 -> fe_circuits.i2
+net fe3_to_circuits: fe_head3 -> fe_circuits.i3
+net fe_circuits_taken: fe_circuits.tap -> circuits.iron
+net fe0_to_works: fe_circuits.o0 -> fe_works.i0
+net fe1_to_works: fe_circuits.o1 -> fe_works.i1
+net fe2_to_works: fe_circuits.o2 -> fe_works.i2
+net fe3_to_works: fe_circuits.o3 -> fe_works.i3
+net fe_works_taken: fe_works.tap -> works.i0
+net fe0_to_science: fe_works.o0 -> fe_science.i0
+net fe1_to_science: fe_works.o1 -> fe_science.i1
+net fe2_to_science: fe_works.o2 -> fe_science.i2
+net fe3_to_science: fe_works.o3 -> fe_science.i3
+net fe_science_taken: fe_science.tap -> science.iron
+net fe0_end: fe_science.o0 -> fe_end0
+net fe1_end: fe_science.o1 -> fe_end1
+net fe2_end: fe_science.o2 -> fe_end2
+net fe3_end: fe_science.o3 -> fe_end3
+net cu0_to_circuits: cu_head0 -> cu_circuits.i0
+net cu1_to_circuits: cu_head1 -> cu_circuits.i1
+net cu_circuits_taken: cu_circuits.tap -> circuits.copper
+net cu0_to_circuits2: cu_circuits.o0 -> cu_circuits2.i0
+net cu1_to_circuits2: cu_circuits.o1 -> cu_circuits2.i1
+net cu_circuits2_taken: cu_circuits2.tap -> circuits.copper2
+net cu0_to_red: cu_circuits2.o0 -> cu_red.i0
+net cu1_to_red: cu_circuits2.o1 -> cu_red.i1
+net cu_red_taken: cu_red.tap -> red.copper
+net cu0_to_works: cu_red.o0 -> cu_works.i0
+net cu1_to_works: cu_red.o1 -> cu_works.i1
+net cu_works_taken: cu_works.tap -> works.i4
+net cu0_to_science: cu_works.o0 -> cu_science.i0
+net cu1_to_science: cu_works.o1 -> cu_science.i1
+net cu_science_taken: cu_science.tap -> science.copper
+net cu0_end: cu_science.o0 -> cu_end0
+net cu1_end: cu_science.o1 -> cu_end1
+net gc0_to_red: gc_join.p0 -> gc_red.i0
+net gc_red_taken: gc_red.tap -> red.green
+net gc0_to_works: gc_red.o0 -> gc_works.i0
+net gc_works_taken: gc_works.tap -> works.i2
+net gc0_to_science: gc_works.o0 -> gc_science.i0
+net gc_science_taken: gc_science.tap -> science.green
+net gc0_end: gc_science.o0 -> gc_end0
+net st0_to_works: st_head0 -> st_works.i0
+net st_works_taken: st_works.tap -> works.i3
+net st0_to_science: st_works.o0 -> st_science.i0
+net st_science_taken: st_science.tap -> science.steel
+net st0_end: st_science.o0 -> st_end0
+net pl0_to_red: pl_join.p0 -> pl_red.i0
+net pl_red_taken: pl_red.tap -> red.plastic
+net pl0_end: pl_red.o0 -> pl_end0
+net rc0_to_works: rc_join.p0 -> rc_works.i0
+net rc_works_taken: rc_works.tap -> works.i5
+net rc0_to_science: rc_works.o0 -> rc_science.i0
+net rc_science_taken: rc_science.tap -> science.red
+net rc0_end: rc_science.o0 -> rc_end0
+net br0_to_works: br_head0 -> br_works.i0
+net br_works_taken: br_works.tap -> works.i6
+net br0_end: br_works.o0 -> br_end0
+net co0_to_plastic: co_head0 -> co_plastic.i0
+net co_plastic_taken: co_plastic.tap -> plastic.coal
+net co0_to_works: co_plastic.o0 -> co_works.i0
+net co_works_taken: co_works.tap -> works.coal
+net co0_end: co_works.o0 -> co_end0
+net su0_to_works: su_join.p0 -> su_works.i0
+net su_works_taken: su_works.tap -> works.sulfur
+net su0_to_science: su_works.o0 -> su_science.i0
+net su_science_taken: su_science.tap -> science.sulfur
+net su0_end: su_science.o0 -> su_end0
+net green_made: circuits.out -> gc_join.a0, gc_join.a1
+net plastic_made: plastic.out -> pl_join.a0, pl_join.a1
+net red_made: red.out -> rc_join.a0, rc_join.a1
+net sulfur_made: sulfur.out -> su_join.a0, su_join.a1
+net gas: refinery.gas -> plastic.gas, sulfur.gas
+net packs_r: science.rp -> labs.p2
+net packs_g: science.gp -> labs.p1
+net packs_b: science.bp -> labs.p3
+net water_ref_pipe: water_ref -> refinery.water
+net crude_pipe: crude -> refinery.crude
+net water_su_pipe: water_su -> sulfur.water
+net water_works_pipe: water_works -> works.water

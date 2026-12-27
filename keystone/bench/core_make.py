@@ -1,79 +1,65 @@
-"""Compile the core: python3.12 keystone/bench/core_make.py STEP  -> .game/k1/parts/*.fkp (each block and tap by itself, as
-its own bench compiles it) and .game/k1/core-STEP.fkp (the links of core.fk), with .game/k1/core-STEP.paste (file x y)."""
+"""Compile the core as one design: python3.12 keystone/bench/core_make.py core|core_grown OUTDIR [STANDING.fkp]
+Routes the whole design, judges it, covers it with wires and poles -> OUTDIR/<name>.fkp. The router keeps to the box's inside
+of the room the plan keeps free (the bench's sources stand outside the box)."""
 import os, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "keystone", "bench"))
 from fk.api import *
 import core_gen as G
-step = int(sys.argv[1]); W = os.path.join(ROOT, ".game", "k1"); P = os.path.join(W, "parts"); os.makedirs(P, exist_ok=True)
+name, W = sys.argv[1], sys.argv[2]; standing = sys.argv[3] if len(sys.argv) > 3 else None
+os.makedirs(W, exist_ok=True)
 t0 = time.time()
 def say(*a): print(f"[{time.time() - t0:5.0f}s]", *a, flush=True)
+def box(x0, y0, x1, y1): return {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
+# kept free: second rows of circuits, plastic and red; acid, lubricant, batteries, robots
+ROOM = {"circuits row 2": box(212, 44, 280, 65), "plastic row 2": box(214, 111, 260, 122), "red row 2": box(212, 169, 350, 186),
+        "acid, lubricant, batteries, robots": box(212, 190, 460, 265)}
+off = set().union(*ROOM.values())
+off |= box(-12, -12, G.WIDTH + 12, -1) | box(-12, 0, -1, G.HEIGHT + 12)     # the bench's ground, north and west
+off |= box(212, 308, 455, 318)          # the bench's ports and their poles, over the works
 force(research="logistics")
-FAST = "fast-transport-belt"
-def errors(what, d, j):
-    say(what, "complete" if j.verdict.complete else j.verdict)
-    errs = [x for x in (*d.findings, *j.findings) if not x.warning]
-    for x in errs[:30]: say("  ", x.code, x.where, x.msg[:400])
-def poles(lay):
-    c = place_poles(lay, pole="medium-electric-pole", standing=[k for k, e in lay.entities.items() if e.name.endswith("electric-pole")])
-    for x in c.findings[:8]: say("  pole", x.code, x.msg[:200])
-    return merge(lay, c.layout)
-def build(name, text, tier=None, wires=False, cover=True, keep_off=frozenset(), out=None):
-    src = os.path.join(P, name + ".fk"); open(src, "w").write(text)
-    d = elaborate(src); t = asks(d)
-    eff = Effort(lanes=True, ground=True, **({"tier": tier} if tier else {}))
-    r = route(d, standing_layout(d), t, options=Options(effort=Scoped(default=eff), keep_off=keep_off))
-    j = judge(d, r.layout, t, routed=r); errors(name, d, j)
-    lay = r.layout
-    if wires:
-        w = place_wires(d, lay)
-        for x in w.findings: say("  wire", x.code, x.msg[:200])
-        lay = w.layout
-    if cover: lay = poles(lay)
-    write_layout(lay, out or os.path.join(P, name + ".fkp"))
-    return lay
-B = os.path.relpath(os.path.join(ROOT, "keystone"), P)
-def top(file, mod, par): return f'import {mod} from "{B}/{file}"\nc = {mod}{par} @(0, 0)\n'
-KINDS = {"circuits": lambda: build("circuits", top("blocks/circuits.fk", "Circuits", "<n=2>")),
-         "red": lambda: build("red", top("blocks/red.fk", "RedCircuits", "<n=2>"), tier=FAST),
-         "works": lambda: build("works", top("blocks/works.fk", "Works", ""), tier=FAST),
-         "plastic": lambda: build("plastic", top("blocks/oil.fk", "Refinery", "").replace("oil.fk", "plastic.fk").replace("Refinery", "Plastic").replace("c = Plastic", "c = Plastic<n=3>"), wires=True, cover=False),
-         "refinery": lambda: build("refinery", top("blocks/oil.fk", "Refinery", "<n=2>"), wires=True, cover=False),
-         "science": lambda: build("science", top("blocks/science.fk", "Science", "<n=2>"), tier=FAST),
-         "TapE1": lambda: build("TapE1", top("blocks/lanes.fk", "TapE1", ""), cover=False),
-         "TapE2": lambda: build("TapE2", top("blocks/lanes.fk", "TapE2", ""), cover=False),
-         "TapE4": lambda: build("TapE4", top("blocks/lanes.fk", "TapE4", ""), cover=False),
-         "CoreTap": lambda: build("CoreTap", top("core_taps.fk", "CoreTap", ""), cover=False)}
-taps, links = G.layout(step)
-placed = [(b, at) for b, (kind, at, s) in G.BLOCKS.items() if s <= step] + [(piece, (x, y)) for _, piece, x, y in taps]
+d = elaborate(os.path.join(ROOT, "keystone", name + ".fk")); t = asks(d)
+say("elaborated", len(d.findings), "findings")
+for f in [f for f in d.findings if f.code != "unmated"][:30]: say("  d", f.code, f.where, f.msg[:300])
+for x in os.environ.get("HOLD", "").split(","):     # a standing route that may gain pieces and lose none (S5)
+    if x: d = hold(d, x)
+start = standing_layout(d, standing) if standing else standing_layout(d)
 cat = Catalog.load()
-off = set()
-def area(x0, y0, x1, y1): off.update((x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1))
-for kind, (x, y) in placed:
-    f = os.path.join(P, kind + ".fkp")
-    if not os.path.exists(f): KINDS[kind]()
-    lay = read_layout(f)
-    cells = {(x + c[0], y + c[1]) for e in lay.entities.values() for c in lay.cells(cat, e)}
-    ports = {(px - 1, py) for px, py in (G.port_cell(f"{b}.{p}") for b in G.ROWS for p in G.ROWS[b])}
-    if cells & ports: say("block pieces on a link's port cell:", kind, x, y, sorted(cells & ports))
-    both = cells & off
-    if both and not kind.startswith(("Tap", "Core")): say("pieces overlap:", kind, x, y, sorted(both)[:8])
-    elif both: say("tap overlaps what is placed:", kind, x, y, sorted(both)[:8])
-    off |= cells
-# whole boxes of the blocks, and what the bench stands there: lane heads, endless pipes, pack drains, ports over the works
-for b, (w, h) in {"circuits": (36, 22), "red": (93, 18), "works": (240, 38), "plastic": (13, 13), "refinery": (71, 21), "science": (62, 36)}.items():
-    x, y = G.BLOCKS[b][1]
-    if G.BLOCKS[b][2] <= step: area(x, y, x + w - 1, y + h - 1)
-area(112, -20, 165, -5)
-if step == 1: area(171, 72, 177, 72)
-for y in (134, 213, 215): area(171, y, 176, y)
-for y in (241, 274): area(171, y, 177, y)
-for k in range(6): area(196 + 46 * k, 147, 200 + 46 * k, 151)
-src = os.path.join(W, f"core-{step}.fk"); G.write(step, src)
-say("routing", len(links), "links")
-d = elaborate(src); t = asks(d)
-r = route(d, standing_layout(d), t, options=Options(keep_off=frozenset(off), effort=Scoped(default=Effort(lanes=True, ground=True, tier=FAST))))
-j = judge(d, r.layout, t, routed=r); errors("links", d, j)
-write_layout(r.layout, os.path.join(W, f"core-{step}.fkp"))
-open(os.path.join(W, f"core-{step}.paste"), "w").write("".join(f"{os.path.join(P, k + '.fkp')} {x} {y}\n" for k, (x, y) in placed) + f"{os.path.join(W, f'core-{step}.fkp')} 0 0\n")
-say(len(r.layout.entities), "link pieces;", len(placed), "parts")
+for k, e in start.entities.items():
+    both = set(start.cells(cat, e)) & off
+    if both and not standing: say("  a block stands in kept room:", k, sorted(both)[:3]); break
+n = [0]
+def prog(line):
+    n[0] += 1
+    if n[0] % 25 == 0: say("net", n[0], str(line)[:150])
+units = G.UNITS + tuple(x for x in os.environ.get("UNITS", "").split(",") if x)
+opts = Options(skip=tuple(x for x in os.environ.get("SKIP", "").split(",") if x), keep_off=frozenset(off), effort=Scoped(default=Effort(lanes=True, ground=True, tier="fast-transport-belt")))
+plan = None
+if standing:    # growth: what stands stays where it is (S4)
+    plan = plan_routes(d, start, t, units=units, options=opts); start = plan.layout; say("planned on what stands")
+r = route(d, start, t, units=units, progress=prog, options=opts, plan=plan)
+say("routed", len(r.layout.entities), "pieces")
+write_layout(r.layout, os.path.join(W, name + ".routed.fkp"))
+j = judge(d, r.layout, t, routed=r)
+say("VERDICT", j.verdict)
+for f in j.findings:
+    say("  ", "warn" if f.warning else "ERR", f.code, f.where, f.msg[:500])
+lay = r.layout
+w = place_wires(d, lay)
+for x in w.findings: say("  wire", x.code, x.msg[:200])
+lay = w.layout
+if standing:    # the cover's poles that stand stay: taken as lines of the standing file, under keys of their own
+    used = {c for e in lay.entities.values() for c in lay.cells(cat, e)}
+    old = open(standing).read().split("\n")
+    poles = os.path.join(W, "standing_poles.fkp")
+    ren = lambda l: l.replace("+power/p", "+power/kept")
+    keep = [f"fkp 3 {name}", old[1]] + [ren(l) for l in old if l.startswith("e +power/")]
+    keep += [ren(l) for l in old if l.startswith("w ") and l.split()[3].startswith("+power/") and l.split()[4].startswith("+power/")]
+    open(poles, "w").write("\n".join(keep) + "\n")
+    lay = merge(lay, read_layout(poles))
+c = place_poles(lay, pole="medium-electric-pole", standing=[k for k, e in lay.entities.items() if e.name.endswith("electric-pole")], keep_off=frozenset(off))
+for x in c.findings[:20]: say("  pole", x.code, x.msg[:300])
+lay = merge(lay, c.layout)
+write_layout(lay, os.path.join(W, name + ".fkp"))
+pos = [p for e in lay.entities.values() for p in lay.cells(cat, e)]
+say("footprint x", min(p[0] for p in pos), max(p[0] for p in pos), "y", min(p[1] for p in pos), max(p[1] for p in pos), "entities", len(lay.entities))

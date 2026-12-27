@@ -1,6 +1,6 @@
-"""The joined core in the planner's game: python3.12 keystone/bench/core_bench.py FOLDER setup STEP | run TAG MINUTES [TAKE] |
-cut | back | stop   (FOLDER under .game/; setup after core_make.py STEP; readings go to .game/FOLDER/read.jsonl)"""
-import os, subprocess, sys, json
+"""The core in a game of its own: python3.12 keystone/bench/core_bench.py FOLDER (under .game/)
+   setup LAYOUT | run TAG MINUTES | cut | back | grow LAYOUT | stop.  Readings go to .game/FOLDER/read.jsonl."""
+import os, subprocess, sys, json, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT)
 sys.path.insert(0, os.path.join(ROOT, "keystone", "bench"))
 import core_gen as G
@@ -8,64 +8,59 @@ B = os.path.join(".game", sys.argv[1]); H = "keystone/bench"; cmd = sys.argv[2]
 ENV = {**os.environ, "FK_HINDSIGHT": "off", "FK_CHECKPOINT_HOURS": "0"}
 def fk(*a, ok=True):
     r = subprocess.run([sys.executable, "-m", "fk", *a], capture_output=True, text=True, env=ENV, stdin=subprocess.DEVNULL)
-    if ok and r.returncode: sys.exit(f"fk {' '.join(a)[:300]}\n{r.stdout[-1500:]}{r.stderr[-1500:]}")
+    if ok and r.returncode: sys.exit(f"fk {' '.join(a)[:300]}\n{r.stdout[-2500:]}{r.stderr[-1500:]}")
     return r.stdout
 def lua(f, *a): return fk("game", "--file", f"{H}/{f}", *map(str, a), "--sim", "--folder", B)
-state = os.path.join(B, "state.json")
-def points(step):
-    taps, links = G.layout(step)
-    count, on, used = [], [], {}
-    for n, item, a, ae, b, be in links:
-        lane = n.split("_")[0]
-        if lane == "gas": continue
-        if n.endswith("_t"):
-            count.append((n, a)); on.append((n + ".end", b))
-        elif "_end" in n:
-            on.append((n + ".end", b))
-    # the head of each lane place: the first link that starts it
-    for n, item, a, ae, b, be in links:
-        lane = n.split("_")[0]
-        if ae == "n" and a[1] == G.HEAD and lane not in G.MADE: count.append((f"{lane}.head{G.LANES[lane][1].index(a[0])}", a))
-    for lane, out in G.MADE.items():
-        px, py = G.port_cell(out)
-        if any(n.split("_")[0] == lane for n, *_ in links): count.append((f"{lane}.head0", (px - 1, py)))
-    for n, item, a, ae, b, be in links:
-        if "_end" in n: count.append((f"{n.split('_')[0]}.south{n.split('_end')[1]}", (b[0], b[1] - 3)))
-    return links, count, on
+STUDY = os.environ.get("STUDY", "rocket-silo")
+
+def counters(green=1):
+    """label -> the cell of the belt counted: each lane at its head, each tap's taken belt, each lane past its last tap"""
+    c = {}
+    for g, (item, x, lanes, how, y, rate) in G.GROUPS.items():
+        if g == "gc": lanes = green
+        for k in range(lanes):
+            c[f"{g}.head{k}"] = (x + k, y + 21) if how == "join" else (x + k, 0) if y == 0 else (0, y + k)
+        mine = sorted((t for t in G.TAPS if t[0] == g), key=lambda t: t[2])
+        for _, user, ty, _ in mine: c[f"take.{g}_{user}"] = (x + 4, ty + 4)
+        for k in range(lanes): c[f"{g}.south{k}"] = (x + k, G.HEIGHT - 3)
+    return c
+
+def state(): return os.path.join(B, "state.json")
+
 if cmd == "setup":
-    step = int(sys.argv[3])
+    lay = sys.argv[3]
     if not os.path.exists(os.path.join(B, "planner")): fk("sim", "start", "--kickoff", "--folder", B)
     fk("sim", "stop", "--folder", B, ok=False); fk("sim", "start", "--folder", B); fk("sim", "load", "start", "--folder", B)
     print(lua("core_setup.lua").strip()[-200:])
-    for line in open(os.path.join(".game", "k1", f"core-{step}.paste")):
-        f, x, y = line.split()
-        o = fk("paste", f, f"@{x},{y}", "--sim", "--folder", B)
-        print(os.path.basename(f), x, y, "|", " ".join(o.split("\n")[-4:])[:220])
-    links, count, on = points(step)
+    o = fk("paste", lay, "@0,0", "--sim", "--folder", B); print("\n".join(o.strip().split("\n")[-6:])[:900])
     words = []
-    fed = {n.split("_")[0] for n, *_ in links}
-    for lane, (item, xs, rate) in G.LANES.items():
-        if lane in fed and lane not in G.MADE:
-            k = 43 if rate == 21.5 else 16 if rate == 8 else 60
-            words += [f"head:{item}:{x}:{k}" for x in xs]
-    if step >= 1: words += ["pipe:water:177:213", "pipe:crude-oil:177:215"]
-    if step >= 2: words += ["pipe:water:177:134", "ports:178:105"]
-    if step == 1: words += ["drain:72"]     # nobody takes red yet: the bench does
-    if step >= 3: words += ["drain:241", "drain:274"]
-    words += [f"count:{n}:{x}:{y}" for n, (x, y) in count]
-    print(lua("core_feed.lua", *words).strip()[-600:])
-    json.dump({"step": step, "on": [f"on:{n}:{x}:{y}" for n, (x, y) in on]}, open(state, "w"))
+    for g, (item, x, lanes, how, y, rate) in G.GROUPS.items():
+        if how != "head": continue
+        k = 43 if g == "fe" else 16 if g == "st" else 60
+        words += [f"north:{item}:{x + i}:{k}" if y == 0 else f"west:{item}:{y + i}:{k}" for i in range(lanes)]
+    words += [f"pipe:{fluid}:{y}" for _, fluid, _, (x, y), _ in G.PIPES]
+    words += [f"ports:212:270", f"study:{STUDY}"]
+    words += [f"count:{n}:{x}:{y}" for n, (x, y) in counters().items()]
+    print(lua("core_feed.lua", *words).strip()[-1200:])
 elif cmd == "run":
-    tag, minutes, take = sys.argv[3], int(sys.argv[4]), (sys.argv[5] if len(sys.argv) > 5 else "none")
-    st = json.load(open(state))
+    tag, minutes = sys.argv[3], int(sys.argv[4])
     for i in range(minutes):
         fk("sim", "run", "1m", "--folder", B)
-        r = json.loads(lua("core_stat.lua", take, *st["on"]).strip().split("\n")[-1])
-        r["tag"] = tag
+        r = json.loads(lua("core_stat.lua").strip().split("\n")[-1]); r["tag"] = tag
         open(os.path.join(B, "read.jsonl"), "a").write(json.dumps(r) + "\n")
-    print("read", tag, minutes, "tick", r["tick"])
+    print("read", tag, minutes, "tick", r["tick"], "units", round(r["units"], 1), flush=True)
 elif cmd in ("cut", "back"):
-    x, y = G.port_cell("plastic.coal")
-    print(lua("core_cut.lua", cmd, x - 1, y).strip())
+    x, y = next((x + 4, ty + 4) for g, u, ty, _ in G.TAPS for x in [G.GROUPS[g][1]] if (g, u) == ("co", "plastic"))
+    print(lua("core_cut.lua", cmd, x, y).strip())
+elif cmd == "grow":
+    def stamp(): return set(l for l in fk("game", "--file", f"{H}/stamp.lua", "-2,-2", "480", "445", "--sim", "--folder", B).splitlines() if l.strip())
+    old = stamp()
+    o = fk("paste", sys.argv[3], "@0,0", "--sim", "--folder", B, ok=False); print("\n".join(o.strip().split("\n")[-8:])[:1500])
+    now = stamp()
+    gone = old - now
+    print(f"stood {len(old)}, gone or changed {len(gone)}, now {len(now)} (+{len(now - old)})", sorted(gone)[:10])
+    have = counters(); new = {n: c for n, c in counters(green=2).items() if n not in have}
+    print(new)
+    print(lua("core_count.lua", *[f"{n}:{x}:{y}" for n, (x, y) in new.items()]).strip()[-500:])
 elif cmd == "stop":
     fk("sim", "stop", "--folder", B, ok=False); print("stopped")

@@ -73,6 +73,9 @@ The first joined base is this core alone: iron, copper, steel, coal, stone brick
 
 **Joined and run (27 December, `core.fk`):** 72 red, 60 green and 60 blue packs a minute with all 17 goods of the works kept at their limits. While everything filled at once copper was short (50 a second asked, 43 given), steel went to the works alone for 14 minutes, and science waited for red circuits for 17. With plastic's coal cut for 15 minutes red circuits lived on their belts for ten and no pack was lost. Sulfur came free and the packs were drained; no labs, no power plant, no robots at work. It was laid by the older order of the bus; what did not fit is mended in this page.
 
+**As one design (27 December, `core.fk`, on the bus above, with sulfur and sixty labs):** 60 packs of each kind and 60 units of research a minute, all works goods met, 25 MW steady and 37 at most, 452 x 441. Forty minutes without plastic's coal cost no pack; it was made good in thirty. A third red cell and a second green lane were laid into it running, and nothing standing moved.
+**The toolkit does not call it complete**: the ends of the works' trunks, which nobody takes from, are counted as takers, and iron and steel come out short on paper. A join with a maker missing does not route and is fed twice for now. And growing it went only by holding nineteen standing nets by hand, because the router would lay them anew. Until those three are mended the core grows by hand and not by plan.
+
 Copper is therefore smelted at a full belt more than the sums ask: 8 + 8 segments, 60 a second.
 
 ## How we work
