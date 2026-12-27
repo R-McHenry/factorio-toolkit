@@ -4,7 +4,7 @@ import os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, ROOT)
 from fk.api import *
 KINDS = {"steam": ("steam", "AcidSteam", ""), "condense": ("steam", "Condense", ""),
-         "copper": ("melt", "Melt", ""), "iron": ("melt", "Melt", ", recipe=molten-iron-from-lava, fluid=molten-iron"), "void": ("melt", "Void", ""),
+         "copper": ("melt", "Melt", ""), "iron": ("melt", "Melt", ", recipe=molten-iron-from-lava, fluid=molten-iron, stone_rate=3.75"), "void": ("melt", "Void", ""),
          "carbide": ("carbide", "Carbide", ""), "packs": ("packs", "Packs", ""),
          "tungsten": ("mine", "BigMine", ", ore=tungsten-ore"), "coal": ("mine", "BigMine", ", ore=coal"), "calcite": ("mine", "BigMine", ", ore=calcite")}
 kind, n = sys.argv[1], int(sys.argv[2])

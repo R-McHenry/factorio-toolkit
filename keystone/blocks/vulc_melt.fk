@@ -1,6 +1,6 @@
 # The shared molten metal of Vulcanus, and where its stone goes. All ports on the west edge; segments stand in a row, each at
 # the east end of the last (rows).
-# Melt<n, recipe>: a segment is one lava foundry, 8 x 13. recipe molten-copper-from-lava (5,625 copper, 337 stone a minute, 15
+# Melt<n, recipe> (for iron give fluid=molten-iron, stone_rate=3.75): a segment is one lava foundry, 8 x 13. recipe molten-copper-from-lava (5,625 copper, 337 stone a minute, 15
 # calcite, 7,500 lava) or molten-iron-from-lava (5,625 iron, 225 stone). Make copper and iron in two rows: the molten pipe
 # holds one fluid.
 #   in  lava 0 (pipe, an offshore pump in the lava: one does for 9 foundries), calcite 2 (a belt)
@@ -35,11 +35,11 @@ module MeltSeg<recipe, fluid> box (0, 0) (7, 12) {
   net m: m_i, f.out1 -> m_o
 }
 
-module Melt<n = 1, recipe = molten-copper-from-lava, fluid = molten-copper> box (0, 0) (8 * $n - 1, 12) {
+module Melt<n = 1, recipe = molten-copper-from-lava, fluid = molten-copper, stone_rate = 5.625> box (0, 0) (8 * $n - 1, 12) {
   row = Stack<cell=MeltSeg, n=$n, along=l_o, recipe=$recipe, fluid=$fluid> @(0, 0)
   port lava: in lava @(0, 0, w) rate=(125 * $n)/s
   port calcite: in calcite @(0, 2, w) rate=(0.25 * $n)/s
-  port stone: out stone @(0, 10, w) rate=(5.625 * $n)/s
+  port stone: out stone @(0, 10, w) rate=($stone_rate * $n)/s
   port out: out $fluid @(0, 12, w) rate=(93.75 * $n)/s
   net l: lava -> row[0].l_i
   net c: calcite -> row[0].c_i
@@ -51,11 +51,10 @@ module VoidSeg box (0, 0) (3, 1) {
   b = Literal<file="ents/vulc_void.ent"> @(0, 0)
   port s_i: in stone @(0, 0, w)
   port s_o: out stone @(3, 0, e)
-  net s: s_i -> s_o
 }
 
 module Void<n = 1> box (0, 0) (4 * $n - 1, 1) {
   row = Stack<cell=VoidSeg, n=$n, along=s_o> @(0, 0)
-  port stone: in stone @(0, 0, w) rate=(7 * $n)/s
+  port stone: in stone @(0, 0, w)
   net s: stone -> row[0].s_i
 }

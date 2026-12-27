@@ -130,7 +130,7 @@ So Vulcanus is a small place with four things to do: machines, packs, calcite, a
 
 All three at once would be 39, and a yard like home's sends up 33. They do not fall together: calcite is asked for only as fast as foundries stand. **Calcite is the freight that never ends.** Ships cannot gather it yet when it is first wanted: crushing ice for calcite is a study of Gleba's packs with purple and yellow. On the ship it is 4,100 a round trip of eighteen minutes, 82 slots, so one freighter carries it all. A rocket of 500 calcite melts 25,000 ore into half as much again, twice over: it is worth its rocket many times.
 
-**The ground of our seed** (charted by the helper; distances from the landing place). Lava at 76, coal 93 (1.1M, -73..-2 by 50..122), 23 acid geysers 104 (73..118 by -58..-27, 719 a second in all), calcite 184 (538k, 143..186 by 60..107), all of it free ground. **All tungsten lies on worms' ground**: the nearest, 169k at -71..-29 by -248..-219, on a small one's. Loose rocks hold some 4,400 tungsten ore within 300 tiles: enough for the 1,000 carbide that builds the base, not for packs. So the order is rocks, base, worm, packs. The worm (30,000 hit points, mends 2,400 a second) is a solved fight from the first attempt (`reference/notes/lessons.md`): 96 to 120 gun turrets in a close block on the ground beside its own, ten plain magazines each, bullet damage 5 and speed 4. For the yard no free place of 128 x 96 was found within 256 tiles, only 96 x 64: it is drawn in two parts.
+**The ground of our seed** (charted by the helper; distances from the landing place). Lava at 76, coal 93 (1.1M, -73..-2 by 50..122), 23 acid geysers 104 (73..118 by -58..-27, 719 a second in all), calcite 184 (538k, 143..186 by 60..107), all of it free ground. **All tungsten lies on worms' ground.** The nearest (169k at -71..-29 by -248..-219) cannot be used: every way from it to the base crosses the ground of other worms. So the mine stands on the great field of 3.6M in the west, x -460..-423, on the ground of one small worm. Loose rocks hold some 4,400 tungsten ore within 300 tiles: enough for the 1,000 carbide that builds the base, not for packs. So the order is rocks, base, worm, packs. The small worm (30,000 hit points, mends 2,400 a second) is a solved fight from the first attempt (`reference/notes/lessons.md`): 96 to 120 gun turrets in a close block on the ground beside its own, ten plain magazines each, bullet damage 5 and speed 4. For the yard no free place of 128 x 96 was found within 256 tiles, only 96 x 64: it is drawn in two parts.
 
 **Starting there without a foundry and without power.** The first foundry is made in an assembler on the spot. Solar gives 400 % there and pumpjacks are light, so: sun, acid, rocks, carbide, first foundry, large drills, plates, packs. The studies on the way cost no packs, each comes of making the thing before it, and robots mining a rock or calcite set the first ones off (tried in the game). First shipment by the helper's estimate 21 tonnes, 22 rockets loaded mixed.
 
@@ -147,7 +147,16 @@ All three at once would be 39, and a yard like home's sends up 33. They do not f
 | `blocks/vulc_packs.fk` `Packs<n>` | 36 | 2: 72 |
 | `blocks/vulc_mine.fk` `BigMine` tungsten; calcite or coal | 60; 300 | 2: 120; 600 |
 
-All were extended while running with nothing standing touched, and came back within two minutes from a cut or a full output (the helper's run for the outputs). The dark steam grid starts itself again from six solar panels. Not tried yet: the real ground, ports and robots, pumpjacks and lava pumps, one block feeding the other.
+All were extended while running with nothing standing touched, and came back within two minutes from a cut or a full output (the helper's run for the outputs). The dark steam grid starts itself again from six solar panels. 
+
+**The base on its real ground** (`fields/vulc_base.fk`, `fields/vulc_tungsten.fk`; 2,490 pieces, tungsten brought 340 tiles from the west). Pasted cold with nothing fed, it lit itself from the sun, had steam after a quarter of an hour, and full work from minute 25: **72 packs a minute, 36 carbide over, 300 calcite for home**, on 27 MW of its 47. My own copy held the same 72 packs and 300 calcite for three hours without a break; the carbide over settled at 28 after an hour and a half, still more than the works take. With the acid cut for ten minutes it went dark, and was back within four of getting it again (the helper's run). One worm was taken away by script, thirteen lived.
+
+- **Keep sixteen tiles off a living worm's ground.** A belt four tiles outside it was destroyed.
+- **Nothing goes underground beneath lava**, belt or pipe; `check_ground` says so now.
+- Kept free for the works: x -18..29, y 14..53. For the yard: x -112..-57, y 56..95 and x -52..11, y 124..171. Acid, both metals, coal and carbide have an open end each for them.
+- All that flies from home is 38 tonnes, 39 rockets loaded mixed. Before the first foundry stands some 14 must have come, by the helper's estimate.
+
+Not tried yet: robots building it, the first shipment landing with nobody there, the worm's fight there.
 
 **The machine works and the launch yard** (`bench/vulc2_joinA.fk`, `vulc2_joinB.fk`), each joined end to end on flat ground there, fed free with molten metal, coal, calcite, acid, water and power:
 

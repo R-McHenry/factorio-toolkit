@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import dataclasses
 
+from ..report import Finding
 from . import standing as st
 from . import timing
 from .options import Options
@@ -87,11 +88,50 @@ def route(design, layout, table, *, units=(), options: Options = Options(), plan
         recs = out.units
         if not out.finished:
             break
+    said = _other_goods(design, start_layout, out.layout, units, catalog)
+    if said:
+        out = dataclasses.replace(out, findings=(*out.findings, *said))
     return out
     # TEST: B9 the whole compile's Routed equals the chain of route_unit calls: routes, failures,
     #       unit keys, hulls
     # TEST: N4 parts 5-8 hold for a net whatever placed it
     # TEST: R2 J2 a net that cannot be routed is in Routed.routes as failed with a reason
+
+
+def _other_goods(design, before, after, units, catalog) -> tuple:
+    """Warnings (S2): the belts that stand as they stood (one piece, one cell, one way) and are
+    another net's now, with other items. What lies on such a belt stays on it when the new layout
+    is pasted over the old, and stops the lane it is in."""
+    def place(lay, e):
+        return e.name, lay.xy(e), lay.dir(e) or 0
+    stood = {place(before, e): e for e in before.entities.values()
+             if e.owner.startswith("~") and catalog.kind(e.name) in _BELTS}
+    if not stood:
+        return ()
+    items = {}
+    for g in st.groups(design, None, None, units):
+        items[g.name] = {i for c in g.conns for i in c.items}
+
+    def carried(e):
+        return set().union(*(items.get(n, set()) for n in st._owner_nets(e.owner)))
+    rows = {}
+    for e in after.entities.values():
+        was = stood.get(place(after, e)) if e.owner.startswith("~") else None
+        if was is not None and was.owner != e.owner and carried(was) and carried(e) \
+                and not carried(was) <= carried(e):
+            rows.setdefault((was.owner[1:], e.owner[1:]), []).append(after.xy(e))
+    return tuple(Finding(
+        "other-goods", new,
+        f"{len(cells)} belt{'s' if len(cells) != 1 else ''} of {old} that stand"
+        f"{'s' if len(cells) == 1 else ''} now carry {new}: "
+        + ", ".join(f"{x},{y}" for x, y in sorted(cells)[:6])
+        + (f" and {len(cells) - 6} more" if len(cells) > 6 else "")
+        + ". What lies on them stays there and stops the lane", step="route", warning=True,
+        advice=f"take them up before the new layout is laid, or hold {old} and {new} (S5)")
+        for (old, new), cells in sorted(rows.items()))
+
+
+_BELTS = frozenset({"transport-belt", "underground-belt", "splitter"})
 
 
 def _catalog(catalog):

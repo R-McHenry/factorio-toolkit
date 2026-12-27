@@ -1,0 +1,39 @@
+# The tungsten mine on the 3.6M patch at x -460..-423, y -48..14, and its belt east to the base (seam at x -122, y 12,
+# where vulc_base.fk's port ore_in takes it). World cells. All of it lies on the ground of ONE small demolisher (the map's
+# territory 3) or on free ground: that one demolisher has to be dead before this is laid. Kept separate for that.
+import BigMine from "../blocks/vulc_mine.fk"
+
+box (-470, -60) (-122, 60)
+
+# the router does not find the whole way at once: it is led point by point (two belt cells each)
+module Relay box (0, 0) (1, 0) {
+  b = Literal<file="vulc_relay.ent"> @(0, 0)
+  port i: in tungsten-ore @(0, 0, w)
+  port o: out tungsten-ore @(1, 0, e)
+}
+
+# four strips (8, 8, 2 and 4 drills, 11 a second) where the patch has land free of lava and cliffs
+a = BigMine<ore=tungsten-ore, n=4> @(-430, -16, rot 2)
+b = BigMine<ore=tungsten-ore, n=4> @(-429, 0, rot 2)
+c = BigMine<ore=tungsten-ore, n=1> @(-437, -27, rot 2)
+d = BigMine<ore=tungsten-ore, n=2> @(-433, 22, rot 2)
+
+port ore_out: out tungsten-ore @(-122, 12, e) rate=11/s
+
+r1 = Relay @(-378, -8)
+r2 = Relay @(-334, 3)
+r3 = Relay @(-263, 13)
+r4 = Relay @(-208, 13)
+r5 = Relay @(-153, 13)
+
+# no underground pairs across lava: the strips' belts go round it, the north two by y -46
+r0 = Relay @(-408, -46)
+net north: a.out, c.out -> r0.i
+rs = Relay @(-395, 27)
+net south: b.out, d.out -> rs.i
+net ore0: r0.o, rs.o -> r1.i
+net ore1: r1.o -> r2.i
+net ore2: r2.o -> r3.i
+net ore3: r3.o -> r4.i
+net ore4: r4.o -> r5.i
+net ore5: r5.o -> ore_out

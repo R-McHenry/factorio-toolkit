@@ -91,10 +91,42 @@ def ground_findings(layout, ground, catalog=None) -> list:
         dry = _dry_drill(layout, e, ground, catalog)
         if dry:
             out.append(Finding("ground", key, dry, step="checks"))
-    return out
+    out += _tunnels(layout, ground, catalog, _platform.EMPTY)
+    return sorted(out, key=lambda f: f.where) if out else out
     # TEST: Z9 a layout with an iron-chest and a thruster on platform_ground gives a surface
     #       finding for the chest and none for a thruster with empty space behind it; the same
     #       layout with no ground gives no finding
+
+
+#: the tiles no underground belt or pipe passes under: the game's data gives both kinds an
+#: ``underground_collision_mask`` of lava and empty space (Space Age)
+_NO_TUNNEL = ("lava", "lava-hot")
+
+
+def _tunnels(layout, ground, catalog, empty) -> list:
+    """A finding for each pair of underground ends whose tunnel passes under lava or empty space
+    (Z9): the game leaves the two ends unjoined."""
+    from ..report import Finding
+    blocked = getattr(ground, "blocked", None) or {}
+    under = {c: n for n in (*_NO_TUNNEL, empty) for c in blocked.get(n, ())}
+    if not under:
+        return []
+    from ..judge import carriers
+    g = carriers.graph(layout, catalog)
+    out = []
+    for a, b in sorted((*g.pairs.items(), *g.fluid_pairs.items())):
+        if a > b:
+            continue
+        (ax, ay), (bx, by) = g.nodes[a].cell, g.nodes[b].cell
+        between = [(x, y) for x in range(min(ax, bx), max(ax, bx) + 1)
+                   for y in range(min(ay, by), max(ay, by) + 1) if (x, y) not in ((ax, ay), (bx, by))]
+        hit = next((c for c in between if c in under), None)
+        if hit is not None:
+            out.append(Finding("ground", a, f"the tunnel from {ax},{ay} to {bx},{by} ({b}) passes "
+                               f"under {under[hit]} at {hit[0]},{hit[1]}: the game does not join "
+                               "its ends (tunnel)", step="checks",
+                               advice="keep tunnels off those cells: Obstacles(no_underground=...)"))
+    return out
 
 
 def _dry_drill(layout, e, ground, catalog) -> str:

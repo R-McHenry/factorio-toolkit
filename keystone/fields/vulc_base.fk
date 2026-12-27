@@ -1,0 +1,86 @@
+# The first base on Vulcanus on our seed's real ground (world cells: paste at @0,0). Compiled by
+# keystone/bench/vulc_site_make.py, which keeps the router off lava, cliffs, every demolisher's ground and the places kept
+# below, and then lays roboports on a solar grid of their own and poles. Ground: keystone/fields/vulc_base.ground.
+# Rocks and chimneys on the cells used are for robots to clear before the paste.
+# The shared lines, each with an open end a later user joins (the ports named later_*):
+#   acid           pumpjacks on the geysers at x 87..114, y -59..-37, pipe west to carbide and steam
+#   molten iron, copper   from the melts, pipes
+#   coal           from the mine at y 66..76, belt
+#   calcite        from the mine at 150..161 y 74..84, belt; the home share goes into two provider chests
+#   carbide        belt from Carbide, past Packs, into a provider chest
+#   power          the steam grid's poles
+# Tungsten comes from the west at (-121,12) from the separate layout vulc_tungsten.fk.
+# Kept free (see vulc_site_make.py): (a) works (foundries, drills, steel, concrete, lubricant) x -18..29, y 14..53;
+# (b) launch yard part A x -112..-57, y 56..95 (56 x 40); part B x -52..11, y 124..171 (64 x 48).
+import Melt, Void from "../blocks/vulc_melt.fk"
+import AcidSteam from "../blocks/vulc_steam.fk"
+import Carbide from "../blocks/vulc_carbide.fk"
+import Packs from "../blocks/vulc_packs.fk"
+import BigMine from "../blocks/vulc_mine.fk"
+import Provider from "machines.fk"
+
+box (-121, -112) (180, 96)
+
+module Island box (0, 0) (20, 18) {
+  b = Literal<file="vulc_island.ent"> @(0, 0)
+}
+module Pad box (0, 0) (7, 7) {
+  b = Literal<file="vulc_pad.ent"> @(0, 0)
+}
+# an offshore pump in the lava: the library's OffshorePump says water, and the judge then finds two fluids in the pipe
+module LavaPump box (0, 0) (0, 0) {
+  m = Literal<file="ents/single.ent", entity=offshore-pump> @(0, 0)
+  port out: out lava @m.fluid1
+}
+module Jack box (-1, -1) (1, 1) {
+  m = Literal<file="ents/single.ent", entity=pumpjack> @(0, 0)
+  port out: out sulfuric-acid @m.fluid1
+}
+
+j0 = Jack @(88, -38, rot 3)
+j1 = Jack @(93, -44, rot 3)
+j2 = Jack @(96, -49, rot 3)
+j3 = Jack @(104, -58, rot 3)
+j4 = Jack @(113, -49, rot 3)
+
+lp = LavaPump @(-38, -74)
+cu = Melt<n=2> @(-48, -46)
+fe = Melt<n=1, recipe=molten-iron-from-lava, fluid=molten-iron, stone_rate=3.75> @(-44, -62)
+v1 = Void<n=1> @(-74, -61, rot 1)
+v2 = Void<n=1> @(-33, -75, rot 2)
+v3 = Void<n=1> @(-25, -70, rot 2)
+
+steam = AcidSteam<n=2> @(35, -39)
+carbide = Carbide<n=4> @(-60, -6)
+packs = Packs<n=2> @(-60, 18)
+coalmine = BigMine<ore=coal, n=2> @(-40, 66)
+calmine = BigMine<ore=calcite, n=2> @(150, 76)
+
+carb_chest = Provider @(-66, 8)
+pack_chest = Provider @(-66, 28)
+cal_chest1 = Provider @(2, 6)
+cal_chest2 = Provider @(4, 6)
+
+island = Island @(-105, 32)
+pad = Pad @(-103, 18)
+
+port ore_in: in tungsten-ore @(-121, 12, w) rate=10/s
+port later_acid: out sulfuric-acid @(18, -14, e) rate=0/s
+port later_iron: out molten-iron @(-8, -44, e) rate=0/s
+port later_copper: out molten-copper @(-8, -42, e) rate=0/s
+port later_coal: out coal @(-17, 12, s) rate=0/s
+port later_carbide: out tungsten-carbide @(-68, 4, w) rate=0/s
+
+net lava: lp.out -> cu.lava, fe.lava
+net acid: j0.out, j1.out, j2.out, j3.out, j4.out -> steam.acid, carbide.acid, later_acid
+net calcite: calmine.out -> steam.calcite, cu.calcite, fe.calcite, cal_chest1.fill, cal_chest2.fill
+net stone_cu: cu.stone -> v1.stone, v2.stone
+net stone_fe: fe.stone -> v3.stone
+net copper: cu.out -> packs.copper, later_copper
+net iron: fe.out -> packs.iron, later_iron
+net coal: coalmine.out -> carbide.coal, later_coal
+net ore: ore_in -> carbide.ore, packs.ore
+# the packs take from the belt first; what passes them goes home (the chest) and to later users
+net carbide: carbide.out -> packs.carbide
+net carbide_home: packs.more -> carb_chest.fill, later_carbide
+net packs: packs.out -> pack_chest.fill

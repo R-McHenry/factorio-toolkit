@@ -49,8 +49,10 @@ module Packs<n = 1> box (0, 0) (18 * $n - 1, 12) {
   port ore: in tungsten-ore @(0, 1, w) rate=(2.14 * $n)/s
   port iron: in molten-iron @(0, 8, w) rate=(5.34 * $n)/s
   port copper: in molten-copper @(0, 12, w) rate=(80 * $n)/s
+  port more: out tungsten-carbide @(18 * $n - 1, 0, e)     # what the packs leave of the carbide belt, for another user
   port out: out metallurgic-science-pack @(0, 10, w) rate=(0.6 * $n)/s
   net k: carbide -> row[0].k_i
+  net km: row[-1].k_o -> more
   net t: ore -> row[0].t_i
   net f: iron -> row[0].f_i
   net u: copper -> row[0].u_i

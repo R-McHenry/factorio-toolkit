@@ -377,6 +377,8 @@ Rails are left out.
   only the player's seeds) is read by the same test of the judge's that `plan_routes` makes.
   A joined net is called by the first of its nets' names; where a net added to it gives it another
   name, its standing route is read under the new one (`standing_layout`).
+  A belt that stands and is another net's in the new layout, with other items, is a warning,
+  `other-goods`, naming both nets and the cells: what lies on it stays when the new layout is laid.
   A piece two nets share (the belt of a lane pair) carries both: where one of the two is grown
   or placed again, the other is grown with it from what stands, and none of its pieces is lost.
   In `plan_routes` (and, for such a net, in `route` without a plan), before anything is placed
@@ -1731,3 +1733,5 @@ the toolkit does not hold them.
   radius about its centre, from the game's data), or none of the resource it is set to mine
   (its `resource`), naming what is there. Where none is seen and the area leaves the ground
   handed over or meets cells not yet generated, the finding says it is not known.
+  It reports each pair of underground belts or pipes whose tunnel passes under lava or empty
+  space: the game does not join their ends.
