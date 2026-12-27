@@ -1,0 +1,124 @@
+# The second district on real ground: the eastern iron field at 484,-205 (5.2M), mined and smelted beside it. World cells:
+# paste at @0,0. Ground: keystone/fields/east.ground. Compiled by keystone/bench/iron_east2_make.py.
+#   mine      x 456..507: six strips in two chains, their ore leaving east (strips turned, rot 2). Chain a (y -228..-208),
+#             53 drills; chain b (y -207..-187), the 60 drills of most ore of its 67, for a belt carries 30 a second.
+#   split     at (511,-206) a splitter that fills the steel row first; the plates take what it cannot.
+#   smelters  x 520..575: Steel<8> (y -231..-211, 30 ore a second, 360 steel a minute) and under it Plates<6> (y -209..-197, 22.5 ore a second, 1,350 plates a minute).
+#             The field gives 56 ore a second at first and some 38 after ten hours: one steel row stays full that long (to
+#             some 19 hours), a second would not for an hour; the plates get 22.5 ore a second for the first hour and 8 after ten.
+#   north edge y -236: coal in at x 510 (3 a second), steel out at x 512, plates out at x 514, a fast belt each.
+import MineHead, MineHeadW, MineSegPart from "../blocks/mine.fk"
+import Plates, Steel from "../blocks/smelter.fk"
+
+# one splitter: the north way first
+module OreSplit box (0, 0) (0, 1) {
+  b = Literal<file="ents/iron2_split.ent"> @(0, 0)
+  port na: in iron-ore @(0, 0, w)
+  port nb: in iron-ore @(0, 1, w)
+  port first: out iron-ore @(0, 0, e)
+  port rest: out iron-ore @(0, 1, e)
+  net n: na, nb -> first, rest
+}
+
+box (452, -236) (578, -182)
+
+st = Steel<n=8> @(520, -231)
+pa = Plates<n=6> @(520, -209)
+split = OreSplit @(511, -206)
+
+a0 = MineHeadW<ore=iron-ore> @(507, -208, rot 2)    # 26 drills
+a0s0 = MineSegPart<ore=iron-ore> @(505, -208, rot 2)
+a0s1 = MineSegPart<ore=iron-ore> @(498, -208, rot 2)
+a0s2 = MineSegPart<ore=iron-ore> @(491, -208, rot 2)
+a0s3 = MineSegPart<ore=iron-ore> @(484, -208, rot 2)
+a0s4 = MineSegPart<ore=iron-ore> @(477, -208, rot 2)
+a0s5 = MineSegPart<ore=iron-ore> @(470, -208, rot 2)
+a0s6 = MineSegPart<ore=iron-ore, d=0, e=0> @(463, -208, rot 2)
+net a0p0: a0s0.o -> a0.i
+net a0p1: a0s1.o -> a0s0.i
+net a0p2: a0s2.o -> a0s1.i
+net a0p3: a0s3.o -> a0s2.i
+net a0p4: a0s4.o -> a0s3.i
+net a0p5: a0s5.o -> a0s4.i
+net a0p6: a0s6.o -> a0s5.i
+a1 = MineHead<ore=iron-ore> @(507, -215, rot 2)    # 18 drills
+a1s0 = MineSegPart<ore=iron-ore, a=0, d=0, e=0> @(505, -215, rot 2)
+a1s1 = MineSegPart<ore=iron-ore> @(498, -215, rot 2)
+a1s2 = MineSegPart<ore=iron-ore> @(491, -215, rot 2)
+a1s3 = MineSegPart<ore=iron-ore> @(484, -215, rot 2)
+a1s4 = MineSegPart<ore=iron-ore> @(477, -215, rot 2)
+a1s5 = MineSegPart<ore=iron-ore, c=0, d=0, e=0> @(470, -215, rot 2)
+net a1p0: a1s0.o -> a1.i
+net a1p1: a1s1.o -> a1s0.i
+net a1p2: a1s2.o -> a1s1.i
+net a1p3: a1s3.o -> a1s2.i
+net a1p4: a1s4.o -> a1s3.i
+net a1p5: a1s5.o -> a1s4.i
+a2 = MineHead<ore=iron-ore> @(507, -222, rot 2)    # 9 drills
+a2s0 = MineSegPart<ore=iron-ore, a=0, c=0, d=0, e=0> @(505, -222, rot 2)
+a2s1 = MineSegPart<ore=iron-ore, d=0, e=0> @(498, -222, rot 2)
+a2s2 = MineSegPart<ore=iron-ore, d=0> @(491, -222, rot 2)
+a2s3 = MineSegPart<ore=iron-ore> @(484, -222, rot 2)
+net a2p0: a2s0.o -> a2.i
+net a2p1: a2s1.o -> a2s0.i
+net a2p2: a2s2.o -> a2s1.i
+net a2p3: a2s3.o -> a2s2.i
+b0 = MineHeadW<ore=iron-ore> @(507, -187, rot 2)    # 9 drills
+b0s0 = MineSegPart<ore=iron-ore, a=0, c=0, d=0, e=0> @(505, -187, rot 2)
+b0s1 = MineSegPart<ore=iron-ore, a=0, c=0> @(498, -187, rot 2)
+b0s2 = MineSegPart<ore=iron-ore, a=0, c=0> @(491, -187, rot 2)
+b0s3 = MineSegPart<ore=iron-ore, a=0, c=0> @(484, -187, rot 2)
+b0s4 = MineSegPart<ore=iron-ore, a=0, c=0> @(477, -187, rot 2)
+b0s5 = MineSegPart<ore=iron-ore, a=0, c=0, e=0> @(470, -187, rot 2)
+net b0p0: b0s0.o -> b0.i
+net b0p1: b0s1.o -> b0s0.i
+net b0p2: b0s2.o -> b0s1.i
+net b0p3: b0s3.o -> b0s2.i
+net b0p4: b0s4.o -> b0s3.i
+net b0p5: b0s5.o -> b0s4.i
+b1 = MineHead<ore=iron-ore> @(507, -194, rot 2)    # 24 drills
+b1s0 = MineSegPart<ore=iron-ore, a=0> @(505, -194, rot 2)
+b1s1 = MineSegPart<ore=iron-ore> @(498, -194, rot 2)
+b1s2 = MineSegPart<ore=iron-ore> @(491, -194, rot 2)
+b1s3 = MineSegPart<ore=iron-ore> @(484, -194, rot 2)
+b1s4 = MineSegPart<ore=iron-ore> @(477, -194, rot 2)
+b1s5 = MineSegPart<ore=iron-ore> @(470, -194, rot 2)
+b1s6 = MineSegPart<ore=iron-ore, a=0, c=0, e=0> @(463, -194, rot 2)
+net b1p0: b1s0.o -> b1.i
+net b1p1: b1s1.o -> b1s0.i
+net b1p2: b1s2.o -> b1s1.i
+net b1p3: b1s3.o -> b1s2.i
+net b1p4: b1s4.o -> b1s3.i
+net b1p5: b1s5.o -> b1s4.i
+net b1p6: b1s6.o -> b1s5.i
+b2 = MineHead<ore=iron-ore> @(507, -201, rot 2)    # 27 drills
+b2s0 = MineSegPart<ore=iron-ore> @(505, -201, rot 2)
+b2s1 = MineSegPart<ore=iron-ore> @(498, -201, rot 2)
+b2s2 = MineSegPart<ore=iron-ore> @(491, -201, rot 2)
+b2s3 = MineSegPart<ore=iron-ore> @(484, -201, rot 2)
+b2s4 = MineSegPart<ore=iron-ore> @(477, -201, rot 2)
+b2s5 = MineSegPart<ore=iron-ore> @(470, -201, rot 2)
+b2s6 = MineSegPart<ore=iron-ore, e=0> @(463, -201, rot 2)
+net b2p0: b2s0.o -> b2.i
+net b2p1: b2s1.o -> b2s0.i
+net b2p2: b2s2.o -> b2s1.i
+net b2p3: b2s3.o -> b2s2.i
+net b2p4: b2s4.o -> b2s3.i
+net b2p5: b2s5.o -> b2s4.i
+net b2p6: b2s6.o -> b2s5.i
+net am1: a1.o -> a0.more
+net am2: a2.o -> a1.more
+net bm1: b1.o -> b0.more
+net bm2: b2.o -> b1.more
+
+port coal: in coal @(510, -236, n) rate=3.0/s
+port steel: out steel-plate @(512, -236, n) rate=6/s
+port plates: out iron-plate @(514, -236, n) rate=22.5/s
+
+net ore_a: a0.o -> split.na
+net ore_b: b0.o -> split.nb
+net ore_s: split.first -> st.ore
+net ore_p: split.rest -> pa.ore
+net fuel: coal -> st.coal, pa.coal
+net stl: st.out -> steel
+net pla: pa.out -> plates

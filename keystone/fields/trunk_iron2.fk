@@ -1,0 +1,29 @@
+# The trunk of the second eastern iron district (fields/iron_east2.fk). World cells: paste at @0,0. Ground:
+# keystone/fields/middle.ground and east.ground. Compiled by keystone/bench/trunk_iron2_make.py.
+#   plates  from the district (514,-237) to the head of the bus: the free place of the iron join at row -296, entered from
+#           the east. The place at row -290 stays free.
+#   steel   from the district (512,-237) to the steel trunk of the first district where it runs west along row -213: a
+#           belt into its south side at x 440. The steel group is one belt on the bus and has no join; a side entry adds
+#           to it and changes no standing piece. The first district's steel rides the north lane, this the south one.
+#   coal    from the west end of the power plant's coal belt, which is open at (130,-190): this belt goes on from there, so
+#           the smelters get what the boilers leave, and the plant is served first.
+module Way<rate = 30> box (0, 0) (0, 0) {
+  b = Literal<file="ents/cuwest_way.ent"> @(0, 0)
+  port i: in iron-plate @(0, 0, w)
+  port o: out iron-plate @(0, 0, e)
+  net n: i -> o
+}
+
+box (64, -340) (578, -184)
+
+port plates: in iron-plate @(514, -237, s) rate=22.5/s
+port steel: in steel-plate @(512, -237, s) rate=6/s
+port plant_coal: in coal @(129, -190, e) rate=3.0/s
+
+port join: out iron-plate @(80, -296, w) rate=22.5/s
+port steel_bus: out steel-plate @(440, -212, n) rate=6/s
+port coal: out coal @(510, -237, s) rate=3.0/s
+
+net pl: plates -> join
+net st: steel -> steel_bus
+net co: plant_coal -> coal
