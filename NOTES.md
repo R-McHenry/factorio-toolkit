@@ -5784,3 +5784,13 @@ Written on a copy of `15e7b46`, not committed. No game was needed but for the me
 - **Mended:** a file that imports a name it defines itself (`Refinery` importing `Refinery`) ended in a RecursionError; it is refused with both lines (M2).
 - The toolkit counts 60 water a second to a boiler; the game's boilers took 6 (`keystone/bench/steam_stat.lua`). Not mended yet.
 - A piece pasted from a file of its own beside a standing one is not wired to it; pasting a file that holds both is.
+
+## Cells a route must leave alone (Z5, S6)
+
+- **Z5, mended:** a search leaves a net's own end cells open to it, so a kept-off cell just outside an edge port was built on and the
+  design judged complete. Such a net is now skipped before the search (`route._refuse_kept`), with a finding naming port and cell;
+  `kept-off` is the finding of the last guard, on any piece a call placed on such a cell.
+- A standing route with a piece on a newly kept-off cell is discarded and routed anew, not patched: patched, the legs outside a
+  module the net is cut at stayed where they were.
+- **S6, mended:** nets not in a call (`only`, `skip`, another unit) had no hold on their port cells, and routes ran through them
+  (`unit._port_cells`).

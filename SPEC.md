@@ -402,7 +402,9 @@ Rails are left out.
 - **S5.** `hold` marks a net's whole current route as the player's; `unhold` gives it back. A
   held route is checked like seeds are: the toolkit completes it only when it does not
   connect. `fk seeds` prints a route as `seed` lines for the source.
-- **S6.** A player who wants a net left entirely alone skips it in the make script.
+- **S6.** A player who wants a net left entirely alone skips it in the make script. The cells
+  its edge ports need are left free by the routes of the other nets, so it can still be routed
+  afterwards; the same holds for every net a call does not route.
 - **S7.** Patching a piece the toolkit placed seeds that piece. So does a seed written where a
   piece the toolkit placed for the same net stands: the seed stands in its place.
 
@@ -1678,7 +1680,10 @@ the toolkit does not hold them.
 - **Z4.** No step reads a terrain file on its own, and the toolkit draws no conclusion from
   one. Turning terrain into cells to stay off is the script's own code.
 - **Z5.** The router and the covers take a set of cells to stay off, as an option (B19). They
-  place nothing on those cells.
+  place nothing on those cells. A net whose own end needs a piece on one (the cell just outside
+  a module's edge port, the cell of a port of the design, a drill's drop) is not routed: it is
+  reported unrouted, with the port and the cell. A standing route of the toolkit's with a piece
+  on such a cell is not kept: the net is routed anew.
 - **Z6.** The toolkit answers from measured facts where the game lets a piece stand on such
   ground, by calls of the API: no piece may stand with its footprint on a cell a cliff occupies
   (the toolkit holds this for every kind, though the game lets some kinds graze one); an

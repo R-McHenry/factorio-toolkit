@@ -126,5 +126,5 @@ class Options:
 
 # TEST: P2 with default options only inserters are tried
 # TEST: H3 sharing can be turned off for a net, a module and a compile
-# TEST: Z5 no route piece stands on a keep_off cell
+# TEST: Z5 no route piece stands on a keep_off cell (tests/test_router_keep_off_ends.py)
 # TEST: B19 no option is a string of words

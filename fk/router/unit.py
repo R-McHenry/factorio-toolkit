@@ -109,7 +109,7 @@ def _carried_key(car, plan, unit, nets, records):
         car.asks.rows, tuple(sorted((n, a) for n, a in car.asks.nets.items())),
         tuple(sorted((n, s) for n, s in car.net_settings.items())),
         car.hands_allow, car.ug, tuple(sorted(car.costs.items())), car.limit, car.bounds,
-        tuple(sorted(car.blocked)), tuple(sorted(car.no_ground)),
+        tuple(sorted(car.blocked)), tuple(sorted(car.kept_off)), tuple(sorted(car.no_ground)),
         tuple(sorted(car.no_underground)), tuple(sorted(car.ug_ends)),
         tuple(sorted(car.stale.items())),
         tuple(sorted((n, pieces(v)) for n, v in car.patch.items())),
@@ -148,10 +148,24 @@ def prepare(design, layout, table, unit: str, nets, records, options, catalog=No
                               for xy, name, h, kind in obs.ug_ends),
             ),
         )
-    gs = [g for g in st.groups(design, layout, table, units) if g.name in set(nets)]
+    every = st.groups(design, layout, table, units)
+    gs = [g for g in every if g.name in set(nets)]
     car = pose(design, layout, table, options, catalog, gs, plan)
+    others = _port_cells(g for g in every if g.name not in set(nets))
+    car.blocked = frozenset(car.blocked) | others
     key = _carried_key(car, plan, unit, nets, records)
     return Prepared(key, car, layout, plan, options, sub, back)
+
+
+def _port_cells(groups) -> frozenset:
+    """The cell each edge port of ``groups`` needs its net's piece on (M16). A call holds the
+    ports of the nets it does not search (``only``, ``skip``, another unit's) shut to the nets
+    it does, as it holds its own nets' ends from each other: a route through one leaves that
+    net no way to its port afterwards."""
+    # TEST: S6 tests/test_router_keep_off_ends.py
+    from ..judge.flat import across
+    return frozenset(tuple(c.edge[0]) if c.inner else tuple(across(c.edge))
+                     for g in groups for c in g.conns if c.edge is not None)
 
 
 def route_unit(design, layout, table, unit: str, nets, records, options, stop=None,
@@ -264,7 +278,8 @@ def _call(car: Call, options, stop, progress):
                 hand_size=tuple(_force.hands()),        # F2: the stated force
                 costs=car.costs or None, net_settings=car.net_settings, asks=car.asks,
                 kept_seeds=rows(car.kept_seeds), hands_allow=car.hands_allow,
-                no_underground=car.no_underground, ug_ends=car.ug_ends)
+                no_underground=car.no_underground, ug_ends=car.ug_ends,
+                kept_off=car.kept_off)
     except _Stopped:
         return None, landed, True
     finally:

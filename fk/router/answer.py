@@ -148,6 +148,20 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
     layout = src.with_entities(add=entities.values(), remove=drop)
     layout = layout._replace(nets=tuple(sorted(set(layout.nets) | searched)))
 
+    found_off = []
+    # Z5, the last guard: no piece of the toolkit's stands on a cell kept off, whatever placed it
+    if car.kept_off:
+        for k, e in sorted(layout.entities.items()):
+            if owner_kind(e.owner) != "net" or e.owned_by == "player" \
+                    or not set(_owner_nets(e.owner)) & searched:     # (another call's to judge)
+                continue
+            on = sorted(set(layout.cells(car.cat, e)) & car.kept_off)
+            if on:
+                x, y = on[0]
+                found_off.append(Finding(
+                    "kept-off", e.owner[1:], f"{k} ({e.name}) stands on the kept-off cell "
+                    f"{x},{y} (Z5)", step="route"))
+
     def each(n):
         # a lane pair's carried net ``A|B`` is both its groups' (F1, H1), a pair of two parts
         # both the parts' groups (pass 55)
@@ -164,7 +178,8 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
         # module's area says so, with the module, beside what it would need
         held = sorted({getattr(car.flat.nets.get(c), "scope", "") or "" for c in regions
                        if group_of.get(c, c) == n or c == n} - {""})
-        if held and "held to the area" not in failed[n]:
+        kept = "kept-off cell" in failed[n]     # Z5: no room or way of the net's would change it
+        if held and not kept and "held to the area" not in failed[n]:
             failed[n] = (f"{failed[n]}; it is held to the area of {', '.join(held)} (M14), so "
                          "it has only the room inside that box")
         # M14 (card 0032): a net shut out of a module's box it would cross says so: the boxes
@@ -186,7 +201,7 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
                 if any(bx[0] <= x <= bx[2] and bx[1] <= y <= bx[3] for x, y in area):
                     boxes.add(path)
         boxes = {b for b in boxes if not any(b.startswith(a + "/") for a in boxes)}
-        if boxes and "shut out of" not in failed[n]:
+        if boxes and not kept and "shut out of" not in failed[n]:
             failed[n] = (f"{failed[n]}; it is shut out of the area of {', '.join(sorted(boxes))} "
                          "(M14): a net written outside a module reaches it only at its edge "
                          "ports, unless the script names it in Options.cross")
@@ -195,7 +210,7 @@ def read(car: Call, res, landed, unit: str, plan=None, stopped=False):
     kept = {g for n in (getattr(res, "kept", ()) or ()) for g in each(n)}
     patched = {g for n in (getattr(res, "patched", {}) or {}) for g in each(n)}
     again = {g: w for n, w in (getattr(res, "again", {}) or {}).items() for g in each(n)}
-    recs, found = [], list(car.found)
+    recs, found = [], list(car.found) + found_off
     cat = car.cat
     for name in sorted(car.kept_whole - set(car.groups) - set(car.failed)):
         recs.append(RouteRec(name, KEPT, unit, tuple(sorted(by_net.get(name, ()))), reason=(

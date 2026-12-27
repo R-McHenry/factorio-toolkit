@@ -4444,7 +4444,7 @@ class _Buckets:
 def route_layout(flat, lay, cat, bounds=None, limit=60000, blocked=(), patch=None, ug=None,
                  on_net=None, on_reach=None, seeds=None, keep=(), stale=None, hand_size=None,
                  costs=None, net_settings=None, asks=None, kept_seeds=None,
-                 hands_allow=None, no_underground=(), ug_ends=()) -> Routed:
+                 hands_allow=None, no_underground=(), ug_ends=(), kept_off=()) -> Routed:
     """Route every net of ``flat`` that has no carriers in ``lay`` yet (``_route_layout``) under
     the settings of this call (one ``routesettings.RouteCtx``, ``route_ctx``; no module global is
     set, so nothing is put back on return). ``fk.router.unit`` calls it with a posed problem
@@ -4452,6 +4452,8 @@ def route_layout(flat, lay, cat, bounds=None, limit=60000, blocked=(), patch=Non
 
     - ``bounds`` (x0, y0, x1, y1, the last column and row left out) limits the search;
       ``blocked``: ground no carrier may use; ``limit``: the work each search may do (U5).
+      ``kept_off``: the cells of ``blocked`` nothing may be built on at all (Z5): a net one of
+      whose own ends needs a new piece there is not searched (``_refuse_kept``).
     - ``patch``: {net: its committed carriers} grown, kept or placed again (``_standing``, S2);
       ``stale``: {net: why} of those the judge says fall short; ``keep``: the nets of ``patch``
       never placed again whole; ``seeds``: {net: the player's pieces it grows through} (S4);
@@ -4475,7 +4477,7 @@ def route_layout(flat, lay, cat, bounds=None, limit=60000, blocked=(), patch=Non
         net_settings = wordsmod.resolve(flat)
     policy = dict(on_net=on_net, on_reach=on_reach, seeds=dict(seeds or {}),
                   keep=frozenset(keep or ()), stale=dict(stale or {}), asks=asks,
-                  kept_seeds=dict(kept_seeds or {}))
+                  kept_seeds=dict(kept_seeds or {}), kept_off=frozenset(kept_off or ()))
     global _EXTRA_NO_UG, _EXTRA_UG_ENDS
     prev_no_ug, prev_ug_ends = _EXTRA_NO_UG, _EXTRA_UG_ENDS
     _EXTRA_NO_UG = frozenset(no_underground or ())
@@ -4637,7 +4639,7 @@ def ug_open(k):
 
 def _route_layout(flat, lay, cat, bounds, limit=60000, blocked=(), patch=None, on_net=None,
                   on_reach=None, seeds=None, keep=frozenset(), stale=None, asks=None,
-                  kept_seeds=None, *, ctx) -> Routed:
+                  kept_seeds=None, kept_off=frozenset(), *, ctx) -> Routed:
     """Route every net of ``flat`` that has no carriers in ``lay`` yet; -> Routed.
 
     5.0 (PLAN-ROUTER step 6, one contract): a net whose carriers are in ``lay`` already (a held
@@ -4689,6 +4691,7 @@ def _route_layout(flat, lay, cat, bounds, limit=60000, blocked=(), patch=None, o
         job.even = any(getattr(flat.nets.get(m), "mode", None) == "balance"
                        for m in fkpmod.net_names(name) or [name])
     terrain = frozenset(tuple(t) for t in blocked)
+    refused = _refuse_kept(flat, cat, lay, js, kept_off)
     region_of = _regions_of(flat)
     have = {e.owner[1:] for e in lay.entities.values() if e.owner.startswith("~")}
     patch = {n: ents for n, ents in (patch or {}).items() if n in js and n not in have}
@@ -5579,7 +5582,7 @@ def _route_layout(flat, lay, cat, bounds, limit=60000, blocked=(), patch=None, o
     # a net skipped for a design error (a drill's drop tile occupied) is reported with it,
     # not as a bare failure
     for net, job in js.items():
-        if job.skip and job.skip.startswith("drop:") and net not in failed:
+        if job.skip and (net in refused or job.skip.startswith("drop:")) and net not in failed:
             failed[net] = job.skip
     return Routed(new, lines, sorted(set(added) | abut), failed, kept, passes, patched, again,
                   known, {}, sorted(through), pressure, levels, rides=rides, left=[],
@@ -5740,6 +5743,54 @@ def _crossings(flat):
     """{(from tile, to tile)}: the edges a belt crosses at a port; a route's belt may point across
     one into the other side's belt (2.0.48)."""
     return frozenset((tuple(pe.src), tuple(pe.dst)) for pe in _ports(flat).values())
+
+
+def _refuse_kept(flat, cat, lay, js, kept_off) -> set:
+    """Z5: the nets of ``js`` one of whose own ends needs a piece on a cell of ``kept_off``: the
+    belt or pipe at a port (the cell just outside a module's edge port, M16), the belt behind or
+    before a named belt, a drill's drop. A search leaves a net's own end cells open to it
+    (``_ground``), so such a net is skipped here, with the port and the cell, and never
+    searched. A cell something of ``lay`` already stands on is no new piece. -> their names."""
+    # TEST: Z5 tests/test_router_keep_off_ends.py
+    if not kept_off:
+        return set()
+    stood = None
+    out = set()
+    for net, job in js.items():
+        if job.skip is not None or _abuts(job):
+            continue
+        ends = [(owner, row[1][0]) for owner, rows in job.anchors.items()
+                for row in rows if len(row) == 2]
+        ends += [(key, t) for key, t in job.drops.items()]
+        if job.fluid:
+            # a fluid end is lost only where every connection of its box is kept off (a tank
+            # has several, and a pipe stands at one)
+            for key, _item, _side, box in _fluid_plugin()._ends(flat, lay, cat, net):
+                at = [c.target for c in box.conns if c.type == "normal"]
+                if at and all(tuple(t) in kept_off for t in at):
+                    ends += [(key, t) for t in at]
+        hit = sorted({(who, tuple(t)) for who, t in ends if tuple(t) in kept_off})
+        if not hit:
+            continue
+        if stood is None:
+            stood = {t for e in lay.entities.values() for t in fkpmod.tiles_of(cat, e)}
+        hit = [(who, t) for who, t in hit if t not in stood]
+        if hit:
+            # (the cell is followed by a space: ``unit._unframed`` turns it back, G26)
+            said = "; ".join(f"its end at {_port_named(who)} needs a piece on the kept-off cell "
+                             f"{t[0]},{t[1]} (Z5)" for who, t in hit)
+            job.skip = f"{said}: nothing is built there, so free the cell or move the port"
+            out.add(net)
+    return out
+
+
+def _port_named(owner: str) -> str:
+    """The port an end of a job is called by, from its anchor's name (``@tap.i0#in.p``: the port
+    ``tap.i0``; ``@.a#in.p``: the design's port ``a``)."""
+    if not owner.startswith("@"):
+        return owner
+    name = owner[1:].removesuffix(".p").removesuffix("/p")
+    return name.removesuffix("#in").removesuffix("#out").lstrip(".")
 
 
 def _abuts(job):

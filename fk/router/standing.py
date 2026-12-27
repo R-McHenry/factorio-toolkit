@@ -516,6 +516,10 @@ def plan(design, layout, table, options, judge_net, units=(), catalog=None, unit
         judge_net = judge_for(lay)
     unrouted = set(design.unroute)
     out, judged_cache = {}, {}
+    off = set(options.keep_off) | set(options.obstacles.blocked)
+    if off and catalog is None:
+        from ..facts.catalog import Catalog
+        catalog = Catalog.load()
     for g in gs:
         n = g.name
         if _matches(n, g.parts, options.skip):
@@ -549,6 +553,13 @@ def plan(design, layout, table, options, judge_net, units=(), catalog=None, unit
         if not route or (player and not mine and _all_seeds(player)):
             # S2 S3 S4: nothing of its own stands, or only the player's seeds: read as it stands
             out[n] = _as_it_stands(g, n, route, judge_net, judged_cache)
+            continue
+        if off and any(set(lay.cells(catalog, e)) & off for e in mine):
+            # Z5: a cell now kept off: the toolkit's pieces are not kept, the net is routed anew
+            # (patched, the standing legs outside a module it is cut at stayed where they were)
+            lay = discard(lay, n)
+            out[n] = (SEEDED if player else FRESH,
+                      "a piece of its standing route was on a kept-off cell: routed anew (Z5)")
             continue
         ok = _judge(judge_net, n, judged_cache)
         if ok:

@@ -8,8 +8,8 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 211 |
-| Tests | 2283 |
+| Test files | 212 |
+| Tests | 2291 |
 | Of them xfail | 1 |
 | Tests naming no id | 56 |
 | Promises in SPEC.md | 300 |
@@ -26,7 +26,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 4. Nets | 14 | 14 | 0 | 118 |
 | 5. Asks | 9 | 9 | 0 | 75 |
 | 6. Judging and the verdict | 10 | 10 | 0 | 126 |
-| 7. What stands | 7 | 7 | 0 | 66 |
+| 7. What stands | 7 | 7 | 0 | 67 |
 | 8. Sharing a belt | 4 | 4 | 0 | 50 |
 | 9. Reuse | 6 | 6 | 0 | 43 |
 | 10. The make script | 33 | 30 | 3 | 249 |
@@ -39,7 +39,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 17. The language | 47 | 46 | 1 | 328 |
 | 18. Working with a game | 23 | 23 | 0 | 273 |
 | 19. Circuits | 20 | 18 | 2 | 98 |
-| 20. Terrain | 9 | 7 | 2 | 65 |
+| 20. Terrain | 9 | 7 | 2 | 72 |
 
 ## By promise
 
@@ -153,7 +153,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | S3 | 15 | test_compile_p26_promises.py (1), test_corpus_p39_bus.py (1), test_covers_power.py (1), test_design_p29_seeds_add_net.py (1), test_judge_bare_ports.py (1), test_p59_hand_standing_line.py (1), test_router_calls.py (2), test_router_fluid_player.py (4), test_router_hand_line.py (1), test_router_p40_tier_floor.py (1), test_router_p44_hand_other_belt.py (1) |
 | S4 | 15 | test_design_p29_seeds_add_net.py (2), test_design_p44_port_edge.py (1), test_design_power_search_edit.py (2), test_lang_parser.py (3), test_router_calls.py (1), test_router_p39_already_routed.py (1), test_router_p40_seed_reach.py (3), test_router_p57_cut_every_port.py (1), test_router_pass18_h4_seeds.py (1) |
 | S5 | 6 | test_design_power_search_edit.py (1), test_lang_parser.py (1), test_router_calls.py (3), test_router_p39_already_routed.py (1) |
-| S6 | 1 | test_router_calls.py (1) |
+| S6 | 2 | test_router_calls.py (1), test_router_keep_off_ends.py (1) |
 | S7 | 12 | test_compile_p29_patch_targets.py (1), test_router_p39_already_routed.py (2), test_s7_patch_seed.py (9) |
 
 ### 8. Sharing a belt
@@ -439,7 +439,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | Z2 | 12 | test_game_live_p26.py (1), test_game_live_p29.py (1), test_game_memory.py (1), test_terrain_p26.py (6), test_terrain_p29_cliffs.py (3) |
 | Z3 | 3 | test_facts_p30_cliffs_pumps.py (1), test_terrain_p26.py (2) |
 | Z4 | 6 | test_facts_p30_cliffs_pumps.py (1), test_terrain_p26.py (5) |
-| Z5 | 7 | test_covers_power.py (2), test_covers_robots_beacons.py (3), test_router_calls.py (1), test_terrain_p26.py (1) |
+| Z5 | 14 | test_covers_power.py (2), test_covers_robots_beacons.py (3), test_router_calls.py (1), test_router_keep_off_ends.py (7), test_terrain_p26.py (1) |
 | Z6 | - | - |
 | Z7 | 2 | test_facts_p62_platform.py (2) |
 | Z8 | - | - |
@@ -612,6 +612,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_router_grow_bus.py | 1 | 0 | - | N6 S2 |
 | test_router_hand_line.py | 1 | 0 | M17 S3 | M17 N1 S3 |
 | test_router_join_place.py | 1 | 0 | - | N6 |
+| test_router_keep_off_ends.py | 8 | 0 | S6 Z5 | S6 Z5 |
 | test_router_obstacles.py | 3 | 0 | - | - |
 | test_router_open_exit.py | 1 | 0 | A9 | A9 |
 | test_router_p26_balance_lane.py | 5 | 0 | C2 G1 N3 | C2 N2 N3 N4 |

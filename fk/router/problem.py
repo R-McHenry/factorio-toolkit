@@ -146,6 +146,7 @@ class Call:
     inside_notes: dict = field(default_factory=dict)
     kept_whole: set = field(default_factory=set)    # groups whose every part is kept inside
     found: list = field(default_factory=list)       # findings of the posing (B9: an inside part placed again)
+    kept_off: frozenset = frozenset()   # cells nothing may be built on (Z5): no net's end either
 
 
 # -- posing a call ---------------------------------------------------------------------------------
