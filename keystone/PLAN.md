@@ -39,13 +39,36 @@ So the ground to take first is a band from the western copper to the eastern iro
 
 Set aside: the east (528..1008, -272..288) has more ore, but fifty nests, no oil near, and the kit is not there.
 
+## The bus
+
+It runs south from y 20, its west edge at x 120. Groups of four places with two free between, so that an underground reaches across any group. The places are given for phase two at once; what is built first is less. Belts are fast ones (30 a second) at first and express (45) where a lane fills up.
+
+| places | carries | laid first | as built in phase two |
+|---|---|---|---|
+| 4 | iron | 3 | 1.5 belts past the circuits |
+| 4 | copper | 2 | 2.2 past the circuits |
+| 4 | green circuits | 1 | 2.0 |
+| 2 + 2 | steel, plastic | 1, 1 | 0.9, 1.0 |
+| 2 + 1 + 1 | red circuits, processing units, structures | 1, -, - | 0.4, under 0.1 each |
+| 2 + 2 | stone and brick, coal | 1, 1 | 0.8, 0.6 |
+| 8 | nothing: kept free, on the east side | - | whatever we find out |
+
+Every supply joins its own lanes at the head, from however many places it is made in, and is balanced there, so that no user hangs on one maker. Circuits stand east of the bus from x 175 in rows of two cells, growing south; they take their iron and copper before the bus begins.
+
 ## How we work
 
 The plan and what a block has to do are written here, by me. Building the blocks and running the tests goes to helpers, who bring back numbers and whatever surprised them, and mend nothing on the way. The game answers one question at a time, on whatever ground suits the question, and the answer changes this plan; then the save is done with. Whole bases now and then, on free items, to see if the plan holds together. The full run comes last.
 
 ## What I do not know yet
 
-- **How the lanes lie**: how many of each at first, how many places kept free beside them, and where each supply joins.
-- **How one supply grows in place**: circuits from 300 red a minute to 1,000 without tearing anything down.
+- **How a supply's many makers join its lanes** without one starving another, and what a lopsided or thin feed does to a block. Nothing benched so far had less than full belts.
 - **Where the oil comes from.** Phase two asks for some 630 crude a second as built, half of it known need; a well starts near ten and sinks to two. Wells carry phase one. After that: coal made into oil (it wants Vulcanus's packs), modules that make more plastic of the same gas, or both.
 - **How many chunks a ship catches**, parked and flying. The size of the ship and its yard hang on it.
+
+## The blocks
+
+Each is one shared supply, or a small user of them; each grows at its open end. Made on a bench, on full belts and ground given free:
+
+| block | what it is | measured |
+|---|---|---|
+| `blocks/circuits.fk` `Circuits<n>` | green circuits; a cell is 18 x 22, 720 a minute, 6 MW; two cells to a row of fast belts, more rows below | 720, 1,440, 2,880 a minute at 1, 2 and 2 x 2 cells; the second cell added to a running first and nothing of it touched |
