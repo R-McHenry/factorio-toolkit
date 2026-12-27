@@ -8,10 +8,14 @@ from fk.api import technologies
 C = Catalog.load(); T = technologies()
 SPARE = 2.0      # built to twice what is known: the first attempt found a need nobody had listed every few hours
 BLUE = 45      # a blue belt, things a second
-SUPPLIES = "iron-plate copper-plate steel-plate plastic-bar electronic-circuit advanced-circuit processing-unit low-density-structure stone coal petroleum-gas".split()
+SUPPLIES = "iron-plate copper-plate steel-plate plastic-bar electronic-circuit advanced-circuit processing-unit low-density-structure stone coal petroleum-gas light-oil".split()
 STOP = {"iron-plate", "copper-plate", "stone", "coal", "petroleum-gas", "light-oil", "heavy-oil", "water", "steam", "crude-oil", "uranium-238", "uranium-235"}      # taken as they come; steel is counted, and the iron in it
 PACK = lambda n, *kinds: {f"{k}-science-pack": n for k in kinds}
 ROCKET = {"low-density-structure": 50, "processing-unit": 50, "rocket-fuel": 50}
+OTHER = {"solid-fuel": "solid-fuel-from-light-oil"}      # made by a recipe of another name
+def crude(gas, light):
+    """Crude a minute for so much gas and light oil: advanced refining, 100 to 25 heavy, 45 light and 55 gas, all heavy cracked (40 to 30), the light left over cracked too (30 to 20)."""
+    return max((gas + light * 2 / 3) / .975 * 1, light / .6375)
 def times(n, d): return {k: v * n for k, v in d.items()}
 # (phase, use, things a minute). Science at sixty a minute; a launch is fifty of each part.
 USES = [
@@ -35,13 +39,14 @@ USES = [
   ("3", "platform floor for a ship that makes its own ammunition", {"space-platform-foundation": 30}),
 ]
 PHASE = {"1": "Land: from the first oil to the first rocket", "2": "Planets: launches, every pack of home", "3": "The ship"}
+def b2(v): return f"{v * SPARE / 60 / BLUE:.1f}"
 def split(goods):
     """{item: how many a minute pass through}, every step of the way down counted once."""
     out = defaultdict(float)
     def go(item, n):
         out[item] += n
         if item in STOP: return
-        r = C.recipe(item) if C.has_recipe(item) else None
+        k = OTHER.get(item, item); r = C.recipe(k) if C.has_recipe(k) else None
         if not r: LOST.add(item); return
         made = next((p.get("amount", 1) for p in r["products"] if p["name"] == item), 1)
         for i in r["ingredients"]: go(i["name"], n * i["amount"] / made)
@@ -71,6 +76,10 @@ if __name__ == "__main__":
             if t: o.append(f"| {s.replace('-', ' ')} | {n(t)} | **{n(t * SPARE)}** | " + ", ".join(f"{u.split(':')[0] if 'science' not in u else u} {100 * v / t:.0f} %" for v, u in us[:3] if v / t > .04) + " |")
         t = {i: sum(d.get(i, 0) for _, d in by[p]) for i in ("iron-plate", "steel-plate", "copper-plate")}
         iron = t["iron-plate"] - 5 * t["steel-plate"]; b = lambda v: f"{v * SPARE / 60 / BLUE:.1f}"
+        gas, light = (sum(d.get(i, 0) for _, d in by[p]) for i in ("petroleum-gas", "light-oil"))
+        o += ["", f"Oil: {n(crude(gas, light) * SPARE / 60)} crude a second as built."]
+        g, r_ = (sum(d.get(i, 0) for _, d in by[p]) for i in ("electronic-circuit", "advanced-circuit"))
+        o += ["", f"Green circuits: the copper and iron that go into them fill {b2(g * 2.5)} blue belts, the circuits themselves {b2(g)}. Copper that goes elsewhere: {b2(sum(d.get('copper-plate', 0) for _, d in by[p]) - g * 1.5)}."]
         o += ["", f"On blue belts, as built: {b(t['iron-plate'])} of iron if all of it travels as plates; with steel smelted at the patches **{b(iron)} of iron and {b(t['steel-plate'])} of steel**; {b(t['copper-plate'])} of copper.", ""]
     k, units, packs = research()
     o += ["## The whole research", "", f"{k} technologies, {units:,.0f} units, {units / 60:,.0f} minutes of packs at sixty: " + ", ".join(f"{i.replace('-science-pack', '')} {v:,.0f}" for i, v in sorted(packs.items(), key=lambda q: -q[1])) + ".", ""]

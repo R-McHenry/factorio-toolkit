@@ -16,6 +16,10 @@ Written by `supplies.py` from the uses it lists and the game's recipes, plain, w
 | coal | 272 | **543** | science: military 37 %, science: red, green, blue 33 %, land 29 % |
 | petroleum gas | 4,190 | **8,380** | science: red, green, blue 54 %, land 36 %, robots 11 % |
 
+Oil: 143 crude a second as built.
+
+Green circuits: the copper and iron that go into them fill 1.0 blue belts, the circuits themselves 0.4. Copper that goes elsewhere: 0.3.
+
 On blue belts, as built: 2.8 of iron if all of it travels as plates; with steel smelted at the patches **1.9 of iron and 0.2 of steel**; 1.0 of copper.
 
 ## 2. Planets: launches, every pack of home
@@ -33,6 +37,11 @@ On blue belts, as built: 2.8 of iron if all of it travels as plates; with steel 
 | stone | 1,000 | **2,000** | science: the six of home 70 %, science: military 20 %, building, planets' goods with it 10 % |
 | coal | 812 | **1,624** | science: the six of home 64 %, thirty launches an hour 14 %, science: military 12 % |
 | petroleum gas | 16,602 | **33,205** | science: the six of home 74 %, thirty launches an hour 15 %, building, planets' goods with it 4 % |
+| light oil | 2,750 | **5,500** | thirty launches an hour 100 % |
+
+Oil: 630 crude a second as built.
+
+Green circuits: the copper and iron that go into them fill 5.0 blue belts, the circuits themselves 2.0. Copper that goes elsewhere: 2.2.
 
 On blue belts, as built: 7.9 of iron if all of it travels as plates; with steel smelted at the patches **3.5 of iron and 0.9 of steel**; 5.2 of copper.
 
@@ -51,6 +60,11 @@ On blue belts, as built: 7.9 of iron if all of it travels as plates; with steel 
 | stone | 900 | **1,800** | science: the six of home 78 %, science: military 22 % |
 | coal | 908 | **1,816** | science: the six of home 57 %, sixty launches an hour 25 %, science: military 11 % |
 | petroleum gas | 18,694 | **37,388** | science: the six of home 66 %, sixty launches an hour 26 %, building 4 % |
+| light oil | 5,500 | **11,000** | sixty launches an hour 100 % |
+
+Oil: 764 crude a second as built.
+
+Green circuits: the copper and iron that go into them fill 6.0 blue belts, the circuits themselves 2.4. Copper that goes elsewhere: 2.7.
 
 On blue belts, as built: 8.9 of iron if all of it travels as plates; with steel smelted at the patches **3.5 of iron and 1.1 of steel**; 6.3 of copper.
 
@@ -60,4 +74,4 @@ On blue belts, as built: 8.9 of iron if all of it travels as plates; with steel 
 
 Home's packs alone take 1.2 million iron plates and 0.9 million copper.
 
-Taken as they come, no recipe followed: iron-ore, solid-fuel, yumako-mash.
+Taken as they come, no recipe followed: iron-ore, yumako-mash.
