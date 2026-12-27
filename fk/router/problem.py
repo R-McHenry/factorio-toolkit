@@ -246,6 +246,43 @@ def _outside_standing(design, table, layout, cat, g0, parts, inside_keys, own, c
     return out
 
 
+def _legs_of(design, layout, cat, parts, keys) -> dict:
+    """{key: part name} of the player's pieces ``keys`` of a cut group (S5): each run of them that
+    joins is the part's whose ends it stands on, where it stands on the ends of one part alone."""
+    from ..judge import carriers as carriersmod
+    from ..judge import flat as fl
+    keys = {k for k in keys if k in layout.entities}
+    at = {c: k for k in keys for c in layout.cells(cat, layout.entities[k])}
+    graph = carriersmod.graph(layout, cat)
+    near = {}
+    for a, b in [(a, b) for a, to in graph.succ.items() for b, _via in to] + [
+            (a[0], b[0]) for a, b, _via in graph.joins]:
+        near.setdefault(a, set()).add(b)
+        near.setdefault(b, set()).add(a)
+    touch = {}                              # a piece on an end -> the parts it is an end of
+    for base, gp in parts:
+        for c in gp.conns:
+            if c.edge is not None:
+                cell = tuple(c.edge[0]) if c.inner else tuple(fl.across(c.edge))
+                if cell in at:
+                    touch.setdefault(at[cell], set()).add(base)
+    out, seen = {}, set()
+    for first in sorted(keys):
+        if first in seen:
+            continue
+        run, todo = set(), [first]
+        while todo:
+            k = todo.pop()
+            if k not in run:
+                run.add(k)
+                todo.extend(x for x in near.get(k, ()) if x in keys)
+        seen |= run
+        whose = set().union(*(touch.get(k, set()) for k in run))
+        if len(whose) == 1:
+            out.update(dict.fromkeys(run, next(iter(whose))))
+    return out
+
+
 def _standing_parts(design, table, layout, cat, g0, parts, joint, own, cellsets):
     """Every part of cut group ``g0`` that its standing pieces may still carry (S2, N6)."""
     inside = _inside_standing(design, table, layout, cat, g0, parts, joint, own, cellsets)
@@ -618,6 +655,8 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
     # S4 M14 (pass 57): a seeded group is cut and shut as any other; each seed of the player's
     # goes to the search with the part whose box it stands in (the innermost part's whose
     # module's area holds it; the outermost part's otherwise), named by that part, so a part never
+    # (legs of a bus stand in no module's area: a run of seeds that reaches one leg's ends and no
+    # other's is that leg's, S5)
     # places over a seed it was not told of
     # TEST: S4 M14 tests/test_router_p57_cut_every_port.py a seed inside the box is the inside
     #       part's
@@ -634,14 +673,19 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
         areas.sort(key=lambda r: -r[0])
         outer = min(plist, key=lambda bg: (bg[1].scope.count("/") + 1 if bg[1].scope else 0))[0]
         rows_ = seeds.pop(gname)
+        legs = _legs_of(design, layout, cat, plist, {e.key for e in originals.get(gname, ())})
         for e in rows_:
-            base = next((b for _d, b, a in areas if a is not None and tuple(e.cell) in a), outer)
+            base = legs.get(e.key) or next(
+                (b for _d, b, a in areas if a is not None and tuple(e.cell) in a), outer)
             attrs = dict(e.attrs)
             v = attrs.get("net")
             if isinstance(v, str):
                 attrs["net"] = "|".join("+".join(base if x == gname else x for x in lane.split("+"))
                                         for lane in v.split("|"))
-            seeds.setdefault(base, []).append(rowsmod.Entity(e.key, e.name, e.cell, e.dir, attrs))
+            # (called by its part, so that no piece the search numbers for another part takes its
+            # key; the answer knows the player's piece by its place)
+            key = f"~{base}/held.{e.key.rpartition('/')[2]}" if e.key in legs else e.key
+            seeds.setdefault(base, []).append(rowsmod.Entity(key, e.name, e.cell, e.dir, attrs))
     posed = []
     for base, g0, g in work:
         if base != g0.name:

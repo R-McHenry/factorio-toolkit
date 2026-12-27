@@ -8,8 +8,8 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 222 |
-| Tests | 2321 |
+| Test files | 223 |
+| Tests | 2322 |
 | Of them xfail | 1 |
 | Tests naming no id | 57 |
 | Promises in SPEC.md | 300 |
@@ -26,7 +26,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 4. Nets | 14 | 14 | 0 | 118 |
 | 5. Asks | 9 | 9 | 0 | 75 |
 | 6. Judging and the verdict | 10 | 10 | 0 | 133 |
-| 7. What stands | 7 | 7 | 0 | 73 |
+| 7. What stands | 7 | 7 | 0 | 74 |
 | 8. Sharing a belt | 4 | 4 | 0 | 50 |
 | 9. Reuse | 6 | 6 | 0 | 45 |
 | 10. The make script | 33 | 30 | 3 | 249 |
@@ -152,7 +152,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | S2 | 25 | test_corpus_p39_bus.py (1), test_judge_bare_ports.py (1), test_merge_p39_kiss.py (3), test_router_calls.py (4), test_router_other_goods.py (3), test_router_p39_already_routed.py (3), test_router_p40_tier_floor.py (1), test_router_p44_hierarchy.py (2), test_router_p65_carried_unplanned.py (2), test_router_pass25_net_met.py (2), test_router_standing_renamed.py (1), test_router_time_judge.py (2) |
 | S3 | 16 | test_compile_p26_promises.py (1), test_corpus_p39_bus.py (1), test_covers_power.py (1), test_design_p29_seeds_add_net.py (1), test_judge_bare_ports.py (1), test_p59_hand_standing_line.py (1), test_router_calls.py (2), test_router_fluid_player.py (4), test_router_fluid_through_port.py (1), test_router_hand_line.py (1), test_router_p40_tier_floor.py (1), test_router_p44_hand_other_belt.py (1) |
 | S4 | 16 | test_design_p29_seeds_add_net.py (2), test_design_p44_port_edge.py (1), test_design_power_search_edit.py (2), test_lang_parser.py (3), test_router_calls.py (1), test_router_p39_already_routed.py (1), test_router_p40_seed_reach.py (3), test_router_p57_cut_every_port.py (1), test_router_pass18_h4_seeds.py (1), test_router_standing_renamed.py (1) |
-| S5 | 6 | test_design_power_search_edit.py (1), test_lang_parser.py (1), test_router_calls.py (3), test_router_p39_already_routed.py (1) |
+| S5 | 7 | test_design_power_search_edit.py (1), test_lang_parser.py (1), test_router_calls.py (3), test_router_held_bus.py (1), test_router_p39_already_routed.py (1) |
 | S6 | 2 | test_router_calls.py (1), test_router_keep_off_ends.py (1) |
 | S7 | 12 | test_compile_p29_patch_targets.py (1), test_router_p39_already_routed.py (2), test_s7_patch_seed.py (9) |
 
@@ -618,6 +618,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_router_fluid_through_port.py | 2 | 0 | M16 S3 | M16 S3 |
 | test_router_grow_bus.py | 1 | 0 | - | N6 S2 |
 | test_router_hand_line.py | 1 | 0 | M17 S3 | M17 N1 S3 |
+| test_router_held_bus.py | 1 | 0 | S5 | S5 |
 | test_router_join_place.py | 1 | 0 | - | N6 |
 | test_router_keep_off_ends.py | 8 | 0 | S6 Z5 | S6 Z5 |
 | test_router_long_leg.py | 2 | 0 | U5 | U5 |
