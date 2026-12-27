@@ -163,6 +163,16 @@ Everything phase one is built of hangs on 27 studies: some 2,000 red and 1,800 g
 - **Where the oil comes from.** Phase two asks for some 630 crude a second as built, half of it known need; a well starts near ten and sinks to two. Wells carry phase one. After that: coal made into oil (it wants Vulcanus's packs), modules that make more plastic of the same gas, or both.
 - **How many chunks a ship catches**, parked and flying. The size of the ship and its yard hang on it.
 
+## The second power supply, on its ground
+
+`fields/nuclear_site.fk`, 2,236 pieces beside phase one, laid over it while it ran: reactors at x 279..326, y 32..124, room for a second cluster at x 231..278, y -36..56, the uranium mine and its plant at x 400..445, y 18..107, water from the eastern lake, acid off the core's pipe, iron plates 72 an hour by a hand off the eastern trunk. It takes nothing from phase one but that, and no coal.
+
+Played twice alike: science held at sixty from the laying on. First cells 19 minutes after it, reactors lit after 55, hot after 75; then 500 MW asked on top of the base and all of it given, 470 to 489 MW by the turbines. At rest the turbines carry most of the base and the coal plant burns 2 a second where it burnt 15: **so coal goes back to the smelters**. A switch that wakes the coal plant only when the accumulators sink would save those two as well; not built.
+
+- **The wait is luck.** Uranium-235 comes in seven of a thousand: one came in the first forty minutes where five were due. The reactors want 40 cells to start, and the kit gives a hundred with its own reactor. **Forty of those are kept for this**, and power comes some 25 minutes after the laying.
+- It costs 19,600 iron, 20,400 copper, 8,100 steel and 2,760 red circuits. Steel is the long wait: 25 minutes of all that phase one makes.
+- A counter on the cells holds 150 under way for one cluster, 72 more for each further one, so the uranium is not spent on full belts.
+
 ## The blocks
 
 Each is one shared supply, or a small user of them; each grows at its open end. Made on a bench, on full belts and ground given free:
@@ -182,8 +192,8 @@ Phase one, as built: iron 8 + 8 + 7 segments, steel 8 + 3, copper 8 + 8.
 | `blocks/science.fk` `Science<n>` | red, green and blue packs from the bus, each kind on its own row; a segment is 28 x 36, thirty of each a minute, 4.2 MW | 72 red, 60 green, 60 blue at 2 segments, drawing 11.1 iron, 1.2 copper, 1.0 green and 1.5 red circuits, 1.05 steel, 0.5 sulfur a second; one input cut stops only what needs it, and it recovers; extended while running, nothing standing touched |
 | `blocks/mine.fk` `Mine<ore, n>` | drills either side of a belt, 2 ore a second a segment of 7 x 7; three strips of five (60 drills) fill a fast belt, one below the other | into `Plates<8>` 1,800 plates and into `Steel<8>` 360 steel a minute, drill-fed; as a strip runs out the output stays full till a fifth of the drills are dry, then falls evenly; extended while running, nothing standing touched |
 | `blocks/steam.fk` `Steam<n>` | boilers and engines, 18 MW a segment of 35 x 14, 4.5 coal a second; one pump does for twenty | 36 and 72 MW at full and half load; coal cut till dark, back in two minutes; hands burn coal themselves |
-| `blocks/nuclear.fk` `Reactor<n>` | four reactors, 48 exchangers, 84 turbines, 48 x 93; fuel goes in only when the reactors cool; hands on a small sun-fed grid of their own | 480 MW at 72 cells an hour, 240 at 36, idle none; cold to full in 27 minutes, first power after 12; a second cluster added while running, 959 MW, nothing standing touched; 80 cells must lie on its belts before the first start |
-| `blocks/uranium.fk` | ore with acid, four centrifuges, fuel cells; the surplus uranium heaped for some 108 hours | 78 cells an hour from 3.3 ore a second; not yet run joined to the reactors |
+| `blocks/nuclear.fk` `Reactor<n>` | four reactors, 48 exchangers, 84 turbines, 48 x 93; fuel goes in only when the reactors cool; hands on a small sun-fed grid of their own | 480 MW at 72 cells an hour, 240 at 36, idle none; cold to full in 27 minutes, first power after 12; a second cluster added while running, 959 MW, nothing standing touched; 40 cells must lie on its belts before the first start |
+| `blocks/uranium.fk` | ore with acid, four centrifuges, fuel cells; the surplus uranium heaped for some 108 hours | 78 cells an hour from 3.3 ore a second; joined to the reactors on the real ground |
 | `blocks/works.fk` `Works`, `Bench<good>` | what the base builds itself of, each good to a stock limit in chests for the robots: ports, poles, mines, belts, hands, machines, drills, furnaces, pipes, turrets, rounds; 240 x 38 | all 17 at their limits in 34 minutes, 15 ports in six; at the rates of `SUPPLIES.md` all kept up, drawing 22 iron, 3.3 steel, 2.4 green and 1.6 red circuits a second; without red circuits only ports stop; a bench added while running, nothing standing touched |
 | `blocks/sulfur.fk` `Sulfur<n>` | sulfur from gas and water; 240 a minute a segment of 3 columns, 17 high, 7 to a fast belt | 240 and 720 at 1 and 3; full for ten minutes and back at once; extended while running, nothing standing touched |
 | `blocks/labs.fk` `Labs<n>` | labs in pairs on four belts, a lane to each of eight kinds; a further kind is only packs on an empty lane | 10 and 60 labs use 10 and 60 of three kinds a minute; a fourth kind added while running, full rate in six minutes; none holds more than two of a kind |
