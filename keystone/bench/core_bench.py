@@ -37,6 +37,8 @@ if cmd == "setup":
     for g, (item, x, lanes, how, y, rate) in G.GROUPS.items():
         if how != "head": continue
         k = 43 if g == "fe" else 16 if g == "st" else 60
+        heads = {l.split()[3]: l.split()[2] for l in open(lay) if l.startswith("e ")}
+        if not heads.get(f"{x},{y}", "").startswith("fast-"): k = min(60, 2 * k)      # a yellow head takes half as fast
         words += [f"north:{item}:{x + i}:{y}:{k}" for i in range(lanes)]
     words += [f"pipe:{fluid}:{x}:{y - 1 if side == 'n' else y + 1}" for _, fluid, (x, y), side, _ in G.PIPES]
     words += [f"study:{STUDY}"] + [f"port:{x}:{y}" for x, y in G.PORTS]

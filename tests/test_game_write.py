@@ -106,7 +106,7 @@ class PasteTest(GameCase):
         W.paste(g, two(), catalog=CAT)
         code = g.sent_of("paste")[-1]
         self.assertIn("to_be_upgraded = true", code)
-        self.assertIn("fast_replace = true", code)
+        self.assertIn("apply_upgrade()", code)
 
     def test_X10_written_with_ghosts_a_paste_pastes_ghosts_even_on_a_free_game(self):
         g = self.game(free=True)

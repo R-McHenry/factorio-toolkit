@@ -1492,7 +1492,8 @@ poles, roboports and beacons.
   returns crossing wires and straddling entity keys alongside the selected origins.
 - **X10.** A paste is the only write of a layout. It pastes what the layout has and removes only
   what stands on those cells. On a game where building is free a paste builds at once, and
-  carries out itself the upgrades the game would otherwise only mark. Written with `ghosts`
+  carries out itself the upgrades the game would otherwise only mark, as a robot would: what
+  the piece holds stays, the items in an underground belt's tunnel too. Written with `ghosts`
   it pastes ghosts, for the game's robots to construct. A paste pastes what the game would paste for a
   player's paste and reports the rest (R2): each piece the game pastes no ghost for, and why, is
   not pasted; a cliff under the paste is cleared (destroyed where building is free, else ordered

@@ -151,19 +151,14 @@ if FREE then
     end
   end
   -- what the paste only ordered upgraded (a faster belt, assembling-machine-2 over -1 ...): no
-  -- robots do it, so each is replaced at once by the game's fast replace (keeps contents, settings)
+  -- robots do it, so each is upgraded at once as a robot would (keeps contents and settings; an
+  -- underground end takes its mate with it, so what is in the tunnel stays: a fast replace of one
+  -- end at a time dropped it)
   res.upgraded = 0
   for _, e in pairs(s.find_entities_filtered{area = AREA, to_be_upgraded = true}) do
-    if e.valid then
-      local t, q = e.get_upgrade_target()
-      if t then
-        local spec = {name = t.name, position = e.position, direction = e.direction, force = e.force,
-          quality = q or e.quality, fast_replace = true, spill = false, raise_built = false}
-        if e.type == 'underground-belt' then spec.type = e.belt_to_ground_type end
-        if e.type == 'loader' or e.type == 'loader-1x1' then spec.type = e.loader_type end
-        local ok, ne = pcall(function() return s.create_entity(spec) end)
-        if ok and ne then res.upgraded = res.upgraded + 1 else res.failed = res.failed + 1 end
-      end
+    if e.valid and e.to_be_upgraded() then
+      local ok, ne = pcall(function() return e.apply_upgrade() end)
+      if ok and ne then res.upgraded = res.upgraded + 1 else res.failed = res.failed + 1 end
     end
   end
   for _, p in pairs(s.find_entities_filtered{area = AREA, type = 'item-request-proxy'}) do
