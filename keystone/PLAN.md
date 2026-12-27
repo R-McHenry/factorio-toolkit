@@ -208,6 +208,18 @@ Measured (`bench/chunks_*`; five of the cases asked again by me and alike within
 - What feeds back onto its own lane must be held well below what the lane holds, or it locks.
 - For Fulgora it wants some 25 panels more, for Gleba six; not flown there.
 
+## The ship to Aquilo
+
+Not drawn yet. Its guard was measured on a bare hull thirty wide, turrets fed for nothing, by way of Gleba and back (the helper's runs, `bench/aqship_rig.*`); railguns come from Aquilo, so it has none.
+
+- **Guns for the small and the middle rocks, rockets for the big ones.** Magazines do nothing to a big rock, four rockets break it (bullet damage 5, explosives 6). Between Gleba and Aquilo at 33 km/s come 62 small, 21 middle and 8 big ones a minute; 12 rocket and 18 gun turrets used 105 magazines and 37 rockets a minute, 230 and 116 at the worst.
+- **33 km/s again.** At 51 and 60 a single trip already cost a turret, at 75 the hull went in pieces.
+- Metal looks short with furnaces: 25 chunks a minute wanted, nine caught. **Foundries on deck** make two and a quarter plates of an ore where a furnace makes one, for a little calcite the ice chunks give: eleven chunks do then, and some of the spare ice chunks are turned into metal.
+- Power by one reactor, near 10 MW: sun out there is 60 %, 200 panels. It drinks 62 water a minute for a megawatt, three pieces of ice.
+- **It leaves port only with its belts full**: shown on the freighter, whose belts are read onto a wire to the hub; the stop waits for time and 700 rounds. More than 739 those belts do not hold, so a higher mark would keep it there for ever. Fuel belongs into the same condition.
+- It can only fly when purple, yellow, Vulcanus', Fulgora's and Gleba's packs are there: Aquilo asks 3,000 of nine kinds.
+- On to the edge the huge rocks shrug off rockets: railguns across the bow, twice the rockets, and no sun at all.
+
 ## What it costs to build
 
 All of phase one, 28,000 pieces as drawn, takes 358,000 iron plates, 12,800 green circuits, 4,300 steel, 2,900 stone brick and 470 red circuits. **Two thirds of the iron, 240,000, is in 20,900 fast belts**, and few of them carry more than the fifteen a second of a yellow one. A yellow belt costs an eighth of a fast one and is changed for it in place when the need comes. So a layout is drawn once, on fast belts, and first built as its cheap twin: yellow on the same cells wherever the flow of its phase allows.
