@@ -1,0 +1,13 @@
+# TEST (private game): does the spider's launcher load itself from a request, or from a carry?
+from start
+[
+  game --file give_net.lua
+  game --file spider.lua requests clear trash=no rocket=100
+  at +60s
+  game --file slots.lua request
+  carry rocket 50 in @14,4
+  at +60s
+  game --file slots.lua carry
+  stop
+]
+end +4m

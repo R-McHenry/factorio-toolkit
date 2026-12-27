@@ -1,0 +1,64 @@
+# Home's oil block: the kit's three wells (30 crude a second) into plastic, sulfur and red circuits, with its own cable and green circuits.
+# In on the west edge: iron plate, copper plate, coal (belts), water (pipe). Out: red circuits and sulfur (belts).
+import Pumpjack, Refinery, ChemPlant, Assembler from "machines.fk"
+import OffshorePump from "power.fk"
+
+# a splitter into a home belt; the branch leaves by the module's one port
+module TapFe box (22, 3) (23, 4) {
+  l = Literal<file="tap_fe.ent"> @(0, 0)
+  port out: out iron-plate @(23, 3, n)
+}
+module TapCu box (10, -45) (11, -44) {
+  l = Literal<file="tap_cu.ent"> @(0, 0)
+  port out: out copper-plate @(11, -45, e)
+}
+module TapCo box (48, 35) (49, 36) {
+  l = Literal<file="tap_co.ent"> @(0, 0)
+  port out: out coal @(49, 35, n)
+}
+
+box (-20, -52) (110, 40)
+
+k0 = Pumpjack @(6, -10, rot 2)
+k1 = Pumpjack @(11, -10, rot 2)
+k2 = Pumpjack @(16, -10, rot 2)
+
+r1 = Refinery<recipe=basic-oil-processing> @(72, -16)
+r2 = Refinery<recipe=basic-oil-processing> @(80, -16)
+pl = ChemPlant<recipe=plastic-bar> @(88, -16)
+su = ChemPlant<recipe=sulfur> @(94, -16)
+
+# cable for green (two), green (two), cable for red
+cg1 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(72, -4)
+cg2 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(77, -4)
+g1 = Assembler<entity=assembling-machine-1, recipe=electronic-circuit> @(82, -4)
+cr = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(87, -4)
+cg3 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(92, -4)
+
+a1 = Assembler<entity=assembling-machine-1, recipe=advanced-circuit> @(70, 6)
+a2 = Assembler<entity=assembling-machine-1, recipe=advanced-circuit> @(75, 6)
+a3 = Assembler<entity=assembling-machine-1, recipe=advanced-circuit> @(80, 6)
+a4 = Assembler<entity=assembling-machine-1, recipe=advanced-circuit> @(85, 6)
+a5 = Assembler<entity=assembling-machine-1, recipe=advanced-circuit> @(90, 6)
+a6 = Assembler<entity=assembling-machine-1, recipe=advanced-circuit> @(95, 6)
+
+tfe = TapFe @(0, 0)
+tcu = TapCu @(0, 0)
+tco = TapCo @(0, 0)
+pump = OffshorePump @(-11, -49, rot 3)
+
+port red: out advanced-circuit @(64, 12, w) rate=0.5/s
+port sulfur: out sulfur @(64, -12, w) rate=0.4/s
+
+net crude: k0.out, k1.out, k2.out -> r1.in2, r2.in2
+net gas: r1.out3, r2.out3 -> pl.in1, su.in2
+net wa: pump.out -> su.in1
+net co: tco.out rate=0.6/s -> pl.feed
+net cu: tcu.out rate=2.6/s -> cg1.feed, cg2.feed, cg3.feed, cr.feed
+net ir: tfe.out rate=1.2/s -> g1.feed
+net kg: cg1.take rate=1/s, cg2.take rate=1/s, cg3.take rate=1/s -> g1.feed
+net kr: cr.take -> a1.feed, a2.feed, a3.feed, a4.feed, a5.feed, a6.feed
+net gc: g1.take -> a1.feed, a2.feed, a3.feed, a4.feed, a5.feed, a6.feed
+net pa: pl.take -> a1.feed, a2.feed, a3.feed, a4.feed, a5.feed, a6.feed
+net red: a1.take, a2.take, a3.take, a4.take, a5.take, a6.take -> red
+net s: su.take -> sulfur

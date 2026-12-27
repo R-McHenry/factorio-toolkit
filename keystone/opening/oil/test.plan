@@ -1,0 +1,13 @@
+# TEST (private game): the oil block laid at minute 60 of the home play, its studies and parts given; its two output belts drained
+from h60
+on drain repeat 1s when time >= 61m do game --file drain.lua
+on mon repeat 1m when time >= 61m do game --file test_mon.lua
+[
+  game --file test_give.lua
+  decon 22,4,22,4
+  decon 10,-45,10,-44
+  decon 48,36,49,36
+  at +15s
+  paste oil.fkp @0,0 ghosts
+]
+end +31m

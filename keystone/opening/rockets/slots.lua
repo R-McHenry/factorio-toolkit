@@ -1,0 +1,2 @@
+local u = game.surfaces.nauvis.find_entities_filtered{name = "spidertron"}[1]
+helpers.write_file("slots.txt", string.format("%.2f %s: ammo %d trunk %d network %d at %.1f,%.1f\n", game.tick / 3600, ARGS.words[1], u.get_inventory(defines.inventory.spider_ammo).get_item_count("rocket"), u.get_inventory(defines.inventory.spider_trunk).get_item_count("rocket"), game.forces.player.find_logistic_network_by_position({8, 8}, u.surface).get_item_count("rocket"), u.position.x, u.position.y), true)

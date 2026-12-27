@@ -1,0 +1,43 @@
+# TEST (private game): rocketry and 200 rockets given; the spider shoots the five nest groups
+from start
+on mon repeat 2s when time >= 1s do game --file mon.lua
+[
+  game --file give.lua
+  at +5s
+  game --file spider.lua go 482,-12
+  at +3s
+  when arrived kit-spider
+  at +25s
+  game --file done.lua n5
+  game --file spider.lua go 468,-100
+  at +3s
+  when arrived kit-spider
+  game --file spider.lua go 486,-213
+  at +3s
+  when arrived kit-spider
+  at +25s
+  game --file done.lua n4
+  game --file spider.lua go 450,-266
+  at +3s
+  when arrived kit-spider
+  at +25s
+  game --file done.lua n3
+  game --file spider.lua go 440,-230 300,-215 200,-215
+  at +3s
+  when arrived kit-spider
+  game --file spider.lua go 200,-241
+  at +3s
+  when arrived kit-spider
+  at +25s
+  game --file done.lua n2
+  game --file spider.lua go 150,-250 130,-335
+  at +3s
+  when arrived kit-spider
+  game --file spider.lua go 71,-277
+  at +3s
+  when arrived kit-spider
+  at +25s
+  game --file done.lua n1
+  stop
+]
+end +15m
