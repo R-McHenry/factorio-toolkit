@@ -1,0 +1,18 @@
+# maker 1 of a join: in at 0,4 from the west, out south of 6,10.
+$belt 0,4 E
+$belt.splitter 1,5 E
+$belt 2,3 E
+$belt 2,4 N
+$belt 2,5 E
+$belt 3,3 S
+$belt 3,4 E
+$belt 3,5 N
+$belt 4,4 E
+$belt 5,4 E
+$belt 6,4 S
+$belt 6,5 S
+$belt 6,6 S
+$belt 6,7 S
+$belt 6,8 S
+$belt 6,9 S
+$belt 6,10 S

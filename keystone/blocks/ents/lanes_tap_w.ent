@@ -1,0 +1,17 @@
+# a tap to the west: places 0..3 at x 7..10 in north of row 0, out south of row 3; the user's belt at 0,4.
+$belt.splitter 9,0 S output_priority=right
+$belt 7,0 S
+$belt 8,0 S
+$belt.splitter 8,1 S output_priority=right
+$belt 7,1 S
+$belt 10,1 S
+$belt.splitter 7,2 S output_priority=right
+$belt 9,2 S
+$belt 10,2 S
+$belt.splitter 6,3 S output_priority=right
+$belt 8,3 S
+$belt 9,3 S
+$belt 10,3 S
+$belt 6,4 W
+$belt.underground 5,4 W ug=in
+$belt.underground 0,4 W ug=out

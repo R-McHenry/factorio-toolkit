@@ -1,0 +1,146 @@
+# Join: the makers of one supply onto the lanes of its group. Tap: a user's belt out of the group, the rest spread
+# again. Flow is north to south; a group's places are four columns, p0..p3; a group is laid with 1, 2 or 4 lanes, on places 0..m-1.
+# Join<k> (9 x 22): makers come from the west, maker i on row 3i+1; the group's places are x 4..7, x 8 is a free cell.
+#   A further maker is its own strip (ents/lanes_makerI.ent) laid on empty ground: nothing standing is cut or moved.
+#   A further lane is belt laid on south of the next place: nothing standing is cut or moved.
+#   4 makers at most. A fifth is not built.
+# (Never 3: with three the dead fourth place skews the shares below full demand.)
+# A starved tap (7.5 a second a lane) once leaked a quarter of its belt south, with script-fed lanes in step; not rechecked.
+# TapW / TapE (15 long): the user's belt is filled first, from every lane; what it leaves goes south over all places.
+#   Places x 7..10 (TapW) or 0..3 (TapE); the taken belt crosses one neighbour group underground on row 4.
+
+module Join2to1<item = iron-plate, belt = fast-transport-belt> box (0, 0) (8, 21) {
+  bal = Literal<file="ents/lanes_balance4.ent", belt=$belt> @(4, 11)
+  k0 = Literal<file="ents/lanes_maker0.ent", belt=$belt> @(0, 0)
+  k1 = Literal<file="ents/lanes_maker1.ent", belt=$belt> @(0, 0)
+  port a0: in $item @(0, 1, w) rate=30/s
+  port a1: in $item @(0, 4, w) rate=30/s
+  port p0: out $item @(4, 21, s) rate=30/s
+  net n: a0, a1 -> p0
+}
+
+module Join2to2<item = iron-plate, belt = fast-transport-belt> box (0, 0) (8, 21) {
+  bal = Literal<file="ents/lanes_balance4.ent", belt=$belt> @(4, 11)
+  k0 = Literal<file="ents/lanes_maker0.ent", belt=$belt> @(0, 0)
+  k1 = Literal<file="ents/lanes_maker1.ent", belt=$belt> @(0, 0)
+  port a0: in $item @(0, 1, w) rate=30/s
+  port a1: in $item @(0, 4, w) rate=30/s
+  port p0: out $item @(4, 21, s) rate=30/s
+  port p1: out $item @(5, 21, s) rate=30/s
+  net n: a0, a1 -> p0, p1
+}
+
+module Join3to2<item = iron-plate, belt = fast-transport-belt> box (0, 0) (8, 21) {
+  bal = Literal<file="ents/lanes_balance4.ent", belt=$belt> @(4, 11)
+  k0 = Literal<file="ents/lanes_maker0.ent", belt=$belt> @(0, 0)
+  k1 = Literal<file="ents/lanes_maker1.ent", belt=$belt> @(0, 0)
+  k2 = Literal<file="ents/lanes_maker2.ent", belt=$belt> @(0, 0)
+  port a0: in $item @(0, 1, w) rate=30/s
+  port a1: in $item @(0, 4, w) rate=30/s
+  port a2: in $item @(0, 7, w) rate=30/s
+  port p0: out $item @(4, 21, s) rate=30/s
+  port p1: out $item @(5, 21, s) rate=30/s
+  net n: a0, a1, a2 -> p0, p1
+}
+
+module Join3to4<item = iron-plate, belt = fast-transport-belt> box (0, 0) (8, 21) {
+  bal = Literal<file="ents/lanes_balance4.ent", belt=$belt> @(4, 11)
+  k0 = Literal<file="ents/lanes_maker0.ent", belt=$belt> @(0, 0)
+  k1 = Literal<file="ents/lanes_maker1.ent", belt=$belt> @(0, 0)
+  k2 = Literal<file="ents/lanes_maker2.ent", belt=$belt> @(0, 0)
+  port a0: in $item @(0, 1, w) rate=30/s
+  port a1: in $item @(0, 4, w) rate=30/s
+  port a2: in $item @(0, 7, w) rate=30/s
+  port p0: out $item @(4, 21, s) rate=22.5/s
+  port p1: out $item @(5, 21, s) rate=22.5/s
+  port p2: out $item @(6, 21, s) rate=22.5/s
+  port p3: out $item @(7, 21, s) rate=22.5/s
+  net n: a0, a1, a2 -> p0, p1, p2, p3
+}
+
+module Join4to4<item = iron-plate, belt = fast-transport-belt> box (0, 0) (8, 21) {
+  bal = Literal<file="ents/lanes_balance4.ent", belt=$belt> @(4, 11)
+  k0 = Literal<file="ents/lanes_maker0.ent", belt=$belt> @(0, 0)
+  k1 = Literal<file="ents/lanes_maker1.ent", belt=$belt> @(0, 0)
+  k2 = Literal<file="ents/lanes_maker2.ent", belt=$belt> @(0, 0)
+  k3 = Literal<file="ents/lanes_maker3.ent", belt=$belt> @(0, 0)
+  port a0: in $item @(0, 1, w) rate=30/s
+  port a1: in $item @(0, 4, w) rate=30/s
+  port a2: in $item @(0, 7, w) rate=30/s
+  port a3: in $item @(0, 10, w) rate=30/s
+  port p0: out $item @(4, 21, s) rate=30/s
+  port p1: out $item @(5, 21, s) rate=30/s
+  port p2: out $item @(6, 21, s) rate=30/s
+  port p3: out $item @(7, 21, s) rate=30/s
+  net n: a0, a1, a2, a3 -> p0, p1, p2, p3
+}
+
+module TapW1<item = iron-plate, belt = fast-transport-belt> box (0, 0) (11, 14) {
+  s = Literal<file="ents/lanes_tap_w.ent", belt=$belt> @(0, 0)
+  bal = Literal<file="ents/lanes_balance4.ent", belt=$belt> @(7, 4)
+  port i0: in $item @(7, 0, n) rate=30/s
+  port o0: out $item @(7, 14, s) rate=0/s
+  port tap: out $item @(0, 4, w) rate=30/s
+  net n: i0 -> o0, tap
+}
+
+module TapW2<item = iron-plate, belt = fast-transport-belt> box (0, 0) (11, 14) {
+  s = Literal<file="ents/lanes_tap_w.ent", belt=$belt> @(0, 0)
+  bal = Literal<file="ents/lanes_balance4.ent", belt=$belt> @(7, 4)
+  port i0: in $item @(7, 0, n) rate=30/s
+  port i1: in $item @(8, 0, n) rate=30/s
+  port o0: out $item @(7, 14, s) rate=15/s
+  port o1: out $item @(8, 14, s) rate=15/s
+  port tap: out $item @(0, 4, w) rate=30/s
+  net n: i0, i1 -> o0, o1, tap
+}
+
+module TapW4<item = iron-plate, belt = fast-transport-belt> box (0, 0) (11, 14) {
+  s = Literal<file="ents/lanes_tap_w.ent", belt=$belt> @(0, 0)
+  bal = Literal<file="ents/lanes_balance4.ent", belt=$belt> @(7, 4)
+  port i0: in $item @(7, 0, n) rate=30/s
+  port i1: in $item @(8, 0, n) rate=30/s
+  port i2: in $item @(9, 0, n) rate=30/s
+  port i3: in $item @(10, 0, n) rate=30/s
+  port o0: out $item @(7, 14, s) rate=22.5/s
+  port o1: out $item @(8, 14, s) rate=22.5/s
+  port o2: out $item @(9, 14, s) rate=22.5/s
+  port o3: out $item @(10, 14, s) rate=22.5/s
+  port tap: out $item @(0, 4, w) rate=30/s
+  net n: i0, i1, i2, i3 -> o0, o1, o2, o3, tap
+}
+
+module TapE1<item = iron-plate, belt = fast-transport-belt> box (0, 0) (10, 14) {
+  s = Literal<file="ents/lanes_tap_e.ent", belt=$belt> @(0, 0)
+  bal = Literal<file="ents/lanes_balance4.ent", belt=$belt> @(0, 4)
+  port i0: in $item @(0, 0, n) rate=30/s
+  port o0: out $item @(0, 14, s) rate=0/s
+  port tap: out $item @(10, 4, e) rate=30/s
+  net n: i0 -> o0, tap
+}
+
+module TapE2<item = iron-plate, belt = fast-transport-belt> box (0, 0) (10, 14) {
+  s = Literal<file="ents/lanes_tap_e.ent", belt=$belt> @(0, 0)
+  bal = Literal<file="ents/lanes_balance4.ent", belt=$belt> @(0, 4)
+  port i0: in $item @(0, 0, n) rate=30/s
+  port i1: in $item @(1, 0, n) rate=30/s
+  port o0: out $item @(0, 14, s) rate=15/s
+  port o1: out $item @(1, 14, s) rate=15/s
+  port tap: out $item @(10, 4, e) rate=30/s
+  net n: i0, i1 -> o0, o1, tap
+}
+
+module TapE4<item = iron-plate, belt = fast-transport-belt> box (0, 0) (10, 14) {
+  s = Literal<file="ents/lanes_tap_e.ent", belt=$belt> @(0, 0)
+  bal = Literal<file="ents/lanes_balance4.ent", belt=$belt> @(0, 4)
+  port i0: in $item @(0, 0, n) rate=30/s
+  port i1: in $item @(1, 0, n) rate=30/s
+  port i2: in $item @(2, 0, n) rate=30/s
+  port i3: in $item @(3, 0, n) rate=30/s
+  port o0: out $item @(0, 14, s) rate=22.5/s
+  port o1: out $item @(1, 14, s) rate=22.5/s
+  port o2: out $item @(2, 14, s) rate=22.5/s
+  port o3: out $item @(3, 14, s) rate=22.5/s
+  port tap: out $item @(10, 4, e) rate=30/s
+  net n: i0, i1, i2, i3 -> o0, o1, o2, o3, tap
+}
