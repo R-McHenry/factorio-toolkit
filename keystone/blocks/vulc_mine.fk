@@ -1,0 +1,23 @@
+# A strip of big mining drills either side of a belt, for calcite, coal and tungsten ore. A segment is 6 x 11: two drills and
+# a pole. BigMine<ore, n>: n segments in a row, the ore leaves west on row 5; grows east while there is field.
+#   out a second: tungsten 1 a segment (0.5 a drill, mining time 5), coal and calcite 5 a segment (2.5 a drill).
+#   One fast belt takes 30: 30 tungsten segments, 6 of coal or calcite.
+module BigDrill<item> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/vulc_drill.ent", entity=big-mining-drill, item=$item> @(0, 0)
+  port out: out $item @cells box (-2, -2) (2, 2)
+}
+
+module BigSeg<ore> box (0, 0) (5, 10) {
+  b = Literal<file="ents/vulc_mine.ent"> @(0, 0)
+  n = BigDrill<item=$ore> @(2, 2, rot 2)
+  s = BigDrill<item=$ore> @(2, 8)
+  port i: in $ore @(5, 5, e)
+  port o: out $ore @(0, 5, w)
+  net m: i, n.out, s.out -> o
+}
+
+module BigMine<ore = tungsten-ore, n = 1> box (0, 0) (6 * $n - 1, 10) {
+  row = Stack<cell=BigSeg, ore=$ore, n=$n, along=i> @(0, 0)
+  port out: out $ore @(0, 5, w)
+  net m: row[0].o -> out
+}

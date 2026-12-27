@@ -1,0 +1,10 @@
+# one condensing plant (4 x 5): steam row 0, water out west row 4
+pipe 0,0
+pipe 1,0
+pipe 2,0
+pipe 3,0
+pipe 0,4
+pipe 1,4
+pipe 2,4
+pipe 3,4
+medium-electric-pole 3,2

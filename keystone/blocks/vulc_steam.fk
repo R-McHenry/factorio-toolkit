@@ -1,0 +1,73 @@
+# Power from acid on Vulcanus: a chemical plant turns sulfuric acid and calcite into 500 degree steam, turbines burn it.
+# AcidSteam<n>: a head (7 x 21, the plant, 2,000 steam a second: 33 turbines) and n segments of four turbines in a column
+# (4 x 21, 23.3 MW). Grows east; at most 8 segments (32 turbines, 186 MW).
+#   in  acid 3 (pipe), calcite 5 (a belt)       at full 6 acid and 0.06 calcite a second for each turbine
+#   out power only; steam stands on row 0 and can be joined to Condense at the east end
+# The head also has six solar panels (1 MW by day average): without them a dark grid never starts again, for the calcite
+# hand and the acid pumps want power first.
+# Condense<n>: water from steam, a segment 4 x 5, 90 water a second from 1,000 steam; in steam 0 (pipe), out water 4 (pipe).
+import SteamTurbine from "power.fk"
+
+module SteamHead box (0, 0) (6, 20) {
+  b = Literal<file="ents/vulc_steam_head.ent"> @(0, 0)
+  p = Plant<recipe=acid-neutralisation> @(3, 2, rot 3)
+  port acid: in sulfuric-acid @(0, 3, w)
+  port calcite: in calcite @(0, 5, w)
+  port s_o: out steam @(6, 0, e)
+  net a: acid -> p.in1
+  net c: calcite -> p.feed
+  net s: p.out1 -> s_o
+}
+
+module Plant<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=chemical-plant, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port in1: in @m.fluid1
+  port out1: out @m.fluid3
+}
+
+module TurbineSeg box (0, 0) (3, 20) {
+  b = Literal<file="ents/vulc_steam_seg.ent"> @(0, 0)
+  a = SteamTurbine @(1, 3)
+  c = SteamTurbine @(1, 8)
+  d = SteamTurbine @(1, 13)
+  e = SteamTurbine @(1, 18)
+  port s_i: in steam @(0, 0, w)
+  port s_o: out steam @(3, 0, e)
+  net s: s_i -> s_o, a.steam, c.steam, d.steam, e.steam
+}
+
+module AcidSteam<n = 1> box (0, 0) (6 + 4 * $n, 20) {
+  head = SteamHead @(0, 0)
+  row = Stack<cell=TurbineSeg, n=$n, along=s_o> @(7, 0)
+  port acid: in sulfuric-acid @(0, 3, w) rate=(24 * $n)/s
+  port calcite: in calcite @(0, 5, w) rate=(0.24 * $n)/s
+  net a: acid -> head.acid
+  net c: calcite -> head.calcite
+  net s: head.s_o -> row[0].s_i
+}
+
+module CondenseSeg box (0, 0) (3, 4) {
+  b = Literal<file="ents/vulc_condense.ent"> @(0, 0)
+  p = Condenser @(1, 2)
+  port s_i: in steam @(0, 0, w)
+  port s_o: out steam @(3, 0, e)
+  port w_o: out water @(0, 4, w)
+  port w_i: in water @(3, 4, e)
+  net s: s_i -> s_o, p.in1
+  net w: w_i, p.out1 -> w_o
+}
+
+module Condenser box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=chemical-plant, recipe=steam-condensation> @(0, 0)
+  port in1: in @m.fluid1
+  port out1: out @m.fluid3
+}
+
+module Condense<n = 1> box (0, 0) (4 * $n - 1, 4) {
+  row = Stack<cell=CondenseSeg, n=$n, along=s_o> @(0, 0)
+  port steam: in steam @(0, 0, w) rate=(1000 * $n)/s
+  port out: out water @(0, 4, w) rate=(90 * $n)/s
+  net s: steam -> row[0].s_i
+  net w: row[0].w_o -> out
+}

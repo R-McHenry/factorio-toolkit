@@ -1,0 +1,8 @@
+# belt and pole between two big mining drills (6 x 11)
+fast-transport-belt 0,5 W
+fast-transport-belt 1,5 W
+fast-transport-belt 2,5 W
+fast-transport-belt 3,5 W
+fast-transport-belt 4,5 W
+fast-transport-belt 5,5 W
+medium-electric-pole 5,4

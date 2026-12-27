@@ -1,0 +1,49 @@
+# one lava foundry (8 x 13): lava row 0, calcite row 2, stone out west on row 10, molten out west on row 12; foundry turned west-to-east at 3,6
+pipe 0,0
+pipe 1,0
+pipe 2,0
+pipe 3,0
+pipe 4,0
+pipe 5,0
+pipe 6,0
+pipe 7,0
+pipe-to-ground 0,1 N
+fast-transport-belt 0,2 E
+fast-transport-belt 1,2 E
+fast-transport-belt 2,2 E
+fast-transport-belt 3,2 E
+fast-transport-belt 4,2 E
+fast-transport-belt 5,2 E
+fast-transport-belt 6,2 E
+fast-transport-belt 7,2 E
+pipe-to-ground 0,3 S
+pipe 0,4
+pipe 0,5
+pipe 6,5
+pipe 6,6
+pipe 6,7
+pipe 6,8
+pipe-to-ground 6,9 N
+fast-transport-belt 0,10 W
+fast-transport-belt 1,10 W
+fast-transport-belt 2,10 W
+fast-transport-belt 3,10 W
+fast-transport-belt 4,10 W
+fast-transport-belt 5,10 W
+fast-transport-belt 6,10 W
+fast-transport-belt 7,10 W
+pipe-to-ground 6,11 S
+pipe 0,12
+pipe 1,12
+pipe 2,12
+pipe 3,12
+pipe 4,12
+pipe 5,12
+pipe 6,12
+pipe 7,12
+fast-inserter 4,3 N
+fast-inserter 1,9 N
+fast-inserter 2,9 N
+fast-inserter 3,9 N
+medium-electric-pole 6,3
+medium-electric-pole 0,8

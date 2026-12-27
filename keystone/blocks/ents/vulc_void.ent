@@ -1,0 +1,9 @@
+# stone to lava (4 x 2): belt row 0, inserters row 1 drop into the lava of row 2, which the ground must be
+fast-transport-belt 0,0 E
+fast-transport-belt 1,0 E
+fast-transport-belt 2,0 E
+fast-transport-belt 3,0 E
+fast-inserter 1,1 N
+fast-inserter 2,1 N
+fast-inserter 3,1 N
+medium-electric-pole 0,1

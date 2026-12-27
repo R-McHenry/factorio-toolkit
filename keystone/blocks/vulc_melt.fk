@@ -1,0 +1,61 @@
+# The shared molten metal of Vulcanus, and where its stone goes. All ports on the west edge; segments stand in a row, each at
+# the east end of the last (rows).
+# Melt<n, recipe>: a segment is one lava foundry, 8 x 13. recipe molten-copper-from-lava (5,625 copper, 337 stone a minute, 15
+# calcite, 7,500 lava) or molten-iron-from-lava (5,625 iron, 225 stone). Make copper and iron in two rows: the molten pipe
+# holds one fluid.
+#   in  lava 0 (pipe, an offshore pump in the lava: one does for 9 foundries), calcite 2 (a belt)
+#   out stone 10 (a belt, going west), molten 12 (pipe)          
+#   Copper: at most 2 segments a row (the hands drop stone on one lane only, 15 a second; the judge refuses a third). Iron: 4.
+#   Past that stand another row.
+# Void<n>: stone thrown into the lava. A segment is 4 x 2: a belt along the shore with 3 inserters (7 a second) dropping over it.
+#   in  stone 0 (a belt)        The row south of the block (row 2) must be lava; the block itself stands on land.
+# Two Melt<copper> segments want one Void<2>; its belt end carries on east, so it grows like the rest.
+module Foundry<recipe> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/crafter.ent", entity=foundry, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-2, -2) (2, 2)
+  port take: out @cells box (-2, -2) (2, 2)
+  port in1: in @m.fluid1
+  port out1: out @m.fluid3
+}
+
+module MeltSeg<recipe, fluid> box (0, 0) (7, 12) {
+  b = Literal<file="ents/vulc_melt.ent"> @(0, 0)
+  f = Foundry<recipe=$recipe> @(3, 6, rot 1)
+  port l_i: in lava @(0, 0, w)
+  port l_o: out lava @(7, 0, e)
+  port c_i: in calcite @(0, 2, w)
+  port c_o: out calcite @(7, 2, e)
+  port s_i: in stone @(7, 10, e)
+  port s_o: out stone @(0, 10, w)
+  port m_i: in $fluid @(7, 12, e)
+  port m_o: out $fluid @(0, 12, w)
+  net l: l_i -> l_o, f.in1
+  net c: c_i -> c_o, f.feed
+  net s: s_i, f.take -> s_o
+  net m: m_i, f.out1 -> m_o
+}
+
+module Melt<n = 1, recipe = molten-copper-from-lava, fluid = molten-copper> box (0, 0) (8 * $n - 1, 12) {
+  row = Stack<cell=MeltSeg, n=$n, along=l_o, recipe=$recipe, fluid=$fluid> @(0, 0)
+  port lava: in lava @(0, 0, w) rate=(125 * $n)/s
+  port calcite: in calcite @(0, 2, w) rate=(0.25 * $n)/s
+  port stone: out stone @(0, 10, w) rate=(5.625 * $n)/s
+  port out: out $fluid @(0, 12, w) rate=(93.75 * $n)/s
+  net l: lava -> row[0].l_i
+  net c: calcite -> row[0].c_i
+  net s: row[0].s_o -> stone
+  net m: row[0].m_o -> out
+}
+
+module VoidSeg box (0, 0) (3, 1) {
+  b = Literal<file="ents/vulc_void.ent"> @(0, 0)
+  port s_i: in stone @(0, 0, w)
+  port s_o: out stone @(3, 0, e)
+  net s: s_i -> s_o
+}
+
+module Void<n = 1> box (0, 0) (4 * $n - 1, 1) {
+  row = Stack<cell=VoidSeg, n=$n, along=s_o> @(0, 0)
+  port stone: in stone @(0, 0, w) rate=(7 * $n)/s
+  net s: stone -> row[0].s_i
+}

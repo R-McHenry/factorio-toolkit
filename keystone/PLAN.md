@@ -116,19 +116,38 @@ Seven studies stand between phase one and the silo: 2,450 red and green and 2,15
 
 ## Vulcanus, and what comes home from it
 
-On paper, from the game's numbers; nothing of it is built. Phase two at home, melted and cast, digs 188 ore a second. That is 30 foundries to melt and up to 100 to cast, 325 MW, and some 100 large drills: one reactor cluster carries them.
+Phase two at home, melted and cast, digs 188 ore a second. That is 30 foundries to melt and up to 100 to cast, 325 MW, and some 100 large drills: one reactor cluster carries them.
 
-**Carbide comes home, not machines.** A foundry takes 50 carbide, 50 steel, 30 green circuits and 20 refined concrete. A rocket lifts five foundries, or carbide for ten; a large drill weighs as much as the carbide for one and a quarter. Home has the steel, the circuits and the concrete, so only the first few foundries come ready made and those make the rest at home. All 130 and the 100 drills are 8,500 carbide, seventeen rockets, where the machines would be thirty-one.
+**Foundries and large drills can only be made on Vulcanus**: both recipes ask for its air pressure. (I had planned to fly carbide home and make them there; the game does not allow it.) So the machines themselves fly, five foundries or twenty drills to a rocket: 26 + 5 rockets for all of phase two. And Vulcanus makes them, so it has works of its own. For 130 foundries and 100 drills: 8,500 carbide, 6,500 steel, 3,900 green circuits, 2,600 refined concrete and 2,600 lubricant, all of which its own metal, stone and coal can give, and from home 1,000 electric engines, 1,000 red circuits and 100 small drills, a handful of rockets.
 
-So Vulcanus is a small place with four things to do: carbide, packs, calcite, and the rockets for them.
+So Vulcanus is a small place with four things to do: machines, packs, calcite, and the rockets for them.
 
 | | an hour | rockets an hour |
 |---|---|---|
-| packs, sixty a minute (made in foundries, half more: 40 crafts) | 3,600 | 4 |
+| packs, sixty a minute | 3,600 | 4 |
 | calcite for phase two at home, 225 a minute | 13,500 | 27 |
-| carbide for home's foundries, over some four hours | 2,100 | 4 |
+| foundries and large drills, over some four hours | 33 and 25 | 8 |
 
-Tungsten for it: some 7.5 ore a second for the packs and 1.2 for home's carbide, a handful of large drills. **Calcite is the freight that never ends.** Ships cannot gather it yet when it is first wanted: crushing ice for calcite is a study of Gleba's packs with purple and yellow (I had overlooked that). So it comes off Vulcanus: 27 rockets an hour for all of phase two, seven for the metal of phase one. A yard like home's sends up 33. On the ship it is 4,100 a round trip of eighteen minutes, 82 slots, so one freighter carries it all. A rocket of 500 calcite melts 25,000 ore into half as much again, twice over: it is worth its rocket many times.
+All three at once would be 39, and a yard like home's sends up 33. They do not fall together: calcite is asked for only as fast as foundries stand. **Calcite is the freight that never ends.** Ships cannot gather it yet when it is first wanted: crushing ice for calcite is a study of Gleba's packs with purple and yellow. On the ship it is 4,100 a round trip of eighteen minutes, 82 slots, so one freighter carries it all. A rocket of 500 calcite melts 25,000 ore into half as much again, twice over: it is worth its rocket many times.
+
+**The ground of our seed** (charted by the helper; distances from the landing place). Lava at 76, coal 93 (1.1M, -73..-2 by 50..122), 23 acid geysers 104 (73..118 by -58..-27, 719 a second in all), calcite 184 (538k, 143..186 by 60..107), all of it free ground. **All tungsten lies on worms' ground**: the nearest, 169k at -71..-29 by -248..-219, on a small one's. Loose rocks hold some 4,400 tungsten ore within 300 tiles: enough for the 1,000 carbide that builds the base, not for packs. So the order is rocks, base, worm, packs. The worm (30,000 hit points, mends 2,400 a second) is a solved fight from the first attempt (`reference/notes/lessons.md`): 96 to 120 gun turrets in a close block on the ground beside its own, ten plain magazines each, bullet damage 5 and speed 4. For the yard no free place of 128 x 96 was found within 256 tiles, only 96 x 64: it is drawn in two parts.
+
+**Starting there without a foundry and without power.** The first foundry is made in an assembler on the spot. Solar gives 400 % there and pumpjacks are light, so: sun, acid, rocks, carbide, first foundry, large drills, plates, packs. The studies on the way cost no packs, each comes of making the thing before it, and robots mining a rock or calcite set the first ones off (tried in the game). First shipment by the helper's estimate 21 tonnes, 22 rockets loaded mixed.
+
+**What sixty packs and 35 carbide over ask, a minute:** 523 tungsten ore, 310 coal, 7,000 acid, 8,000 molten copper, 533 molten iron, 38 MW. No water. The yard asks as much again and more: 8,250 molten copper, 5,900 molten iron, 1,700 coal, 14,200 acid (most of it for water) and some 30 MW.
+
+**Blocks**, on flat ground on Vulcanus, fed free, power given to all but the steam; every rate in the table came out the same in my run:
+
+| block | 1 segment, a minute | grown |
+|---|---|---|
+| `blocks/vulc_steam.fk` `AcidSteam<n>`, acid and calcite to steam and power | 23.3 MW | 4: 93.1 MW |
+| the same file, `Condense<n>`, steam to water | 5,400 | 2: 10,800 |
+| `blocks/vulc_melt.fk` `Melt<n>`, lava to molten iron or copper; `Void<n>` throws the stone back into the lava by hand | 5,650 | 2: 11,300, and no more than 2 to a row for copper |
+| `blocks/vulc_carbide.fk` `Carbide<n>` | 45 | 2: 90 |
+| `blocks/vulc_packs.fk` `Packs<n>` | 36 | 2: 72 |
+| `blocks/vulc_mine.fk` `BigMine` tungsten; calcite or coal | 60; 300 | 2: 120; 600 |
+
+All were extended while running with nothing standing touched, and came back within two minutes from a cut or a full output (the helper's run for the outputs). The dark steam grid starts itself again from six solar panels. Not tried yet: the real ground, ports and robots, pumpjacks and lava pumps, one block feeding the other.
 
 The home mines need not wait for all of it. A row of furnaces is changed for foundries where it stands closest to running short: iron first, the eastern trio falling fastest.
 
@@ -157,7 +176,7 @@ Measured (`bench/chunks_*`; five of the cases asked again by me and alike within
 **The first ship is therefore a plain freighter: `blocks/freighter.fk`.** Thirty wide, 92 long, 1,807 tiles of deck, 16 gun turrets with three down each flank, 24 electric furnaces, 24 solar panels, a hold of 139 slots. It needs red, green, blue and space packs only. Two copies flew twenty round trips each with nothing brought to them, landed **4,500 calcite a trip of 17.4 minutes**, 258 a minute where phase two asks 225, and lost one tile of wall each (the helper's runs; I read the records). It makes 209 magazines a minute and uses 140, up to 250 at the worst; 870 lie on its belts for that. It takes 66 rockets, some 52 if they are loaded mixed (not tried). For five trips it is given 20 walls, 20 tiles of deck, two collectors, two turrets and ten belts, and neither rounds nor fuel.
 
 - **It cruises at 30 km/s, and one wire does that**: the hub's speed read by the two fuel plants. The toolkit cannot draw the wire yet, the bench sets it.
-- **At 60 km/s it dies.** One trip at that speed looked safe to the helper; mine lost four pieces on the first, left again with 502 magazines on its belts, had turrets dry halfway through the second, then drifted backwards for want of fuel and never came home. A ship that has run low must not leave: its schedule should hold it in port until the belts stand full again (a condition to wire; not tried).
+- My own copy did the same for six trips running, 4,500 each and nothing lost. **At 60 km/s it dies.** One trip at that speed looked safe to the helper; mine lost four pieces on the first, left again with 502 magazines on its belts, had turrets dry halfway through the second, then drifted backwards for want of fuel and never came home. A ship that has run low must not leave: its schedule should hold it in port until the belts stand full again (a condition to wire; not tried).
 - It waits over Nauvis until its belts are full of rounds; the catch there is small, so that takes many minutes.
 - Damage levels one and two cost 310 red and 200 green and save a third of the rounds. No military packs.
 - What feeds back onto its own lane must be held well below what the lane holds, or it locks.

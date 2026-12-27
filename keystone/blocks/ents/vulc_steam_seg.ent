@@ -1,0 +1,8 @@
+# steam header and poles for a column of four turbines (4 x 21)
+pipe 0,0
+pipe 1,0
+pipe 2,0
+pipe 3,0
+medium-electric-pole 3,3
+medium-electric-pole 3,9
+medium-electric-pole 3,15

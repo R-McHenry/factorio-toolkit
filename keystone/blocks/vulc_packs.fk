@@ -1,0 +1,58 @@
+# Metallurgic science packs. A segment is 18 x 13: two foundries make tungsten plate and hand it straight to a third that
+# makes the packs: 36 packs a minute from 128 tungsten ore, 72 carbide, 4,800 molten copper and 320 molten iron (measured 72 at 2).
+# Packs<n>: all ports on the west edge; grows east. Two segments are the base's 60 a minute with a ninth to spare.
+#   in  carbide 0 (belt), tungsten ore 1 (belt), molten iron 8 (pipe), molten copper 12 (pipe)
+#   out packs 10 (belt, going west)
+module PlatePress box (-2, -2) (2, 2) {
+  m = Literal<file="ents/crafter.ent", entity=foundry, recipe=tungsten-plate> @(0, 0)
+  port feed: in @cells box (-2, -2) (2, 2)
+  port take: out @cells box (-2, -2) (2, 2)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+}
+
+module PackPress box (-2, -2) (2, 2) {
+  m = Literal<file="ents/crafter.ent", entity=foundry, recipe=metallurgic-science-pack> @(0, 0)
+  port feed: in @cells box (-2, -2) (2, 2)
+  port take: out @cells box (-2, -2) (2, 2)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+}
+
+module PackSeg box (0, 0) (17, 12) {
+  b = Literal<file="ents/vulc_packs.ent"> @(0, 0)
+  a = PlatePress @(2, 5)
+  p = PackPress @(8, 5)
+  c = PlatePress @(14, 5)
+  port k_i: in tungsten-carbide @(0, 0, w)
+  port k_o: out tungsten-carbide @(17, 0, e)
+  port t_i: in tungsten-ore @(0, 1, w)
+  port t_o: out tungsten-ore @(17, 1, e)
+  port f_i: in molten-iron @(0, 8, w)
+  port f_o: out molten-iron @(17, 8, e)
+  port s_i: in metallurgic-science-pack @(17, 10, e)
+  port s_o: out metallurgic-science-pack @(0, 10, w)
+  port u_i: in molten-copper @(0, 12, w)
+  port u_o: out molten-copper @(17, 12, e)
+  net k: k_i -> k_o, p.feed
+  net t: t_i -> t_o, a.feed, c.feed
+  net ab: a.take -> p.feed
+  net cb: c.take -> p.feed
+  net f: f_i -> f_o, a.in1, c.in1
+  net s: s_i, p.take -> s_o
+  net u: u_i -> u_o, p.in1
+}
+
+module Packs<n = 1> box (0, 0) (18 * $n - 1, 12) {
+  row = Stack<cell=PackSeg, n=$n, along=k_o> @(0, 0)
+  port carbide: in tungsten-carbide @(0, 0, w) rate=(1.2 * $n)/s
+  port ore: in tungsten-ore @(0, 1, w) rate=(2.14 * $n)/s
+  port iron: in molten-iron @(0, 8, w) rate=(5.34 * $n)/s
+  port copper: in molten-copper @(0, 12, w) rate=(80 * $n)/s
+  port out: out metallurgic-science-pack @(0, 10, w) rate=(0.6 * $n)/s
+  net k: carbide -> row[0].k_i
+  net t: ore -> row[0].t_i
+  net f: iron -> row[0].f_i
+  net u: copper -> row[0].u_i
+  net s: row[0].s_o -> out
+}

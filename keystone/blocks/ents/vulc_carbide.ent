@@ -1,0 +1,38 @@
+# carbon plant over an assembler (5 x 14): acid row 0, coal row 2, ore row 12, carbide out west on row 13
+pipe 0,0
+pipe 1,0
+pipe 2,0
+pipe 3,0
+pipe 4,0
+pipe-to-ground 0,1 N
+pipe-to-ground 0,3 S
+pipe-to-ground 1,1 N
+pipe-to-ground 1,3 S
+pipe 0,4
+pipe 0,5
+pipe 0,6
+pipe 0,7
+pipe 0,8
+pipe 0,9
+fast-transport-belt 0,2 E
+fast-transport-belt 1,2 E
+fast-transport-belt 2,2 E
+fast-transport-belt 3,2 E
+fast-transport-belt 4,2 E
+fast-inserter 2,3 N
+fast-inserter 2,7 N
+fast-inserter 1,11 S
+long-handed-inserter 3,11 N
+fast-transport-belt 0,12 E
+fast-transport-belt 1,12 E
+fast-transport-belt 2,12 E
+fast-transport-belt 3,12 E
+fast-transport-belt 4,12 E
+fast-transport-belt 0,13 W
+fast-transport-belt 1,13 W
+fast-transport-belt 2,13 W
+fast-transport-belt 3,13 W
+fast-transport-belt 4,13 W
+medium-electric-pole 4,3
+medium-electric-pole 4,7
+medium-electric-pole 4,11

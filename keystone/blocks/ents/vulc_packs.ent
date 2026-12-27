@@ -1,0 +1,100 @@
+# two plate foundries (a third to spare) and one pack foundry (18 x 13): carbide row 0, ore row 1, iron row 8, packs out west row 10, copper row 12
+fast-transport-belt 0,0 E
+fast-transport-belt 1,0 E
+fast-transport-belt 2,0 E
+fast-transport-belt 3,0 E
+fast-transport-belt 4,0 E
+fast-transport-belt 5,0 E
+fast-transport-belt 6,0 E
+fast-transport-belt 7,0 E
+fast-transport-belt 8,0 E
+fast-transport-belt 9,0 E
+fast-transport-belt 10,0 E
+fast-transport-belt 11,0 E
+fast-transport-belt 12,0 E
+fast-transport-belt 13,0 E
+fast-transport-belt 14,0 E
+fast-transport-belt 15,0 E
+fast-transport-belt 16,0 E
+fast-transport-belt 17,0 E
+fast-transport-belt 0,1 E
+fast-transport-belt 1,1 E
+fast-transport-belt 2,1 E
+fast-transport-belt 3,1 E
+fast-transport-belt 4,1 E
+fast-transport-belt 5,1 E
+fast-transport-belt 6,1 E
+fast-transport-belt 7,1 E
+fast-transport-belt 8,1 E
+fast-transport-belt 9,1 E
+fast-transport-belt 10,1 E
+fast-transport-belt 11,1 E
+fast-transport-belt 12,1 E
+fast-transport-belt 13,1 E
+fast-transport-belt 14,1 E
+fast-transport-belt 15,1 E
+fast-transport-belt 16,1 E
+fast-transport-belt 17,1 E
+fast-inserter 2,2 N
+long-handed-inserter 7,2 N
+long-handed-inserter 9,2 N
+fast-inserter 14,2 N
+fast-inserter 5,5 W
+fast-inserter 11,5 E
+pipe 0,8
+pipe 1,8
+pipe 2,8
+pipe 3,8
+pipe 4,8
+pipe-to-ground 5,8 W
+pipe-to-ground 11,8 E
+pipe 12,8
+pipe 13,8
+pipe 14,8
+pipe 15,8
+pipe 16,8
+pipe 17,8
+long-handed-inserter 9,8 N
+fast-transport-belt 0,10 W
+fast-transport-belt 1,10 W
+fast-transport-belt 2,10 W
+fast-transport-belt 3,10 W
+fast-transport-belt 4,10 W
+fast-transport-belt 5,10 W
+fast-transport-belt 6,10 W
+fast-transport-belt 7,10 W
+fast-transport-belt 8,10 W
+fast-transport-belt 9,10 W
+fast-transport-belt 10,10 W
+fast-transport-belt 11,10 W
+fast-transport-belt 12,10 W
+fast-transport-belt 13,10 W
+fast-transport-belt 14,10 W
+fast-transport-belt 15,10 W
+fast-transport-belt 16,10 W
+fast-transport-belt 17,10 W
+pipe 7,8
+pipe-to-ground 7,9 N
+pipe-to-ground 7,11 S
+pipe 0,12
+pipe 1,12
+pipe 2,12
+pipe 3,12
+pipe 4,12
+pipe 5,12
+pipe 6,12
+pipe 7,12
+pipe 8,12
+pipe 9,12
+pipe 10,12
+pipe 11,12
+pipe 12,12
+pipe 13,12
+pipe 14,12
+pipe 15,12
+pipe 16,12
+pipe 17,12
+medium-electric-pole 5,2
+medium-electric-pole 11,2
+medium-electric-pole 17,2
+medium-electric-pole 11,9

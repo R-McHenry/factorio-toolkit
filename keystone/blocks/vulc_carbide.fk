@@ -1,0 +1,48 @@
+# Tungsten carbide, with the carbon made on the spot and handed straight to the assembler. A segment is 5 x 14: one chemical
+# plant (carbon) over one assembling machine 2 (carbide): 45 carbide a minute from 90 coal, 90 tungsten ore and 1,350 acid.
+# Carbide<n>: all ports on the west edge; grows east.
+#   in  acid 0 (pipe), coal 2 (belt), tungsten ore 12 (belt)       out carbide 13 (belt, going west)
+module Carbon box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=chemical-plant, recipe=carbon> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+  port in1: in @m.fluid1
+}
+
+module Press box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=tungsten-carbide> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+  port in1: in @m.fluid1
+}
+
+module CarbideSeg box (0, 0) (4, 13) {
+  b = Literal<file="ents/vulc_carbide.ent"> @(0, 0)
+  c = Carbon @(2, 5)
+  a = Press @(2, 9, rot 3)
+  port a_i: in sulfuric-acid @(0, 0, w)
+  port a_o: out sulfuric-acid @(4, 0, e)
+  port k_i: in coal @(0, 2, w)
+  port k_o: out coal @(4, 2, e)
+  port t_i: in tungsten-ore @(0, 12, w)
+  port t_o: out tungsten-ore @(4, 12, e)
+  port p_i: in tungsten-carbide @(4, 13, e)
+  port p_o: out tungsten-carbide @(0, 13, w)
+  net ac: a_i -> a_o, c.in1, a.in1
+  net k: k_i -> k_o, c.feed
+  net cb: c.take -> a.feed
+  net t: t_i -> t_o, a.feed
+  net p: p_i, a.take -> p_o
+}
+
+module Carbide<n = 1> box (0, 0) (5 * $n - 1, 13) {
+  row = Stack<cell=CarbideSeg, n=$n, along=a_o> @(0, 0)
+  port acid: in sulfuric-acid @(0, 0, w) rate=(22.5 * $n)/s
+  port coal: in coal @(0, 2, w) rate=(1.5 * $n)/s
+  port ore: in tungsten-ore @(0, 12, w) rate=(1.5 * $n)/s
+  port out: out tungsten-carbide @(0, 13, w) rate=(0.75 * $n)/s
+  net ac: acid -> row[0].a_i
+  net k: coal -> row[0].k_i
+  net t: ore -> row[0].t_i
+  net p: row[0].p_o -> out
+}
