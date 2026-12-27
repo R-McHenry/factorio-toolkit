@@ -108,6 +108,14 @@ class PasteTest(GameCase):
         self.assertIn("to_be_upgraded = true", code)
         self.assertIn("apply_upgrade()", code)
 
+    def test_K26_Z9_no_foundation_under_a_collectors_mouth(self):
+        from fk.geom import Node
+        from fk.layout import Layout
+        base = Layout(name="t", node=Node("t"))
+        lay = base.with_entities(add=[base.entity("a/c", "asteroid-collector", 0, 0, 0, {}),
+                                      base.entity("a/b", "transport-belt", 5, 0, 0, {})])
+        self.assertEqual(W._deck(lay, CAT), {(x, y) for x in (-1, 0, 1) for y in (0, 1)} | {(5, 0)})
+
     def test_X10_written_with_ghosts_a_paste_pastes_ghosts_even_on_a_free_game(self):
         g = self.game(free=True)
         W.paste(g, two(), ghosts=True, catalog=CAT)

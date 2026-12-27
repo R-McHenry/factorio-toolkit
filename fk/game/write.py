@@ -457,15 +457,28 @@ def _on_platform(game) -> bool:
     return bool(PLATFORM_SURFACE.match(str(game.surface or "")))
 
 
+def _deck(want, catalog) -> set:
+    """The cells of ``want`` that want foundation: every cell its pieces take, but for those a
+    thruster or a collector needs empty (its exhaust, its mouth: Z9), some of which its own
+    footprint covers. Foundation there and the game refuses the piece."""
+    from ..facts import platform
+    cells, empty = set(), set()
+    for e in want.entities.values():
+        cells |= {tuple(c) for c in want.cells(catalog, e)}
+        rule = platform.edge_rule(e.name, want.dir(e))
+        if rule:
+            x, y = want.xy(e)
+            empty |= {(x + dx, y + dy) for dx, dy in rule[1]}
+    return cells - empty
+
+
 def _foundation(game, want, catalog, free: bool, by: str):
     """Foundation under every cell of ``want`` (a layout placed where it is pasted) that is empty
     space, before the paste on a platform (X10, Z7): tile ghosts for the hub to build, or pasted at
     once where ``free``. -> (findings, lines, tile ghosts pasted). A cell joined to standing
     foundation by no chain of cells is an island the platform never pastes: a warning names
     them."""
-    cells = set()
-    for e in want.entities.values():
-        cells |= {tuple(c) for c in want.cells(catalog, e)}
+    cells = _deck(want, catalog)
     runs = []
     for y in sorted({c[1] for c in cells}):
         xs = sorted(c[0] for c in cells if c[1] == y)

@@ -9,7 +9,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | | |
 |---|---|
 | Test files | 218 |
-| Tests | 2307 |
+| Tests | 2308 |
 | Of them xfail | 1 |
 | Tests naming no id | 57 |
 | Promises in SPEC.md | 300 |
@@ -34,12 +34,12 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 11 | 10 | 1 | 205 |
 | 14. Pictures | 9 | 9 | 0 | 24 |
-| 15. The planner and its plans | 39 | 38 | 1 | 377 |
+| 15. The planner and its plans | 39 | 38 | 1 | 378 |
 | 16. Covers | 14 | 14 | 0 | 114 |
 | 17. The language | 47 | 46 | 1 | 329 |
 | 18. Working with a game | 23 | 23 | 0 | 275 |
 | 19. Circuits | 20 | 18 | 2 | 102 |
-| 20. Terrain | 9 | 7 | 2 | 72 |
+| 20. Terrain | 9 | 7 | 2 | 73 |
 
 ## By promise
 
@@ -296,7 +296,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | K27 | 12 | test_runner_pass_table.py (12) |
 | K28 | 4 | test_runner_pass_table.py (4) |
 | K25 | 6 | test_game_memory.py (2), test_planner_conditions.py (1), test_planner_play_items.py (2), test_planner_record.py (1) |
-| K26 | 17 | test_api_p63_platform.py (2), test_facts_p62_platform.py (2), test_game_record.py (5), test_planner_play_items.py (8) |
+| K26 | 18 | test_api_p63_platform.py (2), test_facts_p62_platform.py (2), test_game_record.py (5), test_game_write.py (1), test_planner_play_items.py (8) |
 | K32 | 1 | test_planner_report_live.py (1) |
 | K33 | 1 | test_planner_report_live.py (1) |
 | K34 | 3 | test_game_memory.py (2), test_planner_report_live.py (1) |
@@ -443,7 +443,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | Z6 | - | - |
 | Z7 | 2 | test_facts_p62_platform.py (2) |
 | Z8 | - | - |
-| Z9 | 14 | test_api_p63_platform.py (4), test_facts_p62_platform.py (5), test_ground_drills.py (5) |
+| Z9 | 15 | test_api_p63_platform.py (4), test_facts_p62_platform.py (5), test_game_write.py (1), test_ground_drills.py (5) |
 
 ## Promises no test names
 
@@ -524,7 +524,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_game_record.py | 15 | 0 | G17 K26 L2 X11 X17 | X11 X17 |
 | test_game_upgrade_record.py | 3 | 0 | X13 X17 | X13 X17 |
 | test_game_views.py | 17 | 0 | G17 L2 X2 X3 X4 X5 X6 X17 | X2 X3 X4 X5 X6 |
-| test_game_write.py | 47 | 0 | K17 X10 X11 X12 X13 X14 X15 X16 X17 X18 Y14 | X10 X11 X12 X13 X14 X15 X16 X18 |
+| test_game_write.py | 48 | 0 | K17 K26 X10 X11 X12 X13 X14 X15 X16 X17 X18 Y14 Z9 | X10 X11 X12 X13 X14 X15 X16 X18 |
 | test_geom.py | 34 | 0 | G2 G3 G4 G5 G6 G7 G8 G9 G10 G11 G12 G16 G18 G20 G21 G22 G23 G25 X1 Y1 | G1 G2 G3 G4 G5 G6 G7 G8 G9 G10 G11 G12 G13 G14 G15 G16 G17 G18 G19 G20 G21 G22 G23 G24 G25 |
 | test_ground_drills.py | 5 | 0 | Z9 | Z9 |
 | test_hindsight.py | 13 | 0 | - | K39 |

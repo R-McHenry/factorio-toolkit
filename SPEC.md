@@ -943,7 +943,8 @@ commands on the live game (K17).
 - **K26.** An action that writes or reads a place may end with `on SURFACE`: it acts on that
   surface of the game (another planet, a space platform's `platform-N`), and a wait on what it
   pasted being built reads that surface. A paste on a space platform first pastes foundation under
-  every cell it occupies that is empty space, as tile ghosts the hub builds from what it holds, or
+  every cell it occupies that is empty space, but for the cells a thruster or a collector needs
+  empty (Z9), as tile ghosts the hub builds from what it holds, or
   at once where building is free; a cell joined to standing foundation by no chain of cells is
   one the platform never pastes: it gets nothing, and a warning names it. No platform is made
   free, on the planner either: a platform asked for waits until a rocket the player built is
