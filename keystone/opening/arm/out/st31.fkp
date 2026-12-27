@@ -1,0 +1,3 @@
+fkp 3 st31
+e G.8_0 gun-turret 545,-33 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":15}]}}]'
+e G.8_1 gun-turret 547,-33 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":15}]}}]'

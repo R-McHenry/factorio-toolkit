@@ -1,0 +1,5 @@
+fkp 3 h_u2_13
+e h_u2_13/e0 fast-inserter 25,8 W
+e h_u2_13/e1 long-handed-inserter 24,10 N
+e h_u2_13/e2 inserter 27,12 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"underground-belt"},"comparator":"<","constant":16}'
+e h_u2_13/e3 fast-inserter 26,10 N

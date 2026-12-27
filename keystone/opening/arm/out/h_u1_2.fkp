@@ -1,0 +1,5 @@
+fkp 3 h_u1_2
+e h_u1_2/e0 fast-inserter 25,0 W
+e h_u1_2/e1 long-handed-inserter 24,2 N
+e h_u1_2/e2 inserter 27,4 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"boiler"},"comparator":"<","constant":44}'
+e h_u1_2/e3 inserter 29,0 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pipe"},"comparator":"<","constant":900}'

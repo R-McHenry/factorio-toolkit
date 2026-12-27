@@ -1,0 +1,13 @@
+fkp 3 st2
+e P.p0/m/m offshore-pump 370,-224
+e P.p1/m/m offshore-pump 372,-224
+e P.p2/m/m offshore-pump 374,-224
+e P.~water/g3 pipe-to-ground 370,-210 net=water
+e P.~water/g4 pipe-to-ground 370,-211 S net=water
+e P.~water/g5 pipe-to-ground 370,-221 net=water
+e P.~water/p0 pipe 372,-223 S net=water
+e P.~water/p1 pipe 371,-223 S net=water
+e P.~water/p2 pipe 370,-223 S net=water
+e P.~water/p3 pipe 374,-223 S net=water
+e P.~water/p4 pipe 373,-223 S net=water
+e P.~water/p8 pipe 370,-222 S net=water

@@ -1,0 +1,180 @@
+fkp 3 link
+area box 330,-145,447,-40
+inst km module origin 389,-141 rot 0 box 0,0,15,6
+inst km/head module origin 389,-141 rot 0 box 0,0,1,6
+inst km/head/b literal origin 389,-141 rot 0
+inst km/row stack origin 391,-141 rot 0
+inst km/row/0 module origin 391,-141 rot 0 box 0,0,6,6
+inst km/row/0/a module origin 392,-140 rot 2 box -1,-1,1,1
+inst km/row/0/a/m literal origin 392,-140 rot 2
+inst km/row/0/b literal origin 391,-141 rot 0
+inst km/row/0/c module origin 395,-140 rot 2 box -1,-1,1,1
+inst km/row/0/c/m literal origin 395,-140 rot 2
+inst km/row/0/d module origin 392,-136 rot 0 box -1,-1,1,1
+inst km/row/0/d/m literal origin 392,-136 rot 0
+inst km/row/0/e module origin 395,-136 rot 0 box -1,-1,1,1
+inst km/row/0/e/m literal origin 395,-136 rot 0
+inst km/row/1 module origin 398,-141 rot 0 box 0,0,6,6
+inst km/row/1/a module origin 399,-140 rot 2 box -1,-1,1,1
+inst km/row/1/a/m literal origin 399,-140 rot 2
+inst km/row/1/b literal origin 398,-141 rot 0
+inst km/row/1/c module origin 402,-140 rot 2 box -1,-1,1,1
+inst km/row/1/c/m literal origin 402,-140 rot 2
+inst km/row/1/d module origin 399,-136 rot 0 box -1,-1,1,1
+inst km/row/1/d/m literal origin 399,-136 rot 0
+inst km/row/1/e module origin 402,-136 rot 0 box -1,-1,1,1
+inst km/row/1/e/m literal origin 402,-136 rot 0
+net coal
+net km/head/m
+net km/m
+net km/o
+net km/r
+net km/row/0/n
+net km/row/1/n
+net km/row/mate0.0
+w 0 copper km/head/b/9 km/row/0/b/8
+w 0 copper km/row/0/b/8 km/row/1/b/8
+e km/head/b/1 fast-transport-belt 390,-138
+e km/head/b/2 fast-transport-belt 389,-135
+e km/head/b/3 fast-transport-belt 389,-136
+e km/head/b/4 fast-transport-belt 389,-137
+e km/head/b/5 fast-transport-belt 389,-138
+e km/head/b/6 fast-splitter 390,-139
+e km/head/b/7 fast-transport-belt 389,-140
+e km/head/b/8 fast-transport-belt 389,-141 W
+e km/head/b/9 medium-electric-pole 390,-137
+e km/row/0/a/m/m electric-mining-drill 392,-140 S resource=coal
+e km/row/0/b/1 fast-transport-belt 391,-138 W
+e km/row/0/b/2 fast-transport-belt 392,-138 W
+e km/row/0/b/3 fast-transport-belt 393,-138 W
+e km/row/0/b/4 fast-transport-belt 394,-138 W
+e km/row/0/b/5 fast-transport-belt 395,-138 W
+e km/row/0/b/6 fast-transport-belt 396,-138 W
+e km/row/0/b/7 fast-transport-belt 397,-138 W
+e km/row/0/b/8 medium-electric-pole 397,-139
+e km/row/0/c/m/m electric-mining-drill 395,-140 S resource=coal
+e km/row/0/d/m/m electric-mining-drill 392,-136 resource=coal
+e km/row/0/e/m/m electric-mining-drill 395,-136 resource=coal
+e km/row/1/a/m/m electric-mining-drill 399,-140 S resource=coal
+e km/row/1/b/1 fast-transport-belt 398,-138 W
+e km/row/1/b/2 fast-transport-belt 399,-138 W
+e km/row/1/b/3 fast-transport-belt 400,-138 W
+e km/row/1/b/4 fast-transport-belt 401,-138 W
+e km/row/1/b/5 fast-transport-belt 402,-138 W
+e km/row/1/b/6 fast-transport-belt 403,-138 W
+e km/row/1/b/7 fast-transport-belt 404,-138 W
+e km/row/1/b/8 medium-electric-pole 404,-139
+e km/row/1/c/m/m electric-mining-drill 402,-140 S resource=coal
+e km/row/1/d/m/m electric-mining-drill 399,-136 resource=coal
+e km/row/1/e/m/m electric-mining-drill 402,-136 resource=coal
+e ~coal/b0 transport-belt 388,-141 S net=coal
+e ~coal/b1 transport-belt 388,-140 S net=coal
+e ~coal/b2 transport-belt 388,-139 S net=coal
+e ~coal/b3 transport-belt 388,-138 S net=coal
+e ~coal/b4 transport-belt 388,-137 S net=coal
+e ~coal/b5 transport-belt 388,-136 S net=coal
+e ~coal/b6 transport-belt 388,-135 S net=coal
+e ~coal/b7 transport-belt 388,-134 S net=coal
+e ~coal/b8 transport-belt 388,-133 S net=coal
+e ~coal/b9 transport-belt 388,-132 S net=coal
+e ~coal/b10 transport-belt 388,-131 S net=coal
+e ~coal/b11 transport-belt 388,-130 S net=coal
+e ~coal/b12 transport-belt 388,-129 S net=coal
+e ~coal/b13 transport-belt 388,-128 S net=coal
+e ~coal/b14 transport-belt 388,-127 S net=coal
+e ~coal/b15 transport-belt 388,-126 S net=coal
+e ~coal/b16 transport-belt 388,-125 S net=coal
+e ~coal/b17 transport-belt 388,-124 S net=coal
+e ~coal/b18 transport-belt 388,-123 S net=coal
+e ~coal/b19 transport-belt 388,-122 S net=coal
+e ~coal/b20 transport-belt 388,-121 S net=coal
+e ~coal/b21 transport-belt 388,-120 S net=coal
+e ~coal/b22 transport-belt 388,-119 S net=coal
+e ~coal/b23 transport-belt 388,-118 S net=coal
+e ~coal/b24 transport-belt 388,-117 S net=coal
+e ~coal/b25 transport-belt 388,-116 S net=coal
+e ~coal/b26 transport-belt 388,-115 S net=coal
+e ~coal/b27 transport-belt 388,-114 S net=coal
+e ~coal/b28 transport-belt 388,-113 S net=coal
+e ~coal/b29 transport-belt 388,-112 S net=coal
+e ~coal/b30 transport-belt 388,-111 S net=coal
+e ~coal/b31 transport-belt 388,-110 S net=coal
+e ~coal/b32 transport-belt 388,-109 S net=coal
+e ~coal/b33 transport-belt 388,-108 S net=coal
+e ~coal/b34 transport-belt 388,-107 S net=coal
+e ~coal/b35 transport-belt 388,-106 S net=coal
+e ~coal/b36 transport-belt 388,-105 S net=coal
+e ~coal/b37 transport-belt 388,-104 S net=coal
+e ~coal/b38 transport-belt 388,-103 S net=coal
+e ~coal/b39 transport-belt 388,-102 S net=coal
+e ~coal/b40 transport-belt 388,-101 S net=coal
+e ~coal/b41 transport-belt 388,-100 S net=coal
+e ~coal/b42 transport-belt 388,-99 S net=coal
+e ~coal/b43 transport-belt 388,-98 S net=coal
+e ~coal/b44 transport-belt 388,-97 S net=coal
+e ~coal/b45 transport-belt 388,-96 S net=coal
+e ~coal/b46 transport-belt 388,-95 S net=coal
+e ~coal/b47 transport-belt 388,-94 S net=coal
+e ~coal/b48 transport-belt 388,-93 S net=coal
+e ~coal/b49 transport-belt 388,-92 S net=coal
+e ~coal/b50 transport-belt 388,-91 S net=coal
+e ~coal/b51 transport-belt 388,-90 S net=coal
+e ~coal/b52 transport-belt 388,-89 S net=coal
+e ~coal/b53 transport-belt 388,-88 S net=coal
+e ~coal/b54 transport-belt 388,-87 S net=coal
+e ~coal/b55 transport-belt 388,-86 S net=coal
+e ~coal/b56 transport-belt 388,-85 S net=coal
+e ~coal/b57 transport-belt 388,-84 E net=coal
+e ~coal/b58 transport-belt 389,-84 E net=coal
+e ~coal/b59 transport-belt 390,-84 E net=coal
+e ~coal/b60 transport-belt 391,-84 E net=coal
+e ~coal/b61 transport-belt 392,-84 E net=coal
+e ~coal/b62 transport-belt 393,-84 E net=coal
+e ~coal/b63 transport-belt 394,-84 E net=coal
+e ~coal/b64 transport-belt 395,-84 E net=coal
+e ~coal/b65 transport-belt 396,-84 E net=coal
+e ~coal/b66 transport-belt 397,-84 E net=coal
+e ~coal/b67 transport-belt 398,-84 E net=coal
+e ~coal/b68 transport-belt 399,-84 E net=coal
+e ~coal/b69 transport-belt 400,-84 E net=coal
+e ~coal/b70 transport-belt 401,-84 E net=coal
+e ~coal/b71 transport-belt 402,-84 E net=coal
+e ~coal/b72 transport-belt 403,-84 E net=coal
+e ~coal/b73 transport-belt 404,-84 E net=coal
+e ~coal/b74 transport-belt 405,-84 E net=coal
+e ~coal/b75 transport-belt 406,-84 E net=coal
+e ~coal/b76 transport-belt 407,-84 E net=coal
+e ~coal/b77 transport-belt 408,-84 E net=coal
+e ~coal/b78 transport-belt 409,-84 E net=coal
+e ~coal/b79 transport-belt 410,-84 E net=coal
+e ~coal/b80 transport-belt 411,-84 E net=coal
+e ~coal/b81 transport-belt 412,-84 E net=coal
+e ~coal/b82 transport-belt 413,-84 E net=coal
+e ~coal/b83 transport-belt 414,-84 E net=coal
+e ~coal/b84 transport-belt 415,-84 E net=coal
+e ~coal/b85 transport-belt 416,-84 E net=coal
+e ~coal/b86 transport-belt 417,-84 E net=coal
+e ~coal/b87 transport-belt 418,-84 E net=coal
+e ~coal/b88 transport-belt 419,-84 E net=coal
+e ~coal/b89 transport-belt 420,-84 E net=coal
+e ~coal/b90 transport-belt 421,-84 E net=coal
+e ~coal/b91 transport-belt 422,-84 E net=coal
+e ~coal/b92 transport-belt 429,-84 E net=coal
+e ~coal/b93 transport-belt 430,-84 E net=coal
+e ~coal/b94 transport-belt 431,-84 E net=coal
+e ~coal/b95 transport-belt 432,-84 E net=coal
+e ~coal/b96 transport-belt 433,-84 E net=coal
+e ~coal/b97 transport-belt 434,-84 E net=coal
+e ~coal/b98 transport-belt 435,-84 E net=coal
+e ~coal/b99 transport-belt 436,-84 E net=coal
+e ~coal/b100 transport-belt 437,-84 E net=coal
+e ~coal/b101 transport-belt 438,-84 E net=coal
+e ~coal/b102 transport-belt 439,-84 E net=coal
+e ~coal/b103 transport-belt 440,-84 E net=coal
+e ~coal/b104 transport-belt 441,-84 E net=coal
+e ~coal/b105 transport-belt 442,-84 E net=coal
+e ~coal/b106 transport-belt 443,-84 E net=coal
+e ~coal/b107 transport-belt 444,-84 E net=coal
+e ~coal/b108 transport-belt 445,-84 E net=coal
+e ~coal/u0 underground-belt 423,-84 E net=coal ug=in
+e ~coal/u1 underground-belt 428,-84 E net=coal ug=out

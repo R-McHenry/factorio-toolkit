@@ -1,0 +1,5 @@
+fkp 3 h_u2_15
+e h_u2_15/e0 fast-inserter 25,8 W
+e h_u2_15/e1 long-handed-inserter 24,10 N
+e h_u2_15/e2 inserter 27,12 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-mining-drill"},"comparator":"<","constant":122}'
+e h_u2_15/e3 fast-inserter 26,10 N

@@ -1,0 +1,5 @@
+fkp 3 h_u4_21
+e h_u4_21/e0 fast-inserter 25,-16 W
+e h_u4_21/e1 long-handed-inserter 24,-14 N
+e h_u4_21/e2 inserter 27,-12 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"electric-mining-drill"},"comparator":"<","constant":90}'
+e h_u4_21/e3 inserter 26,-14 N

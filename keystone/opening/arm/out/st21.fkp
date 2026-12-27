@@ -1,0 +1,181 @@
+fkp 3 st21
+e D.a0/head/b/1 transport-belt 534,-94
+e D.a0/head/b/2 fast-transport-belt 533,-91
+e D.a0/head/b/3 fast-transport-belt 533,-92
+e D.a0/head/b/4 fast-transport-belt 533,-93
+e D.a0/head/b/5 fast-transport-belt 533,-94
+e D.a0/head/b/6 fast-splitter 534,-95
+e D.a0/head/b/7 fast-transport-belt 533,-96
+e D.a0/head/b/8 fast-transport-belt 533,-97 W
+e D.a0/head/b/9 medium-electric-pole 534,-93
+e D.a0/row/0/a/m/m electric-mining-drill 536,-96 S resource=iron-ore
+e D.a0/row/0/b/1 transport-belt 535,-94 W
+e D.a0/row/0/b/2 transport-belt 536,-94 W
+e D.a0/row/0/b/3 transport-belt 537,-94 W
+e D.a0/row/0/b/4 transport-belt 538,-94 W
+e D.a0/row/0/b/5 transport-belt 539,-94 W
+e D.a0/row/0/b/6 transport-belt 540,-94 W
+e D.a0/row/0/b/7 transport-belt 541,-94 W
+e D.a0/row/0/b/8 medium-electric-pole 541,-95
+e D.a0/row/0/c/m/m electric-mining-drill 539,-96 S resource=iron-ore
+e D.a0/row/0/d/m/m electric-mining-drill 536,-92 resource=iron-ore
+e D.a0/row/0/e/m/m electric-mining-drill 539,-92 resource=iron-ore
+e D.a0/row/1/a/m/m electric-mining-drill 543,-96 S resource=iron-ore
+e D.a0/row/1/b/1 transport-belt 542,-94 W
+e D.a0/row/1/b/2 transport-belt 543,-94 W
+e D.a0/row/1/b/3 transport-belt 544,-94 W
+e D.a0/row/1/b/4 transport-belt 545,-94 W
+e D.a0/row/1/b/5 transport-belt 546,-94 W
+e D.a0/row/1/b/6 transport-belt 547,-94 W
+e D.a0/row/1/b/7 transport-belt 548,-94 W
+e D.a0/row/1/b/8 medium-electric-pole 548,-95
+e D.a0/row/1/c/m/m electric-mining-drill 546,-96 S resource=iron-ore
+e D.a0/row/1/d/m/m electric-mining-drill 543,-92 resource=iron-ore
+e D.a0/row/1/e/m/m electric-mining-drill 546,-92 resource=iron-ore
+e D.a0/row/2/a/m/m electric-mining-drill 550,-96 S resource=iron-ore
+e D.a0/row/2/b/1 transport-belt 549,-94 W
+e D.a0/row/2/b/2 transport-belt 550,-94 W
+e D.a0/row/2/b/3 transport-belt 551,-94 W
+e D.a0/row/2/b/4 transport-belt 552,-94 W
+e D.a0/row/2/d/m/m electric-mining-drill 550,-92 resource=iron-ore
+e D.a1/head/b/9 medium-electric-pole 520,-85
+e D.a1/row/0/a/m/m electric-mining-drill 522,-88 S resource=iron-ore
+e D.a1/row/0/b/1 transport-belt 521,-86 W
+e D.a1/row/0/b/2 transport-belt 522,-86 W
+e D.a1/row/0/b/3 transport-belt 523,-86 W
+e D.a1/row/0/b/4 transport-belt 524,-86 W
+e D.a1/row/0/b/5 transport-belt 525,-86 W
+e D.a1/row/0/b/6 transport-belt 526,-86 W
+e D.a1/row/0/b/7 transport-belt 527,-86 W
+e D.a1/row/0/b/8 medium-electric-pole 527,-87
+e D.a1/row/0/c/m/m electric-mining-drill 525,-88 S resource=iron-ore
+e D.a1/row/0/d/m/m electric-mining-drill 522,-84 resource=iron-ore
+e D.a1/row/0/e/m/m electric-mining-drill 525,-84 resource=iron-ore
+e D.a1/row/1/a/m/m electric-mining-drill 529,-88 S resource=iron-ore
+e D.a1/row/1/b/1 transport-belt 528,-86 W
+e D.a1/row/1/b/2 transport-belt 529,-86 W
+e D.a1/row/1/b/3 transport-belt 530,-86 W
+e D.a1/row/1/b/4 transport-belt 531,-86 W
+e D.a1/row/1/b/5 transport-belt 532,-86 W
+e D.a1/row/1/b/6 transport-belt 533,-86 W
+e D.a1/row/1/b/7 transport-belt 534,-86 W
+e D.a1/row/1/b/8 medium-electric-pole 534,-87
+e D.a1/row/1/c/m/m electric-mining-drill 532,-88 S resource=iron-ore
+e D.a1/row/1/d/m/m electric-mining-drill 529,-84 resource=iron-ore
+e D.a1/row/1/e/m/m electric-mining-drill 532,-84 resource=iron-ore
+e D.a1/row/2/a/m/m electric-mining-drill 536,-88 S resource=iron-ore
+e D.a1/row/2/b/1 transport-belt 535,-86 W
+e D.a1/row/2/b/2 transport-belt 536,-86 W
+e D.a1/row/2/b/3 transport-belt 537,-86 W
+e D.a1/row/2/b/4 transport-belt 538,-86 W
+e D.a1/row/2/b/5 transport-belt 539,-86 W
+e D.a1/row/2/b/6 transport-belt 540,-86 W
+e D.a1/row/2/b/7 transport-belt 541,-86 W
+e D.a1/row/2/b/8 medium-electric-pole 541,-87
+e D.a1/row/2/c/m/m electric-mining-drill 539,-88 S resource=iron-ore
+e D.a1/row/2/d/m/m electric-mining-drill 536,-84 resource=iron-ore
+e D.a1/row/2/e/m/m electric-mining-drill 539,-84 resource=iron-ore
+e D.a1/row/3/a/m/m electric-mining-drill 543,-88 S resource=iron-ore
+e D.a1/row/3/b/1 transport-belt 542,-86 W
+e D.a1/row/3/b/2 transport-belt 543,-86 W
+e D.a1/row/3/b/3 transport-belt 544,-86 W
+e D.a1/row/3/b/4 transport-belt 545,-86 W
+e D.a1/row/3/b/5 transport-belt 546,-86 W
+e D.a1/row/3/b/6 transport-belt 547,-86 W
+e D.a1/row/3/b/7 transport-belt 548,-86 W
+e D.a1/row/3/b/8 medium-electric-pole 548,-87
+e D.a1/row/3/c/m/m electric-mining-drill 546,-88 S resource=iron-ore
+e D.a1/row/3/d/m/m electric-mining-drill 543,-84 resource=iron-ore
+e D.a1/row/3/e/m/m electric-mining-drill 546,-84 resource=iron-ore
+e D.a1/row/4/a/m/m electric-mining-drill 550,-88 S resource=iron-ore
+e D.a1/row/4/b/1 transport-belt 549,-86 W
+e D.a1/row/4/b/2 transport-belt 550,-86 W
+e D.a1/row/4/b/3 transport-belt 551,-86 W
+e D.a1/row/4/b/4 transport-belt 552,-86 W
+e D.a1/row/4/d/m/m electric-mining-drill 550,-84 resource=iron-ore
+e D.a2/row/0/a/m/m electric-mining-drill 522,-81 S resource=iron-ore
+e D.a2/row/0/b/1 transport-belt 521,-79 W
+e D.a2/row/0/b/2 transport-belt 522,-79 W
+e D.a2/row/0/b/3 transport-belt 523,-79 W
+e D.a2/row/0/b/4 transport-belt 524,-79 W
+e D.a2/row/0/b/5 transport-belt 525,-79 W
+e D.a2/row/0/b/6 transport-belt 526,-79 W
+e D.a2/row/0/b/7 transport-belt 527,-79 W
+e D.a2/row/0/b/8 medium-electric-pole 527,-80
+e D.a2/row/0/c/m/m electric-mining-drill 525,-81 S resource=iron-ore
+e D.a2/row/0/d/m/m electric-mining-drill 522,-77 resource=iron-ore
+e D.a2/row/0/e/m/m electric-mining-drill 525,-77 resource=iron-ore
+e D.a2/row/1/a/m/m electric-mining-drill 529,-81 S resource=iron-ore
+e D.a2/row/1/b/1 transport-belt 528,-79 W
+e D.a2/row/1/b/2 transport-belt 529,-79 W
+e D.a2/row/1/b/3 transport-belt 530,-79 W
+e D.a2/row/1/b/4 transport-belt 531,-79 W
+e D.a2/row/1/b/5 transport-belt 532,-79 W
+e D.a2/row/1/b/6 transport-belt 533,-79 W
+e D.a2/row/1/b/7 transport-belt 534,-79 W
+e D.a2/row/1/b/8 medium-electric-pole 534,-80
+e D.a2/row/1/c/m/m electric-mining-drill 532,-81 S resource=iron-ore
+e D.a2/row/1/d/m/m electric-mining-drill 529,-77 resource=iron-ore
+e D.a2/row/1/e/m/m electric-mining-drill 532,-77 resource=iron-ore
+e D.a2/row/2/a/m/m electric-mining-drill 536,-81 S resource=iron-ore
+e D.a2/row/2/b/1 transport-belt 535,-79 W
+e D.a2/row/2/b/2 transport-belt 536,-79 W
+e D.a2/row/2/b/3 transport-belt 537,-79 W
+e D.a2/row/2/b/4 transport-belt 538,-79 W
+e D.a2/row/2/b/5 transport-belt 539,-79 W
+e D.a2/row/2/b/6 transport-belt 540,-79 W
+e D.a2/row/2/b/7 transport-belt 541,-79 W
+e D.a2/row/2/b/8 medium-electric-pole 541,-80
+e D.a2/row/2/c/m/m electric-mining-drill 539,-81 S resource=iron-ore
+e D.a2/row/2/d/m/m electric-mining-drill 536,-77 resource=iron-ore
+e D.a2/row/2/e/m/m electric-mining-drill 539,-77 resource=iron-ore
+e D.a2/row/3/a/m/m electric-mining-drill 543,-81 S resource=iron-ore
+e D.a2/row/3/b/1 transport-belt 542,-79 W
+e D.a2/row/3/b/2 transport-belt 543,-79 W
+e D.a2/row/3/b/3 transport-belt 544,-79 W
+e D.a2/row/3/b/4 transport-belt 545,-79 W
+e D.a2/row/3/b/5 transport-belt 546,-79 W
+e D.a2/row/3/b/6 transport-belt 547,-79 W
+e D.a2/row/3/b/7 transport-belt 548,-79 W
+e D.a2/row/3/b/8 medium-electric-pole 548,-80
+e D.a2/row/3/c/m/m electric-mining-drill 546,-81 S resource=iron-ore
+e D.a2/row/3/d/m/m electric-mining-drill 543,-77 resource=iron-ore
+e D.a2/row/3/e/m/m electric-mining-drill 546,-77 resource=iron-ore
+e D.a2/row/4/a/m/m electric-mining-drill 550,-81 S resource=iron-ore
+e D.a2/row/4/b/1 transport-belt 549,-79 W
+e D.a2/row/4/b/2 transport-belt 550,-79 W
+e D.a2/row/4/b/3 transport-belt 551,-79 W
+e D.a2/row/4/b/4 transport-belt 552,-79 W
+e D.a2/row/4/d/m/m electric-mining-drill 550,-77 resource=iron-ore
+e D.~a1a0/b10 fast-transport-belt 529,-90 E net=a1a0
+e D.~a1a0/b11 fast-transport-belt 530,-90 E net=a1a0
+e D.~a1a0/b12 fast-transport-belt 531,-90 E net=a1a0
+e D.~a1a0/b13 fast-transport-belt 532,-90 E net=a1a0
+e D.~a1a0/b14 fast-transport-belt 533,-90 net=a1a0
+e D.~a1a0/b2 fast-transport-belt 521,-90 E net=a1a0
+e D.~a1a0/b3 fast-transport-belt 522,-90 E net=a1a0
+e D.~a1a0/b4 fast-transport-belt 523,-90 E net=a1a0
+e D.~a1a0/b5 fast-transport-belt 524,-90 E net=a1a0
+e D.~a1a0/b6 fast-transport-belt 525,-90 E net=a1a0
+e D.~a1a0/b7 fast-transport-belt 526,-90 E net=a1a0
+e D.~a1a0/b8 fast-transport-belt 527,-90 E net=a1a0
+e D.~a1a0/b9 fast-transport-belt 528,-90 E net=a1a0
+e D.~a1a0/p1.b0 fast-transport-belt 532,-97 W net=a1a0
+e D.~a1a0/p1.b1 fast-transport-belt 531,-97 W net=a1a0
+e D.~a1a0/p1.b2 fast-transport-belt 530,-97 W net=a1a0
+e D.~a1a0/p1.b3 fast-transport-belt 529,-97 W net=a1a0
+e D.~a1a0/p1.b4 fast-transport-belt 528,-97 W net=a1a0
+e D.~a1a0/p1.b5 fast-transport-belt 521,-97 W net=a1a0
+e D.~a1a0/p1.u0 fast-underground-belt 527,-97 W net=a1a0 ug=in
+e D.~a1a0/p1.u1 fast-underground-belt 522,-97 W net=a1a0 ug=out
+w 0 copper D.a0/head/b/9 D.a0/row/0/b/8
+w 0 copper D.a0/head/b/9 D.a1/row/1/b/8
+w 0 copper D.a0/row/0/b/8 D.a0/row/1/b/8
+w 0 copper D.a1/head/b/9 D.a1/row/0/b/8
+w 0 copper D.a1/row/0/b/8 D.a1/row/1/b/8
+w 0 copper D.a1/row/0/b/8 D.a2/row/0/b/8
+w 0 copper D.a1/row/1/b/8 D.a1/row/2/b/8
+w 0 copper D.a1/row/1/b/8 D.a2/row/1/b/8
+w 0 copper D.a1/row/2/b/8 D.a1/row/3/b/8
+w 0 copper D.a1/row/2/b/8 D.a2/row/2/b/8
+w 0 copper D.a1/row/3/b/8 D.a2/row/3/b/8

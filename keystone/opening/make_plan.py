@@ -253,13 +253,21 @@ power = [
     P("port_ne"),
 ]
 
+ARM = len(sys.argv) > 2 and sys.argv[2] == "arm"      # the arm east: see arm/plan_arm.py
+extra = ()
+if ARM:
+    sys.path.insert(0, os.path.join(HERE, "arm")); import plan_arm
+    extra, pieces = plan_arm.tracks(), []
 out = ["# written by make_plan.py: the third opening, from the kickoff save `start`; ghosts and the kit's stock only",
        "from start",
        *refuel,
        *smoke,
        "on queue repeat 30s when research electric-mining-drill and alert no-research do research steel-processing logistics logistic-science-pack fast-inserter advanced-material-processing electric-energy-distribution-1 logistics-2",
        "[", "\n".join("  " + l for l in start), "  (",]
-for tr in (works, labs_track, furn, more, revert, ore, drills, cells, pits, power) + (mall, science, after, circ3, circ5, pieces):
-    out += ["  [", "\n".join("    " + l for l in tr), "  ]"]
+for tr in (works, labs_track, furn, more, revert, ore, drills, cells, pits, power) + (mall, science, after, circ3, circ5, pieces) + extra:
+    if tr: out += ["  [", "\n".join("    " + l for l in tr), "  ]"]
 out += ["  )", "]", "end +" + (sys.argv[1] if len(sys.argv) > 1 else "85m")]
-open(os.path.join(HERE, "home.plan"), "w").write("\n".join(out) + "\n")
+if ARM:
+    out = [l.replace("do research steel-processing logistics logistic-science-pack fast-inserter advanced-material-processing electric-energy-distribution-1 logistics-2",
+                     "do research steel-processing gun-turret logistics logistic-science-pack fast-inserter logistics-2 electric-energy-distribution-1 advanced-material-processing") for l in out]
+open(os.path.join(HERE, "arm.plan" if ARM else "home.plan"), "w").write("\n".join(out) + "\n")

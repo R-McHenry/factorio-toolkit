@@ -1,0 +1,3 @@
+fkp 3 st28
+e G.5_0 gun-turret 500,-103 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":15}]}}]'
+e G.5_1 gun-turret 502,-103 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":15}]}}]'

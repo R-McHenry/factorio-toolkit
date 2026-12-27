@@ -1,0 +1,14 @@
+fkp 3 st5
+e C.c0 medium-electric-pole 346,-176
+e C.c1 medium-electric-pole 352,-172
+e C.c2 medium-electric-pole 358,-168
+e C.c3 medium-electric-pole 363,-164
+e C.c4 medium-electric-pole 368,-160
+e C.c5 medium-electric-pole 372,-158
+e P.s/head/b/3 small-electric-pole 340,-179 S
+w 0 copper C.c0 C.c1
+w 0 copper C.c0 P.s/head/b/3
+w 0 copper C.c1 C.c2
+w 0 copper C.c2 C.c3
+w 0 copper C.c3 C.c4
+w 0 copper C.c4 C.c5

@@ -1,0 +1,12 @@
+fkp 3 st7
+e C.c11 medium-electric-pole 403,-129
+e C.c12 medium-electric-pole 409,-125
+e C.c13 medium-electric-pole 414,-120
+e C.c14 medium-electric-pole 419,-116
+e C.c15 medium-electric-pole 425,-112
+e C.c16 medium-electric-pole 430,-108
+w 0 copper C.c11 C.c12
+w 0 copper C.c12 C.c13
+w 0 copper C.c13 C.c14
+w 0 copper C.c14 C.c15
+w 0 copper C.c15 C.c16

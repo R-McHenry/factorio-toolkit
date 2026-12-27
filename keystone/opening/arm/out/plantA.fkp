@@ -1,0 +1,274 @@
+fkp 3 plantA
+e P.m0/head/b/1 transport-belt 372,-161
+e P.m0/head/b/2 transport-belt 371,-158
+e P.m0/head/b/3 transport-belt 371,-159
+e P.m0/head/b/4 transport-belt 371,-160
+e P.m0/head/b/5 transport-belt 371,-161
+e P.m0/head/b/6 fast-splitter 372,-162
+e P.m0/head/b/7 fast-transport-belt 371,-163
+e P.m0/head/b/8 fast-transport-belt 371,-164
+e P.m0/head/b/9 medium-electric-pole 372,-160
+e P.m0/row/0/a/m/m electric-mining-drill 374,-163 S resource=coal
+e P.m0/row/0/b/1 transport-belt 373,-161 W
+e P.m0/row/0/b/2 transport-belt 374,-161 W
+e P.m0/row/0/b/3 transport-belt 375,-161 W
+e P.m0/row/0/b/4 transport-belt 376,-161 W
+e P.m0/row/0/b/5 transport-belt 377,-161 W
+e P.m0/row/0/b/6 transport-belt 378,-161 W
+e P.m0/row/0/b/7 transport-belt 379,-161 W
+e P.m0/row/0/b/8 medium-electric-pole 379,-162
+e P.m0/row/0/c/m/m electric-mining-drill 377,-163 S resource=coal
+e P.m0/row/0/d/m/m electric-mining-drill 374,-159 resource=coal
+e P.m0/row/0/e/m/m electric-mining-drill 377,-159 resource=coal
+e P.m0/row/1/a/m/m electric-mining-drill 381,-163 S resource=coal
+e P.m0/row/1/b/1 transport-belt 380,-161 W
+e P.m0/row/1/b/2 transport-belt 381,-161 W
+e P.m0/row/1/b/3 transport-belt 382,-161 W
+e P.m0/row/1/b/4 transport-belt 383,-161 W
+e P.m0/row/1/b/5 transport-belt 384,-161 W
+e P.m0/row/1/b/6 transport-belt 385,-161 W
+e P.m0/row/1/b/7 transport-belt 386,-161 W
+e P.m0/row/1/b/8 medium-electric-pole 386,-162
+e P.m0/row/1/c/m/m electric-mining-drill 384,-163 S resource=coal
+e P.m0/row/1/d/m/m electric-mining-drill 381,-159 resource=coal
+e P.m0/row/1/e/m/m electric-mining-drill 384,-159 resource=coal
+e P.m0/row/2/a/m/m electric-mining-drill 388,-163 S resource=coal
+e P.m0/row/2/b/1 transport-belt 387,-161 W
+e P.m0/row/2/b/2 transport-belt 388,-161 W
+e P.m0/row/2/b/3 transport-belt 389,-161 W
+e P.m0/row/2/b/4 transport-belt 390,-161 W
+e P.m0/row/2/b/5 transport-belt 391,-161 W
+e P.m0/row/2/b/6 transport-belt 392,-161 W
+e P.m0/row/2/b/7 transport-belt 393,-161 W
+e P.m0/row/2/b/8 medium-electric-pole 393,-162
+e P.m0/row/2/c/m/m electric-mining-drill 391,-163 S resource=coal
+e P.m0/row/2/d/m/m electric-mining-drill 388,-159 resource=coal
+e P.m0/row/2/e/m/m electric-mining-drill 391,-159 resource=coal
+e P.m0/row/3/a/m/m electric-mining-drill 395,-163 S resource=coal
+e P.m0/row/3/b/1 transport-belt 394,-161 W
+e P.m0/row/3/b/2 transport-belt 395,-161 W
+e P.m0/row/3/b/3 transport-belt 396,-161 W
+e P.m0/row/3/b/4 transport-belt 397,-161 W
+e P.m0/row/3/b/5 transport-belt 398,-161 W
+e P.m0/row/3/b/6 transport-belt 399,-161 W
+e P.m0/row/3/b/7 transport-belt 400,-161 W
+e P.m0/row/3/b/8 medium-electric-pole 400,-162
+e P.m0/row/3/c/m/m electric-mining-drill 398,-163 S resource=coal
+e P.m0/row/3/d/m/m electric-mining-drill 395,-159 resource=coal
+e P.m0/row/3/e/m/m electric-mining-drill 398,-159 resource=coal
+e P.p0/m/m offshore-pump 370,-224
+e P.p1/m/m offshore-pump 372,-224
+e P.p2/m/m offshore-pump 374,-224
+e P.pilot/0/b/m/m boiler 366,-188 S fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e P.pilot/0/c/2 fast-transport-belt 367,-190 W
+e P.pilot/0/c/3 fast-transport-belt 366,-190 W
+e P.pilot/0/c/4 fast-transport-belt 365,-190 W
+e P.pilot/0/c/feed burner-inserter 366,-189  items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":1}]}}]'
+e P.pilot/0/e1/m/m steam-engine 366,-184 S
+e P.pilot/0/e2/m/m steam-engine 366,-179 S
+e P.pilot/1/b/m/m boiler 363,-188 S fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e P.pilot/1/c/2 fast-transport-belt 364,-190 W
+e P.pilot/1/c/3 fast-transport-belt 363,-190 W
+e P.pilot/1/c/4 fast-transport-belt 362,-190 W
+e P.pilot/1/c/feed burner-inserter 363,-189  items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":1}]}}]'
+e P.pilot/1/e1/m/m steam-engine 363,-184 S
+e P.pilot/1/e2/m/m steam-engine 363,-179 S
+e P.pp0/b/1 medium-electric-pole 368,-183
+e P.pp1/b/1 medium-electric-pole 368,-178
+e P.pp2/b/1 medium-electric-pole 361,-183
+e P.pp3/b/1 medium-electric-pole 361,-178
+e P.pp4/b/1 medium-electric-pole 370,-171
+e P.pp5/b/1 medium-electric-pole 372,-165
+e P.s/head/b/1 pipe 340,-188 S
+e P.s/head/b/2 fast-transport-belt 340,-190 W
+e P.s/head/b/3 small-electric-pole 340,-179 S
+e P.s/head/b/4 small-electric-pole 340,-184 S
+e P.s/row/0/b/1 fast-transport-belt 339,-190 W
+e P.s/row/0/b/10 fast-transport-belt 330,-190 W
+e P.s/row/0/b/11 fast-transport-belt 329,-190 W
+e P.s/row/0/b/12 fast-transport-belt 328,-190 W
+e P.s/row/0/b/13 fast-transport-belt 327,-190 W
+e P.s/row/0/b/14 fast-transport-belt 326,-190 W
+e P.s/row/0/b/15 fast-transport-belt 325,-190 W
+e P.s/row/0/b/16 fast-transport-belt 324,-190 W
+e P.s/row/0/b/17 fast-transport-belt 323,-190 W
+e P.s/row/0/b/18 fast-transport-belt 322,-190 W
+e P.s/row/0/b/19 fast-transport-belt 321,-190 W
+e P.s/row/0/b/2 fast-transport-belt 338,-190 W
+e P.s/row/0/b/20 fast-transport-belt 320,-190 W
+e P.s/row/0/b/21 fast-transport-belt 319,-190 W
+e P.s/row/0/b/22 fast-transport-belt 318,-190 W
+e P.s/row/0/b/23 fast-transport-belt 317,-190 W
+e P.s/row/0/b/24 transport-belt 316,-190 W
+e P.s/row/0/b/25 transport-belt 315,-190 W
+e P.s/row/0/b/26 transport-belt 314,-190 W
+e P.s/row/0/b/27 transport-belt 313,-190 W
+e P.s/row/0/b/28 transport-belt 312,-190 W
+e P.s/row/0/b/29 transport-belt 311,-190 W
+e P.s/row/0/b/3 fast-transport-belt 337,-190 W
+e P.s/row/0/b/30 transport-belt 310,-190 W
+e P.s/row/0/b/31 transport-belt 309,-190 W
+e P.s/row/0/b/32 transport-belt 308,-190 W
+e P.s/row/0/b/33 transport-belt 307,-190 W
+e P.s/row/0/b/34 transport-belt 306,-190 W
+e P.s/row/0/b/35 transport-belt 305,-190 W
+e P.s/row/0/b/36 pipe 333,-188 S
+e P.s/row/0/b/37 small-electric-pole 333,-179 S
+e P.s/row/0/b/38 small-electric-pole 333,-184 S
+e P.s/row/0/b/39 burner-inserter 338,-189
+e P.s/row/0/b/4 fast-transport-belt 336,-190 W
+e P.s/row/0/b/40 burner-inserter 335,-189
+e P.s/row/0/b/41 pipe 326,-188 S
+e P.s/row/0/b/42 small-electric-pole 326,-179 S
+e P.s/row/0/b/43 small-electric-pole 326,-184 S
+e P.s/row/0/b/44 burner-inserter 331,-189
+e P.s/row/0/b/45 burner-inserter 328,-189
+e P.s/row/0/b/46 pipe 319,-188 S
+e P.s/row/0/b/47 small-electric-pole 319,-179 S
+e P.s/row/0/b/48 small-electric-pole 319,-184 S
+e P.s/row/0/b/49 burner-inserter 324,-189
+e P.s/row/0/b/5 fast-transport-belt 335,-190 W
+e P.s/row/0/b/50 burner-inserter 321,-189
+e P.s/row/0/b/51 pipe 312,-188 S
+e P.s/row/0/b/52 small-electric-pole 312,-179 S
+e P.s/row/0/b/53 small-electric-pole 312,-184 S
+e P.s/row/0/b/54 burner-inserter 317,-189
+e P.s/row/0/b/55 burner-inserter 314,-189
+e P.s/row/0/b/56 pipe 305,-188 S
+e P.s/row/0/b/57 small-electric-pole 305,-179 S
+e P.s/row/0/b/58 small-electric-pole 305,-184 S
+e P.s/row/0/b/59 burner-inserter 310,-189
+e P.s/row/0/b/6 fast-transport-belt 334,-190 W
+e P.s/row/0/b/60 burner-inserter 307,-189
+e P.s/row/0/b/7 fast-transport-belt 333,-190 W
+e P.s/row/0/b/8 fast-transport-belt 332,-190 W
+e P.s/row/0/b/9 fast-transport-belt 331,-190 W
+e P.s/row/0/b0/m/m boiler 338,-188 S fuel=coal
+e P.s/row/0/b1/m/m boiler 335,-188 S fuel=coal
+e P.s/row/0/b2/m/m boiler 331,-188 S fuel=coal
+e P.s/row/0/b3/m/m boiler 328,-188 S fuel=coal
+e P.s/row/0/b4/m/m boiler 324,-188 S fuel=coal
+e P.s/row/0/b5/m/m boiler 321,-188 S fuel=coal
+e P.s/row/0/b6/m/m boiler 317,-188 S fuel=coal
+e P.s/row/0/b7/m/m boiler 314,-188 S fuel=coal
+e P.s/row/0/b8/m/m boiler 310,-188 S fuel=coal
+e P.s/row/0/b9/m/m boiler 307,-188 S fuel=coal
+e P.s/row/0/e0/m/m steam-engine 338,-184 S
+e P.s/row/0/e1/m/m steam-engine 335,-184 S
+e P.s/row/0/e2/m/m steam-engine 331,-184 S
+e P.s/row/0/e3/m/m steam-engine 328,-184 S
+e P.s/row/0/e4/m/m steam-engine 324,-184 S
+e P.s/row/0/e5/m/m steam-engine 321,-184 S
+e P.s/row/0/e6/m/m steam-engine 317,-184 S
+e P.s/row/0/e7/m/m steam-engine 314,-184 S
+e P.s/row/0/e8/m/m steam-engine 310,-184 S
+e P.s/row/0/e9/m/m steam-engine 307,-184 S
+e P.s/row/0/f0/m/m steam-engine 338,-179 S
+e P.s/row/0/f1/m/m steam-engine 335,-179 S
+e P.s/row/0/f2/m/m steam-engine 331,-179 S
+e P.s/row/0/f3/m/m steam-engine 328,-179 S
+e P.s/row/0/f4/m/m steam-engine 324,-179 S
+e P.s/row/0/f5/m/m steam-engine 321,-179 S
+e P.s/row/0/f6/m/m steam-engine 317,-179 S
+e P.s/row/0/f7/m/m steam-engine 314,-179 S
+e P.s/row/0/f8/m/m steam-engine 310,-179 S
+e P.s/row/0/f9/m/m steam-engine 307,-179 S
+e P.third/b/m/m boiler 359,-188 S fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e P.third/c/2 fast-transport-belt 360,-190 W
+e P.third/c/3 fast-transport-belt 359,-190 W
+e P.third/c/4 fast-transport-belt 358,-190 W
+e P.third/c/feed burner-inserter 359,-189  items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":1}]}}]'
+e P.third/e1/m/m steam-engine 359,-184 S
+e P.third/e2/m/m steam-engine 359,-179 S
+e P.~coal/b0 fast-transport-belt 371,-165 net=coal
+e P.~coal/b1 fast-transport-belt 371,-166 net=coal
+e P.~coal/b10 fast-transport-belt 371,-175 net=coal
+e P.~coal/b11 fast-transport-belt 371,-176 net=coal
+e P.~coal/b12 fast-transport-belt 371,-177 net=coal
+e P.~coal/b13 fast-transport-belt 371,-178 net=coal
+e P.~coal/b14 fast-transport-belt 371,-179 net=coal
+e P.~coal/b15 fast-transport-belt 371,-180 net=coal
+e P.~coal/b16 fast-transport-belt 371,-181 net=coal
+e P.~coal/b17 fast-transport-belt 371,-182 net=coal
+e P.~coal/b18 fast-transport-belt 371,-183 net=coal
+e P.~coal/b19 fast-transport-belt 371,-184 net=coal
+e P.~coal/b2 fast-transport-belt 371,-167 net=coal
+e P.~coal/b20 fast-transport-belt 371,-185 net=coal
+e P.~coal/b21 fast-transport-belt 371,-186 net=coal
+e P.~coal/b22 fast-transport-belt 371,-187 net=coal
+e P.~coal/b23 fast-transport-belt 371,-188 net=coal
+e P.~coal/b24 fast-transport-belt 371,-189 net=coal
+e P.~coal/b25 fast-transport-belt 371,-190 W net=coal
+e P.~coal/b26 fast-transport-belt 370,-190 W net=coal
+e P.~coal/b27 fast-transport-belt 369,-190 W net=coal
+e P.~coal/b28 fast-transport-belt 368,-190 W net=coal
+e P.~coal/b3 fast-transport-belt 371,-168 net=coal
+e P.~coal/b4 fast-transport-belt 371,-169 net=coal
+e P.~coal/b5 fast-transport-belt 371,-170 net=coal
+e P.~coal/b6 fast-transport-belt 371,-171 net=coal
+e P.~coal/b7 fast-transport-belt 371,-172 net=coal
+e P.~coal/b8 fast-transport-belt 371,-173 net=coal
+e P.~coal/b9 fast-transport-belt 371,-174 net=coal
+e P.~coal/p1.b0 fast-transport-belt 357,-190 W net=coal
+e P.~coal/p1.b1 fast-transport-belt 356,-190 W net=coal
+e P.~coal/p1.b10 fast-transport-belt 347,-190 W net=coal
+e P.~coal/p1.b11 fast-transport-belt 346,-190 W net=coal
+e P.~coal/p1.b12 fast-transport-belt 345,-190 W net=coal
+e P.~coal/p1.b13 fast-transport-belt 344,-190 W net=coal
+e P.~coal/p1.b14 fast-transport-belt 343,-190 W net=coal
+e P.~coal/p1.b15 fast-transport-belt 342,-190 W net=coal
+e P.~coal/p1.b16 fast-transport-belt 341,-190 W net=coal
+e P.~coal/p1.b2 fast-transport-belt 355,-190 W net=coal
+e P.~coal/p1.b3 fast-transport-belt 354,-190 W net=coal
+e P.~coal/p1.b4 fast-transport-belt 353,-190 W net=coal
+e P.~coal/p1.b5 fast-transport-belt 352,-190 W net=coal
+e P.~coal/p1.b6 fast-transport-belt 351,-190 W net=coal
+e P.~coal/p1.b7 fast-transport-belt 350,-190 W net=coal
+e P.~coal/p1.b8 fast-transport-belt 349,-190 W net=coal
+e P.~coal/p1.b9 fast-transport-belt 348,-190 W net=coal
+e P.~coal/p2.b0 fast-transport-belt 361,-190 W net=coal
+e P.~water/g0 pipe-to-ground 370,-189 S net=water
+e P.~water/g1 pipe-to-ground 370,-199 net=water
+e P.~water/g2 pipe-to-ground 370,-200 S net=water
+e P.~water/g3 pipe-to-ground 370,-210 net=water
+e P.~water/g4 pipe-to-ground 370,-211 S net=water
+e P.~water/g5 pipe-to-ground 370,-221 net=water
+e P.~water/g6 pipe-to-ground 342,-188 W net=water
+e P.~water/g7 pipe-to-ground 352,-188 E net=water
+e P.~water/p0 pipe 372,-223 S net=water
+e P.~water/p1 pipe 371,-223 S net=water
+e P.~water/p10 pipe 341,-188 S net=water
+e P.~water/p11 pipe 353,-188 S net=water
+e P.~water/p12 pipe 354,-188 S net=water
+e P.~water/p13 pipe 355,-188 S net=water
+e P.~water/p14 pipe 356,-188 S net=water
+e P.~water/p15 pipe 357,-188 S net=water
+e P.~water/p2 pipe 370,-223 S net=water
+e P.~water/p3 pipe 374,-223 S net=water
+e P.~water/p4 pipe 373,-223 S net=water
+e P.~water/p5 pipe 368,-188 S net=water
+e P.~water/p6 pipe 369,-188 S net=water
+e P.~water/p7 pipe 370,-188 S net=water
+e P.~water/p8 pipe 370,-222 S net=water
+e P.~water/p9 pipe 361,-188 S net=water
+w 0 copper P.m0/head/b/9 P.m0/row/0/b/8
+w 0 copper P.m0/head/b/9 P.pp5/b/1
+w 0 copper P.m0/row/0/b/8 P.m0/row/1/b/8
+w 0 copper P.m0/row/1/b/8 P.m0/row/2/b/8
+w 0 copper P.m0/row/2/b/8 P.m0/row/3/b/8
+w 0 copper P.pp0/b/1 P.pp1/b/1
+w 0 copper P.pp0/b/1 P.pp2/b/1
+w 0 copper P.pp1/b/1 P.pp4/b/1
+w 0 copper P.pp2/b/1 P.pp3/b/1
+w 0 copper P.pp4/b/1 P.pp5/b/1
+w 0 copper P.s/head/b/3 P.s/head/b/4
+w 0 copper P.s/head/b/3 P.s/row/0/b/37
+w 0 copper P.s/row/0/b/37 P.s/row/0/b/38
+w 0 copper P.s/row/0/b/37 P.s/row/0/b/42
+w 0 copper P.s/row/0/b/42 P.s/row/0/b/43
+w 0 copper P.s/row/0/b/42 P.s/row/0/b/47
+w 0 copper P.s/row/0/b/47 P.s/row/0/b/48
+w 0 copper P.s/row/0/b/47 P.s/row/0/b/52
+w 0 copper P.s/row/0/b/52 P.s/row/0/b/53
+w 0 copper P.s/row/0/b/52 P.s/row/0/b/57
+w 0 copper P.s/row/0/b/57 P.s/row/0/b/58

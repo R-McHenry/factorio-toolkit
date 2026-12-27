@@ -1,0 +1,3 @@
+fkp 3 st24
+e G.1_0 gun-turret 290,-199 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":15}]}}]'
+e G.1_1 gun-turret 292,-199 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":15}]}}]'

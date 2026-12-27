@@ -1,0 +1,49 @@
+fkp 3 chain
+e C.c0 medium-electric-pole 346,-176
+e C.c1 medium-electric-pole 352,-172
+e C.c10 medium-electric-pole 398,-133
+e C.c11 medium-electric-pole 403,-129
+e C.c12 medium-electric-pole 409,-125
+e C.c13 medium-electric-pole 414,-120
+e C.c14 medium-electric-pole 419,-116
+e C.c15 medium-electric-pole 425,-112
+e C.c16 medium-electric-pole 430,-108
+e C.c17 medium-electric-pole 436,-104
+e C.c18 medium-electric-pole 442,-100
+e C.c19 medium-electric-pole 447,-96
+e C.c2 medium-electric-pole 358,-168
+e C.c20 medium-electric-pole 453,-92
+e C.c3 medium-electric-pole 363,-164
+e C.c4 medium-electric-pole 368,-160
+e C.c5 medium-electric-pole 372,-158
+e C.c6 medium-electric-pole 379,-153
+e C.c7 medium-electric-pole 386,-149
+e C.c8 medium-electric-pole 389,-143
+e C.c9 medium-electric-pole 397,-141
+e C.j0 medium-electric-pole 444,-92
+e C.j1 medium-electric-pole 462,-74
+e C.j2 medium-electric-pole 464,-79
+e C.j3 medium-electric-pole 460,-68
+e P.s/head/b/3 small-electric-pole 340,-179 S
+w 0 copper C.c4 C.c5
+w 0 copper C.c10 C.c11
+w 0 copper C.c13 C.c14
+w 0 copper C.c15 C.c16
+w 0 copper C.c18 C.c19
+w 0 copper C.c2 C.c3
+w 0 copper C.c3 C.c4
+w 0 copper C.c0 P.s/head/b/3
+w 0 copper C.c7 C.c8
+w 0 copper C.c12 C.c13
+w 0 copper C.c0 C.c1
+w 0 copper C.c1 C.c2
+w 0 copper C.c11 C.c12
+w 0 copper C.c14 C.c15
+w 0 copper C.c16 C.c17
+w 0 copper C.c17 C.c18
+w 0 copper C.c19 C.c20
+w 0 copper C.c6 C.c7
+w 0 copper C.c5 C.c6
+w 0 copper C.c19 C.j0
+w 0 copper C.j1 C.j2
+w 0 copper C.j1 C.j3

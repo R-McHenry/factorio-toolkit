@@ -1,0 +1,80 @@
+fkp 3 st0
+e P.m0/head/b/1 transport-belt 372,-161
+e P.m0/head/b/2 transport-belt 371,-158
+e P.m0/head/b/3 transport-belt 371,-159
+e P.m0/head/b/4 transport-belt 371,-160
+e P.m0/head/b/5 transport-belt 371,-161
+e P.m0/head/b/6 fast-splitter 372,-162
+e P.m0/head/b/7 fast-transport-belt 371,-163
+e P.m0/head/b/8 fast-transport-belt 371,-164
+e P.m0/head/b/9 medium-electric-pole 372,-160
+e P.m0/row/0/a/m/m electric-mining-drill 374,-163 S resource=coal
+e P.m0/row/0/b/1 transport-belt 373,-161 W
+e P.m0/row/0/b/2 transport-belt 374,-161 W
+e P.m0/row/0/b/3 transport-belt 375,-161 W
+e P.m0/row/0/b/4 transport-belt 376,-161 W
+e P.m0/row/0/b/5 transport-belt 377,-161 W
+e P.m0/row/0/b/6 transport-belt 378,-161 W
+e P.m0/row/0/b/7 transport-belt 379,-161 W
+e P.m0/row/0/b/8 medium-electric-pole 379,-162
+e P.m0/row/0/c/m/m electric-mining-drill 377,-163 S resource=coal
+e P.m0/row/0/d/m/m electric-mining-drill 374,-159 resource=coal
+e P.m0/row/0/e/m/m electric-mining-drill 377,-159 resource=coal
+e P.m0/row/1/a/m/m electric-mining-drill 381,-163 S resource=coal
+e P.m0/row/1/b/1 transport-belt 380,-161 W
+e P.m0/row/1/b/2 transport-belt 381,-161 W
+e P.m0/row/1/b/3 transport-belt 382,-161 W
+e P.m0/row/1/b/4 transport-belt 383,-161 W
+e P.m0/row/1/b/5 transport-belt 384,-161 W
+e P.m0/row/1/b/6 transport-belt 385,-161 W
+e P.m0/row/1/b/7 transport-belt 386,-161 W
+e P.m0/row/1/b/8 medium-electric-pole 386,-162
+e P.m0/row/1/c/m/m electric-mining-drill 384,-163 S resource=coal
+e P.m0/row/1/d/m/m electric-mining-drill 381,-159 resource=coal
+e P.m0/row/1/e/m/m electric-mining-drill 384,-159 resource=coal
+e P.m0/row/2/a/m/m electric-mining-drill 388,-163 S resource=coal
+e P.m0/row/2/b/1 transport-belt 387,-161 W
+e P.m0/row/2/b/2 transport-belt 388,-161 W
+e P.m0/row/2/b/3 transport-belt 389,-161 W
+e P.m0/row/2/b/4 transport-belt 390,-161 W
+e P.m0/row/2/b/5 transport-belt 391,-161 W
+e P.m0/row/2/b/6 transport-belt 392,-161 W
+e P.m0/row/2/b/7 transport-belt 393,-161 W
+e P.m0/row/2/b/8 medium-electric-pole 393,-162
+e P.m0/row/2/c/m/m electric-mining-drill 391,-163 S resource=coal
+e P.m0/row/2/d/m/m electric-mining-drill 388,-159 resource=coal
+e P.m0/row/2/e/m/m electric-mining-drill 391,-159 resource=coal
+e P.m0/row/3/a/m/m electric-mining-drill 395,-163 S resource=coal
+e P.m0/row/3/b/1 transport-belt 394,-161 W
+e P.m0/row/3/b/2 transport-belt 395,-161 W
+e P.m0/row/3/b/3 transport-belt 396,-161 W
+e P.m0/row/3/b/4 transport-belt 397,-161 W
+e P.m0/row/3/b/5 transport-belt 398,-161 W
+e P.m0/row/3/b/6 transport-belt 399,-161 W
+e P.m0/row/3/b/7 transport-belt 400,-161 W
+e P.m0/row/3/b/8 medium-electric-pole 400,-162
+e P.m0/row/3/c/m/m electric-mining-drill 398,-163 S resource=coal
+e P.m0/row/3/d/m/m electric-mining-drill 395,-159 resource=coal
+e P.m0/row/3/e/m/m electric-mining-drill 398,-159 resource=coal
+e P.pp4/b/1 medium-electric-pole 370,-171
+e P.pp5/b/1 medium-electric-pole 372,-165
+e P.~coal/b0 fast-transport-belt 371,-165 net=coal
+e P.~coal/b1 fast-transport-belt 371,-166 net=coal
+e P.~coal/b10 fast-transport-belt 371,-175 net=coal
+e P.~coal/b11 fast-transport-belt 371,-176 net=coal
+e P.~coal/b12 fast-transport-belt 371,-177 net=coal
+e P.~coal/b13 fast-transport-belt 371,-178 net=coal
+e P.~coal/b2 fast-transport-belt 371,-167 net=coal
+e P.~coal/b3 fast-transport-belt 371,-168 net=coal
+e P.~coal/b4 fast-transport-belt 371,-169 net=coal
+e P.~coal/b5 fast-transport-belt 371,-170 net=coal
+e P.~coal/b6 fast-transport-belt 371,-171 net=coal
+e P.~coal/b7 fast-transport-belt 371,-172 net=coal
+e P.~coal/b8 fast-transport-belt 371,-173 net=coal
+e P.~coal/b9 fast-transport-belt 371,-174 net=coal
+w 0 copper P.m0/head/b/9 P.m0/row/0/b/8
+w 0 copper P.m0/head/b/9 P.pp5/b/1
+w 0 copper P.m0/row/0/b/8 P.m0/row/1/b/8
+w 0 copper P.m0/row/1/b/8 P.m0/row/2/b/8
+w 0 copper P.m0/row/2/b/8 P.m0/row/3/b/8
+w 0 copper P.pp4/b/1 P.pp5/b/1

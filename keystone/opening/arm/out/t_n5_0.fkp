@@ -1,0 +1,11 @@
+fkp 3 t_n5_0
+e t_n5_0/e0 gun-turret 462,-45 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e t_n5_0/e1 gun-turret 462,-43 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e t_n5_0/e2 gun-turret 462,-41 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e t_n5_0/e3 gun-turret 462,-39 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e t_n5_0/e4 gun-turret 462,-37 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e t_n5_0/e5 gun-turret 464,-45 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e t_n5_0/e6 gun-turret 464,-43 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e t_n5_0/e7 gun-turret 464,-41 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e t_n5_0/e8 gun-turret 464,-39 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e t_n5_0/e9 gun-turret 464,-37 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'

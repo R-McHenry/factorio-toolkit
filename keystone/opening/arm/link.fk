@@ -1,0 +1,10 @@
+# the district's coal: eight drills on the coal field south of the plant's strips, out west and round to the district's coal port
+import MineW from "../../blocks/mine.fk"
+
+box (330, -145) (447, -40)
+
+km = MineW<ore=coal, n=2> @(389, -141)
+
+port coal_out: out coal @(445, -84, e) rate=4.4/s
+
+net coal: km.out -> coal_out

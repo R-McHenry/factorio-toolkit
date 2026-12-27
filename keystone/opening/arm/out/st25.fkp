@@ -1,0 +1,3 @@
+fkp 3 st25
+e G.2_0 gun-turret 330,-199 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":15}]}}]'
+e G.2_1 gun-turret 332,-199 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":15}]}}]'

@@ -1,0 +1,3 @@
+fkp 3 st27
+e G.4_0 gun-turret 466,-103 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":15}]}}]'
+e G.4_1 gun-turret 468,-103 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":15}]}}]'

@@ -1,0 +1,5 @@
+fkp 3 h_u3_16
+e h_u3_16/e0 fast-inserter 25,-8 W
+e h_u3_16/e1 long-handed-inserter 24,-6 N
+e h_u3_16/e2 inserter 27,-4 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steam-engine"},"comparator":"<","constant":34}'
+e h_u3_16/e3 fast-inserter 26,-6 N

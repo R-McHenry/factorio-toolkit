@@ -1,0 +1,5 @@
+fkp 3 h_u5_25
+e h_u5_25/e0 fast-inserter 25,16 W
+e h_u5_25/e1 long-handed-inserter 24,18 N
+e h_u5_25/e2 inserter 27,20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"fast-transport-belt"},"comparator":"<","constant":310}'
+e h_u5_25/e3 fast-inserter 26,18 N

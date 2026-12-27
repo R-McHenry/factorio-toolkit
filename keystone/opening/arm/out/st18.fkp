@@ -1,0 +1,14 @@
+fkp 3 st18
+e C.j3 medium-electric-pole 460,-68
+e D.+power/p0 medium-electric-pole 459,-63 power=0
+e D.~fuel/b26 transport-belt 453,-63 S net=fuel
+e D.~fuel/b27 transport-belt 453,-62 S net=fuel
+e D.~fuel/b28 transport-belt 453,-61 S net=fuel
+e D.~fuel/b29 transport-belt 453,-60 S net=fuel
+e D.~fuel/b30 transport-belt 453,-59 S net=fuel
+e D.~fuel/b31 transport-belt 453,-58 S net=fuel
+e D.~fuel/b32 transport-belt 453,-57 S net=fuel
+e D.~fuel/b33 transport-belt 453,-56 E net=fuel
+e D.~fuel/b34 transport-belt 454,-56 E net=fuel
+e D.~fuel/b35 transport-belt 455,-56 E net=fuel
+w 0 copper C.j3 D.+power/p0

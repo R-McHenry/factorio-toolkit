@@ -1,0 +1,21 @@
+fkp 3 st13
+e L.~coal/b100 transport-belt 437,-84 E net=coal
+e L.~coal/b101 transport-belt 438,-84 E net=coal
+e L.~coal/b102 transport-belt 439,-84 E net=coal
+e L.~coal/b103 transport-belt 440,-84 E net=coal
+e L.~coal/b86 transport-belt 417,-84 E net=coal
+e L.~coal/b87 transport-belt 418,-84 E net=coal
+e L.~coal/b88 transport-belt 419,-84 E net=coal
+e L.~coal/b89 transport-belt 420,-84 E net=coal
+e L.~coal/b90 transport-belt 421,-84 E net=coal
+e L.~coal/b91 transport-belt 422,-84 E net=coal
+e L.~coal/b92 transport-belt 429,-84 E net=coal
+e L.~coal/b93 transport-belt 430,-84 E net=coal
+e L.~coal/b94 transport-belt 431,-84 E net=coal
+e L.~coal/b95 transport-belt 432,-84 E net=coal
+e L.~coal/b96 transport-belt 433,-84 E net=coal
+e L.~coal/b97 transport-belt 434,-84 E net=coal
+e L.~coal/b98 transport-belt 435,-84 E net=coal
+e L.~coal/b99 transport-belt 436,-84 E net=coal
+e L.~coal/u0 underground-belt 423,-84 E net=coal ug=in
+e L.~coal/u1 underground-belt 428,-84 E net=coal ug=out

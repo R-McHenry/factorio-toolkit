@@ -1,0 +1,3 @@
+fkp 3 feed_u4
+e feed_u4/e0 requester-chest 24,-16 trash_not_requested=true
+e feed_u4/e1 inserter 23,-16 W circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":20}'

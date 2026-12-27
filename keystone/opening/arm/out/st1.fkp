@@ -1,0 +1,72 @@
+fkp 3 st1
+e P.pilot/0/b/m/m boiler 366,-188 S fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e P.pilot/0/c/2 fast-transport-belt 367,-190 W
+e P.pilot/0/c/3 fast-transport-belt 366,-190 W
+e P.pilot/0/c/4 fast-transport-belt 365,-190 W
+e P.pilot/0/c/feed burner-inserter 366,-189  items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":1}]}}]'
+e P.pilot/0/e1/m/m steam-engine 366,-184 S
+e P.pilot/0/e2/m/m steam-engine 366,-179 S
+e P.pilot/1/b/m/m boiler 363,-188 S fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e P.pilot/1/c/2 fast-transport-belt 364,-190 W
+e P.pilot/1/c/3 fast-transport-belt 363,-190 W
+e P.pilot/1/c/4 fast-transport-belt 362,-190 W
+e P.pilot/1/c/feed burner-inserter 363,-189  items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":1}]}}]'
+e P.pilot/1/e1/m/m steam-engine 363,-184 S
+e P.pilot/1/e2/m/m steam-engine 363,-179 S
+e P.pp0/b/1 medium-electric-pole 368,-183
+e P.pp1/b/1 medium-electric-pole 368,-178
+e P.pp2/b/1 medium-electric-pole 361,-183
+e P.pp3/b/1 medium-electric-pole 361,-178
+e P.pp4/b/1 medium-electric-pole 370,-171
+e P.third/b/m/m boiler 359,-188 S fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e P.third/c/2 fast-transport-belt 360,-190 W
+e P.third/c/3 fast-transport-belt 359,-190 W
+e P.third/c/4 fast-transport-belt 358,-190 W
+e P.third/c/feed burner-inserter 359,-189  items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":1}]}}]'
+e P.third/e1/m/m steam-engine 359,-184 S
+e P.third/e2/m/m steam-engine 359,-179 S
+e P.~coal/b14 fast-transport-belt 371,-179 net=coal
+e P.~coal/b15 fast-transport-belt 371,-180 net=coal
+e P.~coal/b16 fast-transport-belt 371,-181 net=coal
+e P.~coal/b17 fast-transport-belt 371,-182 net=coal
+e P.~coal/b18 fast-transport-belt 371,-183 net=coal
+e P.~coal/b19 fast-transport-belt 371,-184 net=coal
+e P.~coal/b20 fast-transport-belt 371,-185 net=coal
+e P.~coal/b21 fast-transport-belt 371,-186 net=coal
+e P.~coal/b22 fast-transport-belt 371,-187 net=coal
+e P.~coal/b23 fast-transport-belt 371,-188 net=coal
+e P.~coal/b24 fast-transport-belt 371,-189 net=coal
+e P.~coal/b25 fast-transport-belt 371,-190 W net=coal
+e P.~coal/b26 fast-transport-belt 370,-190 W net=coal
+e P.~coal/b27 fast-transport-belt 369,-190 W net=coal
+e P.~coal/b28 fast-transport-belt 368,-190 W net=coal
+e P.~coal/p1.b0 fast-transport-belt 357,-190 W net=coal
+e P.~coal/p1.b1 fast-transport-belt 356,-190 W net=coal
+e P.~coal/p1.b10 fast-transport-belt 347,-190 W net=coal
+e P.~coal/p1.b11 fast-transport-belt 346,-190 W net=coal
+e P.~coal/p1.b2 fast-transport-belt 355,-190 W net=coal
+e P.~coal/p1.b3 fast-transport-belt 354,-190 W net=coal
+e P.~coal/p1.b4 fast-transport-belt 353,-190 W net=coal
+e P.~coal/p1.b5 fast-transport-belt 352,-190 W net=coal
+e P.~coal/p1.b6 fast-transport-belt 351,-190 W net=coal
+e P.~coal/p1.b7 fast-transport-belt 350,-190 W net=coal
+e P.~coal/p1.b8 fast-transport-belt 349,-190 W net=coal
+e P.~coal/p1.b9 fast-transport-belt 348,-190 W net=coal
+e P.~coal/p2.b0 fast-transport-belt 361,-190 W net=coal
+e P.~water/g0 pipe-to-ground 370,-189 S net=water
+e P.~water/g1 pipe-to-ground 370,-199 net=water
+e P.~water/g2 pipe-to-ground 370,-200 S net=water
+e P.~water/g7 pipe-to-ground 352,-188 E net=water
+e P.~water/p11 pipe 353,-188 S net=water
+e P.~water/p12 pipe 354,-188 S net=water
+e P.~water/p13 pipe 355,-188 S net=water
+e P.~water/p14 pipe 356,-188 S net=water
+e P.~water/p15 pipe 357,-188 S net=water
+e P.~water/p5 pipe 368,-188 S net=water
+e P.~water/p6 pipe 369,-188 S net=water
+e P.~water/p7 pipe 370,-188 S net=water
+e P.~water/p9 pipe 361,-188 S net=water
+w 0 copper P.pp0/b/1 P.pp1/b/1
+w 0 copper P.pp0/b/1 P.pp2/b/1
+w 0 copper P.pp1/b/1 P.pp4/b/1
+w 0 copper P.pp2/b/1 P.pp3/b/1

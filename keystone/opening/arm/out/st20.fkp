@@ -1,0 +1,60 @@
+fkp 3 st20
+e D.+power/p1 medium-electric-pole 515,-92 power=0
+e D.a1/head/b/1 transport-belt 520,-86
+e D.a1/head/b/2 transport-belt 519,-83
+e D.a1/head/b/3 transport-belt 519,-84
+e D.a1/head/b/4 transport-belt 519,-85
+e D.a1/head/b/5 transport-belt 519,-86
+e D.a1/head/b/6 fast-splitter 520,-87
+e D.a1/head/b/7 fast-transport-belt 519,-88
+e D.a1/head/b/8 fast-transport-belt 519,-89
+e D.a1/head/b/9 medium-electric-pole 520,-85
+e D.a2/head/b/1 transport-belt 520,-79
+e D.a2/head/b/2 transport-belt 519,-76
+e D.a2/head/b/3 transport-belt 519,-77
+e D.a2/head/b/4 transport-belt 519,-78
+e D.a2/head/b/5 transport-belt 519,-79
+e D.a2/head/b/6 splitter 520,-80
+e D.a2/head/b/7 transport-belt 519,-81
+e D.a2/head/b/8 transport-belt 519,-82
+e D.a2/head/b/9 medium-electric-pole 520,-78
+e D.~a1a0/b0 fast-transport-belt 519,-90 E net=a1a0
+e D.~a1a0/b1 fast-transport-belt 520,-90 E net=a1a0
+e D.~a1a0/p1.b10 fast-transport-belt 516,-97 W net=a1a0
+e D.~a1a0/p1.b11 fast-transport-belt 515,-97 W net=a1a0
+e D.~a1a0/p1.b12 fast-transport-belt 514,-97 W net=a1a0
+e D.~a1a0/p1.b13 fast-transport-belt 513,-97 W net=a1a0
+e D.~a1a0/p1.b14 fast-transport-belt 512,-97 W net=a1a0
+e D.~a1a0/p1.b15 fast-transport-belt 511,-97 W net=a1a0
+e D.~a1a0/p1.b16 fast-transport-belt 510,-97 W net=a1a0
+e D.~a1a0/p1.b17 fast-transport-belt 509,-97 W net=a1a0
+e D.~a1a0/p1.b18 fast-transport-belt 508,-97 W net=a1a0
+e D.~a1a0/p1.b19 fast-transport-belt 507,-97 W net=a1a0
+e D.~a1a0/p1.b20 fast-transport-belt 506,-97 W net=a1a0
+e D.~a1a0/p1.b21 fast-transport-belt 505,-97 W net=a1a0
+e D.~a1a0/p1.b22 fast-transport-belt 504,-97 W net=a1a0
+e D.~a1a0/p1.b23 fast-transport-belt 503,-97 W net=a1a0
+e D.~a1a0/p1.b24 fast-transport-belt 502,-97 W net=a1a0
+e D.~a1a0/p1.b25 fast-transport-belt 501,-97 W net=a1a0
+e D.~a1a0/p1.b26 fast-transport-belt 500,-97 W net=a1a0
+e D.~a1a0/p1.b27 fast-transport-belt 499,-97 W net=a1a0
+e D.~a1a0/p1.b28 fast-transport-belt 498,-97 W net=a1a0
+e D.~a1a0/p1.b29 fast-transport-belt 497,-97 W net=a1a0
+e D.~a1a0/p1.b30 fast-transport-belt 496,-97 W net=a1a0
+e D.~a1a0/p1.b31 fast-transport-belt 495,-97 W net=a1a0
+e D.~a1a0/p1.b32 fast-transport-belt 494,-97 W net=a1a0
+e D.~a1a0/p1.b33 fast-transport-belt 493,-97 W net=a1a0
+e D.~a1a0/p1.b34 fast-transport-belt 492,-97 W net=a1a0
+e D.~a1a0/p1.b35 fast-transport-belt 491,-97 W net=a1a0
+e D.~a1a0/p1.b36 fast-transport-belt 490,-97 W net=a1a0
+e D.~a1a0/p1.b37 fast-transport-belt 489,-97 W net=a1a0
+e D.~a1a0/p1.b38 fast-transport-belt 488,-97 W net=a1a0
+e D.~a1a0/p1.b39 fast-transport-belt 487,-97 W net=a1a0
+e D.~a1a0/p1.b40 fast-transport-belt 486,-97 W net=a1a0
+e D.~a1a0/p1.b41 fast-transport-belt 485,-97 W net=a1a0
+e D.~a1a0/p1.b6 fast-transport-belt 520,-97 W net=a1a0
+e D.~a1a0/p1.b7 fast-transport-belt 519,-97 W net=a1a0
+e D.~a1a0/p1.b8 fast-transport-belt 518,-97 W net=a1a0
+e D.~a1a0/p1.b9 fast-transport-belt 517,-97 W net=a1a0
+w 0 copper D.+power/p1 D.a1/head/b/9
+w 0 copper D.a1/head/b/9 D.a2/head/b/9

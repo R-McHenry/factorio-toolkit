@@ -1,0 +1,66 @@
+# written by vulc_start_gen.py: the start on Vulcanus from the first shipment; ghosts, robots, the spider and the hub's drops
+from start
+on probe repeat 30s when time >= 1s do game --file vulc_start_probe.lua
+[
+  game --file vulc_start_setup.lua
+  at +45s
+  drop_land: game --file spider.lua deploy surface=vulcanus x=0 y=0 radius=60 label=vspider
+  at +20s
+  game --file spider.lua empty unit=vspider radius=12
+  at +30s
+  game --file spider.lua go -96,34 unit=vspider
+  at +60s
+  s1: paste ../../.game/mod/vulc_s1.fkp @0,0 ghosts on vulcanus
+  c: paste ../../.game/mod/vulc_s0.fkp @0,0 ghosts on vulcanus
+  at +60s
+  carry logistic-robot 10 in @-90,24 on vulcanus
+  request @-99,22 cargo-landing-pad requester-chest=9 fast-inserter=61 construction-robot=150 logistic-robot=30 storage-chest=56 solar-panel=126 accumulator=84 medium-electric-pole=214 roboport=13 passive-provider-chest=18 pipe=365 pipe-to-ground=158 pumpjack=6 electric-mining-drill=14 assembling-machine-2=8 chemical-plant=6 advanced-circuit=60 big-electric-pole=27 cargo-landing-pad=1 electric-engine-unit=60 electronic-circuit=330 fast-splitter=6 fast-transport-belt=1031 fast-underground-belt=16 long-handed-inserter=10 lubricant-barrel=5 offshore-pump=1 refined-concrete=220 steam-turbine=8 steel-plate=550 on vulcanus
+  game --file spider.lua requests requester-chest=1 fast-inserter=1 unit=vspider
+  when built c
+  request @-94,23 requester-chest construction-robot=150 logistic-robot=30 on vulcanus
+  at +60s
+  s2: paste ../../.game/mod/vulc_s2.fkp @0,0 ghosts on vulcanus
+  when built s2
+  game --file vulc_start_rocks.lua
+  request @-10,24 requester-chest coal=100 on vulcanus
+  request @-4,24 requester-chest tungsten-ore=100 carbon=60 on vulcanus
+  request @2,24 requester-chest tungsten-ore=100 carbon=60 on vulcanus
+  request @-10,34 requester-chest lubricant-barrel=5 on vulcanus
+  request @-4,34 requester-chest steel-plate=100 electronic-circuit=60 tungsten-carbide=100 refined-concrete=40 on vulcanus
+  request @8,35 requester-chest iron-ore=200 calcite=10 on vulcanus
+  game --file spider.lua trash big-electric-pole roboport medium-electric-pole storage-chest solar-panel accumulator cargo-landing-pad unit=vspider
+  recipe @-10,31 assembling-machine-2 empty-lubricant-barrel on vulcanus
+  turn @-10,31 assembling-machine-2 S on vulcanus
+  (
+  [
+    when research tungsten-carbide
+    recipe @-10,21 chemical-plant carbon on vulcanus
+    recipe @-4,21 assembling-machine-2 tungsten-carbide on vulcanus
+    recipe @2,21 assembling-machine-2 tungsten-carbide on vulcanus
+  ]
+  [
+    when research foundry
+    first_carbide: warn "FIRST CARBIDE crafted"
+    game --file vulc_start_rocks.lua cover=1
+    recipe @-4,31 assembling-machine-2 foundry on vulcanus
+    s2b: paste ../../.game/mod/vulc_s4.fkp @0,0 ghosts on vulcanus
+    s3: paste ../../.game/mod/vulc_s3.fkp @0,0 ghosts on vulcanus
+  ]
+  [
+    when research big-mining-drill
+    warn "FIRST FOUNDRY crafted"
+    request @15,35 requester-chest advanced-circuit=20 electric-engine-unit=20 tungsten-carbide=60 electric-mining-drill=2 on vulcanus
+    when built s2b
+    recipe @8,31 foundry iron-ore-melting on vulcanus
+    recipe @15,31 foundry big-mining-drill on vulcanus
+    turn @15,31 foundry S on vulcanus
+  ]
+  [
+    when research tungsten-steel
+    warn "FIRST BIG DRILL crafted"
+  ]
+  )
+  when built s3
+  warn "BASE COMPLETE without tungsten"
+]
+end +60m

@@ -1,0 +1,107 @@
+fkp 3 st34
+e P.s/row/1/b/57 small-electric-pole 270,-179 S
+e P.s/row/2/b/10 transport-belt 260,-190 W
+e P.s/row/2/b/11 transport-belt 259,-190 W
+e P.s/row/2/b/12 transport-belt 258,-190 W
+e P.s/row/2/b/13 transport-belt 257,-190 W
+e P.s/row/2/b/14 transport-belt 256,-190 W
+e P.s/row/2/b/15 transport-belt 255,-190 W
+e P.s/row/2/b/16 transport-belt 254,-190 W
+e P.s/row/2/b/17 transport-belt 253,-190 W
+e P.s/row/2/b/18 transport-belt 252,-190 W
+e P.s/row/2/b/19 transport-belt 251,-190 W
+e P.s/row/2/b/20 transport-belt 250,-190 W
+e P.s/row/2/b/21 transport-belt 249,-190 W
+e P.s/row/2/b/22 transport-belt 248,-190 W
+e P.s/row/2/b/23 transport-belt 247,-190 W
+e P.s/row/2/b/24 transport-belt 246,-190 W
+e P.s/row/2/b/25 transport-belt 245,-190 W
+e P.s/row/2/b/26 transport-belt 244,-190 W
+e P.s/row/2/b/27 transport-belt 243,-190 W
+e P.s/row/2/b/28 transport-belt 242,-190 W
+e P.s/row/2/b/29 transport-belt 241,-190 W
+e P.s/row/2/b/30 transport-belt 240,-190 W
+e P.s/row/2/b/31 transport-belt 239,-190 W
+e P.s/row/2/b/32 transport-belt 238,-190 W
+e P.s/row/2/b/33 transport-belt 237,-190 W
+e P.s/row/2/b/34 transport-belt 236,-190 W
+e P.s/row/2/b/35 transport-belt 235,-190 W
+e P.s/row/2/b/36 pipe 263,-188 S
+e P.s/row/2/b/37 small-electric-pole 263,-179 S
+e P.s/row/2/b/38 small-electric-pole 263,-184 S
+e P.s/row/2/b/40 burner-inserter 265,-189
+e P.s/row/2/b/41 pipe 256,-188 S
+e P.s/row/2/b/42 small-electric-pole 256,-179 S
+e P.s/row/2/b/43 small-electric-pole 256,-184 S
+e P.s/row/2/b/44 burner-inserter 261,-189
+e P.s/row/2/b/45 burner-inserter 258,-189
+e P.s/row/2/b/46 pipe 249,-188 S
+e P.s/row/2/b/47 small-electric-pole 249,-179 S
+e P.s/row/2/b/48 small-electric-pole 249,-184 S
+e P.s/row/2/b/49 burner-inserter 254,-189
+e P.s/row/2/b/5 transport-belt 265,-190 W
+e P.s/row/2/b/50 burner-inserter 251,-189
+e P.s/row/2/b/51 pipe 242,-188 S
+e P.s/row/2/b/52 small-electric-pole 242,-179 S
+e P.s/row/2/b/53 small-electric-pole 242,-184 S
+e P.s/row/2/b/54 burner-inserter 247,-189
+e P.s/row/2/b/55 burner-inserter 244,-189
+e P.s/row/2/b/56 pipe 235,-188 S
+e P.s/row/2/b/57 small-electric-pole 235,-179 S
+e P.s/row/2/b/58 small-electric-pole 235,-184 S
+e P.s/row/2/b/59 burner-inserter 240,-189
+e P.s/row/2/b/6 transport-belt 264,-190 W
+e P.s/row/2/b/60 burner-inserter 237,-189
+e P.s/row/2/b/7 transport-belt 263,-190 W
+e P.s/row/2/b/8 transport-belt 262,-190 W
+e P.s/row/2/b/9 transport-belt 261,-190 W
+e P.s/row/2/b1/m/m boiler 265,-188 S fuel=coal
+e P.s/row/2/b2/m/m boiler 261,-188 S fuel=coal
+e P.s/row/2/b3/m/m boiler 258,-188 S fuel=coal
+e P.s/row/2/b4/m/m boiler 254,-188 S fuel=coal
+e P.s/row/2/b5/m/m boiler 251,-188 S fuel=coal
+e P.s/row/2/b6/m/m boiler 247,-188 S fuel=coal
+e P.s/row/2/b7/m/m boiler 244,-188 S fuel=coal
+e P.s/row/2/b8/m/m boiler 240,-188 S fuel=coal
+e P.s/row/2/b9/m/m boiler 237,-188 S fuel=coal
+e P.s/row/2/e1/m/m steam-engine 265,-184 S
+e P.s/row/2/e2/m/m steam-engine 261,-184 S
+e P.s/row/2/e3/m/m steam-engine 258,-184 S
+e P.s/row/2/e4/m/m steam-engine 254,-184 S
+e P.s/row/2/e5/m/m steam-engine 251,-184 S
+e P.s/row/2/e6/m/m steam-engine 247,-184 S
+e P.s/row/2/e7/m/m steam-engine 244,-184 S
+e P.s/row/2/e8/m/m steam-engine 240,-184 S
+e P.s/row/2/e9/m/m steam-engine 237,-184 S
+e P.s/row/2/f1/m/m steam-engine 265,-179 S
+e P.s/row/2/f2/m/m steam-engine 261,-179 S
+e P.s/row/2/f3/m/m steam-engine 258,-179 S
+e P.s/row/2/f4/m/m steam-engine 254,-179 S
+e P.s/row/2/f5/m/m steam-engine 251,-179 S
+e P.s/row/2/f6/m/m steam-engine 247,-179 S
+e P.s/row/2/f7/m/m steam-engine 244,-179 S
+e P.s/row/2/f8/m/m steam-engine 240,-179 S
+e P.s/row/2/f9/m/m steam-engine 237,-179 S
+e P.s/row/3/b/1 transport-belt 234,-190 W
+e P.s/row/3/b/2 transport-belt 233,-190 W
+e P.s/row/3/b/3 transport-belt 232,-190 W
+e P.s/row/3/b/39 burner-inserter 233,-189
+e P.s/row/3/b/4 transport-belt 231,-190 W
+e P.s/row/3/b/40 burner-inserter 230,-189
+e P.s/row/3/b/5 transport-belt 230,-190 W
+e P.s/row/3/b0/m/m boiler 233,-188 S fuel=coal
+e P.s/row/3/b1/m/m boiler 230,-188 S fuel=coal
+e P.s/row/3/e0/m/m steam-engine 233,-184 S
+e P.s/row/3/e1/m/m steam-engine 230,-184 S
+e P.s/row/3/f0/m/m steam-engine 233,-179 S
+e P.s/row/3/f1/m/m steam-engine 230,-179 S
+w 0 copper P.s/row/1/b/57 P.s/row/2/b/37
+w 0 copper P.s/row/2/b/37 P.s/row/2/b/38
+w 0 copper P.s/row/2/b/37 P.s/row/2/b/42
+w 0 copper P.s/row/2/b/42 P.s/row/2/b/43
+w 0 copper P.s/row/2/b/42 P.s/row/2/b/47
+w 0 copper P.s/row/2/b/47 P.s/row/2/b/48
+w 0 copper P.s/row/2/b/47 P.s/row/2/b/52
+w 0 copper P.s/row/2/b/52 P.s/row/2/b/53
+w 0 copper P.s/row/2/b/52 P.s/row/2/b/57
+w 0 copper P.s/row/2/b/57 P.s/row/2/b/58

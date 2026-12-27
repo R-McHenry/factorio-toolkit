@@ -1,0 +1,471 @@
+fkp 3 row
+e C.c20 medium-electric-pole 453,-92
+e C.j0 medium-electric-pole 444,-92
+e C.j2 medium-electric-pole 464,-79
+e C.j3 medium-electric-pole 460,-68
+e D.+power/p0 medium-electric-pole 459,-63 power=0
+e D.+power/p1 medium-electric-pole 515,-92 power=0
+e D.pa/head/b/1 fast-transport-belt 456,-90 E
+e D.pa/head/b/10 fast-transport-belt 461,-93 E
+e D.pa/head/b/11 transport-belt 458,-90 E
+e D.pa/head/b/12 transport-belt 459,-90 S
+e D.pa/head/b/13 underground-belt 459,-89 S ug=in
+e D.pa/head/b/14 underground-belt 459,-84 S ug=out
+e D.pa/head/b/15 transport-belt 459,-83 S
+e D.pa/head/b/16 transport-belt 459,-82 E
+e D.pa/head/b/17 transport-belt 460,-82 E
+e D.pa/head/b/18 transport-belt 461,-82
+e D.pa/head/b/19 fast-transport-belt 461,-83 E
+e D.pa/head/b/2 fast-splitter 457,-90 E
+e D.pa/head/b/20 transport-belt 456,-86 E
+e D.pa/head/b/21 splitter 457,-85 E
+e D.pa/head/b/22 transport-belt 458,-86 E
+e D.pa/head/b/23 transport-belt 459,-86 E
+e D.pa/head/b/24 transport-belt 460,-86 E
+e D.pa/head/b/25 transport-belt 461,-86
+e D.pa/head/b/26 underground-belt 461,-87 ug=in
+e D.pa/head/b/27 underground-belt 461,-89 ug=out
+e D.pa/head/b/28 transport-belt 461,-90
+e D.pa/head/b/29 transport-belt 461,-91
+e D.pa/head/b/3 transport-belt 458,-91
+e D.pa/head/b/30 transport-belt 461,-92
+e D.pa/head/b/31 transport-belt 458,-85 E
+e D.pa/head/b/32 transport-belt 459,-85 E
+e D.pa/head/b/33 transport-belt 460,-85 E
+e D.pa/head/b/34 transport-belt 461,-85 S
+e D.pa/head/b/35 transport-belt 461,-84 S
+e D.pa/head/b/36 fast-transport-belt 456,-88 W
+e D.pa/head/b/37 fast-transport-belt 457,-88 W
+e D.pa/head/b/38 fast-transport-belt 458,-88 W
+e D.pa/head/b/39 fast-transport-belt 459,-88 W
+e D.pa/head/b/4 transport-belt 458,-92
+e D.pa/head/b/40 fast-transport-belt 460,-88 W
+e D.pa/head/b/41 fast-transport-belt 461,-88 W
+e D.pa/head/b/42 medium-electric-pole 457,-92
+e D.pa/head/b/5 transport-belt 458,-93
+e D.pa/head/b/6 transport-belt 458,-94 E
+e D.pa/head/b/7 transport-belt 459,-94 E
+e D.pa/head/b/8 transport-belt 460,-94 E
+e D.pa/head/b/9 transport-belt 461,-94 S
+e D.pa/row/0/b/1 fast-transport-belt 462,-93 E
+e D.pa/row/0/b/10 fast-transport-belt 465,-88 W
+e D.pa/row/0/b/11 fast-transport-belt 466,-88 W
+e D.pa/row/0/b/12 fast-transport-belt 467,-88 W
+e D.pa/row/0/b/13 fast-transport-belt 462,-83 E
+e D.pa/row/0/b/14 fast-transport-belt 463,-83 E
+e D.pa/row/0/b/15 fast-transport-belt 464,-83 E
+e D.pa/row/0/b/16 fast-transport-belt 465,-83 E
+e D.pa/row/0/b/17 fast-transport-belt 466,-83 E
+e D.pa/row/0/b/18 fast-transport-belt 467,-83 E
+e D.pa/row/0/b/19 fast-inserter 462,-92
+e D.pa/row/0/b/2 fast-transport-belt 463,-93 E
+e D.pa/row/0/b/20 inserter 462,-89
+e D.pa/row/0/b/21 inserter 462,-87 S
+e D.pa/row/0/b/22 fast-inserter 462,-84 S
+e D.pa/row/0/b/23 fast-inserter 464,-92
+e D.pa/row/0/b/24 inserter 464,-89
+e D.pa/row/0/b/25 inserter 464,-87 S
+e D.pa/row/0/b/26 fast-inserter 464,-84 S
+e D.pa/row/0/b/27 fast-inserter 466,-92
+e D.pa/row/0/b/28 inserter 466,-89
+e D.pa/row/0/b/29 inserter 466,-87 S
+e D.pa/row/0/b/3 fast-transport-belt 464,-93 E
+e D.pa/row/0/b/30 fast-inserter 466,-84 S
+e D.pa/row/0/b/31 medium-electric-pole 465,-92
+e D.pa/row/0/b/32 medium-electric-pole 465,-84
+e D.pa/row/0/b/4 fast-transport-belt 465,-93 E
+e D.pa/row/0/b/5 fast-transport-belt 466,-93 E
+e D.pa/row/0/b/6 fast-transport-belt 467,-93 E
+e D.pa/row/0/b/7 fast-transport-belt 462,-88 W
+e D.pa/row/0/b/8 fast-transport-belt 463,-88 W
+e D.pa/row/0/b/9 fast-transport-belt 464,-88 W
+e D.pa/row/0/t0/m/m steel-furnace 463,-90 recipe=iron-plate fuel=coal
+e D.pa/row/0/t1/m/m steel-furnace 465,-90 recipe=iron-plate fuel=coal
+e D.pa/row/0/t2/m/m steel-furnace 467,-90 recipe=iron-plate fuel=coal
+e D.pa/row/0/u0/m/m steel-furnace 463,-85 recipe=iron-plate fuel=coal
+e D.pa/row/0/u1/m/m steel-furnace 465,-85 recipe=iron-plate fuel=coal
+e D.pa/row/0/u2/m/m steel-furnace 467,-85 recipe=iron-plate fuel=coal
+e D.pa/row/1/b/1 fast-transport-belt 468,-93 E
+e D.pa/row/1/b/10 fast-transport-belt 471,-88 W
+e D.pa/row/1/b/11 fast-transport-belt 472,-88 W
+e D.pa/row/1/b/12 fast-transport-belt 473,-88 W
+e D.pa/row/1/b/13 fast-transport-belt 468,-83 E
+e D.pa/row/1/b/14 fast-transport-belt 469,-83 E
+e D.pa/row/1/b/15 fast-transport-belt 470,-83 E
+e D.pa/row/1/b/16 fast-transport-belt 471,-83 E
+e D.pa/row/1/b/17 fast-transport-belt 472,-83 E
+e D.pa/row/1/b/18 fast-transport-belt 473,-83 E
+e D.pa/row/1/b/19 fast-inserter 468,-92
+e D.pa/row/1/b/2 fast-transport-belt 469,-93 E
+e D.pa/row/1/b/20 inserter 468,-89
+e D.pa/row/1/b/21 inserter 468,-87 S
+e D.pa/row/1/b/22 fast-inserter 468,-84 S
+e D.pa/row/1/b/23 fast-inserter 470,-92
+e D.pa/row/1/b/24 inserter 470,-89
+e D.pa/row/1/b/25 inserter 470,-87 S
+e D.pa/row/1/b/26 fast-inserter 470,-84 S
+e D.pa/row/1/b/27 fast-inserter 472,-92
+e D.pa/row/1/b/28 inserter 472,-89
+e D.pa/row/1/b/29 inserter 472,-87 S
+e D.pa/row/1/b/3 fast-transport-belt 470,-93 E
+e D.pa/row/1/b/30 fast-inserter 472,-84 S
+e D.pa/row/1/b/31 medium-electric-pole 471,-92
+e D.pa/row/1/b/32 medium-electric-pole 471,-84
+e D.pa/row/1/b/4 fast-transport-belt 471,-93 E
+e D.pa/row/1/b/5 fast-transport-belt 472,-93 E
+e D.pa/row/1/b/6 fast-transport-belt 473,-93 E
+e D.pa/row/1/b/7 fast-transport-belt 468,-88 W
+e D.pa/row/1/b/8 fast-transport-belt 469,-88 W
+e D.pa/row/1/b/9 fast-transport-belt 470,-88 W
+e D.pa/row/1/t0/m/m steel-furnace 469,-90 recipe=iron-plate fuel=coal
+e D.pa/row/1/t1/m/m steel-furnace 471,-90 recipe=iron-plate fuel=coal
+e D.pa/row/1/t2/m/m steel-furnace 473,-90 recipe=iron-plate fuel=coal
+e D.pa/row/1/u0/m/m steel-furnace 469,-85 recipe=iron-plate fuel=coal
+e D.pa/row/1/u1/m/m steel-furnace 471,-85 recipe=iron-plate fuel=coal
+e D.pa/row/1/u2/m/m steel-furnace 473,-85 recipe=iron-plate fuel=coal
+e D.pa/row/2/b/1 fast-transport-belt 474,-93 E
+e D.pa/row/2/b/10 fast-transport-belt 477,-88 W
+e D.pa/row/2/b/11 fast-transport-belt 478,-88 W
+e D.pa/row/2/b/12 fast-transport-belt 479,-88 W
+e D.pa/row/2/b/13 fast-transport-belt 474,-83 E
+e D.pa/row/2/b/14 fast-transport-belt 475,-83 E
+e D.pa/row/2/b/15 fast-transport-belt 476,-83 E
+e D.pa/row/2/b/16 fast-transport-belt 477,-83 E
+e D.pa/row/2/b/17 fast-transport-belt 478,-83 E
+e D.pa/row/2/b/18 fast-transport-belt 479,-83 E
+e D.pa/row/2/b/19 fast-inserter 474,-92
+e D.pa/row/2/b/2 fast-transport-belt 475,-93 E
+e D.pa/row/2/b/20 inserter 474,-89
+e D.pa/row/2/b/21 inserter 474,-87 S
+e D.pa/row/2/b/22 fast-inserter 474,-84 S
+e D.pa/row/2/b/23 fast-inserter 476,-92
+e D.pa/row/2/b/24 inserter 476,-89
+e D.pa/row/2/b/25 inserter 476,-87 S
+e D.pa/row/2/b/26 fast-inserter 476,-84 S
+e D.pa/row/2/b/27 fast-inserter 478,-92
+e D.pa/row/2/b/28 inserter 478,-89
+e D.pa/row/2/b/29 inserter 478,-87 S
+e D.pa/row/2/b/3 fast-transport-belt 476,-93 E
+e D.pa/row/2/b/30 fast-inserter 478,-84 S
+e D.pa/row/2/b/31 medium-electric-pole 477,-92
+e D.pa/row/2/b/32 medium-electric-pole 477,-84
+e D.pa/row/2/b/4 fast-transport-belt 477,-93 E
+e D.pa/row/2/b/5 fast-transport-belt 478,-93 E
+e D.pa/row/2/b/6 fast-transport-belt 479,-93 E
+e D.pa/row/2/b/7 fast-transport-belt 474,-88 W
+e D.pa/row/2/b/8 fast-transport-belt 475,-88 W
+e D.pa/row/2/b/9 fast-transport-belt 476,-88 W
+e D.pa/row/2/t0/m/m steel-furnace 475,-90 recipe=iron-plate fuel=coal
+e D.pa/row/2/t1/m/m steel-furnace 477,-90 recipe=iron-plate fuel=coal
+e D.pa/row/2/t2/m/m steel-furnace 479,-90 recipe=iron-plate fuel=coal
+e D.pa/row/2/u0/m/m steel-furnace 475,-85 recipe=iron-plate fuel=coal
+e D.pa/row/2/u1/m/m steel-furnace 477,-85 recipe=iron-plate fuel=coal
+e D.pa/row/2/u2/m/m steel-furnace 479,-85 recipe=iron-plate fuel=coal
+e D.pa/row/3/b/1 fast-transport-belt 480,-93 E
+e D.pa/row/3/b/10 fast-transport-belt 483,-88 W
+e D.pa/row/3/b/11 fast-transport-belt 484,-88 W
+e D.pa/row/3/b/12 transport-belt 485,-88 W
+e D.pa/row/3/b/13 fast-transport-belt 480,-83 E
+e D.pa/row/3/b/14 fast-transport-belt 481,-83 E
+e D.pa/row/3/b/15 fast-transport-belt 482,-83 E
+e D.pa/row/3/b/16 fast-transport-belt 483,-83 E
+e D.pa/row/3/b/17 fast-transport-belt 484,-83 E
+e D.pa/row/3/b/18 transport-belt 485,-83 E
+e D.pa/row/3/b/19 fast-inserter 480,-92
+e D.pa/row/3/b/2 fast-transport-belt 481,-93 E
+e D.pa/row/3/b/20 inserter 480,-89
+e D.pa/row/3/b/21 inserter 480,-87 S
+e D.pa/row/3/b/22 fast-inserter 480,-84 S
+e D.pa/row/3/b/23 fast-inserter 482,-92
+e D.pa/row/3/b/24 inserter 482,-89
+e D.pa/row/3/b/25 inserter 482,-87 S
+e D.pa/row/3/b/26 fast-inserter 482,-84 S
+e D.pa/row/3/b/27 fast-inserter 484,-92
+e D.pa/row/3/b/28 inserter 484,-89
+e D.pa/row/3/b/29 inserter 484,-87 S
+e D.pa/row/3/b/3 fast-transport-belt 482,-93 E
+e D.pa/row/3/b/30 fast-inserter 484,-84 S
+e D.pa/row/3/b/31 medium-electric-pole 483,-92
+e D.pa/row/3/b/32 medium-electric-pole 483,-84
+e D.pa/row/3/b/4 fast-transport-belt 483,-93 E
+e D.pa/row/3/b/5 fast-transport-belt 484,-93 E
+e D.pa/row/3/b/6 transport-belt 485,-93 E
+e D.pa/row/3/b/7 fast-transport-belt 480,-88 W
+e D.pa/row/3/b/8 fast-transport-belt 481,-88 W
+e D.pa/row/3/b/9 fast-transport-belt 482,-88 W
+e D.pa/row/3/t0/m/m steel-furnace 481,-90 recipe=iron-plate fuel=coal
+e D.pa/row/3/t1/m/m steel-furnace 483,-90 recipe=iron-plate fuel=coal
+e D.pa/row/3/t2/m/m steel-furnace 485,-90 recipe=iron-plate fuel=coal
+e D.pa/row/3/u0/m/m steel-furnace 481,-85 recipe=iron-plate fuel=coal
+e D.pa/row/3/u1/m/m steel-furnace 483,-85 recipe=iron-plate fuel=coal
+e D.pa/row/3/u2/m/m steel-furnace 485,-85 recipe=iron-plate fuel=coal
+e D.pa/row/4/b/1 transport-belt 486,-93 E
+e D.pa/row/4/b/10 transport-belt 489,-88 W
+e D.pa/row/4/b/11 transport-belt 490,-88 W
+e D.pa/row/4/b/12 transport-belt 491,-88 W
+e D.pa/row/4/b/13 transport-belt 486,-83 E
+e D.pa/row/4/b/14 transport-belt 487,-83 E
+e D.pa/row/4/b/15 transport-belt 488,-83 E
+e D.pa/row/4/b/16 transport-belt 489,-83 E
+e D.pa/row/4/b/17 transport-belt 490,-83 E
+e D.pa/row/4/b/18 transport-belt 491,-83 E
+e D.pa/row/4/b/19 fast-inserter 486,-92
+e D.pa/row/4/b/2 transport-belt 487,-93 E
+e D.pa/row/4/b/20 inserter 486,-89
+e D.pa/row/4/b/21 inserter 486,-87 S
+e D.pa/row/4/b/22 fast-inserter 486,-84 S
+e D.pa/row/4/b/23 fast-inserter 488,-92
+e D.pa/row/4/b/24 inserter 488,-89
+e D.pa/row/4/b/25 inserter 488,-87 S
+e D.pa/row/4/b/26 fast-inserter 488,-84 S
+e D.pa/row/4/b/27 fast-inserter 490,-92
+e D.pa/row/4/b/28 inserter 490,-89
+e D.pa/row/4/b/29 inserter 490,-87 S
+e D.pa/row/4/b/3 transport-belt 488,-93 E
+e D.pa/row/4/b/30 fast-inserter 490,-84 S
+e D.pa/row/4/b/31 medium-electric-pole 489,-92
+e D.pa/row/4/b/32 medium-electric-pole 489,-84
+e D.pa/row/4/b/4 transport-belt 489,-93 E
+e D.pa/row/4/b/5 transport-belt 490,-93 E
+e D.pa/row/4/b/6 transport-belt 491,-93 E
+e D.pa/row/4/b/7 transport-belt 486,-88 W
+e D.pa/row/4/b/8 transport-belt 487,-88 W
+e D.pa/row/4/b/9 transport-belt 488,-88 W
+e D.pa/row/4/t0/m/m steel-furnace 487,-90 recipe=iron-plate fuel=coal
+e D.pa/row/4/t1/m/m steel-furnace 489,-90 recipe=iron-plate fuel=coal
+e D.pa/row/4/t2/m/m steel-furnace 491,-90 recipe=iron-plate fuel=coal
+e D.pa/row/4/u0/m/m steel-furnace 487,-85 recipe=iron-plate fuel=coal
+e D.pa/row/4/u1/m/m steel-furnace 489,-85 recipe=iron-plate fuel=coal
+e D.pa/row/4/u2/m/m steel-furnace 491,-85 recipe=iron-plate fuel=coal
+e D.pa/row/5/b/1 transport-belt 492,-93 E
+e D.pa/row/5/b/10 transport-belt 495,-88 W
+e D.pa/row/5/b/11 transport-belt 496,-88 W
+e D.pa/row/5/b/12 transport-belt 497,-88 W
+e D.pa/row/5/b/13 transport-belt 492,-83 E
+e D.pa/row/5/b/14 transport-belt 493,-83 E
+e D.pa/row/5/b/15 transport-belt 494,-83 E
+e D.pa/row/5/b/16 transport-belt 495,-83 E
+e D.pa/row/5/b/17 transport-belt 496,-83 E
+e D.pa/row/5/b/18 transport-belt 497,-83 E
+e D.pa/row/5/b/19 fast-inserter 492,-92
+e D.pa/row/5/b/2 transport-belt 493,-93 E
+e D.pa/row/5/b/20 inserter 492,-89
+e D.pa/row/5/b/21 inserter 492,-87 S
+e D.pa/row/5/b/22 fast-inserter 492,-84 S
+e D.pa/row/5/b/23 fast-inserter 494,-92
+e D.pa/row/5/b/24 inserter 494,-89
+e D.pa/row/5/b/25 inserter 494,-87 S
+e D.pa/row/5/b/26 fast-inserter 494,-84 S
+e D.pa/row/5/b/27 fast-inserter 496,-92
+e D.pa/row/5/b/28 inserter 496,-89
+e D.pa/row/5/b/29 inserter 496,-87 S
+e D.pa/row/5/b/3 transport-belt 494,-93 E
+e D.pa/row/5/b/30 fast-inserter 496,-84 S
+e D.pa/row/5/b/31 medium-electric-pole 495,-92
+e D.pa/row/5/b/32 medium-electric-pole 495,-84
+e D.pa/row/5/b/4 transport-belt 495,-93 E
+e D.pa/row/5/b/5 transport-belt 496,-93 E
+e D.pa/row/5/b/6 transport-belt 497,-93 E
+e D.pa/row/5/b/7 transport-belt 492,-88 W
+e D.pa/row/5/b/8 transport-belt 493,-88 W
+e D.pa/row/5/b/9 transport-belt 494,-88 W
+e D.pa/row/5/t0/m/m steel-furnace 493,-90 recipe=iron-plate fuel=coal
+e D.pa/row/5/t1/m/m steel-furnace 495,-90 recipe=iron-plate fuel=coal
+e D.pa/row/5/t2/m/m steel-furnace 497,-90 recipe=iron-plate fuel=coal
+e D.pa/row/5/u0/m/m steel-furnace 493,-85 recipe=iron-plate fuel=coal
+e D.pa/row/5/u1/m/m steel-furnace 495,-85 recipe=iron-plate fuel=coal
+e D.pa/row/5/u2/m/m steel-furnace 497,-85 recipe=iron-plate fuel=coal
+e D.pa/row/6/b/1 transport-belt 498,-93 E
+e D.pa/row/6/b/10 transport-belt 501,-88 W
+e D.pa/row/6/b/11 transport-belt 502,-88 W
+e D.pa/row/6/b/12 transport-belt 503,-88 W
+e D.pa/row/6/b/13 transport-belt 498,-83 E
+e D.pa/row/6/b/14 transport-belt 499,-83 E
+e D.pa/row/6/b/15 transport-belt 500,-83 E
+e D.pa/row/6/b/16 transport-belt 501,-83 E
+e D.pa/row/6/b/17 transport-belt 502,-83 E
+e D.pa/row/6/b/18 transport-belt 503,-83 E
+e D.pa/row/6/b/19 fast-inserter 498,-92
+e D.pa/row/6/b/2 transport-belt 499,-93 E
+e D.pa/row/6/b/20 inserter 498,-89
+e D.pa/row/6/b/21 inserter 498,-87 S
+e D.pa/row/6/b/22 fast-inserter 498,-84 S
+e D.pa/row/6/b/23 fast-inserter 500,-92
+e D.pa/row/6/b/24 inserter 500,-89
+e D.pa/row/6/b/25 inserter 500,-87 S
+e D.pa/row/6/b/26 fast-inserter 500,-84 S
+e D.pa/row/6/b/27 fast-inserter 502,-92
+e D.pa/row/6/b/28 inserter 502,-89
+e D.pa/row/6/b/29 inserter 502,-87 S
+e D.pa/row/6/b/3 transport-belt 500,-93 E
+e D.pa/row/6/b/30 fast-inserter 502,-84 S
+e D.pa/row/6/b/31 medium-electric-pole 501,-92
+e D.pa/row/6/b/32 medium-electric-pole 501,-84
+e D.pa/row/6/b/4 transport-belt 501,-93 E
+e D.pa/row/6/b/5 transport-belt 502,-93 E
+e D.pa/row/6/b/6 transport-belt 503,-93 E
+e D.pa/row/6/b/7 transport-belt 498,-88 W
+e D.pa/row/6/b/8 transport-belt 499,-88 W
+e D.pa/row/6/b/9 transport-belt 500,-88 W
+e D.pa/row/6/t0/m/m steel-furnace 499,-90 recipe=iron-plate fuel=coal
+e D.pa/row/6/t1/m/m steel-furnace 501,-90 recipe=iron-plate fuel=coal
+e D.pa/row/6/t2/m/m steel-furnace 503,-90 recipe=iron-plate fuel=coal
+e D.pa/row/6/u0/m/m steel-furnace 499,-85 recipe=iron-plate fuel=coal
+e D.pa/row/6/u1/m/m steel-furnace 501,-85 recipe=iron-plate fuel=coal
+e D.pa/row/6/u2/m/m steel-furnace 503,-85 recipe=iron-plate fuel=coal
+e D.pa/row/7/b/1 transport-belt 504,-93 E
+e D.pa/row/7/b/10 transport-belt 507,-88 W
+e D.pa/row/7/b/11 transport-belt 508,-88 W
+e D.pa/row/7/b/12 transport-belt 509,-88 W
+e D.pa/row/7/b/13 transport-belt 504,-83 E
+e D.pa/row/7/b/14 transport-belt 505,-83 E
+e D.pa/row/7/b/15 transport-belt 506,-83 E
+e D.pa/row/7/b/16 transport-belt 507,-83 E
+e D.pa/row/7/b/17 transport-belt 508,-83 E
+e D.pa/row/7/b/18 transport-belt 509,-83 E
+e D.pa/row/7/b/19 fast-inserter 504,-92
+e D.pa/row/7/b/2 transport-belt 505,-93 E
+e D.pa/row/7/b/20 inserter 504,-89
+e D.pa/row/7/b/21 inserter 504,-87 S
+e D.pa/row/7/b/22 fast-inserter 504,-84 S
+e D.pa/row/7/b/23 fast-inserter 506,-92
+e D.pa/row/7/b/24 inserter 506,-89
+e D.pa/row/7/b/25 inserter 506,-87 S
+e D.pa/row/7/b/26 fast-inserter 506,-84 S
+e D.pa/row/7/b/27 fast-inserter 508,-92
+e D.pa/row/7/b/28 inserter 508,-89
+e D.pa/row/7/b/29 inserter 508,-87 S
+e D.pa/row/7/b/3 transport-belt 506,-93 E
+e D.pa/row/7/b/30 fast-inserter 508,-84 S
+e D.pa/row/7/b/31 medium-electric-pole 507,-92
+e D.pa/row/7/b/32 medium-electric-pole 507,-84
+e D.pa/row/7/b/4 transport-belt 507,-93 E
+e D.pa/row/7/b/5 transport-belt 508,-93 E
+e D.pa/row/7/b/6 transport-belt 509,-93 E
+e D.pa/row/7/b/7 transport-belt 504,-88 W
+e D.pa/row/7/b/8 transport-belt 505,-88 W
+e D.pa/row/7/b/9 transport-belt 506,-88 W
+e D.pa/row/7/t0/m/m steel-furnace 505,-90 recipe=iron-plate fuel=coal
+e D.pa/row/7/t1/m/m steel-furnace 507,-90 recipe=iron-plate fuel=coal
+e D.pa/row/7/t2/m/m steel-furnace 509,-90 recipe=iron-plate fuel=coal
+e D.pa/row/7/u0/m/m steel-furnace 505,-85 recipe=iron-plate fuel=coal
+e D.pa/row/7/u1/m/m steel-furnace 507,-85 recipe=iron-plate fuel=coal
+e D.pa/row/7/u2/m/m steel-furnace 509,-85 recipe=iron-plate fuel=coal
+e D.~fuel/b0 transport-belt 446,-84 E net=fuel
+e D.~fuel/b1 transport-belt 447,-84 E net=fuel
+e D.~fuel/b10 transport-belt 455,-86 E net=fuel
+e D.~fuel/b11 transport-belt 454,-83 S net=fuel
+e D.~fuel/b12 transport-belt 454,-82 S net=fuel
+e D.~fuel/b13 transport-belt 454,-81 S net=fuel
+e D.~fuel/b14 transport-belt 454,-80 S net=fuel
+e D.~fuel/b15 transport-belt 454,-79 S net=fuel
+e D.~fuel/b16 transport-belt 454,-71 E net=fuel
+e D.~fuel/b17 transport-belt 455,-71 E net=fuel
+e D.~fuel/b18 transport-belt 453,-77 S net=fuel
+e D.~fuel/b19 transport-belt 453,-76 S net=fuel
+e D.~fuel/b2 transport-belt 448,-84 E net=fuel
+e D.~fuel/b20 transport-belt 453,-75 S net=fuel
+e D.~fuel/b21 transport-belt 453,-68 S net=fuel
+e D.~fuel/b22 transport-belt 453,-67 S net=fuel
+e D.~fuel/b23 transport-belt 453,-66 S net=fuel
+e D.~fuel/b24 transport-belt 453,-65 S net=fuel
+e D.~fuel/b25 transport-belt 453,-64 S net=fuel
+e D.~fuel/b26 transport-belt 453,-63 S net=fuel
+e D.~fuel/b27 transport-belt 453,-62 S net=fuel
+e D.~fuel/b28 transport-belt 453,-61 S net=fuel
+e D.~fuel/b29 transport-belt 453,-60 S net=fuel
+e D.~fuel/b3 transport-belt 449,-84 E net=fuel
+e D.~fuel/b30 transport-belt 453,-59 S net=fuel
+e D.~fuel/b31 transport-belt 453,-58 S net=fuel
+e D.~fuel/b32 transport-belt 453,-57 S net=fuel
+e D.~fuel/b33 transport-belt 453,-56 E net=fuel
+e D.~fuel/b34 transport-belt 454,-56 E net=fuel
+e D.~fuel/b35 transport-belt 455,-56 E net=fuel
+e D.~fuel/b4 transport-belt 450,-84 E net=fuel
+e D.~fuel/b5 transport-belt 451,-84 E net=fuel
+e D.~fuel/b6 transport-belt 452,-84 E net=fuel
+e D.~fuel/b7 transport-belt 454,-84 E net=fuel
+e D.~fuel/b8 transport-belt 455,-84 net=fuel
+e D.~fuel/b9 transport-belt 455,-85 net=fuel
+e D.~fuel/s0 splitter 453,-83 E net=fuel
+e D.~fuel/s1 splitter 453,-78 S net=fuel
+e D.~fuel/u0 underground-belt 454,-77 S net=fuel ug=in
+e D.~fuel/u1 underground-belt 454,-72 S net=fuel ug=out
+e D.~fuel/u2 underground-belt 453,-74 S net=fuel ug=in
+e D.~fuel/u3 underground-belt 453,-69 S net=fuel ug=out
+e D.~pla/b0 fast-transport-belt 455,-88 W net=pla
+e D.~pla/b1 fast-transport-belt 454,-88 W net=pla
+e D.~pla/b2 fast-transport-belt 453,-88 W net=pla
+e D.~pla/b3 fast-transport-belt 452,-88 W net=pla
+e D.~pla/b4 fast-transport-belt 451,-88 W net=pla
+e D.~pla/b5 fast-transport-belt 450,-88 W net=pla
+e D.~pla/b6 fast-transport-belt 449,-88 W net=pla
+e D.~pla/b7 fast-transport-belt 448,-88 W net=pla
+e D.~pla/b8 fast-transport-belt 447,-88 W net=pla
+e D.~pla/b9 fast-transport-belt 446,-88 W net=pla
+e S.b432 fast-transport-belt 432,-88 W
+e S.b433 fast-transport-belt 433,-88 W
+e S.b434 fast-transport-belt 434,-88 W
+e S.b435 fast-transport-belt 435,-88 W
+e S.b436 fast-transport-belt 436,-88 W
+e S.b437 fast-transport-belt 437,-88 W
+e S.b438 fast-transport-belt 438,-88 W
+e S.b439 fast-transport-belt 439,-88 W
+e S.b440 fast-transport-belt 440,-88 W
+e S.b441 fast-transport-belt 441,-88 W
+e S.b442 fast-transport-belt 442,-88 W
+e S.b443 fast-transport-belt 443,-88 W
+e S.b444 fast-transport-belt 444,-88 W
+e S.b445 fast-transport-belt 445,-88 W
+e S.c432 iron-chest 432,-90
+e S.c433 iron-chest 433,-90
+e S.c434 iron-chest 434,-90
+e S.c435 iron-chest 435,-90
+e S.c436 iron-chest 436,-90
+e S.c437 iron-chest 437,-90
+e S.c438 iron-chest 438,-90
+e S.c439 iron-chest 439,-90
+e S.c440 iron-chest 440,-90
+e S.c441 iron-chest 441,-90
+e S.c442 iron-chest 442,-90
+e S.c443 iron-chest 443,-90
+e S.c444 iron-chest 444,-90
+e S.c445 iron-chest 445,-90
+e S.h432 fast-inserter 432,-89 S
+e S.h433 fast-inserter 433,-89 S
+e S.h434 fast-inserter 434,-89 S
+e S.h435 fast-inserter 435,-89 S
+e S.h436 fast-inserter 436,-89 S
+e S.h437 fast-inserter 437,-89 S
+e S.h438 fast-inserter 438,-89 S
+e S.h439 fast-inserter 439,-89 S
+e S.h440 fast-inserter 440,-89 S
+e S.h441 fast-inserter 441,-89 S
+e S.h442 fast-inserter 442,-89 S
+e S.h443 fast-inserter 443,-89 S
+e S.h444 fast-inserter 444,-89 S
+e S.h445 fast-inserter 445,-89 S
+e S.p435 medium-electric-pole 435,-87
+e S.p442 medium-electric-pole 442,-87
+w 0 copper D.+power/p1 D.pa/row/7/b/31
+w 0 copper D.pa/head/b/42 D.pa/row/0/b/31
+w 0 copper D.pa/row/0/b/31 D.pa/row/0/b/32
+w 0 copper D.pa/row/0/b/31 D.pa/row/1/b/31
+w 0 copper D.pa/row/0/b/32 D.pa/row/1/b/32
+w 0 copper D.pa/row/1/b/31 D.pa/row/2/b/31
+w 0 copper D.pa/row/1/b/32 D.pa/row/2/b/32
+w 0 copper D.pa/row/2/b/31 D.pa/row/3/b/31
+w 0 copper D.pa/row/2/b/32 D.pa/row/3/b/32
+w 0 copper D.pa/row/3/b/31 D.pa/row/4/b/31
+w 0 copper D.pa/row/3/b/32 D.pa/row/4/b/32
+w 0 copper D.pa/row/4/b/31 D.pa/row/5/b/31
+w 0 copper D.pa/row/4/b/32 D.pa/row/5/b/32
+w 0 copper D.pa/row/5/b/31 D.pa/row/6/b/31
+w 0 copper D.pa/row/5/b/32 D.pa/row/6/b/32
+w 0 copper D.pa/row/6/b/31 D.pa/row/7/b/31
+w 0 copper D.pa/row/6/b/32 D.pa/row/7/b/32
+w 0 copper C.c20 D.pa/head/b/42
+w 0 copper S.p435 S.p442
+w 0 copper C.j0 S.p442
+w 0 copper C.j2 D.pa/row/0/b/32
+w 0 copper C.j3 D.+power/p0

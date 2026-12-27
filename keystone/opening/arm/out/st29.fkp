@@ -1,0 +1,3 @@
+fkp 3 st29
+e G.6_0 gun-turret 540,-103 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":15}]}}]'
+e G.6_1 gun-turret 542,-103 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":15}]}}]'

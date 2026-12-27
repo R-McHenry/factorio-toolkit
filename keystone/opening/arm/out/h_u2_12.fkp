@@ -1,0 +1,4 @@
+fkp 3 h_u2_12
+e h_u2_12/e0 fast-inserter 25,8 W
+e h_u2_12/e1 long-handed-inserter 24,10 N
+e h_u2_12/e2 inserter 27,12 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-chest"},"comparator":"<","constant":18}'

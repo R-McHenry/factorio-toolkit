@@ -1,0 +1,5 @@
+fkp 3 h_u1_8
+e h_u1_8/e0 fast-inserter 25,0 W
+e h_u1_8/e1 long-handed-inserter 24,2 N
+e h_u1_8/e2 inserter 27,4 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"inserter"},"comparator":"<","constant":60}'
+e h_u1_8/e3 fast-inserter 26,2 N

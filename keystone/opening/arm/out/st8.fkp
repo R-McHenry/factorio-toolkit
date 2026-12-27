@@ -1,0 +1,12 @@
+fkp 3 st8
+e C.c16 medium-electric-pole 430,-108
+e C.c17 medium-electric-pole 436,-104
+e C.c18 medium-electric-pole 442,-100
+e C.c19 medium-electric-pole 447,-96
+e C.c20 medium-electric-pole 453,-92
+e C.j0 medium-electric-pole 444,-92
+w 0 copper C.c16 C.c17
+w 0 copper C.c17 C.c18
+w 0 copper C.c18 C.c19
+w 0 copper C.c19 C.c20
+w 0 copper C.c19 C.j0

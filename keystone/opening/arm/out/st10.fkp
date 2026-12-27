@@ -1,0 +1,66 @@
+fkp 3 st10
+e C.c10 medium-electric-pole 398,-133
+e C.c8 medium-electric-pole 389,-143
+e C.c9 medium-electric-pole 397,-141
+e L.km/head/b/1 fast-transport-belt 390,-138
+e L.km/head/b/2 fast-transport-belt 389,-135
+e L.km/head/b/3 fast-transport-belt 389,-136
+e L.km/head/b/4 fast-transport-belt 389,-137
+e L.km/head/b/5 fast-transport-belt 389,-138
+e L.km/head/b/6 fast-splitter 390,-139
+e L.km/head/b/7 fast-transport-belt 389,-140
+e L.km/head/b/8 fast-transport-belt 389,-141 W
+e L.km/head/b/9 medium-electric-pole 390,-137
+e L.km/row/0/a/m/m electric-mining-drill 392,-140 S resource=coal
+e L.km/row/0/b/1 fast-transport-belt 391,-138 W
+e L.km/row/0/b/2 fast-transport-belt 392,-138 W
+e L.km/row/0/b/3 fast-transport-belt 393,-138 W
+e L.km/row/0/b/4 fast-transport-belt 394,-138 W
+e L.km/row/0/b/5 fast-transport-belt 395,-138 W
+e L.km/row/0/b/6 fast-transport-belt 396,-138 W
+e L.km/row/0/b/7 fast-transport-belt 397,-138 W
+e L.km/row/0/b/8 medium-electric-pole 397,-139
+e L.km/row/0/c/m/m electric-mining-drill 395,-140 S resource=coal
+e L.km/row/0/d/m/m electric-mining-drill 392,-136 resource=coal
+e L.km/row/0/e/m/m electric-mining-drill 395,-136 resource=coal
+e L.km/row/1/a/m/m electric-mining-drill 399,-140 S resource=coal
+e L.km/row/1/b/1 fast-transport-belt 398,-138 W
+e L.km/row/1/b/2 fast-transport-belt 399,-138 W
+e L.km/row/1/b/3 fast-transport-belt 400,-138 W
+e L.km/row/1/b/4 fast-transport-belt 401,-138 W
+e L.km/row/1/b/5 fast-transport-belt 402,-138 W
+e L.km/row/1/b/6 fast-transport-belt 403,-138 W
+e L.km/row/1/b/7 fast-transport-belt 404,-138 W
+e L.km/row/1/b/8 medium-electric-pole 404,-139
+e L.km/row/1/c/m/m electric-mining-drill 402,-140 S resource=coal
+e L.km/row/1/d/m/m electric-mining-drill 399,-136 resource=coal
+e L.km/row/1/e/m/m electric-mining-drill 402,-136 resource=coal
+e L.~coal/b0 transport-belt 388,-141 S net=coal
+e L.~coal/b1 transport-belt 388,-140 S net=coal
+e L.~coal/b10 transport-belt 388,-131 S net=coal
+e L.~coal/b11 transport-belt 388,-130 S net=coal
+e L.~coal/b12 transport-belt 388,-129 S net=coal
+e L.~coal/b13 transport-belt 388,-128 S net=coal
+e L.~coal/b14 transport-belt 388,-127 S net=coal
+e L.~coal/b15 transport-belt 388,-126 S net=coal
+e L.~coal/b16 transport-belt 388,-125 S net=coal
+e L.~coal/b17 transport-belt 388,-124 S net=coal
+e L.~coal/b18 transport-belt 388,-123 S net=coal
+e L.~coal/b19 transport-belt 388,-122 S net=coal
+e L.~coal/b2 transport-belt 388,-139 S net=coal
+e L.~coal/b20 transport-belt 388,-121 S net=coal
+e L.~coal/b21 transport-belt 388,-120 S net=coal
+e L.~coal/b22 transport-belt 388,-119 S net=coal
+e L.~coal/b23 transport-belt 388,-118 S net=coal
+e L.~coal/b3 transport-belt 388,-138 S net=coal
+e L.~coal/b4 transport-belt 388,-137 S net=coal
+e L.~coal/b5 transport-belt 388,-136 S net=coal
+e L.~coal/b6 transport-belt 388,-135 S net=coal
+e L.~coal/b7 transport-belt 388,-134 S net=coal
+e L.~coal/b8 transport-belt 388,-133 S net=coal
+e L.~coal/b9 transport-belt 388,-132 S net=coal
+w 0 copper C.c10 L.km/row/0/b/8
+w 0 copper C.c8 L.km/head/b/9
+w 0 copper C.c9 L.km/row/0/b/8
+w 0 copper L.km/head/b/9 L.km/row/0/b/8
+w 0 copper L.km/row/0/b/8 L.km/row/1/b/8

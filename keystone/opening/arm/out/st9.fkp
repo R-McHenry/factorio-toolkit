@@ -1,0 +1,6 @@
+fkp 3 st9
+e C.j1 medium-electric-pole 462,-74
+e C.j2 medium-electric-pole 464,-79
+e C.j3 medium-electric-pole 460,-68
+w 0 copper C.j1 C.j2
+w 0 copper C.j1 C.j3

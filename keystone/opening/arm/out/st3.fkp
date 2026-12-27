@@ -1,0 +1,59 @@
+fkp 3 st3
+e P.s/head/b/1 pipe 340,-188 S
+e P.s/head/b/2 fast-transport-belt 340,-190 W
+e P.s/head/b/3 small-electric-pole 340,-179 S
+e P.s/head/b/4 small-electric-pole 340,-184 S
+e P.s/row/0/b/1 fast-transport-belt 339,-190 W
+e P.s/row/0/b/10 fast-transport-belt 330,-190 W
+e P.s/row/0/b/11 fast-transport-belt 329,-190 W
+e P.s/row/0/b/12 fast-transport-belt 328,-190 W
+e P.s/row/0/b/13 fast-transport-belt 327,-190 W
+e P.s/row/0/b/14 fast-transport-belt 326,-190 W
+e P.s/row/0/b/15 fast-transport-belt 325,-190 W
+e P.s/row/0/b/16 fast-transport-belt 324,-190 W
+e P.s/row/0/b/2 fast-transport-belt 338,-190 W
+e P.s/row/0/b/3 fast-transport-belt 337,-190 W
+e P.s/row/0/b/36 pipe 333,-188 S
+e P.s/row/0/b/37 small-electric-pole 333,-179 S
+e P.s/row/0/b/38 small-electric-pole 333,-184 S
+e P.s/row/0/b/39 burner-inserter 338,-189
+e P.s/row/0/b/4 fast-transport-belt 336,-190 W
+e P.s/row/0/b/40 burner-inserter 335,-189
+e P.s/row/0/b/41 pipe 326,-188 S
+e P.s/row/0/b/42 small-electric-pole 326,-179 S
+e P.s/row/0/b/43 small-electric-pole 326,-184 S
+e P.s/row/0/b/44 burner-inserter 331,-189
+e P.s/row/0/b/45 burner-inserter 328,-189
+e P.s/row/0/b/49 burner-inserter 324,-189
+e P.s/row/0/b/5 fast-transport-belt 335,-190 W
+e P.s/row/0/b/6 fast-transport-belt 334,-190 W
+e P.s/row/0/b/7 fast-transport-belt 333,-190 W
+e P.s/row/0/b/8 fast-transport-belt 332,-190 W
+e P.s/row/0/b/9 fast-transport-belt 331,-190 W
+e P.s/row/0/b0/m/m boiler 338,-188 S fuel=coal
+e P.s/row/0/b1/m/m boiler 335,-188 S fuel=coal
+e P.s/row/0/b2/m/m boiler 331,-188 S fuel=coal
+e P.s/row/0/b3/m/m boiler 328,-188 S fuel=coal
+e P.s/row/0/b4/m/m boiler 324,-188 S fuel=coal
+e P.s/row/0/e0/m/m steam-engine 338,-184 S
+e P.s/row/0/e1/m/m steam-engine 335,-184 S
+e P.s/row/0/e2/m/m steam-engine 331,-184 S
+e P.s/row/0/e3/m/m steam-engine 328,-184 S
+e P.s/row/0/e4/m/m steam-engine 324,-184 S
+e P.s/row/0/f0/m/m steam-engine 338,-179 S
+e P.s/row/0/f1/m/m steam-engine 335,-179 S
+e P.s/row/0/f2/m/m steam-engine 331,-179 S
+e P.s/row/0/f3/m/m steam-engine 328,-179 S
+e P.s/row/0/f4/m/m steam-engine 324,-179 S
+e P.~coal/p1.b12 fast-transport-belt 345,-190 W net=coal
+e P.~coal/p1.b13 fast-transport-belt 344,-190 W net=coal
+e P.~coal/p1.b14 fast-transport-belt 343,-190 W net=coal
+e P.~coal/p1.b15 fast-transport-belt 342,-190 W net=coal
+e P.~coal/p1.b16 fast-transport-belt 341,-190 W net=coal
+e P.~water/g6 pipe-to-ground 342,-188 W net=water
+e P.~water/p10 pipe 341,-188 S net=water
+w 0 copper P.s/head/b/3 P.s/head/b/4
+w 0 copper P.s/head/b/3 P.s/row/0/b/37
+w 0 copper P.s/row/0/b/37 P.s/row/0/b/38
+w 0 copper P.s/row/0/b/37 P.s/row/0/b/42
+w 0 copper P.s/row/0/b/42 P.s/row/0/b/43
