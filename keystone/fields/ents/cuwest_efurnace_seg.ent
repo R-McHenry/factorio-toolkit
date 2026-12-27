@@ -1,0 +1,30 @@
+# belts, hands and poles for two electric furnaces each side of the plate belt, 6 x 13.
+fast-transport-belt 0,0 E
+fast-transport-belt 1,0 E
+fast-transport-belt 2,0 E
+fast-transport-belt 3,0 E
+fast-transport-belt 4,0 E
+fast-transport-belt 5,0 E
+fast-transport-belt 0,6 W
+fast-transport-belt 1,6 W
+fast-transport-belt 2,6 W
+fast-transport-belt 3,6 W
+fast-transport-belt 4,6 W
+fast-transport-belt 5,6 W
+fast-transport-belt 0,12 E
+fast-transport-belt 1,12 E
+fast-transport-belt 2,12 E
+fast-transport-belt 3,12 E
+fast-transport-belt 4,12 E
+fast-transport-belt 5,12 E
+$hand 1,1 N
+$hand 4,1 N
+inserter 1,5 N
+inserter 4,5 N
+inserter 1,7 S
+inserter 4,7 S
+$hand 1,11 S
+$hand 4,11 S
+medium-electric-pole 2,1
+medium-electric-pole 2,5
+medium-electric-pole 2,11

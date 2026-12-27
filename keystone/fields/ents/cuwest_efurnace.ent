@@ -1,0 +1,2 @@
+# one electric furnace at the origin (its middle)
+m: electric-furnace 0,0 recipe=$recipe

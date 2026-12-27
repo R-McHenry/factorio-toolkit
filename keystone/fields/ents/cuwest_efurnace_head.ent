@@ -1,0 +1,20 @@
+# the west end of an electric plate row, 3 x 13: ore from the west on row 6 splits, half to the north input belt (row 0),
+# half to the south one (row 12); the plates from the segments leave west on row 6, over the ore's way (row 5 and 7 are
+# free: the ore splits north and south of the plate belt).
+fast-transport-belt 0,4 E
+fast-splitter 1,4 E
+fast-transport-belt 2,3 N
+fast-transport-belt 2,2 N
+fast-transport-belt 2,1 N
+fast-transport-belt 2,0 E
+fast-transport-belt 2,4 S
+fast-underground-belt 2,5 S ug=in
+fast-underground-belt 2,7 S ug=out
+fast-transport-belt 2,8 S
+fast-transport-belt 2,9 S
+fast-transport-belt 2,10 S
+fast-transport-belt 2,11 S
+fast-transport-belt 2,12 E
+fast-transport-belt 0,6 W
+fast-transport-belt 1,6 W
+fast-transport-belt 2,6 W

@@ -1,0 +1,38 @@
+# The western copper trunk (PLAN.md, "The bus": copper 2 lanes, joins 2 of 4 places fed): the plates of fields/copper_west.fk
+# to the head of the bus and into the copper group of fields/trunks_east.fk. World cells: paste at @0,0. Ground:
+# keystone/fields/trunk_west.ground. Compiled by keystone/bench/trunk_west_make.py, which keeps the router off all that
+# stands (phase one, the nuclear piece, the district), the ore, the kit's corner and the ground kept for later.
+#   in   at the district: (-370, 206) and (-370, 242), the cells past its own ends, plates going west
+#   out  the two free places of the copper join, entered from the east: (86, -271) and (86, -268)
+# The router does not find the thousand cells in one leg among what stands, so each belt goes by waypoints of one belt
+# each: up the clean ground west of the kit (x -200 and -203), north of the iron join and of all eastern trunks (rows -315 and -312), then down east of the join (columns 100, 97), under the eastern trunks
+# and west into the join. A joins at row -271 and B, on the outside of both turns, at row -268.
+module Way<rate = 30> box (0, 0) (0, 0) {
+  b = Literal<file="ents/cuwest_way.ent"> @(0, 0)
+  port i: in copper-plate @(0, 0, w)
+  port o: out copper-plate @(0, 0, e)
+  net n: i -> o
+}
+
+box (-470, -350) (140, 255)
+
+port cu_a: in copper-plate @(-370, 206, e) rate=30/s
+port cu_b: in copper-plate @(-370, 242, e) rate=27.5/s
+port join_a: out copper-plate @(86, -271, w) rate=30/s
+port join_b: out copper-plate @(86, -268, w) rate=27.5/s
+
+a0 = Way @(-200, -100, rot 3)
+a1 = Way @(-130, -312)
+a2 = Way @(97, -285, rot 1)
+b0 = Way @(-203, -100, rot 3)
+b1 = Way @(-130, -315)
+b2 = Way @(100, -285, rot 1)
+
+net waa: cu_a -> a0.i
+net wa0: a0.o -> a1.i
+net wa1: a1.o -> a2.i
+net wa2: a2.o -> join_a
+net wbb: cu_b -> b0.i
+net wb0: b0.o -> b1.i
+net wb1: b1.o -> b2.i
+net wb2: b2.o -> join_b
