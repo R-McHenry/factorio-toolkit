@@ -127,9 +127,9 @@ def index(ref_index, n: int) -> tuple:
 
 def cells_at(base: str, ref_index, n) -> tuple:
     """The paths of the cells ``base[ref_index]`` names, for a net's connection and a wire's end
-    alike (M22, Y4) -> (paths, why not). ``n``: the Stack's cell count, falsy where ``base`` is no
-    Stack."""
-    if not n:
+    alike (M22, Y4) -> (paths, why not). ``n``: the Stack's cell count, None where ``base`` is no
+    Stack. ``[*]`` of a Stack of none names no cell (M21)."""
+    if n is None:
         return (), "an index names a cell of a Stack (M22)"
     try:
         return tuple(f"{base}/{k}" for k in index(ref_index, n)), None

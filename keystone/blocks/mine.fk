@@ -55,3 +55,20 @@ module MineW<ore = iron-ore, n = 1, pole = medium-electric-pole> box (0, 0) (1 +
   net m: more -> head.more
   net o: head.o -> out
 }
+
+# A segment that draws only some of its drills, for a field's ragged edge: a, c are the north pair (west, east), d, e the
+# south pair, 1 drawn and 0 not (a drill that reaches no ore is refused by the game at the paste). Same size, belt, pole
+# and ports as MineSeg. A strip with such segments is written out, a head and one of these each 7 columns east of it:
+#     h = MineHead<ore=X> @(x, y)       s0 = MineSegPart<ore=X, a=0> @(x + 2, y)     s1 = MineSegPart<ore=X> @(x + 9, y)
+#     net p0: s0.o -> h.i               net p1: s1.o -> s0.i
+# (the last segment's `i` is left open).
+module MineSegPart<ore, a = 1, c = 1, d = 1, e = 1, pole = medium-electric-pole> box (0, 0) (6, 6) {
+  b = Literal<file="ents/mine_seg.ent", pole=$pole> @(0, 0)
+  nw = Stack<cell=Drill, item=$ore, n=$a, along=out> @(1, 1, rot 2)
+  ne = Stack<cell=Drill, item=$ore, n=$c, along=out> @(4, 1, rot 2)
+  sw = Stack<cell=Drill, item=$ore, n=$d, along=out> @(1, 5)
+  se = Stack<cell=Drill, item=$ore, n=$e, along=out> @(4, 5)
+  port i: in $ore @(6, 3, e)
+  port o: out $ore @(0, 3, w)
+  net n: i, nw[*].out, ne[*].out, sw[*].out, se[*].out -> o
+}

@@ -258,6 +258,13 @@ NETS
         self.assertEqual([x.port for x in d.nets["c"].drivers()],
                          ["s/0.side", "s/1.side", "s/2.side"])
 
+    def test_M21_M22_every_cell_of_a_stack_of_none_is_no_cell(self):
+        """M21, M22: s[*].p on a Stack of none names no connection and is no finding."""
+        d = compile(self.SRC.replace("n=3", "n=0").replace(
+            "NETS", "net a: s[*].side, j.take -> k.fill\n"))
+        self.assertFalse(found(d, "index"))
+        self.assertEqual([x.port for x in d.nets["a"].connections], ["j.take", "k.fill"])
+
     def test_M22_index_past_the_last_cell_is_a_finding(self):
         """M22: an index that names no cell of the Stack is reported."""
         d = compile(self.SRC.replace("NETS", "net a: s[3].side -> k.fill\n"))

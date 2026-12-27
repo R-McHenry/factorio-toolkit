@@ -93,7 +93,7 @@ def _ends(scope, end, instances, ports, names, found, line):
             n = 0
             while f"{base}/{n}" in instances:
                 n += 1
-            cells, why = stackmod.cells_at(base, idx, n)
+            cells, why = stackmod.cells_at(base, idx, n or None)
             if why:
                 found.append(Finding("index", base, why, line=line or None, step="elaborate"))
             nxt.extend(done + [name, c.rsplit("/", 1)[1]] for c in cells)

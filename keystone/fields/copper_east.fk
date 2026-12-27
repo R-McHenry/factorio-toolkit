@@ -1,0 +1,123 @@
+# The eastern copper district on real ground: the field at 541,-143 (3.1M), just north of the iron district, mined and
+# smelted west of it. World cells: paste at @0,0. Ground: keystone/fields/east.ground. Compiled by
+# keystone/bench/copper_east_make.py.
+#   west edge, x 446:  coal in (1.9 a second) at y -166; plates out on two fast belts, at y -177 and -157
+#   x 456..502:        Plates<7> (chain a, 23.5 ore a second at first) and Plates<7> (chain b, 24)
+#   x 517..560:        seven Mine strips in two chains. 95 drills, none that reaches no ore: a strip is a head and
+#                      MineSegPart segments that draw only the drills with ore under them.
+# The lattice (segments from column 519, rows from -170) is the one with the most drills that reach ore among those
+# whose belts and poles miss the rocks of the field.
+import MineHead, MineHeadW, MineSegPart from "../blocks/mine.fk"
+import Plates from "../blocks/smelter.fk"
+
+box (446, -188) (576, -120)
+
+pa = Plates<ore=copper-ore, plate=copper-plate, n=7> @(456, -183)
+pb = Plates<ore=copper-ore, plate=copper-plate, n=7> @(456, -163)
+
+a0 = MineHeadW<ore=copper-ore> @(517, -170)
+a0s0 = MineSegPart<ore=copper-ore, a=0, c=0, d=0, e=0> @(519, -170)
+a0s1 = MineSegPart<ore=copper-ore, a=0, c=0, d=0, e=0> @(526, -170)
+a0s2 = MineSegPart<ore=copper-ore, a=0, c=0, d=0, e=0> @(533, -170)
+a0s3 = MineSegPart<ore=copper-ore, a=0, c=0> @(540, -170)
+net a0p0: a0s0.o -> a0.i
+net a0p1: a0s1.o -> a0s0.i
+net a0p2: a0s2.o -> a0s1.i
+net a0p3: a0s3.o -> a0s2.i
+
+a1 = MineHead<ore=copper-ore> @(517, -163)
+a1s0 = MineSegPart<ore=copper-ore, a=0, c=0, d=0, e=0> @(519, -163)
+a1s1 = MineSegPart<ore=copper-ore, a=0, c=0, d=0> @(526, -163)
+a1s2 = MineSegPart<ore=copper-ore, e=0> @(533, -163)
+a1s3 = MineSegPart<ore=copper-ore, d=0> @(540, -163)
+a1s4 = MineSegPart<ore=copper-ore, c=0, e=0> @(547, -163)
+net a1p0: a1s0.o -> a1.i
+net a1p1: a1s1.o -> a1s0.i
+net a1p2: a1s2.o -> a1s1.i
+net a1p3: a1s3.o -> a1s2.i
+net a1p4: a1s4.o -> a1s3.i
+
+a2 = MineHead<ore=copper-ore> @(517, -156)
+a2s0 = MineSegPart<ore=copper-ore, a=0, c=0, d=0, e=0> @(519, -156)
+a2s1 = MineSegPart<ore=copper-ore> @(526, -156)
+a2s2 = MineSegPart<ore=copper-ore> @(533, -156)
+a2s3 = MineSegPart<ore=copper-ore> @(540, -156)
+a2s4 = MineSegPart<ore=copper-ore> @(547, -156)
+a2s5 = MineSegPart<ore=copper-ore, a=0, c=0, e=0> @(554, -156)
+net a2p0: a2s0.o -> a2.i
+net a2p1: a2s1.o -> a2s0.i
+net a2p2: a2s2.o -> a2s1.i
+net a2p3: a2s3.o -> a2s2.i
+net a2p4: a2s4.o -> a2s3.i
+net a2p5: a2s5.o -> a2s4.i
+
+a3 = MineHead<ore=copper-ore> @(517, -149)
+a3s0 = MineSegPart<ore=copper-ore, a=0, c=0, d=0> @(519, -149)
+a3s1 = MineSegPart<ore=copper-ore> @(526, -149)
+a3s2 = MineSegPart<ore=copper-ore> @(533, -149)
+a3s3 = MineSegPart<ore=copper-ore> @(540, -149)
+a3s4 = MineSegPart<ore=copper-ore> @(547, -149)
+a3s5 = MineSegPart<ore=copper-ore, c=0, e=0> @(554, -149)
+net a3p0: a3s0.o -> a3.i
+net a3p1: a3s1.o -> a3s0.i
+net a3p2: a3s2.o -> a3s1.i
+net a3p3: a3s3.o -> a3s2.i
+net a3p4: a3s4.o -> a3s3.i
+net a3p5: a3s5.o -> a3s4.i
+
+net a1a0: a1.o -> a0.more
+net a2a1: a2.o -> a1.more
+net a3a2: a3.o -> a2.more
+
+b0 = MineHeadW<ore=copper-ore> @(517, -142)
+b0s0 = MineSegPart<ore=copper-ore> @(519, -142)
+b0s1 = MineSegPart<ore=copper-ore> @(526, -142)
+b0s2 = MineSegPart<ore=copper-ore> @(533, -142)
+b0s3 = MineSegPart<ore=copper-ore> @(540, -142)
+b0s4 = MineSegPart<ore=copper-ore> @(547, -142)
+b0s5 = MineSegPart<ore=copper-ore> @(554, -142)
+net b0p0: b0s0.o -> b0.i
+net b0p1: b0s1.o -> b0s0.i
+net b0p2: b0s2.o -> b0s1.i
+net b0p3: b0s3.o -> b0s2.i
+net b0p4: b0s4.o -> b0s3.i
+net b0p5: b0s5.o -> b0s4.i
+
+b1 = MineHead<ore=copper-ore> @(517, -135)
+b1s0 = MineSegPart<ore=copper-ore, a=0, c=0, d=0, e=0> @(519, -135)
+b1s1 = MineSegPart<ore=copper-ore> @(526, -135)
+b1s2 = MineSegPart<ore=copper-ore> @(533, -135)
+b1s3 = MineSegPart<ore=copper-ore> @(540, -135)
+b1s4 = MineSegPart<ore=copper-ore> @(547, -135)
+b1s5 = MineSegPart<ore=copper-ore, d=0, e=0> @(554, -135)
+net b1p0: b1s0.o -> b1.i
+net b1p1: b1s1.o -> b1s0.i
+net b1p2: b1s2.o -> b1s1.i
+net b1p3: b1s3.o -> b1s2.i
+net b1p4: b1s4.o -> b1s3.i
+net b1p5: b1s5.o -> b1s4.i
+
+b2 = MineHead<ore=copper-ore> @(517, -128)
+b2s0 = MineSegPart<ore=copper-ore, a=0, c=0, d=0, e=0> @(519, -128)
+b2s1 = MineSegPart<ore=copper-ore, a=0, c=0, d=0, e=0> @(526, -128)
+b2s2 = MineSegPart<ore=copper-ore, a=0, c=0, d=0, e=0> @(533, -128)
+b2s3 = MineSegPart<ore=copper-ore> @(540, -128)
+b2s4 = MineSegPart<ore=copper-ore, c=0, e=0> @(547, -128)
+net b2p0: b2s0.o -> b2.i
+net b2p1: b2s1.o -> b2s0.i
+net b2p2: b2s2.o -> b2s1.i
+net b2p3: b2s3.o -> b2s2.i
+net b2p4: b2s4.o -> b2s3.i
+
+net b1b0: b1.o -> b0.more
+net b2b1: b2.o -> b1.more
+
+port coal: in coal @(446, -166, w) rate=1.9/s
+port plates_a: out copper-plate @(446, -177, w) rate=26.25/s
+port plates_b: out copper-plate @(446, -157, w) rate=26.25/s
+
+net ore_a: a0.o -> pa.ore
+net ore_b: b0.o -> pb.ore
+net fuel: coal -> pa.coal, pb.coal
+net pla: pa.out -> plates_a
+net plb: pb.out -> plates_b
