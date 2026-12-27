@@ -1,0 +1,1935 @@
+fkp 3 feed
+area box -20,-52,490,200
+inst box0 module origin 373,118 rot 0 box 0,0,0,0
+inst box0/m literal origin 373,118 rot 0
+inst box1 module origin 384,118 rot 0 box 0,0,0,0
+inst box1/m literal origin 384,118 rot 0
+inst box2 module origin 395,118 rot 0 box 0,0,0,0
+inst box2/m literal origin 395,118 rot 0
+inst box3 module origin 340,128 rot 0 box 0,0,0,0
+inst box3/m literal origin 340,128 rot 0
+inst box4 module origin 351,128 rot 0 box 0,0,0,0
+inst box4/m literal origin 351,128 rot 0
+inst br module origin 57,10 rot 0 box 0,0,0,0
+inst br/m literal origin 57,10 rot 0
+inst cab0 module origin 84,22 rot 0 box -1,-1,1,1
+inst cab0/m literal origin 84,22 rot 0
+inst cab1 module origin 90,22 rot 0 box -1,-1,1,1
+inst cab1/m literal origin 90,22 rot 0
+inst cab2 module origin 96,22 rot 0 box -1,-1,1,1
+inst cab2/m literal origin 96,22 rot 0
+inst furn module origin 362,128 rot 0 box 0,0,0,0
+inst furn/m literal origin 362,128 rot 0
+inst gc0 module origin 87,30 rot 0 box -1,-1,1,1
+inst gc0/m literal origin 87,30 rot 0
+inst gc1 module origin 94,30 rot 0 box -1,-1,1,1
+inst gc1/m literal origin 94,30 rot 0
+inst h72 module origin 0,0 rot 0 box 72,39,72,39
+inst h72/l literal origin 0,0 rot 0
+inst h73 module origin 0,0 rot 0 box 73,39,73,39
+inst h73/l literal origin 0,0 rot 0
+inst h74 module origin 0,0 rot 0 box 74,39,74,39
+inst h74/l literal origin 0,0 rot 0
+inst h75 module origin 0,0 rot 0 box 75,38,76,39
+inst h75/l literal origin 0,0 rot 0
+inst h78 module origin 0,0 rot 0 box 78,39,78,39
+inst h78/l literal origin 0,0 rot 0
+inst h79 module origin 0,0 rot 0 box 79,39,79,39
+inst h79/l literal origin 0,0 rot 0
+inst h84 module origin 0,0 rot 0 box 84,39,84,39
+inst h84/l literal origin 0,0 rot 0
+inst h90 module origin 0,0 rot 0 box 90,39,90,39
+inst h90/l literal origin 0,0 rot 0
+inst h108 module origin 0,0 rot 0 box 108,39,108,39
+inst h108/l literal origin 0,0 rot 0
+inst m_assembling_machine_1 module origin 362,108 rot 0 box -1,-1,1,1
+inst m_assembling_machine_1/m literal origin 362,108 rot 0
+inst m_boiler module origin 373,98 rot 0 box -1,-1,1,1
+inst m_boiler/m literal origin 373,98 rot 0
+inst m_burner_inserter module origin 384,98 rot 0 box -1,-1,1,1
+inst m_burner_inserter/m literal origin 384,98 rot 0
+inst m_chemical_plant module origin 373,108 rot 0 box -1,-1,1,1
+inst m_chemical_plant/m literal origin 373,108 rot 0
+inst m_firearm_magazine_0 module origin 340,118 rot 0 box -1,-1,1,1
+inst m_firearm_magazine_0/m literal origin 340,118 rot 0
+inst m_firearm_magazine_1 module origin 351,118 rot 0 box -1,-1,1,1
+inst m_firearm_magazine_1/m literal origin 351,118 rot 0
+inst m_inserter module origin 395,98 rot 0 box -1,-1,1,1
+inst m_inserter/m literal origin 395,98 rot 0
+inst m_iron_chest module origin 362,118 rot 0 box -1,-1,1,1
+inst m_iron_chest/m literal origin 362,118 rot 0
+inst m_long_handed_inserter module origin 340,108 rot 0 box -1,-1,1,1
+inst m_long_handed_inserter/m literal origin 340,108 rot 0
+inst m_oil_refinery module origin 384,108 rot 0 box -1,-1,1,1
+inst m_oil_refinery/m literal origin 384,108 rot 0
+inst m_pipe_0 module origin 340,98 rot 0 box -1,-1,1,1
+inst m_pipe_0/m literal origin 340,98 rot 0
+inst m_pipe_1 module origin 351,98 rot 0 box -1,-1,1,1
+inst m_pipe_1/m literal origin 351,98 rot 0
+inst m_pipe_to_ground module origin 351,108 rot 0 box -1,-1,1,1
+inst m_pipe_to_ground/m literal origin 351,108 rot 0
+inst m_pumpjack module origin 395,108 rot 0 box -1,-1,1,1
+inst m_pumpjack/m literal origin 395,108 rot 0
+inst m_steam_engine module origin 362,98 rot 0 box -1,-1,1,1
+inst m_steam_engine/m literal origin 362,98 rot 0
+inst ports literal origin 0,0 rot 0
+inst st module origin 13,55 rot 0 box 0,0,0,0
+inst st/m literal origin 13,55 rot 0
+inst steelfeed literal origin 0,0 rot 0
+inst ta module origin 0,0 rot 0 box 17,51,17,51
+inst ta/l literal origin 0,0 rot 0
+inst tb module origin 0,0 rot 0 box 22,3,23,4
+inst tb/l literal origin 0,0 rot 0
+inst tc module origin 0,0 rot 0 box 10,-45,11,-44
+inst tc/l literal origin 0,0 rot 0
+inst tr module origin 0,0 rot 0 box 415,140,415,158
+inst tr/l literal origin 0,0 rot 0
+net cb
+net copper_plate
+net electronic_circuit
+net extra_iron
+net iron_plate
+net steel_plate
+net stone_brick
+net tr_electronic_circuit
+net tr_iron_gear_wheel
+net tr_steel_plate
+net tr_stone_brick
+net x_assembling_machine_1
+net x_boiler
+net x_burner_inserter
+net x_chemical_plant
+net x_firearm_magazine
+net x_inserter
+net x_iron_chest
+net x_long_handed_inserter
+net x_oil_refinery
+net x_pipe
+net x_pipe_to_ground
+net x_pumpjack
+net x_steam_engine
+net x_stone_furnace
+cover power
+cover stands
+w 0 copper +power/p0 +power/p28
+w 0 copper +power/p0 +power/p30
+w 0 copper +power/p0 +power/p60
+w 0 copper +power/p1 +power/p19
+w 0 copper +power/p1 +power/p30
+w 0 copper +power/p2 +power/p7
+w 0 copper +power/p2 +power/p21
+w 0 copper +power/p3 +power/p12
+w 0 copper +power/p3 +power/p59
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p4 +power/p9
+w 0 copper +power/p4 +power/p56
+w 0 copper +power/p5 +power/p17
+w 0 copper +power/p5 +power/p27
+w 0 copper +power/p6 +power/p30
+w 0 copper +power/p7 +power/p20
+w 0 copper +power/p8 +power/p15
+w 0 copper +power/p8 +power/p24
+w 0 copper +power/p8 +power/p59
+w 0 copper +power/p10 +power/p27
+w 0 copper +power/p10 +power/p34
+w 0 copper +power/p11 +power/p34
+w 0 copper +power/p11 +power/p60
+w 0 copper +power/p12 +power/p35
+w 0 copper +power/p13 +power/p35
+w 0 copper +power/p14 +power/p56
+w 0 copper +power/p14 +power/p59
+w 0 copper +power/p15 +power/p36
+w 0 copper +power/p16 +power/p26
+w 0 copper +power/p16 +power/p56
+w 0 copper +power/p18 +power/p28
+w 0 copper +power/p20 +power/p68
+w 0 copper +power/p21 +power/p57
+w 0 copper +power/p22 +power/p36
+w 0 copper +power/p22 +power/p72
+w 0 copper +power/p23 +power/p37
+w 0 copper +power/p23 +power/p83
+w 0 copper +power/p25 +power/p46
+w 0 copper +power/p25 +power/p73
+w 0 copper +power/p29 +power/p50
+w 0 copper +power/p29 +power/p55
+w 0 copper +power/p31 +power/p45
+w 0 copper +power/p32 +power/p51
+w 0 copper +power/p33 +power/p58
+w 0 copper +power/p33 +stands/p72
+w 0 copper +power/p37 +power/p38
+w 0 copper +power/p38 +power/p39
+w 0 copper +power/p39 +power/p40
+w 0 copper +power/p40 +power/p41
+w 0 copper +power/p41 +power/p42
+w 0 copper +power/p42 +power/p43
+w 0 copper +power/p43 +power/p44
+w 0 copper +power/p44 +power/p45
+w 0 copper +power/p45 +power/p61
+w 0 copper +power/p46 +power/p47
+w 0 copper +power/p47 +power/p48
+w 0 copper +power/p48 +power/p49
+w 0 copper +power/p49 +power/p50
+w 0 copper +power/p51 +power/p52
+w 0 copper +power/p52 +power/p53
+w 0 copper +power/p53 +power/p54
+w 0 copper +power/p54 +power/p55
+w 0 copper +power/p54 +power/p69
+w 0 copper +power/p57 +power/p58
+w 0 copper +power/p61 +power/p62
+w 0 copper +power/p62 +power/p63
+w 0 copper +power/p63 +power/p64
+w 0 copper +power/p64 +power/p65
+w 0 copper +power/p65 +power/p66
+w 0 copper +power/p66 +power/p67
+w 0 copper +power/p67 +power/p68
+w 0 copper +power/p69 +power/p70
+w 0 copper +power/p70 +power/p71
+w 0 copper +power/p71 +power/p72
+w 0 copper +power/p73 +power/p74
+w 0 copper +power/p74 +power/p75
+w 0 copper +power/p75 +power/p76
+w 0 copper +power/p76 +power/p77
+w 0 copper +power/p77 +power/p78
+w 0 copper +power/p78 +power/p79
+w 0 copper +power/p79 +power/p80
+w 0 copper +power/p80 +power/p81
+w 0 copper +power/p81 +power/p82
+w 0 copper +power/p82 +power/p83
+e +power/p0 medium-electric-pole 383,106 power=0
+e +power/p1 medium-electric-pole 394,110 power=0
+e +power/p2 medium-electric-pole 92,23 power=0
+e +power/p3 medium-electric-pole 341,106 power=0
+e +power/p4 medium-electric-pole 364,108 power=0
+e +power/p5 medium-electric-pole 372,110 power=0
+e +power/p6 medium-electric-pole 393,97 power=0
+e +power/p7 medium-electric-pole 91,31 power=0
+e +power/p8 medium-electric-pole 342,118 power=0
+e +power/p9 medium-electric-pole 362,100 power=0
+e +power/p10 medium-electric-pole 370,97 power=0
+e +power/p11 medium-electric-pole 382,97 power=0
+e +power/p12 medium-electric-pole 338,98 power=0
+e +power/p13 medium-electric-pole 347,99 power=0
+e +power/p14 medium-electric-pole 349,109 power=0
+e +power/p15 medium-electric-pole 347,118 power=0
+e +power/p16 medium-electric-pole 358,118 power=0
+e +power/p17 medium-electric-pole 372,115 power=0
+e +power/p18 medium-electric-pole 382,115 power=0
+e +power/p19 medium-electric-pole 393,117 power=0
+e +power/p20 medium-electric-pole 89,31 power=0
+e +power/p21 medium-electric-pole 86,23 power=0
+e +power/p22 medium-electric-pole 348,129 power=0
+e +power/p23 medium-electric-pole 204,123 power=0
+e +power/p24 medium-electric-pole 337,123 power=0
+e +power/p25 medium-electric-pole 290,179 power=0
+e +power/p26 medium-electric-pole 361,125 power=0
+e +power/p27 medium-electric-pole 371,103 power=0
+e +power/p28 medium-electric-pole 382,110 power=0
+e +power/p29 medium-electric-pole 340,179 power=0
+e +power/p30 medium-electric-pole 391,103 power=0
+e +power/p31 medium-electric-pole 129,97 power=0
+e +power/p32 medium-electric-pole 390,179 power=0
+e +power/p33 medium-electric-pole 62,13 power=0
+e +power/p34 medium-electric-pole 376,91 power=0
+e +power/p35 medium-electric-pole 343,91 power=0
+e +power/p36 medium-electric-pole 348,120 power=0
+e +power/p37 medium-electric-pole 196,119 power=0
+e +power/p38 medium-electric-pole 188,115 power=0
+e +power/p39 medium-electric-pole 180,111 power=0
+e +power/p40 medium-electric-pole 172,107 power=0
+e +power/p41 medium-electric-pole 164,103 power=0
+e +power/p42 medium-electric-pole 156,99 power=0
+e +power/p43 medium-electric-pole 148,95 power=0
+e +power/p44 medium-electric-pole 140,91 power=0
+e +power/p45 medium-electric-pole 132,89 power=0
+e +power/p46 medium-electric-pole 298,175 power=0
+e +power/p47 medium-electric-pole 306,172 power=0
+e +power/p48 medium-electric-pole 315,172 power=0
+e +power/p49 medium-electric-pole 324,172 power=0
+e +power/p50 medium-electric-pole 332,176 power=0
+e +power/p51 medium-electric-pole 381,179 power=0
+e +power/p52 medium-electric-pole 373,175 power=0
+e +power/p53 medium-electric-pole 365,171 power=0
+e +power/p54 medium-electric-pole 356,171 power=0
+e +power/p55 medium-electric-pole 348,175 power=0
+e +power/p56 medium-electric-pole 358,109 power=0
+e +power/p57 medium-electric-pole 78,20 power=0
+e +power/p58 medium-electric-pole 70,16 power=0
+e +power/p59 medium-electric-pole 342,109 power=0
+e +power/p60 medium-electric-pole 382,98 power=0
+e +power/p61 medium-electric-pole 125,84 power=0
+e +power/p62 medium-electric-pole 119,78 power=0
+e +power/p63 medium-electric-pole 113,72 power=0
+e +power/p64 medium-electric-pole 107,66 power=0
+e +power/p65 medium-electric-pole 101,60 power=0
+e +power/p66 medium-electric-pole 95,54 power=0
+e +power/p67 medium-electric-pole 89,48 power=0
+e +power/p68 medium-electric-pole 89,39 power=0
+e +power/p69 medium-electric-pole 352,163 power=0
+e +power/p70 medium-electric-pole 348,156 power=0
+e +power/p71 medium-electric-pole 348,147 power=0
+e +power/p72 medium-electric-pole 348,138 power=0
+e +power/p73 medium-electric-pole 283,174 power=0
+e +power/p74 medium-electric-pole 276,169 power=0
+e +power/p75 medium-electric-pole 270,163 power=0
+e +power/p76 medium-electric-pole 262,159 power=0
+e +power/p77 medium-electric-pole 255,154 power=0
+e +power/p78 medium-electric-pole 247,150 power=0
+e +power/p79 medium-electric-pole 240,145 power=0
+e +power/p80 medium-electric-pole 232,141 power=0
+e +power/p81 medium-electric-pole 224,137 power=0
+e +power/p82 medium-electric-pole 216,133 power=0
+e +power/p83 medium-electric-pole 212,125 power=0
+e +stands/p72 medium-electric-pole 54,12
+e box0/m/m storage-chest 373,118
+e box1/m/m storage-chest 384,118
+e box2/m/m storage-chest 395,118
+e box3/m/m storage-chest 340,128
+e box4/m/m storage-chest 351,128
+e br/m/m storage-chest 57,10
+e cab0/m/m assembling-machine-1 84,22 recipe=copper-cable
+e cab1/m/m assembling-machine-1 90,22 recipe=copper-cable
+e cab2/m/m assembling-machine-1 96,22 recipe=copper-cable
+e furn/m/m requester-chest 362,128 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"stone-furnace","quality":"normal"}],"index":1}]}'
+e gc0/m/m assembling-machine-1 87,30 recipe=electronic-circuit
+e gc1/m/m assembling-machine-1 94,30 recipe=electronic-circuit
+e h72/l/b transport-belt 72,39 S
+e h73/l/b transport-belt 73,39 S
+e h74/l/b transport-belt 74,39 S
+e h75/l/b transport-belt 75,39 S
+e h75/l/c transport-belt 76,39 E
+e h75/l/sp splitter 75,38 S output_priority=left
+e h78/l/b transport-belt 78,39 S
+e h79/l/b transport-belt 79,39 S
+e h84/l/b transport-belt 84,39 S
+e h90/l/b transport-belt 90,39 S
+e h108/l/b transport-belt 108,39 S
+e m_assembling_machine_1/m/m assembling-machine-1 362,108 recipe=assembling-machine-1
+e m_boiler/m/m assembling-machine-1 373,98 recipe=boiler
+e m_burner_inserter/m/m assembling-machine-1 384,98 recipe=burner-inserter
+e m_chemical_plant/m/m assembling-machine-1 373,108 recipe=chemical-plant
+e m_firearm_magazine_0/m/m assembling-machine-1 340,118 recipe=firearm-magazine
+e m_firearm_magazine_1/m/m assembling-machine-1 351,118 recipe=firearm-magazine
+e m_inserter/m/m assembling-machine-1 395,98 recipe=inserter
+e m_iron_chest/m/m assembling-machine-1 362,118 recipe=iron-chest
+e m_long_handed_inserter/m/m assembling-machine-1 340,108 recipe=long-handed-inserter
+e m_oil_refinery/m/m assembling-machine-1 384,108 recipe=oil-refinery
+e m_pipe_0/m/m assembling-machine-1 340,98 recipe=pipe
+e m_pipe_1/m/m assembling-machine-1 351,98 recipe=pipe
+e m_pipe_to_ground/m/m assembling-machine-1 351,108 recipe=pipe-to-ground
+e m_pumpjack/m/m assembling-machine-1 395,108 recipe=pumpjack
+e m_steam_engine/m/m assembling-machine-1 362,98 recipe=steam-engine
+e ports/a roboport 125,102
+e ports/b roboport 200,128
+e ports/c roboport 295,184
+e ports/d roboport 345,184
+e ports/e roboport 395,184
+e ports/f roboport 345,115
+e ports/g roboport 395,115
+e st/m/m passive-provider-chest 13,55
+e steelfeed/a transport-belt 7,52 S
+e steelfeed/b transport-belt 27,54 S
+e ta/l/a transport-belt 17,51 E
+e tb/l/b transport-belt 23,3
+e tb/l/sp splitter 23,4 output_priority=right
+e tc/l/b transport-belt 11,-45 E
+e tc/l/sp splitter 10,-44 E output_priority=left
+e tr/l/b140 transport-belt 415,140 E
+e tr/l/b143 transport-belt 415,143 E
+e tr/l/b146 transport-belt 415,146 E
+e tr/l/b149 transport-belt 415,149 E
+e tr/l/b158 transport-belt 415,158 E
+e ~cb/b0 transport-belt 95,26 W net=cb
+e ~cb/b1 transport-belt 94,26 W net=cb
+e ~cb/b2 transport-belt 93,26 W net=cb
+e ~cb/b3 transport-belt 92,26 W net=cb
+e ~cb/b4 transport-belt 91,26 W net=cb
+e ~cb/b5 transport-belt 90,26 W net=cb
+e ~cb/b6 transport-belt 89,26 W net=cb
+e ~cb/b7 transport-belt 88,26 W net=cb
+e ~cb/b8 transport-belt 87,26 W net=cb
+e ~cb/b9 transport-belt 86,26 S net=cb
+e ~cb/b10 transport-belt 86,27 E net=cb
+e ~cb/b11 transport-belt 87,27 E net=cb
+e ~cb/b12 transport-belt 88,27 E net=cb
+e ~cb/b13 transport-belt 89,27 E net=cb
+e ~cb/b14 transport-belt 90,27 E net=cb
+e ~cb/b15 transport-belt 91,27 E net=cb
+e ~cb/b16 transport-belt 92,27 E net=cb
+e ~cb/b17 transport-belt 93,27 E net=cb
+e ~cb/b18 transport-belt 85,27 E net=cb
+e ~cb/i0 fast-inserter 86,28 net=cb
+e ~cb/i1 fast-inserter 93,28 net=cb
+e ~cb/i2 long-handed-inserter 85,25 net=cb
+e ~cb/i3 long-handed-inserter 89,24 net=cb
+e ~cb/i4 long-handed-inserter 95,24 net=cb
+e ~copper_plate/b0 transport-belt 12,-45 E net=copper_plate
+e ~copper_plate/b1 transport-belt 13,-45 E net=copper_plate
+e ~copper_plate/b2 transport-belt 14,-45 E net=copper_plate
+e ~copper_plate/b3 transport-belt 15,-45 E net=copper_plate
+e ~copper_plate/b4 transport-belt 16,-45 net=copper_plate
+e ~copper_plate/b5 transport-belt 16,-46 E net=copper_plate
+e ~copper_plate/b6 transport-belt 17,-46 S net=copper_plate
+e ~copper_plate/b7 transport-belt 17,-39 S net=copper_plate
+e ~copper_plate/b8 transport-belt 17,-38 S net=copper_plate
+e ~copper_plate/b9 transport-belt 17,-37 S net=copper_plate
+e ~copper_plate/b10 transport-belt 17,-36 S net=copper_plate
+e ~copper_plate/b11 transport-belt 17,-35 S net=copper_plate
+e ~copper_plate/b12 transport-belt 17,-34 S net=copper_plate
+e ~copper_plate/b13 transport-belt 17,-33 S net=copper_plate
+e ~copper_plate/b14 transport-belt 17,-32 S net=copper_plate
+e ~copper_plate/b15 transport-belt 17,-31 S net=copper_plate
+e ~copper_plate/b16 transport-belt 17,-30 S net=copper_plate
+e ~copper_plate/b17 transport-belt 17,-29 S net=copper_plate
+e ~copper_plate/b18 transport-belt 17,-28 S net=copper_plate
+e ~copper_plate/b19 transport-belt 17,-27 S net=copper_plate
+e ~copper_plate/b20 transport-belt 17,-26 S net=copper_plate
+e ~copper_plate/b21 transport-belt 17,-25 S net=copper_plate
+e ~copper_plate/b22 transport-belt 17,-24 S net=copper_plate
+e ~copper_plate/b23 transport-belt 17,-23 S net=copper_plate
+e ~copper_plate/b24 transport-belt 17,-22 S net=copper_plate
+e ~copper_plate/b25 transport-belt 17,-21 S net=copper_plate
+e ~copper_plate/b26 transport-belt 17,-20 S net=copper_plate
+e ~copper_plate/b27 transport-belt 17,-19 S net=copper_plate
+e ~copper_plate/b28 transport-belt 17,-18 S net=copper_plate
+e ~copper_plate/b29 transport-belt 17,-17 S net=copper_plate
+e ~copper_plate/b30 transport-belt 17,-16 S net=copper_plate
+e ~copper_plate/b31 transport-belt 17,-15 S net=copper_plate
+e ~copper_plate/b32 transport-belt 17,-14 S net=copper_plate
+e ~copper_plate/b33 transport-belt 17,-13 S net=copper_plate
+e ~copper_plate/b34 transport-belt 17,-12 S net=copper_plate
+e ~copper_plate/b35 transport-belt 17,-11 S net=copper_plate
+e ~copper_plate/b36 transport-belt 17,-10 S net=copper_plate
+e ~copper_plate/b37 transport-belt 17,-9 S net=copper_plate
+e ~copper_plate/b38 transport-belt 17,-8 S net=copper_plate
+e ~copper_plate/b39 transport-belt 17,-7 S net=copper_plate
+e ~copper_plate/b40 transport-belt 17,-6 S net=copper_plate
+e ~copper_plate/b41 transport-belt 17,-5 S net=copper_plate
+e ~copper_plate/b42 transport-belt 17,-4 S net=copper_plate
+e ~copper_plate/b43 transport-belt 17,-3 S net=copper_plate
+e ~copper_plate/b44 transport-belt 17,-2 E net=copper_plate
+e ~copper_plate/b45 transport-belt 18,-2 E net=copper_plate
+e ~copper_plate/b46 transport-belt 19,-2 E net=copper_plate
+e ~copper_plate/b47 transport-belt 20,-2 E net=copper_plate
+e ~copper_plate/b48 transport-belt 27,-2 E net=copper_plate
+e ~copper_plate/b49 transport-belt 28,-2 E net=copper_plate
+e ~copper_plate/b50 transport-belt 29,-2 E net=copper_plate
+e ~copper_plate/b51 transport-belt 30,-2 E net=copper_plate
+e ~copper_plate/b52 transport-belt 31,-2 E net=copper_plate
+e ~copper_plate/b53 transport-belt 32,-2 E net=copper_plate
+e ~copper_plate/b54 transport-belt 33,-2 E net=copper_plate
+e ~copper_plate/b55 transport-belt 34,-2 E net=copper_plate
+e ~copper_plate/b56 transport-belt 35,-2 E net=copper_plate
+e ~copper_plate/b57 transport-belt 36,-2 E net=copper_plate
+e ~copper_plate/b58 transport-belt 37,-2 E net=copper_plate
+e ~copper_plate/b59 transport-belt 38,-2 E net=copper_plate
+e ~copper_plate/b60 transport-belt 39,-2 E net=copper_plate
+e ~copper_plate/b61 transport-belt 40,-2 E net=copper_plate
+e ~copper_plate/b62 transport-belt 41,-2 E net=copper_plate
+e ~copper_plate/b63 transport-belt 42,-2 E net=copper_plate
+e ~copper_plate/b64 transport-belt 43,-2 E net=copper_plate
+e ~copper_plate/b65 transport-belt 44,-2 E net=copper_plate
+e ~copper_plate/b66 transport-belt 45,-2 E net=copper_plate
+e ~copper_plate/b67 transport-belt 46,-2 E net=copper_plate
+e ~copper_plate/b68 transport-belt 47,-2 E net=copper_plate
+e ~copper_plate/b69 transport-belt 48,-2 E net=copper_plate
+e ~copper_plate/b70 transport-belt 55,-2 E net=copper_plate
+e ~copper_plate/b71 transport-belt 56,-2 E net=copper_plate
+e ~copper_plate/b72 transport-belt 57,-2 E net=copper_plate
+e ~copper_plate/b73 transport-belt 58,-2 E net=copper_plate
+e ~copper_plate/b74 transport-belt 59,-2 E net=copper_plate
+e ~copper_plate/b75 transport-belt 60,-2 S net=copper_plate
+e ~copper_plate/b76 transport-belt 60,-1 S net=copper_plate
+e ~copper_plate/b77 transport-belt 60,0 S net=copper_plate
+e ~copper_plate/b78 transport-belt 60,1 S net=copper_plate
+e ~copper_plate/b79 transport-belt 60,2 S net=copper_plate
+e ~copper_plate/b80 transport-belt 60,3 S net=copper_plate
+e ~copper_plate/b81 transport-belt 60,4 S net=copper_plate
+e ~copper_plate/b82 transport-belt 60,5 S net=copper_plate
+e ~copper_plate/b83 transport-belt 60,6 S net=copper_plate
+e ~copper_plate/b84 transport-belt 60,7 S net=copper_plate
+e ~copper_plate/b85 transport-belt 60,8 S net=copper_plate
+e ~copper_plate/b86 transport-belt 60,9 S net=copper_plate
+e ~copper_plate/b87 transport-belt 60,10 S net=copper_plate
+e ~copper_plate/b88 transport-belt 60,11 S net=copper_plate
+e ~copper_plate/b89 transport-belt 60,12 S net=copper_plate
+e ~copper_plate/b90 transport-belt 60,13 S net=copper_plate
+e ~copper_plate/b91 transport-belt 60,14 S net=copper_plate
+e ~copper_plate/b92 transport-belt 60,15 S net=copper_plate
+e ~copper_plate/b93 transport-belt 60,16 S net=copper_plate
+e ~copper_plate/b94 transport-belt 60,17 S net=copper_plate
+e ~copper_plate/b95 transport-belt 60,18 E net=copper_plate
+e ~copper_plate/b96 transport-belt 61,18 E net=copper_plate
+e ~copper_plate/b97 transport-belt 62,18 E net=copper_plate
+e ~copper_plate/b98 transport-belt 63,18 E net=copper_plate
+e ~copper_plate/b99 transport-belt 64,18 E net=copper_plate
+e ~copper_plate/b100 transport-belt 65,18 E net=copper_plate
+e ~copper_plate/b101 transport-belt 66,18 E net=copper_plate
+e ~copper_plate/b102 transport-belt 67,18 E net=copper_plate
+e ~copper_plate/b103 transport-belt 68,18 E net=copper_plate
+e ~copper_plate/b104 transport-belt 69,18 E net=copper_plate
+e ~copper_plate/b105 transport-belt 70,18 E net=copper_plate
+e ~copper_plate/b106 transport-belt 71,18 E net=copper_plate
+e ~copper_plate/b107 transport-belt 72,18 E net=copper_plate
+e ~copper_plate/b108 transport-belt 73,18 E net=copper_plate
+e ~copper_plate/b109 transport-belt 74,18 E net=copper_plate
+e ~copper_plate/b110 transport-belt 75,18 E net=copper_plate
+e ~copper_plate/b111 transport-belt 76,18 E net=copper_plate
+e ~copper_plate/b112 transport-belt 77,18 E net=copper_plate
+e ~copper_plate/b113 transport-belt 79,18 E net=copper_plate
+e ~copper_plate/b114 transport-belt 80,18 E net=copper_plate
+e ~copper_plate/b115 transport-belt 81,18 E net=copper_plate
+e ~copper_plate/b116 transport-belt 82,18 E net=copper_plate
+e ~copper_plate/b117 transport-belt 83,18 E net=copper_plate
+e ~copper_plate/b118 transport-belt 84,18 E net=copper_plate
+e ~copper_plate/b119 transport-belt 85,18 E net=copper_plate
+e ~copper_plate/b120 transport-belt 86,18 E net=copper_plate
+e ~copper_plate/b121 transport-belt 87,18 E net=copper_plate
+e ~copper_plate/b122 transport-belt 88,18 E net=copper_plate
+e ~copper_plate/b123 transport-belt 89,18 E net=copper_plate
+e ~copper_plate/b124 transport-belt 90,18 E net=copper_plate
+e ~copper_plate/b125 transport-belt 91,18 E net=copper_plate
+e ~copper_plate/b126 transport-belt 92,18 E net=copper_plate
+e ~copper_plate/b127 transport-belt 93,18 E net=copper_plate
+e ~copper_plate/b128 transport-belt 94,18 E net=copper_plate
+e ~copper_plate/b129 transport-belt 95,18 E net=copper_plate
+e ~copper_plate/b130 transport-belt 79,19 S net=copper_plate
+e ~copper_plate/b131 transport-belt 79,26 S net=copper_plate
+e ~copper_plate/b132 transport-belt 79,27 S net=copper_plate
+e ~copper_plate/b133 transport-belt 79,28 S net=copper_plate
+e ~copper_plate/b134 transport-belt 79,29 S net=copper_plate
+e ~copper_plate/b135 transport-belt 79,30 S net=copper_plate
+e ~copper_plate/b136 transport-belt 79,31 S net=copper_plate
+e ~copper_plate/b137 transport-belt 79,32 S net=copper_plate
+e ~copper_plate/b138 transport-belt 79,33 S net=copper_plate
+e ~copper_plate/b139 transport-belt 79,34 S net=copper_plate
+e ~copper_plate/b140 transport-belt 79,35 S net=copper_plate
+e ~copper_plate/b141 transport-belt 79,36 S net=copper_plate
+e ~copper_plate/b142 transport-belt 79,38 S net=copper_plate
+e ~copper_plate/b143 transport-belt 78,38 S net=copper_plate
+e ~copper_plate/i0 long-handed-inserter 83,20 net=copper_plate
+e ~copper_plate/i1 long-handed-inserter 89,20 net=copper_plate
+e ~copper_plate/i2 long-handed-inserter 95,20 net=copper_plate
+e ~copper_plate/s0 splitter 78,19 E net=copper_plate
+e ~copper_plate/s1 splitter 78,37 S net=copper_plate
+e ~copper_plate/u0 underground-belt 17,-45 S net=copper_plate ug=in
+e ~copper_plate/u1 underground-belt 17,-40 S net=copper_plate ug=out
+e ~copper_plate/u2 underground-belt 21,-2 E net=copper_plate ug=in
+e ~copper_plate/u3 underground-belt 26,-2 E net=copper_plate ug=out
+e ~copper_plate/u4 underground-belt 49,-2 E net=copper_plate ug=in
+e ~copper_plate/u5 underground-belt 54,-2 E net=copper_plate ug=out
+e ~copper_plate/u6 underground-belt 79,20 S net=copper_plate ug=in
+e ~copper_plate/u7 underground-belt 79,25 S net=copper_plate ug=out
+e ~electronic_circuit/b0 transport-belt 93,35 W net=electronic_circuit
+e ~electronic_circuit/b1 transport-belt 92,35 W net=electronic_circuit
+e ~electronic_circuit/b2 transport-belt 91,35 W net=electronic_circuit
+e ~electronic_circuit/b3 transport-belt 90,35 W net=electronic_circuit
+e ~electronic_circuit/b4 transport-belt 89,35 W net=electronic_circuit
+e ~electronic_circuit/b5 transport-belt 88,35 W net=electronic_circuit
+e ~electronic_circuit/b6 transport-belt 87,35 W net=electronic_circuit
+e ~electronic_circuit/b7 transport-belt 86,35 S net=electronic_circuit
+e ~electronic_circuit/b8 transport-belt 86,36 S net=electronic_circuit
+e ~electronic_circuit/b9 transport-belt 86,37 S net=electronic_circuit
+e ~electronic_circuit/b10 transport-belt 86,38 W net=electronic_circuit
+e ~electronic_circuit/b11 transport-belt 85,38 W net=electronic_circuit
+e ~electronic_circuit/b12 transport-belt 84,38 S net=electronic_circuit
+e ~electronic_circuit/i0 long-handed-inserter 86,33 net=electronic_circuit
+e ~electronic_circuit/i1 long-handed-inserter 93,33 net=electronic_circuit
+e ~extra_iron/b0 transport-belt 77,39 S net=extra_iron host=x_pipe
+e ~extra_iron/b1 transport-belt 77,40 S net=extra_iron host=x_pipe
+e ~extra_iron/b2 transport-belt 77,41 S net=extra_iron host=x_pipe
+e ~extra_iron/b3 transport-belt 77,42 S net=extra_iron host=x_pipe
+e ~extra_iron/b4 transport-belt 77,43 S net=extra_iron host=x_pipe
+e ~extra_iron/b5 transport-belt 77,50 S net=extra_iron host=x_pipe
+e ~extra_iron/b6 transport-belt 77,51 S net=extra_iron host=x_pipe
+e ~extra_iron/b7 transport-belt 77,52 S net=extra_iron host=x_pipe
+e ~extra_iron/b8 transport-belt 77,53 S net=extra_iron host=x_pipe
+e ~extra_iron/b9 transport-belt 77,54 S net=extra_iron host=x_pipe
+e ~extra_iron/b10 transport-belt 77,55 S net=extra_iron host=x_pipe
+e ~extra_iron/b11 transport-belt 77,56 S net=extra_iron host=x_pipe
+e ~extra_iron/b12 transport-belt 77,57 S net=extra_iron host=x_pipe
+e ~extra_iron/b13 transport-belt 77,58 S net=extra_iron host=x_pipe
+e ~extra_iron/b14 transport-belt 77,59 S net=extra_iron host=x_pipe
+e ~extra_iron/b15 transport-belt 77,60 S net=extra_iron host=x_pipe
+e ~extra_iron/b16 transport-belt 77,61 S net=extra_iron host=x_pipe
+e ~extra_iron/b17 transport-belt 77,62 S net=extra_iron host=x_pipe
+e ~extra_iron/b18 transport-belt 77,63 S net=extra_iron host=x_pipe
+e ~extra_iron/b19 transport-belt 77,64 S net=extra_iron host=x_pipe
+e ~extra_iron/b20 transport-belt 77,65 S net=extra_iron host=x_pipe
+e ~extra_iron/b21 transport-belt 77,66 S net=extra_iron host=x_pipe
+e ~extra_iron/b22 transport-belt 77,67 S net=extra_iron host=x_pipe
+e ~extra_iron/b23 transport-belt 77,68 S net=extra_iron host=x_pipe
+e ~extra_iron/b24 transport-belt 77,69 S net=extra_iron host=x_pipe
+e ~extra_iron/b25 transport-belt 77,70 S net=extra_iron host=x_pipe
+e ~extra_iron/b26 transport-belt 77,71 S net=extra_iron host=x_pipe
+e ~extra_iron/b27 transport-belt 77,72 S net=extra_iron host=x_pipe
+e ~extra_iron/b28 transport-belt 77,73 S net=extra_iron host=x_pipe
+e ~extra_iron/b29 transport-belt 77,74 S net=extra_iron host=x_pipe
+e ~extra_iron/b30 transport-belt 77,75 S net=extra_iron host=x_pipe
+e ~extra_iron/b31 transport-belt 77,76 S net=extra_iron host=x_pipe
+e ~extra_iron/b32 transport-belt 77,77 S net=extra_iron host=x_pipe
+e ~extra_iron/b33 transport-belt 77,78 S net=extra_iron host=x_pipe
+e ~extra_iron/b34 transport-belt 77,79 S net=extra_iron host=x_pipe
+e ~extra_iron/b35 transport-belt 77,80 S net=extra_iron host=x_pipe
+e ~extra_iron/b36 transport-belt 77,81 S net=extra_iron host=x_pipe
+e ~extra_iron/b37 transport-belt 77,82 S net=extra_iron host=x_pipe
+e ~extra_iron/b38 transport-belt 77,83 S net=extra_iron host=x_pipe
+e ~extra_iron/b39 transport-belt 77,84 S net=extra_iron host=x_pipe
+e ~extra_iron/b40 transport-belt 77,85 S net=extra_iron host=x_pipe
+e ~extra_iron/b41 transport-belt 77,86 S net=extra_iron host=x_pipe
+e ~extra_iron/b42 transport-belt 77,87 S net=extra_iron host=x_pipe
+e ~extra_iron/b43 transport-belt 77,88 S net=extra_iron host=x_pipe
+e ~extra_iron/b44 transport-belt 77,89 S net=extra_iron host=x_pipe
+e ~extra_iron/b45 transport-belt 77,90 S net=extra_iron host=x_pipe
+e ~extra_iron/b46 transport-belt 77,91 S net=extra_iron host=x_pipe
+e ~extra_iron/b47 transport-belt 77,92 S net=extra_iron host=x_pipe
+e ~extra_iron/b48 transport-belt 77,93 S net=extra_iron host=x_pipe
+e ~extra_iron/b49 transport-belt 77,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b50 transport-belt 78,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b51 transport-belt 79,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b52 transport-belt 80,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b53 transport-belt 81,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b54 transport-belt 82,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b55 transport-belt 83,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b56 transport-belt 84,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b57 transport-belt 85,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b58 transport-belt 86,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b59 transport-belt 87,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b60 transport-belt 88,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b61 transport-belt 89,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b62 transport-belt 90,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b63 transport-belt 91,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b64 transport-belt 92,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b65 transport-belt 93,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b66 transport-belt 94,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b67 transport-belt 95,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b68 transport-belt 96,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b69 transport-belt 97,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b70 transport-belt 98,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b71 transport-belt 99,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b72 transport-belt 100,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b73 transport-belt 101,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b74 transport-belt 102,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b75 transport-belt 103,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b76 transport-belt 104,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b77 transport-belt 105,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b78 transport-belt 106,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b79 transport-belt 107,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b80 transport-belt 108,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b81 transport-belt 109,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b82 transport-belt 110,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b83 transport-belt 111,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b84 transport-belt 112,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b85 transport-belt 113,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b86 transport-belt 114,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b87 transport-belt 115,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b88 transport-belt 116,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b89 transport-belt 117,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b90 transport-belt 118,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b91 transport-belt 119,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b92 transport-belt 120,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b93 transport-belt 121,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b94 transport-belt 122,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b95 transport-belt 123,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b96 transport-belt 124,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b97 transport-belt 125,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b98 transport-belt 126,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b99 transport-belt 127,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b100 transport-belt 128,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b101 transport-belt 129,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b102 transport-belt 130,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b103 transport-belt 131,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b104 transport-belt 132,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b105 transport-belt 133,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b106 transport-belt 134,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b107 transport-belt 135,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b108 transport-belt 136,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b109 transport-belt 137,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b110 transport-belt 144,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b111 transport-belt 145,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b112 transport-belt 146,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b113 transport-belt 147,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b114 transport-belt 148,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b115 transport-belt 149,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b116 transport-belt 150,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b117 transport-belt 151,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b118 transport-belt 152,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b119 transport-belt 153,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b120 transport-belt 154,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b121 transport-belt 155,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b122 transport-belt 156,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b123 transport-belt 157,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b124 transport-belt 158,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b125 transport-belt 159,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b126 transport-belt 166,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b127 transport-belt 167,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b128 transport-belt 168,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b129 transport-belt 169,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b130 transport-belt 170,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b131 transport-belt 171,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b132 transport-belt 172,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b133 transport-belt 173,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b134 transport-belt 174,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b135 transport-belt 175,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b136 transport-belt 176,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b137 transport-belt 177,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b138 transport-belt 178,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b139 transport-belt 179,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b140 transport-belt 180,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b141 transport-belt 181,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b142 transport-belt 182,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b143 transport-belt 183,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b144 transport-belt 184,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b145 transport-belt 185,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b146 transport-belt 186,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b147 transport-belt 187,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b148 transport-belt 188,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b149 transport-belt 189,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b150 transport-belt 190,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b151 transport-belt 191,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b152 transport-belt 192,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b153 transport-belt 193,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b154 transport-belt 194,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b155 transport-belt 195,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b156 transport-belt 196,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b157 transport-belt 197,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b158 transport-belt 198,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b159 transport-belt 199,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b160 transport-belt 200,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b161 transport-belt 201,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b162 transport-belt 202,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b163 transport-belt 203,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b164 transport-belt 204,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b165 transport-belt 205,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b166 transport-belt 206,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b167 transport-belt 207,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b168 transport-belt 208,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b169 transport-belt 209,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b170 transport-belt 210,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b171 transport-belt 211,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b172 transport-belt 212,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b173 transport-belt 213,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b174 transport-belt 214,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b175 transport-belt 215,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b176 transport-belt 216,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b177 transport-belt 217,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b178 transport-belt 218,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b179 transport-belt 219,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b180 transport-belt 220,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b181 transport-belt 221,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b182 transport-belt 222,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b183 transport-belt 223,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b184 transport-belt 224,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b185 transport-belt 225,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b186 transport-belt 226,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b187 transport-belt 227,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b188 transport-belt 228,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b189 transport-belt 229,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b190 transport-belt 230,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b191 transport-belt 231,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b192 transport-belt 232,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b193 transport-belt 233,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b194 transport-belt 234,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b195 transport-belt 235,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b196 transport-belt 236,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b197 transport-belt 237,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b198 transport-belt 238,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b199 transport-belt 239,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b200 transport-belt 240,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b201 transport-belt 241,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b202 transport-belt 242,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b203 transport-belt 243,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b204 transport-belt 244,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b205 transport-belt 245,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b206 transport-belt 246,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b207 transport-belt 247,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b208 transport-belt 248,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b209 transport-belt 249,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b210 transport-belt 250,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b211 transport-belt 251,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b212 transport-belt 252,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b213 transport-belt 253,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b214 transport-belt 254,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b215 transport-belt 255,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b216 transport-belt 256,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b217 transport-belt 257,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b218 transport-belt 258,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b219 transport-belt 259,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b220 transport-belt 260,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b221 transport-belt 261,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b222 transport-belt 262,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b223 transport-belt 263,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b224 transport-belt 264,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b225 transport-belt 265,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b226 transport-belt 266,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b227 transport-belt 267,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b228 transport-belt 268,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b229 transport-belt 269,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b230 transport-belt 270,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b231 transport-belt 271,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b232 transport-belt 272,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b233 transport-belt 273,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b234 transport-belt 274,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b235 transport-belt 275,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b236 transport-belt 276,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b237 transport-belt 277,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b238 transport-belt 278,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b239 transport-belt 279,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b240 transport-belt 280,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b241 transport-belt 281,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b242 transport-belt 282,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b243 transport-belt 283,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b244 transport-belt 284,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b245 transport-belt 285,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b246 transport-belt 286,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b247 transport-belt 287,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b248 transport-belt 288,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b249 transport-belt 289,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b250 transport-belt 290,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b251 transport-belt 291,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b252 transport-belt 292,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b253 transport-belt 293,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b254 transport-belt 294,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b255 transport-belt 295,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b256 transport-belt 296,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b257 transport-belt 297,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b258 transport-belt 298,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b259 transport-belt 299,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b260 transport-belt 300,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b261 transport-belt 301,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b262 transport-belt 302,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b263 transport-belt 303,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b264 transport-belt 304,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b265 transport-belt 305,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b266 transport-belt 306,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b267 transport-belt 307,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b268 transport-belt 308,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b269 transport-belt 309,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b270 transport-belt 310,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b271 transport-belt 311,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b272 transport-belt 312,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b273 transport-belt 313,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b274 transport-belt 314,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b275 transport-belt 315,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b276 transport-belt 316,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b277 transport-belt 317,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b278 transport-belt 318,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b279 transport-belt 319,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b280 transport-belt 320,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b281 transport-belt 321,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b282 transport-belt 322,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b283 transport-belt 323,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b284 transport-belt 324,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b285 transport-belt 325,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b286 transport-belt 326,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b287 transport-belt 327,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b288 transport-belt 328,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b289 transport-belt 329,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b290 transport-belt 330,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b291 transport-belt 331,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b292 transport-belt 332,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b293 transport-belt 333,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b294 transport-belt 334,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b295 transport-belt 335,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b296 transport-belt 336,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b297 transport-belt 337,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b298 transport-belt 338,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b299 transport-belt 339,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b300 transport-belt 340,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b301 transport-belt 341,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b302 transport-belt 342,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b303 transport-belt 343,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b304 transport-belt 344,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b305 transport-belt 345,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b306 transport-belt 346,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b307 transport-belt 347,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b308 transport-belt 349,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b309 transport-belt 350,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b310 transport-belt 351,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b311 transport-belt 352,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b312 transport-belt 353,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b313 transport-belt 354,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b314 transport-belt 355,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b315 transport-belt 356,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b316 transport-belt 357,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b317 transport-belt 358,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b318 transport-belt 359,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b319 transport-belt 360,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b320 transport-belt 361,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b321 transport-belt 362,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b322 transport-belt 363,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b323 transport-belt 364,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b324 transport-belt 365,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b325 transport-belt 366,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b326 transport-belt 367,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b327 transport-belt 368,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b328 transport-belt 369,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b329 transport-belt 370,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b330 transport-belt 371,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b331 transport-belt 372,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b332 transport-belt 373,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b333 transport-belt 374,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b334 transport-belt 375,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b335 transport-belt 376,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b336 transport-belt 377,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b337 transport-belt 378,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b338 transport-belt 379,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b339 transport-belt 380,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b340 transport-belt 381,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b341 transport-belt 382,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b342 transport-belt 383,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b343 transport-belt 384,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b344 transport-belt 385,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b345 transport-belt 386,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b346 transport-belt 387,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b347 transport-belt 388,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b348 transport-belt 389,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b349 transport-belt 390,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b350 transport-belt 391,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b351 transport-belt 392,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b352 transport-belt 393,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b353 transport-belt 394,94 E net=extra_iron host=x_pipe
+e ~extra_iron/b354 transport-belt 349,95 S net=extra_iron host=x_pipe
+e ~extra_iron/b355 transport-belt 349,96 S net=extra_iron host=x_pipe
+e ~extra_iron/b356 transport-belt 349,97 S net=extra_iron host=x_pipe
+e ~extra_iron/b357 transport-belt 349,98 S net=extra_iron host=x_pipe
+e ~extra_iron/b358 transport-belt 349,99 S net=extra_iron host=x_pipe
+e ~extra_iron/b359 transport-belt 349,100 S net=extra_iron host=x_pipe
+e ~extra_iron/b360 transport-belt 349,102 S net=extra_iron host=x_pipe
+e ~extra_iron/b361 transport-belt 348,102 W net=extra_iron host=x_pipe
+e ~extra_iron/b362 transport-belt 347,102 W net=extra_iron host=x_pipe
+e ~extra_iron/b363 transport-belt 346,102 W net=extra_iron host=x_pipe
+e ~extra_iron/b364 transport-belt 345,102 W net=extra_iron host=x_pipe
+e ~extra_iron/b365 transport-belt 344,102 W net=extra_iron host=x_pipe
+e ~extra_iron/b366 transport-belt 343,102 W net=extra_iron host=x_pipe
+e ~extra_iron/b367 transport-belt 342,102 W net=extra_iron host=x_pipe
+e ~extra_iron/b368 transport-belt 341,102 W net=extra_iron host=x_pipe
+e ~extra_iron/b369 transport-belt 340,102 S net=extra_iron host=x_pipe
+e ~extra_iron/b370 transport-belt 340,103 S net=extra_iron host=x_pipe
+e ~extra_iron/b371 transport-belt 340,104 S net=extra_iron host=x_pipe
+e ~extra_iron/b372 transport-belt 340,111 S net=extra_iron host=x_pipe
+e ~extra_iron/b373 transport-belt 340,112 S net=extra_iron host=x_pipe
+e ~extra_iron/b374 transport-belt 340,113 S net=extra_iron host=x_pipe
+e ~extra_iron/b375 transport-belt 340,114 E net=extra_iron host=x_pipe
+e ~extra_iron/b376 transport-belt 341,114 E net=extra_iron host=x_pipe
+e ~extra_iron/b377 transport-belt 348,114 E net=extra_iron host=x_pipe
+e ~extra_iron/b378 transport-belt 349,114 E net=extra_iron host=x_pipe
+e ~extra_iron/b379 transport-belt 350,114 E net=extra_iron host=x_pipe
+e ~extra_iron/b380 transport-belt 351,114 E net=extra_iron host=x_pipe
+e ~extra_iron/b381 transport-belt 352,114 E net=extra_iron host=x_pipe
+e ~extra_iron/b382 transport-belt 353,114 E net=extra_iron host=x_pipe
+e ~extra_iron/b383 transport-belt 354,114 E net=extra_iron host=x_pipe
+e ~extra_iron/b384 transport-belt 355,114 E net=extra_iron host=x_pipe
+e ~extra_iron/b385 transport-belt 356,114 E net=extra_iron host=x_pipe
+e ~extra_iron/b386 transport-belt 357,114 E net=extra_iron host=x_pipe
+e ~extra_iron/b387 transport-belt 358,114 E net=extra_iron host=x_pipe
+e ~extra_iron/b388 transport-belt 359,114 E net=extra_iron host=x_pipe
+e ~extra_iron/b389 transport-belt 360,114 E net=extra_iron host=x_pipe
+e ~extra_iron/b390 transport-belt 361,114 net=extra_iron host=x_pipe
+e ~extra_iron/b391 transport-belt 361,113 net=extra_iron host=x_pipe
+e ~extra_iron/b392 transport-belt 361,112 net=extra_iron host=x_pipe
+e ~extra_iron/i0 long-handed-inserter 339,96 net=extra_iron host=x_pipe
+e ~extra_iron/i1 long-handed-inserter 350,96 net=extra_iron host=x_pipe
+e ~extra_iron/i2 long-handed-inserter 340,106 net=extra_iron host=x_pipe
+e ~extra_iron/i3 long-handed-inserter 340,116 net=extra_iron host=x_pipe
+e ~extra_iron/i4 long-handed-inserter 350,116 net=extra_iron host=x_pipe
+e ~extra_iron/i5 long-handed-inserter 361,116 net=extra_iron host=x_pipe
+e ~extra_iron/i6 long-handed-inserter 361,110 S net=extra_iron host=x_pipe
+e ~extra_iron/i7 long-handed-inserter 383,96 net=extra_iron host=x_pipe
+e ~extra_iron/i8 long-handed-inserter 394,96 net=extra_iron host=x_pipe
+e ~extra_iron/s0 splitter 348,95 E net=extra_iron host=x_pipe
+e ~extra_iron/s1 splitter 348,101 S net=extra_iron host=x_pipe
+e ~extra_iron/u0 underground-belt 77,44 S net=extra_iron ug=in host=x_pipe
+e ~extra_iron/u1 underground-belt 77,49 S net=extra_iron ug=out host=x_pipe
+e ~extra_iron/u2 underground-belt 138,94 E net=extra_iron ug=in host=x_pipe
+e ~extra_iron/u3 underground-belt 143,94 E net=extra_iron ug=out host=x_pipe
+e ~extra_iron/u4 underground-belt 160,94 E net=extra_iron ug=in host=x_pipe
+e ~extra_iron/u5 underground-belt 165,94 E net=extra_iron ug=out host=x_pipe
+e ~extra_iron/u6 underground-belt 340,105 S net=extra_iron ug=in host=x_pipe
+e ~extra_iron/u7 underground-belt 340,110 S net=extra_iron ug=out host=x_pipe
+e ~extra_iron/u8 underground-belt 342,114 E net=extra_iron ug=in host=x_pipe
+e ~extra_iron/u9 underground-belt 347,114 E net=extra_iron ug=out host=x_pipe
+e ~iron_plate/b0 transport-belt 23,2 net=iron_plate
+e ~iron_plate/b1 transport-belt 23,1 E net=iron_plate
+e ~iron_plate/b2 transport-belt 30,1 S net=iron_plate
+e ~iron_plate/b3 transport-belt 30,2 S net=iron_plate
+e ~iron_plate/b4 transport-belt 30,3 S net=iron_plate
+e ~iron_plate/b5 transport-belt 30,4 S net=iron_plate
+e ~iron_plate/b6 transport-belt 30,5 S net=iron_plate
+e ~iron_plate/b7 transport-belt 30,6 S net=iron_plate
+e ~iron_plate/b8 transport-belt 30,7 S net=iron_plate
+e ~iron_plate/b9 transport-belt 30,8 S net=iron_plate
+e ~iron_plate/b10 transport-belt 30,9 S net=iron_plate
+e ~iron_plate/b11 transport-belt 30,10 S net=iron_plate
+e ~iron_plate/b12 transport-belt 30,11 S net=iron_plate
+e ~iron_plate/b13 transport-belt 30,12 S net=iron_plate
+e ~iron_plate/b14 transport-belt 30,13 S net=iron_plate
+e ~iron_plate/b15 transport-belt 30,14 S net=iron_plate
+e ~iron_plate/b16 transport-belt 30,15 S net=iron_plate
+e ~iron_plate/b17 transport-belt 30,16 S net=iron_plate
+e ~iron_plate/b18 transport-belt 30,17 S net=iron_plate
+e ~iron_plate/b19 transport-belt 30,18 S net=iron_plate
+e ~iron_plate/b20 transport-belt 30,19 S net=iron_plate
+e ~iron_plate/b21 transport-belt 30,20 S net=iron_plate
+e ~iron_plate/b22 transport-belt 30,21 S net=iron_plate
+e ~iron_plate/b23 transport-belt 30,22 S net=iron_plate
+e ~iron_plate/b24 transport-belt 30,23 S net=iron_plate
+e ~iron_plate/b25 transport-belt 30,24 S net=iron_plate
+e ~iron_plate/b26 transport-belt 30,25 S net=iron_plate
+e ~iron_plate/b27 transport-belt 30,26 S net=iron_plate
+e ~iron_plate/b28 transport-belt 30,27 S net=iron_plate
+e ~iron_plate/b29 transport-belt 30,28 S net=iron_plate
+e ~iron_plate/b30 transport-belt 30,29 S net=iron_plate
+e ~iron_plate/b31 transport-belt 30,30 S net=iron_plate
+e ~iron_plate/b32 transport-belt 30,31 S net=iron_plate
+e ~iron_plate/b33 transport-belt 30,32 S net=iron_plate
+e ~iron_plate/b34 transport-belt 30,33 S net=iron_plate
+e ~iron_plate/b35 transport-belt 30,34 S net=iron_plate
+e ~iron_plate/b36 transport-belt 30,35 S net=iron_plate
+e ~iron_plate/b37 transport-belt 30,36 S net=iron_plate
+e ~iron_plate/b38 transport-belt 30,37 S net=iron_plate
+e ~iron_plate/b39 transport-belt 30,38 E net=iron_plate
+e ~iron_plate/b40 transport-belt 31,38 E net=iron_plate
+e ~iron_plate/b41 transport-belt 32,38 E net=iron_plate
+e ~iron_plate/b42 transport-belt 33,38 E net=iron_plate
+e ~iron_plate/b43 transport-belt 34,38 E net=iron_plate
+e ~iron_plate/b44 transport-belt 35,38 E net=iron_plate
+e ~iron_plate/b45 transport-belt 36,38 E net=iron_plate
+e ~iron_plate/b46 transport-belt 37,38 E net=iron_plate
+e ~iron_plate/b47 transport-belt 38,38 E net=iron_plate
+e ~iron_plate/b48 transport-belt 39,38 E net=iron_plate
+e ~iron_plate/b49 transport-belt 40,38 E net=iron_plate
+e ~iron_plate/b50 transport-belt 41,38 E net=iron_plate
+e ~iron_plate/b51 transport-belt 42,38 E net=iron_plate
+e ~iron_plate/b52 transport-belt 43,38 E net=iron_plate
+e ~iron_plate/b53 transport-belt 44,38 E net=iron_plate
+e ~iron_plate/b54 transport-belt 45,38 E net=iron_plate
+e ~iron_plate/b55 transport-belt 46,38 E net=iron_plate
+e ~iron_plate/b56 transport-belt 53,38 E net=iron_plate
+e ~iron_plate/b57 transport-belt 54,38 E net=iron_plate
+e ~iron_plate/b58 transport-belt 55,38 E net=iron_plate
+e ~iron_plate/b59 transport-belt 56,38 E net=iron_plate
+e ~iron_plate/b60 transport-belt 57,38 E net=iron_plate
+e ~iron_plate/b61 transport-belt 58,38 E net=iron_plate
+e ~iron_plate/b62 transport-belt 59,38 E net=iron_plate
+e ~iron_plate/b63 transport-belt 60,38 E net=iron_plate
+e ~iron_plate/b64 transport-belt 61,38 E net=iron_plate
+e ~iron_plate/b65 transport-belt 62,38 E net=iron_plate
+e ~iron_plate/b66 transport-belt 63,38 E net=iron_plate
+e ~iron_plate/b67 transport-belt 64,38 E net=iron_plate
+e ~iron_plate/b68 transport-belt 65,38 E net=iron_plate
+e ~iron_plate/b69 transport-belt 66,38 E net=iron_plate
+e ~iron_plate/b70 transport-belt 68,38 E net=iron_plate
+e ~iron_plate/b71 transport-belt 70,38 E net=iron_plate
+e ~iron_plate/b72 transport-belt 72,38 S net=iron_plate
+e ~iron_plate/b73 transport-belt 72,37 E net=iron_plate
+e ~iron_plate/b74 transport-belt 73,37 S net=iron_plate
+e ~iron_plate/b75 transport-belt 73,38 S net=iron_plate
+e ~iron_plate/b76 transport-belt 75,37 S net=iron_plate
+e ~iron_plate/b77 transport-belt 68,37 net=iron_plate
+e ~iron_plate/b78 transport-belt 68,36 net=iron_plate
+e ~iron_plate/b79 transport-belt 68,35 E net=iron_plate
+e ~iron_plate/b80 transport-belt 69,35 E net=iron_plate
+e ~iron_plate/b81 transport-belt 70,35 E net=iron_plate
+e ~iron_plate/b82 transport-belt 71,35 E net=iron_plate
+e ~iron_plate/b83 transport-belt 72,35 E net=iron_plate
+e ~iron_plate/b84 transport-belt 74,35 S net=iron_plate
+e ~iron_plate/b85 transport-belt 74,34 E net=iron_plate
+e ~iron_plate/b86 transport-belt 75,34 E net=iron_plate
+e ~iron_plate/b87 transport-belt 76,34 E net=iron_plate
+e ~iron_plate/b88 transport-belt 77,34 E net=iron_plate
+e ~iron_plate/b89 transport-belt 84,34 E net=iron_plate
+e ~iron_plate/b90 transport-belt 85,34 E net=iron_plate
+e ~iron_plate/b91 transport-belt 86,34 E net=iron_plate
+e ~iron_plate/b92 transport-belt 87,34 E net=iron_plate
+e ~iron_plate/b93 transport-belt 88,34 E net=iron_plate
+e ~iron_plate/b94 transport-belt 89,34 E net=iron_plate
+e ~iron_plate/b95 transport-belt 90,34 E net=iron_plate
+e ~iron_plate/b96 transport-belt 91,34 E net=iron_plate
+e ~iron_plate/b97 transport-belt 92,34 E net=iron_plate
+e ~iron_plate/b98 transport-belt 93,34 E net=iron_plate
+e ~iron_plate/b99 transport-belt 18,51 E net=iron_plate
+e ~iron_plate/b100 transport-belt 19,51 E net=iron_plate
+e ~iron_plate/b101 transport-belt 20,51 net=iron_plate
+e ~iron_plate/b102 transport-belt 20,50 E net=iron_plate
+e ~iron_plate/b103 transport-belt 21,50 E net=iron_plate
+e ~iron_plate/b104 transport-belt 22,50 E net=iron_plate
+e ~iron_plate/b105 transport-belt 23,50 E net=iron_plate
+e ~iron_plate/b106 transport-belt 24,50 E net=iron_plate
+e ~iron_plate/b107 transport-belt 25,50 E net=iron_plate
+e ~iron_plate/b108 transport-belt 26,50 E net=iron_plate
+e ~iron_plate/b109 transport-belt 27,50 E net=iron_plate
+e ~iron_plate/b110 transport-belt 28,50 net=iron_plate
+e ~iron_plate/b111 transport-belt 28,49 net=iron_plate
+e ~iron_plate/b112 transport-belt 28,48 net=iron_plate
+e ~iron_plate/b113 transport-belt 28,47 net=iron_plate
+e ~iron_plate/b114 transport-belt 28,46 net=iron_plate
+e ~iron_plate/b115 transport-belt 28,45 net=iron_plate
+e ~iron_plate/b116 transport-belt 28,44 net=iron_plate
+e ~iron_plate/b117 transport-belt 28,43 net=iron_plate
+e ~iron_plate/b118 transport-belt 28,42 net=iron_plate
+e ~iron_plate/b119 transport-belt 28,41 net=iron_plate
+e ~iron_plate/b120 transport-belt 28,40 net=iron_plate
+e ~iron_plate/b121 transport-belt 28,39 net=iron_plate
+e ~iron_plate/b122 transport-belt 28,38 E net=iron_plate
+e ~iron_plate/b123 transport-belt 29,38 E net=iron_plate
+e ~iron_plate/i0 long-handed-inserter 86,32 S net=iron_plate
+e ~iron_plate/i1 long-handed-inserter 93,32 S net=iron_plate
+e ~iron_plate/s0 splitter 67,38 E net=iron_plate
+e ~iron_plate/s1 splitter 69,38 E net=iron_plate
+e ~iron_plate/s2 splitter 71,38 E net=iron_plate
+e ~iron_plate/s3 splitter 73,35 E net=iron_plate
+e ~iron_plate/u0 underground-belt 24,1 E net=iron_plate ug=in
+e ~iron_plate/u1 underground-belt 29,1 E net=iron_plate ug=out
+e ~iron_plate/u2 underground-belt 47,38 E net=iron_plate ug=in
+e ~iron_plate/u3 underground-belt 52,38 E net=iron_plate ug=out
+e ~iron_plate/u4 underground-belt 70,37 E net=iron_plate ug=in
+e ~iron_plate/u5 underground-belt 74,37 E net=iron_plate ug=out
+e ~iron_plate/u6 underground-belt 74,36 S net=iron_plate ug=in
+e ~iron_plate/u7 underground-belt 74,38 S net=iron_plate ug=out
+e ~iron_plate/u8 underground-belt 78,34 E net=iron_plate ug=in
+e ~iron_plate/u9 underground-belt 83,34 E net=iron_plate ug=out
+e ~steel_plate/b0 transport-belt 13,51 E net=steel_plate
+e ~steel_plate/b1 transport-belt 14,51 E net=steel_plate
+e ~steel_plate/b2 transport-belt 15,51 E net=steel_plate
+e ~steel_plate/b3 transport-belt 22,51 E net=steel_plate
+e ~steel_plate/b4 transport-belt 23,51 E net=steel_plate
+e ~steel_plate/b5 transport-belt 24,51 E net=steel_plate
+e ~steel_plate/b6 transport-belt 25,51 E net=steel_plate
+e ~steel_plate/b7 transport-belt 26,51 E net=steel_plate
+e ~steel_plate/b8 transport-belt 27,51 E net=steel_plate
+e ~steel_plate/b9 transport-belt 28,51 E net=steel_plate
+e ~steel_plate/b10 transport-belt 29,51 E net=steel_plate
+e ~steel_plate/b11 transport-belt 30,51 E net=steel_plate
+e ~steel_plate/b12 transport-belt 31,51 E net=steel_plate
+e ~steel_plate/b13 transport-belt 32,51 E net=steel_plate
+e ~steel_plate/b14 transport-belt 33,51 E net=steel_plate
+e ~steel_plate/b15 transport-belt 34,51 E net=steel_plate
+e ~steel_plate/b16 transport-belt 35,51 E net=steel_plate
+e ~steel_plate/b17 transport-belt 36,51 E net=steel_plate
+e ~steel_plate/b18 transport-belt 37,51 E net=steel_plate
+e ~steel_plate/b19 transport-belt 38,51 E net=steel_plate
+e ~steel_plate/b20 transport-belt 39,51 E net=steel_plate
+e ~steel_plate/b21 transport-belt 40,51 E net=steel_plate
+e ~steel_plate/b22 transport-belt 47,51 E net=steel_plate
+e ~steel_plate/b23 transport-belt 48,51 E net=steel_plate
+e ~steel_plate/b24 transport-belt 49,51 E net=steel_plate
+e ~steel_plate/b25 transport-belt 56,51 E net=steel_plate
+e ~steel_plate/b26 transport-belt 57,51 E net=steel_plate
+e ~steel_plate/b27 transport-belt 58,51 E net=steel_plate
+e ~steel_plate/b28 transport-belt 59,51 E net=steel_plate
+e ~steel_plate/b29 transport-belt 60,51 E net=steel_plate
+e ~steel_plate/b30 transport-belt 61,51 E net=steel_plate
+e ~steel_plate/b31 transport-belt 62,51 E net=steel_plate
+e ~steel_plate/b32 transport-belt 63,51 E net=steel_plate
+e ~steel_plate/b33 transport-belt 64,51 E net=steel_plate
+e ~steel_plate/b34 transport-belt 65,51 E net=steel_plate
+e ~steel_plate/b35 transport-belt 66,51 E net=steel_plate
+e ~steel_plate/b36 transport-belt 67,51 E net=steel_plate
+e ~steel_plate/b37 transport-belt 68,51 E net=steel_plate
+e ~steel_plate/b38 transport-belt 69,51 E net=steel_plate
+e ~steel_plate/b39 transport-belt 70,51 E net=steel_plate
+e ~steel_plate/b40 transport-belt 71,51 E net=steel_plate
+e ~steel_plate/b41 transport-belt 72,51 E net=steel_plate
+e ~steel_plate/b42 transport-belt 73,51 E net=steel_plate
+e ~steel_plate/b43 transport-belt 74,51 E net=steel_plate
+e ~steel_plate/b44 transport-belt 87,51 net=steel_plate
+e ~steel_plate/b45 transport-belt 87,50 net=steel_plate
+e ~steel_plate/b46 transport-belt 87,49 net=steel_plate
+e ~steel_plate/b47 transport-belt 87,48 net=steel_plate
+e ~steel_plate/b48 transport-belt 87,47 net=steel_plate
+e ~steel_plate/b49 transport-belt 87,46 net=steel_plate
+e ~steel_plate/b50 transport-belt 87,45 net=steel_plate
+e ~steel_plate/b51 transport-belt 87,44 net=steel_plate
+e ~steel_plate/b52 transport-belt 87,43 net=steel_plate
+e ~steel_plate/b53 transport-belt 87,42 net=steel_plate
+e ~steel_plate/b54 transport-belt 87,41 net=steel_plate
+e ~steel_plate/b55 transport-belt 87,40 net=steel_plate
+e ~steel_plate/b56 transport-belt 87,39 net=steel_plate
+e ~steel_plate/b57 transport-belt 87,38 E net=steel_plate
+e ~steel_plate/b58 transport-belt 88,38 E net=steel_plate
+e ~steel_plate/b59 transport-belt 89,38 E net=steel_plate
+e ~steel_plate/b60 transport-belt 90,38 S net=steel_plate
+e ~steel_plate/i0 long-handed-inserter 13,53 S net=steel_plate
+e ~steel_plate/u0 underground-belt 16,51 E net=steel_plate ug=in
+e ~steel_plate/u1 underground-belt 21,51 E net=steel_plate ug=out
+e ~steel_plate/u2 underground-belt 41,51 E net=steel_plate ug=in
+e ~steel_plate/u3 underground-belt 46,51 E net=steel_plate ug=out
+e ~steel_plate/u4 underground-belt 50,51 E net=steel_plate ug=in
+e ~steel_plate/u5 underground-belt 55,51 E net=steel_plate ug=out
+e ~steel_plate/u6 underground-belt 75,51 E net=steel_plate ug=in
+e ~steel_plate/u7 underground-belt 80,51 E net=steel_plate ug=out
+e ~steel_plate/u8 underground-belt 81,51 E net=steel_plate ug=in
+e ~steel_plate/u9 underground-belt 86,51 E net=steel_plate ug=out
+e ~stone_brick/b0 transport-belt 61,10 E net=stone_brick
+e ~stone_brick/b1 transport-belt 62,10 E net=stone_brick
+e ~stone_brick/b2 transport-belt 63,10 E net=stone_brick
+e ~stone_brick/b3 transport-belt 64,10 E net=stone_brick
+e ~stone_brick/b4 transport-belt 65,10 E net=stone_brick
+e ~stone_brick/b5 transport-belt 66,10 E net=stone_brick
+e ~stone_brick/b6 transport-belt 67,10 E net=stone_brick
+e ~stone_brick/b7 transport-belt 68,10 E net=stone_brick
+e ~stone_brick/b8 transport-belt 69,10 E net=stone_brick
+e ~stone_brick/b9 transport-belt 70,10 E net=stone_brick
+e ~stone_brick/b10 transport-belt 71,10 E net=stone_brick
+e ~stone_brick/b11 transport-belt 72,10 E net=stone_brick
+e ~stone_brick/b12 transport-belt 73,10 E net=stone_brick
+e ~stone_brick/b13 transport-belt 74,10 E net=stone_brick
+e ~stone_brick/b14 transport-belt 75,10 E net=stone_brick
+e ~stone_brick/b15 transport-belt 76,10 E net=stone_brick
+e ~stone_brick/b16 transport-belt 77,10 E net=stone_brick
+e ~stone_brick/b17 transport-belt 78,10 E net=stone_brick
+e ~stone_brick/b18 transport-belt 79,10 E net=stone_brick
+e ~stone_brick/b19 transport-belt 80,10 E net=stone_brick
+e ~stone_brick/b20 transport-belt 81,10 E net=stone_brick
+e ~stone_brick/b21 transport-belt 88,10 E net=stone_brick
+e ~stone_brick/b22 transport-belt 89,10 E net=stone_brick
+e ~stone_brick/b23 transport-belt 90,10 E net=stone_brick
+e ~stone_brick/b24 transport-belt 91,10 E net=stone_brick
+e ~stone_brick/b25 transport-belt 92,10 E net=stone_brick
+e ~stone_brick/b26 transport-belt 93,10 E net=stone_brick
+e ~stone_brick/b27 transport-belt 94,10 E net=stone_brick
+e ~stone_brick/b28 transport-belt 95,10 E net=stone_brick
+e ~stone_brick/b29 transport-belt 96,10 E net=stone_brick
+e ~stone_brick/b30 transport-belt 97,10 E net=stone_brick
+e ~stone_brick/b31 transport-belt 98,10 E net=stone_brick
+e ~stone_brick/b32 transport-belt 99,10 E net=stone_brick
+e ~stone_brick/b33 transport-belt 100,10 E net=stone_brick
+e ~stone_brick/b34 transport-belt 101,10 E net=stone_brick
+e ~stone_brick/b35 transport-belt 102,10 E net=stone_brick
+e ~stone_brick/b36 transport-belt 103,10 E net=stone_brick
+e ~stone_brick/b37 transport-belt 104,10 E net=stone_brick
+e ~stone_brick/b38 transport-belt 105,10 E net=stone_brick
+e ~stone_brick/b39 transport-belt 106,10 E net=stone_brick
+e ~stone_brick/b40 transport-belt 107,10 E net=stone_brick
+e ~stone_brick/b41 transport-belt 108,10 S net=stone_brick
+e ~stone_brick/b42 transport-belt 108,11 S net=stone_brick
+e ~stone_brick/b43 transport-belt 108,12 S net=stone_brick
+e ~stone_brick/b44 transport-belt 108,13 S net=stone_brick
+e ~stone_brick/b45 transport-belt 108,14 S net=stone_brick
+e ~stone_brick/b46 transport-belt 108,15 S net=stone_brick
+e ~stone_brick/b47 transport-belt 108,16 S net=stone_brick
+e ~stone_brick/b48 transport-belt 108,17 S net=stone_brick
+e ~stone_brick/b49 transport-belt 108,18 S net=stone_brick
+e ~stone_brick/b50 transport-belt 108,19 S net=stone_brick
+e ~stone_brick/b51 transport-belt 108,20 S net=stone_brick
+e ~stone_brick/b52 transport-belt 108,21 S net=stone_brick
+e ~stone_brick/b53 transport-belt 108,22 S net=stone_brick
+e ~stone_brick/b54 transport-belt 108,23 S net=stone_brick
+e ~stone_brick/b55 transport-belt 108,24 S net=stone_brick
+e ~stone_brick/b56 transport-belt 108,25 S net=stone_brick
+e ~stone_brick/b57 transport-belt 108,26 S net=stone_brick
+e ~stone_brick/b58 transport-belt 108,27 S net=stone_brick
+e ~stone_brick/b59 transport-belt 108,28 S net=stone_brick
+e ~stone_brick/b60 transport-belt 108,29 S net=stone_brick
+e ~stone_brick/b61 transport-belt 108,30 S net=stone_brick
+e ~stone_brick/b62 transport-belt 108,31 S net=stone_brick
+e ~stone_brick/b63 transport-belt 108,32 S net=stone_brick
+e ~stone_brick/b64 transport-belt 108,33 S net=stone_brick
+e ~stone_brick/b65 transport-belt 108,34 S net=stone_brick
+e ~stone_brick/b66 transport-belt 108,35 S net=stone_brick
+e ~stone_brick/b67 transport-belt 108,36 S net=stone_brick
+e ~stone_brick/b68 transport-belt 108,37 S net=stone_brick
+e ~stone_brick/b69 transport-belt 108,38 S net=stone_brick
+e ~stone_brick/i0 long-handed-inserter 59,10 W net=stone_brick
+e ~stone_brick/u0 underground-belt 82,10 E net=stone_brick ug=in
+e ~stone_brick/u1 underground-belt 87,10 E net=stone_brick ug=out
+e ~tr_electronic_circuit/b0 transport-belt 416,146 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b1 transport-belt 416,145 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b2 transport-belt 416,138 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b3 transport-belt 416,137 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b4 transport-belt 416,136 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b5 transport-belt 416,135 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b6 transport-belt 416,134 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b7 transport-belt 416,133 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b8 transport-belt 416,132 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b9 transport-belt 416,131 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b10 transport-belt 416,130 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b11 transport-belt 416,129 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b12 transport-belt 416,128 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b13 transport-belt 416,127 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b14 transport-belt 416,126 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b15 transport-belt 416,125 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b16 transport-belt 416,124 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b17 transport-belt 416,123 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b18 transport-belt 416,122 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b19 transport-belt 416,121 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b20 transport-belt 415,121 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b21 transport-belt 414,121 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b22 transport-belt 413,121 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b23 transport-belt 412,121 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b24 transport-belt 411,121 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b25 transport-belt 410,121 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b26 transport-belt 409,121 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b27 transport-belt 408,121 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b28 transport-belt 407,121 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b29 transport-belt 406,121 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b30 transport-belt 405,121 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b31 transport-belt 404,121 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b32 transport-belt 403,121 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b33 transport-belt 402,121 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b34 transport-belt 401,121 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b35 transport-belt 400,121 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b36 transport-belt 398,121 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b37 transport-belt 398,120 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b38 transport-belt 398,119 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b39 transport-belt 398,118 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b40 transport-belt 398,117 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b41 transport-belt 398,116 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b42 transport-belt 398,115 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b43 transport-belt 398,108 E net=tr_electronic_circuit
+e ~tr_electronic_circuit/b44 transport-belt 398,122 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b45 transport-belt 397,122 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b46 transport-belt 396,122 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b47 transport-belt 395,122 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b48 transport-belt 394,122 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b49 transport-belt 393,122 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b50 transport-belt 392,122 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b51 transport-belt 391,122 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b52 transport-belt 390,122 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b53 transport-belt 390,121 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b54 transport-belt 390,107 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b55 transport-belt 389,107 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b56 transport-belt 388,107 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b57 transport-belt 391,107 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b58 transport-belt 391,100 net=tr_electronic_circuit
+e ~tr_electronic_circuit/b59 transport-belt 391,99 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b60 transport-belt 390,99 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b61 transport-belt 389,99 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b62 transport-belt 388,99 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b63 transport-belt 387,99 S net=tr_electronic_circuit
+e ~tr_electronic_circuit/b64 transport-belt 387,106 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b65 transport-belt 380,106 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b66 transport-belt 379,106 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b67 transport-belt 378,106 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/b68 transport-belt 365,106 S net=tr_electronic_circuit
+e ~tr_electronic_circuit/b69 transport-belt 365,107 S net=tr_electronic_circuit
+e ~tr_electronic_circuit/i0 fast-inserter 397,108 E net=tr_electronic_circuit
+e ~tr_electronic_circuit/i1 long-handed-inserter 386,107 E net=tr_electronic_circuit
+e ~tr_electronic_circuit/i2 long-handed-inserter 393,99 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/i3 fast-inserter 375,107 E net=tr_electronic_circuit
+e ~tr_electronic_circuit/i4 fast-inserter 364,107 E net=tr_electronic_circuit
+e ~tr_electronic_circuit/s0 splitter 399,121 W net=tr_electronic_circuit
+e ~tr_electronic_circuit/s1 splitter 391,108 net=tr_electronic_circuit
+e ~tr_electronic_circuit/u0 underground-belt 416,144 net=tr_electronic_circuit ug=in
+e ~tr_electronic_circuit/u1 underground-belt 416,139 net=tr_electronic_circuit ug=out
+e ~tr_electronic_circuit/u2 underground-belt 398,114 net=tr_electronic_circuit ug=in
+e ~tr_electronic_circuit/u3 underground-belt 398,109 net=tr_electronic_circuit ug=out
+e ~tr_electronic_circuit/u4 underground-belt 390,120 net=tr_electronic_circuit ug=in
+e ~tr_electronic_circuit/u5 underground-belt 390,115 net=tr_electronic_circuit ug=out
+e ~tr_electronic_circuit/u6 underground-belt 390,114 net=tr_electronic_circuit ug=in
+e ~tr_electronic_circuit/u7 underground-belt 390,109 net=tr_electronic_circuit ug=out
+e ~tr_electronic_circuit/u8 underground-belt 387,107 W net=tr_electronic_circuit ug=in
+e ~tr_electronic_circuit/u9 underground-belt 382,107 W net=tr_electronic_circuit ug=out
+e ~tr_electronic_circuit/u10 underground-belt 381,107 W net=tr_electronic_circuit ug=in
+e ~tr_electronic_circuit/u11 underground-belt 376,107 W net=tr_electronic_circuit ug=out
+e ~tr_electronic_circuit/u12 underground-belt 391,106 net=tr_electronic_circuit ug=in
+e ~tr_electronic_circuit/u13 underground-belt 391,101 net=tr_electronic_circuit ug=out
+e ~tr_electronic_circuit/u14 underground-belt 387,100 S net=tr_electronic_circuit ug=in
+e ~tr_electronic_circuit/u15 underground-belt 387,105 S net=tr_electronic_circuit ug=out
+e ~tr_electronic_circuit/u16 underground-belt 386,106 W net=tr_electronic_circuit ug=in
+e ~tr_electronic_circuit/u17 underground-belt 381,106 W net=tr_electronic_circuit ug=out
+e ~tr_electronic_circuit/u18 underground-belt 377,106 W net=tr_electronic_circuit ug=in
+e ~tr_electronic_circuit/u19 underground-belt 372,106 W net=tr_electronic_circuit ug=out
+e ~tr_electronic_circuit/u20 underground-belt 371,106 W net=tr_electronic_circuit ug=in
+e ~tr_electronic_circuit/u21 underground-belt 366,106 W net=tr_electronic_circuit ug=out
+e ~tr_iron_gear_wheel/b0 transport-belt 419,143 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b1 transport-belt 419,142 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b2 transport-belt 419,141 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b3 transport-belt 419,140 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b4 transport-belt 419,139 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b5 transport-belt 419,138 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b6 transport-belt 419,137 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b7 transport-belt 419,136 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b8 transport-belt 419,135 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b9 transport-belt 419,134 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b10 transport-belt 419,133 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b11 transport-belt 419,132 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b12 transport-belt 419,131 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b13 transport-belt 419,130 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b14 transport-belt 419,129 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b15 transport-belt 419,128 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b16 transport-belt 419,127 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b17 transport-belt 419,126 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b18 transport-belt 419,125 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b19 transport-belt 419,118 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b20 transport-belt 419,117 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b21 transport-belt 419,116 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b22 transport-belt 419,115 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b23 transport-belt 419,114 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b24 transport-belt 419,113 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b25 transport-belt 419,112 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b26 transport-belt 419,111 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b27 transport-belt 419,110 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b28 transport-belt 419,109 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b29 transport-belt 419,108 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b30 transport-belt 419,107 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b31 transport-belt 418,107 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b32 transport-belt 417,107 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b33 transport-belt 416,107 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b34 transport-belt 415,107 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b35 transport-belt 414,107 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b36 transport-belt 413,107 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b37 transport-belt 412,107 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b38 transport-belt 411,107 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b39 transport-belt 410,107 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b40 transport-belt 409,107 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b41 transport-belt 408,107 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b42 transport-belt 407,107 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b43 transport-belt 406,107 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b44 transport-belt 399,107 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b45 transport-belt 398,107 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b46 transport-belt 398,106 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b47 transport-belt 398,105 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b48 transport-belt 398,104 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b49 transport-belt 398,103 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b50 transport-belt 397,103 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b51 transport-belt 396,103 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b52 transport-belt 396,102 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b53 transport-belt 395,102 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b54 transport-belt 394,102 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b55 transport-belt 393,102 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b56 transport-belt 392,102 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b57 transport-belt 391,102 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b58 transport-belt 390,102 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b59 transport-belt 389,102 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b60 transport-belt 388,102 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b61 transport-belt 387,102 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b62 transport-belt 386,102 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b63 transport-belt 385,102 S net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b64 transport-belt 385,103 S net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b65 transport-belt 385,104 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b66 transport-belt 384,104 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b67 transport-belt 383,104 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b68 transport-belt 382,104 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b69 transport-belt 381,104 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b70 transport-belt 380,104 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b71 transport-belt 379,104 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b72 transport-belt 378,104 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b73 transport-belt 377,104 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b74 transport-belt 376,104 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b75 transport-belt 375,104 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b76 transport-belt 374,104 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b77 transport-belt 373,104 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b78 transport-belt 372,104 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b79 transport-belt 371,104 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b80 transport-belt 370,104 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b81 transport-belt 363,104 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b82 transport-belt 363,103 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b83 transport-belt 363,102 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b84 transport-belt 356,102 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b85 transport-belt 355,102 S net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/b86 transport-belt 355,108 W net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/i0 long-handed-inserter 397,107 E net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/i1 long-handed-inserter 396,100 S net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/i2 long-handed-inserter 385,100 S net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/i3 long-handed-inserter 385,106 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/i4 long-handed-inserter 374,106 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/i5 long-handed-inserter 363,106 net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/i6 long-handed-inserter 363,100 S net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/i7 fast-inserter 342,108 E net=tr_iron_gear_wheel
+e ~tr_iron_gear_wheel/u0 underground-belt 416,143 E net=tr_iron_gear_wheel ug=in
+e ~tr_iron_gear_wheel/u1 underground-belt 418,143 E net=tr_iron_gear_wheel ug=out
+e ~tr_iron_gear_wheel/u2 underground-belt 419,124 net=tr_iron_gear_wheel ug=in
+e ~tr_iron_gear_wheel/u3 underground-belt 419,119 net=tr_iron_gear_wheel ug=out
+e ~tr_iron_gear_wheel/u4 underground-belt 405,107 W net=tr_iron_gear_wheel ug=in
+e ~tr_iron_gear_wheel/u5 underground-belt 400,107 W net=tr_iron_gear_wheel ug=out
+e ~tr_iron_gear_wheel/u6 underground-belt 369,104 W net=tr_iron_gear_wheel ug=in
+e ~tr_iron_gear_wheel/u7 underground-belt 364,104 W net=tr_iron_gear_wheel ug=out
+e ~tr_iron_gear_wheel/u8 underground-belt 362,102 W net=tr_iron_gear_wheel ug=in
+e ~tr_iron_gear_wheel/u9 underground-belt 357,102 W net=tr_iron_gear_wheel ug=out
+e ~tr_iron_gear_wheel/u10 underground-belt 355,103 S net=tr_iron_gear_wheel ug=in
+e ~tr_iron_gear_wheel/u11 underground-belt 355,107 S net=tr_iron_gear_wheel ug=out
+e ~tr_iron_gear_wheel/u12 underground-belt 354,108 W net=tr_iron_gear_wheel ug=in
+e ~tr_iron_gear_wheel/u13 underground-belt 349,108 W net=tr_iron_gear_wheel ug=out
+e ~tr_iron_gear_wheel/u14 underground-belt 348,108 W net=tr_iron_gear_wheel ug=in
+e ~tr_iron_gear_wheel/u15 underground-belt 343,108 W net=tr_iron_gear_wheel ug=out
+e ~tr_steel_plate/b0 transport-belt 416,149 E net=tr_steel_plate
+e ~tr_steel_plate/b1 transport-belt 417,149 net=tr_steel_plate
+e ~tr_steel_plate/b2 transport-belt 417,148 net=tr_steel_plate
+e ~tr_steel_plate/b3 transport-belt 417,147 net=tr_steel_plate
+e ~tr_steel_plate/b4 transport-belt 417,146 net=tr_steel_plate
+e ~tr_steel_plate/b5 transport-belt 417,145 net=tr_steel_plate
+e ~tr_steel_plate/b6 transport-belt 417,144 net=tr_steel_plate
+e ~tr_steel_plate/b7 transport-belt 417,143 net=tr_steel_plate
+e ~tr_steel_plate/b8 transport-belt 417,142 net=tr_steel_plate
+e ~tr_steel_plate/b9 transport-belt 417,141 net=tr_steel_plate
+e ~tr_steel_plate/b10 transport-belt 417,140 net=tr_steel_plate
+e ~tr_steel_plate/b11 transport-belt 417,139 net=tr_steel_plate
+e ~tr_steel_plate/b12 transport-belt 417,138 net=tr_steel_plate
+e ~tr_steel_plate/b13 transport-belt 417,137 net=tr_steel_plate
+e ~tr_steel_plate/b14 transport-belt 417,136 net=tr_steel_plate
+e ~tr_steel_plate/b15 transport-belt 417,135 net=tr_steel_plate
+e ~tr_steel_plate/b16 transport-belt 417,134 net=tr_steel_plate
+e ~tr_steel_plate/b17 transport-belt 417,133 net=tr_steel_plate
+e ~tr_steel_plate/b18 transport-belt 417,132 net=tr_steel_plate
+e ~tr_steel_plate/b19 transport-belt 417,131 net=tr_steel_plate
+e ~tr_steel_plate/b20 transport-belt 417,130 net=tr_steel_plate
+e ~tr_steel_plate/b21 transport-belt 417,129 net=tr_steel_plate
+e ~tr_steel_plate/b22 transport-belt 417,128 net=tr_steel_plate
+e ~tr_steel_plate/b23 transport-belt 417,127 net=tr_steel_plate
+e ~tr_steel_plate/b24 transport-belt 417,126 net=tr_steel_plate
+e ~tr_steel_plate/b25 transport-belt 417,125 net=tr_steel_plate
+e ~tr_steel_plate/b26 transport-belt 417,124 net=tr_steel_plate
+e ~tr_steel_plate/b27 transport-belt 417,123 net=tr_steel_plate
+e ~tr_steel_plate/b28 transport-belt 417,116 net=tr_steel_plate
+e ~tr_steel_plate/b29 transport-belt 417,115 net=tr_steel_plate
+e ~tr_steel_plate/b30 transport-belt 417,114 net=tr_steel_plate
+e ~tr_steel_plate/b31 transport-belt 417,113 net=tr_steel_plate
+e ~tr_steel_plate/b32 transport-belt 417,112 W net=tr_steel_plate
+e ~tr_steel_plate/b33 transport-belt 416,112 W net=tr_steel_plate
+e ~tr_steel_plate/b34 transport-belt 415,112 W net=tr_steel_plate
+e ~tr_steel_plate/b35 transport-belt 414,112 W net=tr_steel_plate
+e ~tr_steel_plate/b36 transport-belt 413,112 W net=tr_steel_plate
+e ~tr_steel_plate/b37 transport-belt 412,112 W net=tr_steel_plate
+e ~tr_steel_plate/b38 transport-belt 411,112 W net=tr_steel_plate
+e ~tr_steel_plate/b39 transport-belt 410,112 W net=tr_steel_plate
+e ~tr_steel_plate/b40 transport-belt 409,112 W net=tr_steel_plate
+e ~tr_steel_plate/b41 transport-belt 402,112 W net=tr_steel_plate
+e ~tr_steel_plate/b42 transport-belt 401,112 W net=tr_steel_plate
+e ~tr_steel_plate/b43 transport-belt 400,112 S net=tr_steel_plate
+e ~tr_steel_plate/b44 transport-belt 400,113 W net=tr_steel_plate
+e ~tr_steel_plate/b45 transport-belt 399,113 W net=tr_steel_plate
+e ~tr_steel_plate/b46 transport-belt 398,113 net=tr_steel_plate
+e ~tr_steel_plate/b47 transport-belt 398,112 net=tr_steel_plate
+e ~tr_steel_plate/b48 transport-belt 398,110 W net=tr_steel_plate
+e ~tr_steel_plate/b49 transport-belt 391,110 W net=tr_steel_plate
+e ~tr_steel_plate/b50 transport-belt 384,110 W net=tr_steel_plate
+e ~tr_steel_plate/b51 transport-belt 377,110 net=tr_steel_plate
+e ~tr_steel_plate/b52 transport-belt 377,109 E net=tr_steel_plate
+e ~tr_steel_plate/b53 transport-belt 399,110 net=tr_steel_plate
+e ~tr_steel_plate/b54 transport-belt 399,109 net=tr_steel_plate
+e ~tr_steel_plate/i0 long-handed-inserter 375,109 E net=tr_steel_plate
+e ~tr_steel_plate/i1 fast-inserter 382,109 W net=tr_steel_plate
+e ~tr_steel_plate/i2 long-handed-inserter 397,109 E net=tr_steel_plate
+e ~tr_steel_plate/s0 splitter 399,111 net=tr_steel_plate
+e ~tr_steel_plate/u0 underground-belt 417,122 net=tr_steel_plate ug=in
+e ~tr_steel_plate/u1 underground-belt 417,117 net=tr_steel_plate ug=out
+e ~tr_steel_plate/u2 underground-belt 408,112 W net=tr_steel_plate ug=in
+e ~tr_steel_plate/u3 underground-belt 403,112 W net=tr_steel_plate ug=out
+e ~tr_steel_plate/u4 underground-belt 397,110 W net=tr_steel_plate ug=in
+e ~tr_steel_plate/u5 underground-belt 392,110 W net=tr_steel_plate ug=out
+e ~tr_steel_plate/u6 underground-belt 390,110 W net=tr_steel_plate ug=in
+e ~tr_steel_plate/u7 underground-belt 385,110 W net=tr_steel_plate ug=out
+e ~tr_steel_plate/u8 underground-belt 383,110 W net=tr_steel_plate ug=in
+e ~tr_steel_plate/u9 underground-belt 378,110 W net=tr_steel_plate ug=out
+e ~tr_steel_plate/u10 underground-belt 378,109 E net=tr_steel_plate ug=in
+e ~tr_steel_plate/u11 underground-belt 381,109 E net=tr_steel_plate ug=out
+e ~tr_stone_brick/b0 transport-belt 416,158 E net=tr_stone_brick
+e ~tr_stone_brick/b1 transport-belt 417,158 net=tr_stone_brick
+e ~tr_stone_brick/b2 transport-belt 417,157 net=tr_stone_brick
+e ~tr_stone_brick/b3 transport-belt 417,156 net=tr_stone_brick
+e ~tr_stone_brick/b4 transport-belt 417,155 net=tr_stone_brick
+e ~tr_stone_brick/b5 transport-belt 417,154 net=tr_stone_brick
+e ~tr_stone_brick/b6 transport-belt 417,153 net=tr_stone_brick
+e ~tr_stone_brick/b7 transport-belt 417,152 net=tr_stone_brick
+e ~tr_stone_brick/b8 transport-belt 417,151 W net=tr_stone_brick
+e ~tr_stone_brick/b9 transport-belt 410,151 W net=tr_stone_brick
+e ~tr_stone_brick/b10 transport-belt 409,151 W net=tr_stone_brick
+e ~tr_stone_brick/b11 transport-belt 408,151 net=tr_stone_brick
+e ~tr_stone_brick/b12 transport-belt 408,138 net=tr_stone_brick
+e ~tr_stone_brick/b13 transport-belt 408,137 net=tr_stone_brick
+e ~tr_stone_brick/b14 transport-belt 408,136 net=tr_stone_brick
+e ~tr_stone_brick/b15 transport-belt 408,135 W net=tr_stone_brick
+e ~tr_stone_brick/b16 transport-belt 407,135 W net=tr_stone_brick
+e ~tr_stone_brick/b17 transport-belt 406,135 W net=tr_stone_brick
+e ~tr_stone_brick/b18 transport-belt 405,135 W net=tr_stone_brick
+e ~tr_stone_brick/b19 transport-belt 404,135 W net=tr_stone_brick
+e ~tr_stone_brick/b20 transport-belt 403,135 W net=tr_stone_brick
+e ~tr_stone_brick/b21 transport-belt 402,135 W net=tr_stone_brick
+e ~tr_stone_brick/b22 transport-belt 401,135 W net=tr_stone_brick
+e ~tr_stone_brick/b23 transport-belt 400,135 W net=tr_stone_brick
+e ~tr_stone_brick/b24 transport-belt 399,135 W net=tr_stone_brick
+e ~tr_stone_brick/b25 transport-belt 398,135 W net=tr_stone_brick
+e ~tr_stone_brick/b26 transport-belt 397,135 W net=tr_stone_brick
+e ~tr_stone_brick/b27 transport-belt 396,135 W net=tr_stone_brick
+e ~tr_stone_brick/b28 transport-belt 395,135 W net=tr_stone_brick
+e ~tr_stone_brick/b29 transport-belt 394,135 W net=tr_stone_brick
+e ~tr_stone_brick/b30 transport-belt 393,135 W net=tr_stone_brick
+e ~tr_stone_brick/b31 transport-belt 392,135 W net=tr_stone_brick
+e ~tr_stone_brick/b32 transport-belt 391,135 W net=tr_stone_brick
+e ~tr_stone_brick/b33 transport-belt 390,135 W net=tr_stone_brick
+e ~tr_stone_brick/b34 transport-belt 389,135 W net=tr_stone_brick
+e ~tr_stone_brick/b35 transport-belt 388,135 net=tr_stone_brick
+e ~tr_stone_brick/b36 transport-belt 388,134 net=tr_stone_brick
+e ~tr_stone_brick/b37 transport-belt 388,133 net=tr_stone_brick
+e ~tr_stone_brick/b38 transport-belt 388,132 net=tr_stone_brick
+e ~tr_stone_brick/b39 transport-belt 388,131 net=tr_stone_brick
+e ~tr_stone_brick/b40 transport-belt 388,130 net=tr_stone_brick
+e ~tr_stone_brick/b41 transport-belt 388,129 net=tr_stone_brick
+e ~tr_stone_brick/b42 transport-belt 388,128 net=tr_stone_brick
+e ~tr_stone_brick/b43 transport-belt 388,127 net=tr_stone_brick
+e ~tr_stone_brick/b44 transport-belt 388,126 net=tr_stone_brick
+e ~tr_stone_brick/b45 transport-belt 388,125 net=tr_stone_brick
+e ~tr_stone_brick/b46 transport-belt 388,124 net=tr_stone_brick
+e ~tr_stone_brick/b47 transport-belt 388,123 net=tr_stone_brick
+e ~tr_stone_brick/b48 transport-belt 388,122 net=tr_stone_brick
+e ~tr_stone_brick/b49 transport-belt 388,121 net=tr_stone_brick
+e ~tr_stone_brick/b50 transport-belt 388,120 net=tr_stone_brick
+e ~tr_stone_brick/b51 transport-belt 388,119 net=tr_stone_brick
+e ~tr_stone_brick/b52 transport-belt 388,118 net=tr_stone_brick
+e ~tr_stone_brick/b53 transport-belt 388,117 net=tr_stone_brick
+e ~tr_stone_brick/b54 transport-belt 388,116 net=tr_stone_brick
+e ~tr_stone_brick/b55 transport-belt 388,109 E net=tr_stone_brick
+e ~tr_stone_brick/i0 long-handed-inserter 386,109 E net=tr_stone_brick
+e ~tr_stone_brick/u0 underground-belt 416,151 W net=tr_stone_brick ug=in
+e ~tr_stone_brick/u1 underground-belt 411,151 W net=tr_stone_brick ug=out
+e ~tr_stone_brick/u2 underground-belt 408,150 net=tr_stone_brick ug=in
+e ~tr_stone_brick/u3 underground-belt 408,145 net=tr_stone_brick ug=out
+e ~tr_stone_brick/u4 underground-belt 408,144 net=tr_stone_brick ug=in
+e ~tr_stone_brick/u5 underground-belt 408,139 net=tr_stone_brick ug=out
+e ~tr_stone_brick/u6 underground-belt 388,115 net=tr_stone_brick ug=in
+e ~tr_stone_brick/u7 underground-belt 388,110 net=tr_stone_brick ug=out
+e ~x_assembling_machine_1/b0 transport-belt 363,116 E net=x_assembling_machine_1
+e ~x_assembling_machine_1/b1 transport-belt 382,116 S net=x_assembling_machine_1
+e ~x_assembling_machine_1/b2 transport-belt 382,117 S net=x_assembling_machine_1
+e ~x_assembling_machine_1/b3 transport-belt 382,118 S net=x_assembling_machine_1
+e ~x_assembling_machine_1/i0 fast-inserter 383,118 W net=x_assembling_machine_1 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"assembling-machine-1"},"comparator":"<","constant":11}'
+e ~x_assembling_machine_1/i1 fast-inserter 363,110 net=x_assembling_machine_1
+e ~x_assembling_machine_1/u0 underground-belt 363,111 S net=x_assembling_machine_1 ug=in
+e ~x_assembling_machine_1/u1 underground-belt 363,115 S net=x_assembling_machine_1 ug=out
+e ~x_assembling_machine_1/u2 underground-belt 364,116 E net=x_assembling_machine_1 ug=in
+e ~x_assembling_machine_1/u3 underground-belt 369,116 E net=x_assembling_machine_1 ug=out
+e ~x_assembling_machine_1/u4 underground-belt 370,116 E net=x_assembling_machine_1 ug=in
+e ~x_assembling_machine_1/u5 underground-belt 375,116 E net=x_assembling_machine_1 ug=out
+e ~x_assembling_machine_1/u6 underground-belt 376,116 E net=x_assembling_machine_1 ug=in
+e ~x_assembling_machine_1/u7 underground-belt 381,116 E net=x_assembling_machine_1 ug=out
+e ~x_boiler/i0 fast-inserter 373,117 net=x_boiler connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"boiler"},"comparator":"<","constant":43}'
+e ~x_boiler/i1 fast-inserter 373,100 net=x_boiler
+e ~x_boiler/u0 underground-belt 373,101 S net=x_boiler ug=in
+e ~x_boiler/u1 underground-belt 373,105 S net=x_boiler ug=out
+e ~x_boiler/u2 underground-belt 373,106 S net=x_boiler ug=in
+e ~x_boiler/u3 underground-belt 373,110 S net=x_boiler ug=out
+e ~x_boiler/u4 underground-belt 373,111 S net=x_boiler ug=in
+e ~x_boiler/u5 underground-belt 373,116 S net=x_boiler ug=out
+e ~x_burner_inserter/b0 transport-belt 379,99 S net=x_burner_inserter
+e ~x_burner_inserter/b1 transport-belt 379,100 S net=x_burner_inserter
+e ~x_burner_inserter/b2 transport-belt 379,101 S net=x_burner_inserter
+e ~x_burner_inserter/b3 transport-belt 379,108 S net=x_burner_inserter
+e ~x_burner_inserter/b4 transport-belt 379,109 S net=x_burner_inserter
+e ~x_burner_inserter/b5 transport-belt 379,110 S net=x_burner_inserter
+e ~x_burner_inserter/b6 transport-belt 379,117 S net=x_burner_inserter
+e ~x_burner_inserter/b7 transport-belt 379,118 W net=x_burner_inserter
+e ~x_burner_inserter/b8 transport-belt 378,118 W net=x_burner_inserter
+e ~x_burner_inserter/b9 transport-belt 377,118 W net=x_burner_inserter
+e ~x_burner_inserter/i0 long-handed-inserter 375,118 E net=x_burner_inserter connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"burner-inserter"},"comparator":"<","constant":43}'
+e ~x_burner_inserter/i1 long-handed-inserter 381,99 E net=x_burner_inserter
+e ~x_burner_inserter/u0 underground-belt 379,102 S net=x_burner_inserter ug=in
+e ~x_burner_inserter/u1 underground-belt 379,107 S net=x_burner_inserter ug=out
+e ~x_burner_inserter/u2 underground-belt 379,111 S net=x_burner_inserter ug=in
+e ~x_burner_inserter/u3 underground-belt 379,116 S net=x_burner_inserter ug=out
+e ~x_chemical_plant/b0 transport-belt 374,117 S net=x_chemical_plant
+e ~x_chemical_plant/b1 transport-belt 374,118 S net=x_chemical_plant
+e ~x_chemical_plant/b2 transport-belt 374,119 S net=x_chemical_plant
+e ~x_chemical_plant/b3 transport-belt 374,120 E net=x_chemical_plant
+e ~x_chemical_plant/b4 transport-belt 375,120 E net=x_chemical_plant
+e ~x_chemical_plant/b5 transport-belt 376,120 E net=x_chemical_plant
+e ~x_chemical_plant/b6 transport-belt 377,120 E net=x_chemical_plant
+e ~x_chemical_plant/b7 transport-belt 378,120 E net=x_chemical_plant
+e ~x_chemical_plant/b8 transport-belt 379,120 E net=x_chemical_plant
+e ~x_chemical_plant/b9 transport-belt 380,120 E net=x_chemical_plant
+e ~x_chemical_plant/b10 transport-belt 381,120 E net=x_chemical_plant
+e ~x_chemical_plant/b11 transport-belt 382,120 E net=x_chemical_plant
+e ~x_chemical_plant/b12 transport-belt 383,120 E net=x_chemical_plant
+e ~x_chemical_plant/b13 transport-belt 384,120 E net=x_chemical_plant
+e ~x_chemical_plant/b14 transport-belt 385,120 E net=x_chemical_plant
+e ~x_chemical_plant/b15 transport-belt 386,120 E net=x_chemical_plant
+e ~x_chemical_plant/b16 transport-belt 393,120 E net=x_chemical_plant
+e ~x_chemical_plant/b17 transport-belt 394,120 E net=x_chemical_plant
+e ~x_chemical_plant/b18 transport-belt 395,120 E net=x_chemical_plant
+e ~x_chemical_plant/i0 fast-inserter 395,119 S net=x_chemical_plant connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"chemical-plant"},"comparator":"<","constant":2}'
+e ~x_chemical_plant/i1 fast-inserter 374,110 net=x_chemical_plant
+e ~x_chemical_plant/u0 underground-belt 374,111 S net=x_chemical_plant ug=in
+e ~x_chemical_plant/u1 underground-belt 374,116 S net=x_chemical_plant ug=out
+e ~x_chemical_plant/u2 underground-belt 387,120 E net=x_chemical_plant ug=in
+e ~x_chemical_plant/u3 underground-belt 392,120 E net=x_chemical_plant ug=out
+e ~x_firearm_magazine/b0 transport-belt 350,123 W net=x_firearm_magazine
+e ~x_firearm_magazine/b1 transport-belt 349,123 W net=x_firearm_magazine
+e ~x_firearm_magazine/b2 transport-belt 348,123 W net=x_firearm_magazine
+e ~x_firearm_magazine/b3 transport-belt 347,123 W net=x_firearm_magazine
+e ~x_firearm_magazine/b4 transport-belt 340,123 S net=x_firearm_magazine
+e ~x_firearm_magazine/b5 transport-belt 340,124 S net=x_firearm_magazine
+e ~x_firearm_magazine/i0 long-handed-inserter 340,126 net=x_firearm_magazine connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":1000}'
+e ~x_firearm_magazine/i1 long-handed-inserter 340,121 net=x_firearm_magazine
+e ~x_firearm_magazine/i2 long-handed-inserter 350,121 net=x_firearm_magazine
+e ~x_firearm_magazine/u0 underground-belt 346,123 W net=x_firearm_magazine ug=in
+e ~x_firearm_magazine/u1 underground-belt 341,123 W net=x_firearm_magazine ug=out
+e ~x_inserter/b0 transport-belt 390,98 W net=x_inserter
+e ~x_inserter/b1 transport-belt 389,98 W net=x_inserter
+e ~x_inserter/b2 transport-belt 388,98 W net=x_inserter
+e ~x_inserter/b3 transport-belt 387,98 W net=x_inserter
+e ~x_inserter/b4 transport-belt 380,98 W net=x_inserter
+e ~x_inserter/b5 transport-belt 379,98 W net=x_inserter
+e ~x_inserter/b6 transport-belt 378,98 W net=x_inserter
+e ~x_inserter/b7 transport-belt 377,98 W net=x_inserter
+e ~x_inserter/b8 transport-belt 376,98 W net=x_inserter
+e ~x_inserter/b9 transport-belt 369,98 W net=x_inserter
+e ~x_inserter/b10 transport-belt 368,98 W net=x_inserter
+e ~x_inserter/b11 transport-belt 367,98 W net=x_inserter
+e ~x_inserter/b12 transport-belt 366,98 W net=x_inserter
+e ~x_inserter/b13 transport-belt 365,98 W net=x_inserter
+e ~x_inserter/b14 transport-belt 358,98 W net=x_inserter
+e ~x_inserter/b15 transport-belt 357,98 W net=x_inserter
+e ~x_inserter/b16 transport-belt 356,98 W net=x_inserter
+e ~x_inserter/b17 transport-belt 355,98 W net=x_inserter
+e ~x_inserter/b18 transport-belt 354,98 W net=x_inserter
+e ~x_inserter/b19 transport-belt 347,98 W net=x_inserter
+e ~x_inserter/b20 transport-belt 346,98 W net=x_inserter
+e ~x_inserter/b21 transport-belt 345,98 W net=x_inserter
+e ~x_inserter/b22 transport-belt 344,98 S net=x_inserter
+e ~x_inserter/b23 transport-belt 344,99 S net=x_inserter
+e ~x_inserter/b24 transport-belt 344,100 S net=x_inserter
+e ~x_inserter/b25 transport-belt 344,107 S net=x_inserter
+e ~x_inserter/b26 transport-belt 344,108 S net=x_inserter
+e ~x_inserter/b27 transport-belt 344,109 S net=x_inserter
+e ~x_inserter/b28 transport-belt 344,110 S net=x_inserter
+e ~x_inserter/b29 transport-belt 344,111 S net=x_inserter
+e ~x_inserter/b30 transport-belt 344,118 S net=x_inserter
+e ~x_inserter/b31 transport-belt 344,119 S net=x_inserter
+e ~x_inserter/b32 transport-belt 344,120 S net=x_inserter
+e ~x_inserter/b33 transport-belt 344,121 S net=x_inserter
+e ~x_inserter/b34 transport-belt 344,122 S net=x_inserter
+e ~x_inserter/b35 transport-belt 344,123 S net=x_inserter
+e ~x_inserter/b36 transport-belt 344,124 S net=x_inserter
+e ~x_inserter/b37 transport-belt 344,125 S net=x_inserter
+e ~x_inserter/b38 transport-belt 344,126 S net=x_inserter
+e ~x_inserter/b39 transport-belt 344,127 S net=x_inserter
+e ~x_inserter/b40 transport-belt 344,128 S net=x_inserter
+e ~x_inserter/b41 transport-belt 344,129 S net=x_inserter
+e ~x_inserter/b42 transport-belt 344,130 E net=x_inserter
+e ~x_inserter/b43 transport-belt 345,130 E net=x_inserter
+e ~x_inserter/b44 transport-belt 346,130 E net=x_inserter
+e ~x_inserter/b45 transport-belt 347,130 E net=x_inserter
+e ~x_inserter/b46 transport-belt 348,130 E net=x_inserter
+e ~x_inserter/b47 transport-belt 349,130 E net=x_inserter
+e ~x_inserter/b48 transport-belt 350,130 E net=x_inserter
+e ~x_inserter/b49 transport-belt 351,130 E net=x_inserter
+e ~x_inserter/i0 long-handed-inserter 342,107 E net=x_inserter
+e ~x_inserter/i1 fast-inserter 351,129 S net=x_inserter connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"inserter"},"comparator":"<","constant":48}'
+e ~x_inserter/i2 long-handed-inserter 392,98 E net=x_inserter
+e ~x_inserter/u0 underground-belt 386,98 W net=x_inserter ug=in
+e ~x_inserter/u1 underground-belt 381,98 W net=x_inserter ug=out
+e ~x_inserter/u2 underground-belt 375,98 W net=x_inserter ug=in
+e ~x_inserter/u3 underground-belt 370,98 W net=x_inserter ug=out
+e ~x_inserter/u4 underground-belt 364,98 W net=x_inserter ug=in
+e ~x_inserter/u5 underground-belt 359,98 W net=x_inserter ug=out
+e ~x_inserter/u6 underground-belt 353,98 W net=x_inserter ug=in
+e ~x_inserter/u7 underground-belt 348,98 W net=x_inserter ug=out
+e ~x_inserter/u8 underground-belt 344,101 S net=x_inserter ug=in
+e ~x_inserter/u9 underground-belt 344,106 S net=x_inserter ug=out
+e ~x_inserter/u10 underground-belt 344,112 S net=x_inserter ug=in
+e ~x_inserter/u11 underground-belt 344,117 S net=x_inserter ug=out
+e ~x_iron_chest/b0 transport-belt 361,123 W net=x_iron_chest
+e ~x_iron_chest/b1 transport-belt 360,123 W net=x_iron_chest
+e ~x_iron_chest/b2 transport-belt 359,123 W net=x_iron_chest
+e ~x_iron_chest/b3 transport-belt 358,123 W net=x_iron_chest
+e ~x_iron_chest/b4 transport-belt 357,123 W net=x_iron_chest
+e ~x_iron_chest/b5 transport-belt 356,123 W net=x_iron_chest
+e ~x_iron_chest/b6 transport-belt 355,123 W net=x_iron_chest
+e ~x_iron_chest/b7 transport-belt 354,123 W net=x_iron_chest
+e ~x_iron_chest/b8 transport-belt 353,123 W net=x_iron_chest
+e ~x_iron_chest/b9 transport-belt 352,123 W net=x_iron_chest
+e ~x_iron_chest/b10 transport-belt 351,123 S net=x_iron_chest
+e ~x_iron_chest/b11 transport-belt 351,124 S net=x_iron_chest
+e ~x_iron_chest/i0 long-handed-inserter 351,126 net=x_iron_chest connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-chest"},"comparator":"<","constant":14}'
+e ~x_iron_chest/i1 long-handed-inserter 361,121 net=x_iron_chest
+e ~x_long_handed_inserter/b0 transport-belt 345,109 S net=x_long_handed_inserter
+e ~x_long_handed_inserter/b1 transport-belt 345,110 S net=x_long_handed_inserter
+e ~x_long_handed_inserter/b2 transport-belt 345,111 S net=x_long_handed_inserter
+e ~x_long_handed_inserter/b3 transport-belt 345,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b4 transport-belt 346,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b5 transport-belt 347,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b6 transport-belt 348,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b7 transport-belt 355,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b8 transport-belt 356,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b9 transport-belt 357,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b10 transport-belt 358,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b11 transport-belt 371,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b12 transport-belt 372,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b13 transport-belt 373,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b14 transport-belt 374,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b15 transport-belt 375,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b16 transport-belt 376,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b17 transport-belt 377,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b18 transport-belt 378,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b19 transport-belt 379,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b20 transport-belt 380,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b21 transport-belt 381,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b22 transport-belt 382,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b23 transport-belt 383,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b24 transport-belt 384,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b25 transport-belt 385,112 E net=x_long_handed_inserter
+e ~x_long_handed_inserter/b26 transport-belt 386,112 S net=x_long_handed_inserter
+e ~x_long_handed_inserter/b27 transport-belt 386,113 S net=x_long_handed_inserter
+e ~x_long_handed_inserter/b28 transport-belt 386,114 S net=x_long_handed_inserter
+e ~x_long_handed_inserter/b29 transport-belt 386,115 S net=x_long_handed_inserter
+e ~x_long_handed_inserter/b30 transport-belt 386,116 S net=x_long_handed_inserter
+e ~x_long_handed_inserter/b31 transport-belt 386,117 S net=x_long_handed_inserter
+e ~x_long_handed_inserter/b32 transport-belt 386,118 S net=x_long_handed_inserter
+e ~x_long_handed_inserter/i0 fast-inserter 385,118 E net=x_long_handed_inserter connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"long-handed-inserter"},"comparator":"<","constant":19}'
+e ~x_long_handed_inserter/i1 long-handed-inserter 343,109 W net=x_long_handed_inserter
+e ~x_long_handed_inserter/u0 underground-belt 349,112 E net=x_long_handed_inserter ug=in
+e ~x_long_handed_inserter/u1 underground-belt 354,112 E net=x_long_handed_inserter ug=out
+e ~x_long_handed_inserter/u2 underground-belt 359,112 E net=x_long_handed_inserter ug=in
+e ~x_long_handed_inserter/u3 underground-belt 364,112 E net=x_long_handed_inserter ug=out
+e ~x_long_handed_inserter/u4 underground-belt 365,112 E net=x_long_handed_inserter ug=in
+e ~x_long_handed_inserter/u5 underground-belt 370,112 E net=x_long_handed_inserter ug=out
+e ~x_oil_refinery/b0 transport-belt 391,113 S net=x_oil_refinery
+e ~x_oil_refinery/b1 transport-belt 391,114 S net=x_oil_refinery
+e ~x_oil_refinery/b2 transport-belt 391,115 S net=x_oil_refinery
+e ~x_oil_refinery/b3 transport-belt 391,116 S net=x_oil_refinery
+e ~x_oil_refinery/b4 transport-belt 391,117 S net=x_oil_refinery
+e ~x_oil_refinery/b5 transport-belt 391,118 S net=x_oil_refinery
+e ~x_oil_refinery/i0 long-handed-inserter 393,118 W net=x_oil_refinery connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"oil-refinery"},"comparator":"<","constant":2}'
+e ~x_oil_refinery/i1 long-handed-inserter 385,111 net=x_oil_refinery
+e ~x_oil_refinery/u0 underground-belt 385,113 E net=x_oil_refinery ug=in
+e ~x_oil_refinery/u1 underground-belt 390,113 E net=x_oil_refinery ug=out
+e ~x_pipe/b0 transport-belt 341,103 E net=x_pipe
+e ~x_pipe/b1 transport-belt 342,103 E net=x_pipe
+e ~x_pipe/b2 transport-belt 343,103 E net=x_pipe
+e ~x_pipe/b3 transport-belt 344,103 E net=x_pipe
+e ~x_pipe/b4 transport-belt 345,103 E net=x_pipe
+e ~x_pipe/b5 transport-belt 346,103 E net=x_pipe
+e ~x_pipe/b6 transport-belt 347,103 E net=x_pipe
+e ~x_pipe/b7 transport-belt 348,103 E net=x_pipe
+e ~x_pipe/b8 transport-belt 349,103 E net=extra_iron|x_pipe
+e ~x_pipe/b9 transport-belt 350,103 S net=extra_iron|x_pipe
+e ~x_pipe/b10 transport-belt 350,104 E net=extra_iron|x_pipe
+e ~x_pipe/b11 transport-belt 351,104 E net=extra_iron|x_pipe
+e ~x_pipe/b12 transport-belt 352,104 E net=extra_iron|x_pipe
+e ~x_pipe/b13 transport-belt 353,104 E net=extra_iron|x_pipe
+e ~x_pipe/b14 transport-belt 354,104 E net=extra_iron|x_pipe
+e ~x_pipe/b15 transport-belt 355,104 E net=extra_iron|x_pipe
+e ~x_pipe/b16 transport-belt 356,104 E net=extra_iron|x_pipe
+e ~x_pipe/b17 transport-belt 357,104 E net=extra_iron|x_pipe
+e ~x_pipe/b18 transport-belt 358,104 E net=extra_iron|x_pipe
+e ~x_pipe/b19 transport-belt 359,104 E net=extra_iron|x_pipe
+e ~x_pipe/b20 transport-belt 361,104 net=extra_iron|x_pipe
+e ~x_pipe/b21 transport-belt 361,103 net=extra_iron|x_pipe
+e ~x_pipe/b22 transport-belt 361,102 net=extra_iron|x_pipe
+e ~x_pipe/b23 transport-belt 361,101 E net=extra_iron|x_pipe
+e ~x_pipe/b24 transport-belt 362,101 E net=extra_iron|x_pipe
+e ~x_pipe/b25 transport-belt 369,101 net=extra_iron|x_pipe
+e ~x_pipe/b26 transport-belt 369,100 net=extra_iron|x_pipe
+e ~x_pipe/b27 transport-belt 369,99 E net=extra_iron|x_pipe
+e ~x_pipe/b28 transport-belt 370,99 S net=extra_iron|x_pipe
+e ~x_pipe/b29 transport-belt 370,100 S net=extra_iron|x_pipe
+e ~x_pipe/b30 transport-belt 370,107 S net=extra_iron|x_pipe
+e ~x_pipe/b31 transport-belt 370,108 E net=extra_iron|x_pipe
+e ~x_pipe/b32 transport-belt 361,105 E net=extra_iron|x_pipe
+e ~x_pipe/b33 transport-belt 362,105 E net=extra_iron|x_pipe
+e ~x_pipe/b34 transport-belt 363,105 E net=extra_iron|x_pipe
+e ~x_pipe/b35 transport-belt 364,105 E net=extra_iron|x_pipe
+e ~x_pipe/b36 transport-belt 371,105 E net=extra_iron|x_pipe
+e ~x_pipe/b37 transport-belt 378,105 E net=extra_iron|x_pipe
+e ~x_pipe/b38 transport-belt 379,105 E net=extra_iron|x_pipe
+e ~x_pipe/b39 transport-belt 380,105 E net=extra_iron|x_pipe
+e ~x_pipe/b40 transport-belt 381,105 E net=extra_iron|x_pipe
+e ~x_pipe/b41 transport-belt 382,105 E net=extra_iron|x_pipe
+e ~x_pipe/b42 transport-belt 389,105 E net=extra_iron|x_pipe
+e ~x_pipe/b43 transport-belt 390,105 E net=extra_iron|x_pipe
+e ~x_pipe/b44 transport-belt 391,105 E net=extra_iron|x_pipe
+e ~x_pipe/b45 transport-belt 392,105 E net=extra_iron|x_pipe
+e ~x_pipe/b46 transport-belt 393,105 E net=extra_iron|x_pipe
+e ~x_pipe/b47 transport-belt 394,105 E net=extra_iron|x_pipe
+e ~x_pipe/i0 long-handed-inserter 350,106 net=x_pipe+extra_iron
+e ~x_pipe/i1 long-handed-inserter 361,100 S net=x_pipe+extra_iron
+e ~x_pipe/i2 long-handed-inserter 371,99 W net=x_pipe
+e ~x_pipe/i3 fast-inserter 371,107 W net=x_pipe
+e ~x_pipe/i4 fast-inserter 382,108 W net=x_pipe
+e ~x_pipe/i5 fast-inserter 394,106 net=x_pipe
+e ~x_pipe/i6 long-handed-inserter 341,101 net=x_pipe
+e ~x_pipe/i7 long-handed-inserter 350,101 net=x_pipe
+e ~x_pipe/s0 splitter 360,105 E net=extra_iron|x_pipe
+e ~x_pipe/u0 underground-belt 363,101 E net=extra_iron|x_pipe ug=in
+e ~x_pipe/u1 underground-belt 368,101 E net=extra_iron|x_pipe ug=out
+e ~x_pipe/u2 underground-belt 370,101 S net=extra_iron|x_pipe ug=in
+e ~x_pipe/u3 underground-belt 370,106 S net=extra_iron|x_pipe ug=out
+e ~x_pipe/u4 underground-belt 371,108 E net=extra_iron|x_pipe ug=in
+e ~x_pipe/u5 underground-belt 376,108 E net=extra_iron|x_pipe ug=out
+e ~x_pipe/u6 underground-belt 377,108 E net=extra_iron|x_pipe ug=in
+e ~x_pipe/u7 underground-belt 381,108 E net=extra_iron|x_pipe ug=out
+e ~x_pipe/u8 underground-belt 365,105 E net=extra_iron|x_pipe ug=in
+e ~x_pipe/u9 underground-belt 370,105 E net=extra_iron|x_pipe ug=out
+e ~x_pipe/u10 underground-belt 372,105 E net=extra_iron|x_pipe ug=in
+e ~x_pipe/u11 underground-belt 377,105 E net=extra_iron|x_pipe ug=out
+e ~x_pipe/u12 underground-belt 383,105 E net=extra_iron|x_pipe ug=in
+e ~x_pipe/u13 underground-belt 388,105 E net=extra_iron|x_pipe ug=out
+e ~x_pipe_to_ground/b0 transport-belt 352,113 E net=x_pipe_to_ground
+e ~x_pipe_to_ground/b1 transport-belt 353,113 E net=x_pipe_to_ground
+e ~x_pipe_to_ground/b2 transport-belt 354,113 E net=x_pipe_to_ground
+e ~x_pipe_to_ground/b3 transport-belt 355,113 E net=x_pipe_to_ground
+e ~x_pipe_to_ground/b4 transport-belt 356,113 E net=x_pipe_to_ground
+e ~x_pipe_to_ground/b5 transport-belt 357,113 E net=x_pipe_to_ground
+e ~x_pipe_to_ground/b6 transport-belt 358,113 E net=x_pipe_to_ground
+e ~x_pipe_to_ground/b7 transport-belt 371,113 E net=x_pipe_to_ground
+e ~x_pipe_to_ground/b8 transport-belt 372,113 E net=x_pipe_to_ground
+e ~x_pipe_to_ground/b9 transport-belt 373,113 E net=x_pipe_to_ground
+e ~x_pipe_to_ground/b10 transport-belt 374,113 E net=x_pipe_to_ground
+e ~x_pipe_to_ground/b11 transport-belt 375,113 E net=x_pipe_to_ground
+e ~x_pipe_to_ground/b12 transport-belt 376,113 E net=x_pipe_to_ground
+e ~x_pipe_to_ground/b13 transport-belt 377,113 E net=x_pipe_to_ground
+e ~x_pipe_to_ground/b14 transport-belt 378,113 E net=x_pipe_to_ground
+e ~x_pipe_to_ground/b15 transport-belt 379,113 E net=x_pipe_to_ground
+e ~x_pipe_to_ground/b16 transport-belt 380,113 E net=x_pipe_to_ground
+e ~x_pipe_to_ground/b17 transport-belt 381,113 E net=x_pipe_to_ground
+e ~x_pipe_to_ground/b18 transport-belt 382,113 E net=x_pipe_to_ground
+e ~x_pipe_to_ground/b19 transport-belt 383,113 E net=x_pipe_to_ground
+e ~x_pipe_to_ground/b20 transport-belt 384,113 S net=x_pipe_to_ground
+e ~x_pipe_to_ground/b21 transport-belt 384,114 S net=x_pipe_to_ground
+e ~x_pipe_to_ground/i0 long-handed-inserter 384,116 net=x_pipe_to_ground connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pipe-to-ground"},"comparator":"<","constant":46}'
+e ~x_pipe_to_ground/i1 long-handed-inserter 352,111 net=x_pipe_to_ground
+e ~x_pipe_to_ground/u0 underground-belt 359,113 E net=x_pipe_to_ground ug=in
+e ~x_pipe_to_ground/u1 underground-belt 364,113 E net=x_pipe_to_ground ug=out
+e ~x_pipe_to_ground/u2 underground-belt 365,113 E net=x_pipe_to_ground ug=in
+e ~x_pipe_to_ground/u3 underground-belt 370,113 E net=x_pipe_to_ground ug=out
+e ~x_pumpjack/b0 transport-belt 396,112 E net=x_pumpjack
+e ~x_pumpjack/b1 transport-belt 397,112 S net=x_pumpjack
+e ~x_pumpjack/b2 transport-belt 397,113 S net=x_pumpjack
+e ~x_pumpjack/b3 transport-belt 397,114 S net=x_pumpjack
+e ~x_pumpjack/b4 transport-belt 397,115 S net=x_pumpjack
+e ~x_pumpjack/b5 transport-belt 397,116 S net=x_pumpjack
+e ~x_pumpjack/b6 transport-belt 397,117 S net=x_pumpjack
+e ~x_pumpjack/b7 transport-belt 397,118 S net=x_pumpjack
+e ~x_pumpjack/i0 fast-inserter 396,118 E net=x_pumpjack connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pumpjack"},"comparator":"<","constant":3}'
+e ~x_pumpjack/i1 long-handed-inserter 396,110 net=x_pumpjack
+e ~x_steam_engine/b0 transport-belt 366,116 S net=x_steam_engine
+e ~x_steam_engine/b1 transport-belt 366,117 S net=x_steam_engine
+e ~x_steam_engine/b2 transport-belt 366,118 E net=x_steam_engine
+e ~x_steam_engine/b3 transport-belt 367,118 E net=x_steam_engine
+e ~x_steam_engine/b4 transport-belt 368,118 E net=x_steam_engine
+e ~x_steam_engine/b5 transport-belt 369,118 E net=x_steam_engine
+e ~x_steam_engine/i0 long-handed-inserter 371,118 W net=x_steam_engine connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steam-engine"},"comparator":"<","constant":86}'
+e ~x_steam_engine/i1 long-handed-inserter 364,99 W net=x_steam_engine
+e ~x_steam_engine/u0 underground-belt 366,99 S net=x_steam_engine ug=in
+e ~x_steam_engine/u1 underground-belt 366,104 S net=x_steam_engine ug=out
+e ~x_steam_engine/u2 underground-belt 366,105 S net=x_steam_engine ug=in
+e ~x_steam_engine/u3 underground-belt 366,109 S net=x_steam_engine ug=out
+e ~x_steam_engine/u4 underground-belt 366,110 S net=x_steam_engine ug=in
+e ~x_steam_engine/u5 underground-belt 366,115 S net=x_steam_engine ug=out
+e ~x_stone_furnace/b0 transport-belt 366,128 E net=x_stone_furnace
+e ~x_stone_furnace/b1 transport-belt 367,128 E net=x_stone_furnace
+e ~x_stone_furnace/b2 transport-belt 368,128 net=x_stone_furnace
+e ~x_stone_furnace/b3 transport-belt 368,127 net=x_stone_furnace
+e ~x_stone_furnace/b4 transport-belt 368,126 net=x_stone_furnace
+e ~x_stone_furnace/b5 transport-belt 368,125 net=x_stone_furnace
+e ~x_stone_furnace/b6 transport-belt 368,124 net=x_stone_furnace
+e ~x_stone_furnace/b7 transport-belt 368,123 net=x_stone_furnace
+e ~x_stone_furnace/b8 transport-belt 368,122 net=x_stone_furnace
+e ~x_stone_furnace/b9 transport-belt 368,121 net=x_stone_furnace
+e ~x_stone_furnace/b10 transport-belt 368,108 net=x_stone_furnace
+e ~x_stone_furnace/b11 transport-belt 368,107 net=x_stone_furnace
+e ~x_stone_furnace/b12 transport-belt 368,106 net=x_stone_furnace
+e ~x_stone_furnace/b13 transport-belt 368,105 net=x_stone_furnace
+e ~x_stone_furnace/b14 transport-belt 368,104 net=x_stone_furnace
+e ~x_stone_furnace/b15 transport-belt 368,103 net=x_stone_furnace
+e ~x_stone_furnace/b16 transport-belt 368,102 E net=x_stone_furnace
+e ~x_stone_furnace/b17 transport-belt 369,102 E net=x_stone_furnace
+e ~x_stone_furnace/b18 transport-belt 370,102 E net=x_stone_furnace
+e ~x_stone_furnace/b19 transport-belt 371,102 E net=x_stone_furnace
+e ~x_stone_furnace/b20 transport-belt 372,102 E net=x_stone_furnace
+e ~x_stone_furnace/i0 long-handed-inserter 372,100 S net=x_stone_furnace
+e ~x_stone_furnace/i1 long-handed-inserter 364,128 W net=x_stone_furnace
+e ~x_stone_furnace/u0 underground-belt 368,120 net=x_stone_furnace ug=in
+e ~x_stone_furnace/u1 underground-belt 368,115 net=x_stone_furnace ug=out
+e ~x_stone_furnace/u2 underground-belt 368,114 net=x_stone_furnace ug=in
+e ~x_stone_furnace/u3 underground-belt 368,109 net=x_stone_furnace ug=out

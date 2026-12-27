@@ -1,0 +1,3801 @@
+fkp 3 works
+e +power/p0 medium-electric-pole 159,43 power=0
+e +power/p12 medium-electric-pole 388,165 power=0
+e +power/p22 medium-electric-pole 172,178 power=0
+e +power/p29 medium-electric-pole 162,51 power=0
+e +power/p30 medium-electric-pole 166,59 power=0
+e +power/p31 medium-electric-pole 170,67 power=0
+e +power/p32 medium-electric-pole 174,75 power=0
+e +power/p33 medium-electric-pole 178,83 power=0
+e +power/p34 medium-electric-pole 182,91 power=0
+e +power/p35 medium-electric-pole 186,99 power=0
+e +power/p36 medium-electric-pole 186,108 power=0
+e +power/p37 medium-electric-pole 190,116 power=0
+e +power/p38 medium-electric-pole 190,125 power=0
+e +power/p39 medium-electric-pole 190,134 power=0
+e +power/p40 medium-electric-pole 188,142 power=0
+e +power/p41 medium-electric-pole 188,151 power=0
+e +power/p42 medium-electric-pole 188,160 power=0
+e br_works/s/1 splitter 108,121 S output_priority=left
+e br_works/s/4 splitter 109,122 S output_priority=left
+e br_works/s/7 splitter 110,123 S output_priority=left
+e br_works/s/10 splitter 111,124 S output_priority=left
+e br_works/s/14 transport-belt 112,125 E
+e cu_works/s/1 splitter 78,89 S output_priority=left
+e cu_works/s/4 splitter 79,90 S output_priority=left
+e cu_works/s/7 splitter 80,91 S output_priority=left
+e cu_works/s/10 splitter 81,92 S output_priority=left
+e cu_works/s/14 transport-belt 82,93 E
+e fe_works/s/1 fast-splitter 72,41 S output_priority=left
+e fe_works/s/2 transport-belt 74,41 S
+e fe_works/s/3 transport-belt 75,41 S
+e fe_works/s/4 fast-splitter 73,42 S output_priority=left
+e fe_works/s/6 transport-belt 75,42 S
+e fe_works/s/7 fast-splitter 74,43 S output_priority=left
+e fe_works/s/10 fast-splitter 75,44 S output_priority=left
+e fe_works/s/14 fast-transport-belt 76,45 E
+e gc_works/s/1 splitter 84,57 S output_priority=left
+e gc_works/s/4 splitter 85,58 S output_priority=left
+e gc_works/s/7 splitter 86,59 S output_priority=left
+e gc_works/s/10 splitter 87,60 S output_priority=left
+e gc_works/s/14 transport-belt 88,61 E
+e st_works/s/1 splitter 90,73 S output_priority=left
+e st_works/s/4 splitter 91,74 S output_priority=left
+e st_works/s/7 splitter 92,75 S output_priority=left
+e st_works/s/10 splitter 93,76 S output_priority=left
+e st_works/s/14 transport-belt 94,77 E
+e works/b0/o/1 splitter 245,144 E
+e works/b0/o/24 splitter 251,150 E
+e works/b0/o/43 splitter 244,156 E
+e works/b0/o/62 medium-electric-pole 244,170
+e works/b0/o/63 medium-electric-pole 251,170
+e works/b0/o/64 medium-electric-pole 251,175
+e works/b0/o/65 transport-belt 244,140 E
+e works/b0/o/66 transport-belt 245,140 E
+e works/b0/o/67 transport-belt 246,140 E
+e works/b0/o/68 transport-belt 247,140 E
+e works/b0/o/69 transport-belt 248,140 E
+e works/b0/o/70 transport-belt 249,140 E
+e works/b0/o/71 transport-belt 250,140 E
+e works/b0/o/72 transport-belt 251,140 E
+e works/b0/o/73 transport-belt 252,140 E
+e works/b0/o/74 transport-belt 253,140 E
+e works/b0/o/75 transport-belt 244,143 E
+e works/b0/o/76 transport-belt 246,143 E
+e works/b0/o/77 transport-belt 247,143 E
+e works/b0/o/78 transport-belt 248,143 E
+e works/b0/o/79 transport-belt 249,143 E
+e works/b0/o/80 transport-belt 250,143 E
+e works/b0/o/81 transport-belt 251,143 E
+e works/b0/o/82 transport-belt 252,143 E
+e works/b0/o/83 transport-belt 253,143 E
+e works/b0/o/84 transport-belt 244,146 E
+e works/b0/o/85 transport-belt 245,146 E
+e works/b0/o/86 transport-belt 246,146 E
+e works/b0/o/87 transport-belt 247,146 E
+e works/b0/o/88 transport-belt 248,146 E
+e works/b0/o/89 transport-belt 249,146 E
+e works/b0/o/90 transport-belt 250,146 E
+e works/b0/o/91 transport-belt 251,146 E
+e works/b0/o/92 transport-belt 252,146 E
+e works/b0/o/93 transport-belt 253,146 E
+e works/b0/o/94 transport-belt 244,149 E
+e works/b0/o/95 transport-belt 245,149 E
+e works/b0/o/96 transport-belt 246,149 E
+e works/b0/o/97 transport-belt 247,149 E
+e works/b0/o/98 transport-belt 248,149 E
+e works/b0/o/99 transport-belt 249,149 E
+e works/b0/o/100 transport-belt 250,149 E
+e works/b0/o/101 transport-belt 252,149 E
+e works/b0/o/102 transport-belt 253,149 E
+e works/b0/o/103 transport-belt 244,152 E
+e works/b0/o/104 transport-belt 245,152 E
+e works/b0/o/105 transport-belt 246,152 E
+e works/b0/o/106 transport-belt 247,152 E
+e works/b0/o/107 transport-belt 248,152 E
+e works/b0/o/108 transport-belt 249,152 E
+e works/b0/o/109 transport-belt 250,152 E
+e works/b0/o/110 transport-belt 251,152 E
+e works/b0/o/111 transport-belt 252,152 E
+e works/b0/o/112 transport-belt 253,152 E
+e works/b0/o/113 transport-belt 245,155 E
+e works/b0/o/114 transport-belt 246,155 E
+e works/b0/o/115 transport-belt 247,155 E
+e works/b0/o/116 transport-belt 248,155 E
+e works/b0/o/117 transport-belt 249,155 E
+e works/b0/o/118 transport-belt 250,155 E
+e works/b0/o/119 transport-belt 251,155 E
+e works/b0/o/120 transport-belt 252,155 E
+e works/b0/o/121 transport-belt 253,155 E
+e works/b0/o/122 transport-belt 244,158 E
+e works/b0/o/123 transport-belt 245,158 E
+e works/b0/o/124 transport-belt 246,158 E
+e works/b0/o/125 transport-belt 247,158 E
+e works/b0/o/126 transport-belt 248,158 E
+e works/b0/o/127 transport-belt 249,158 E
+e works/b0/o/128 transport-belt 250,158 E
+e works/b0/o/129 transport-belt 251,158 E
+e works/b0/o/130 transport-belt 252,158 E
+e works/b0/o/131 transport-belt 253,158 E
+e works/b0/o/132 transport-belt 244,161 E
+e works/b0/o/133 transport-belt 245,161 E
+e works/b0/o/134 transport-belt 246,161 E
+e works/b0/o/135 transport-belt 247,161 E
+e works/b0/o/136 transport-belt 248,161 E
+e works/b0/o/137 transport-belt 249,161 E
+e works/b0/o/138 transport-belt 250,161 E
+e works/b0/o/139 transport-belt 251,161 E
+e works/b0/o/140 transport-belt 252,161 E
+e works/b0/o/141 transport-belt 253,161 E
+e works/b0/o/142 transport-belt 244,164 E
+e works/b0/o/143 transport-belt 245,164 E
+e works/b0/o/144 transport-belt 246,164 E
+e works/b0/o/145 transport-belt 247,164 E
+e works/b0/o/146 transport-belt 248,164 E
+e works/b0/o/147 transport-belt 249,164 E
+e works/b0/o/148 transport-belt 250,164 E
+e works/b0/o/149 transport-belt 251,164 E
+e works/b0/o/150 transport-belt 252,164 E
+e works/b0/o/151 transport-belt 253,164 E
+e works/b1/o/1 splitter 258,141 E
+e works/b1/o/22 splitter 265,144 E
+e works/b1/o/47 splitter 257,147 E
+e works/b1/o/70 splitter 264,150 E
+e works/b1/o/91 medium-electric-pole 257,170
+e works/b1/o/92 medium-electric-pole 264,170
+e works/b1/o/93 medium-electric-pole 264,175
+e works/b1/o/94 transport-belt 257,140 E
+e works/b1/o/95 transport-belt 259,140 E
+e works/b1/o/96 transport-belt 260,140 E
+e works/b1/o/97 transport-belt 261,140 E
+e works/b1/o/98 transport-belt 262,140 E
+e works/b1/o/99 transport-belt 263,140 E
+e works/b1/o/100 transport-belt 264,140 E
+e works/b1/o/101 transport-belt 265,140 E
+e works/b1/o/102 transport-belt 266,140 E
+e works/b1/o/103 transport-belt 257,143 E
+e works/b1/o/104 transport-belt 258,143 E
+e works/b1/o/105 transport-belt 259,143 E
+e works/b1/o/106 transport-belt 260,143 E
+e works/b1/o/107 transport-belt 261,143 E
+e works/b1/o/108 transport-belt 262,143 E
+e works/b1/o/109 transport-belt 263,143 E
+e works/b1/o/110 transport-belt 264,143 E
+e works/b1/o/111 transport-belt 266,143 E
+e works/b1/o/112 transport-belt 258,146 E
+e works/b1/o/113 transport-belt 259,146 E
+e works/b1/o/114 transport-belt 260,146 E
+e works/b1/o/115 transport-belt 261,146 E
+e works/b1/o/116 transport-belt 262,146 E
+e works/b1/o/117 transport-belt 263,146 E
+e works/b1/o/118 transport-belt 264,146 E
+e works/b1/o/119 transport-belt 265,146 E
+e works/b1/o/120 transport-belt 266,146 E
+e works/b1/o/121 transport-belt 257,149 E
+e works/b1/o/122 transport-belt 258,149 E
+e works/b1/o/123 transport-belt 259,149 E
+e works/b1/o/124 transport-belt 260,149 E
+e works/b1/o/125 transport-belt 261,149 E
+e works/b1/o/126 transport-belt 262,149 E
+e works/b1/o/127 transport-belt 263,149 E
+e works/b1/o/128 transport-belt 265,149 E
+e works/b1/o/129 transport-belt 266,149 E
+e works/b1/o/130 transport-belt 257,152 E
+e works/b1/o/131 transport-belt 258,152 E
+e works/b1/o/132 transport-belt 259,152 E
+e works/b1/o/133 transport-belt 260,152 E
+e works/b1/o/134 transport-belt 261,152 E
+e works/b1/o/135 transport-belt 262,152 E
+e works/b1/o/136 transport-belt 263,152 E
+e works/b1/o/137 transport-belt 264,152 E
+e works/b1/o/138 transport-belt 265,152 E
+e works/b1/o/139 transport-belt 266,152 E
+e works/b1/o/140 transport-belt 257,155 E
+e works/b1/o/141 transport-belt 258,155 E
+e works/b1/o/142 transport-belt 259,155 E
+e works/b1/o/143 transport-belt 260,155 E
+e works/b1/o/144 transport-belt 261,155 E
+e works/b1/o/145 transport-belt 262,155 E
+e works/b1/o/146 transport-belt 263,155 E
+e works/b1/o/147 transport-belt 264,155 E
+e works/b1/o/148 transport-belt 265,155 E
+e works/b1/o/149 transport-belt 266,155 E
+e works/b1/o/150 transport-belt 257,158 E
+e works/b1/o/151 transport-belt 258,158 E
+e works/b1/o/152 transport-belt 259,158 E
+e works/b1/o/153 transport-belt 260,158 E
+e works/b1/o/154 transport-belt 261,158 E
+e works/b1/o/155 transport-belt 262,158 E
+e works/b1/o/156 transport-belt 263,158 E
+e works/b1/o/157 transport-belt 264,158 E
+e works/b1/o/158 transport-belt 265,158 E
+e works/b1/o/159 transport-belt 266,158 E
+e works/b1/o/160 transport-belt 257,161 E
+e works/b1/o/161 transport-belt 258,161 E
+e works/b1/o/162 transport-belt 259,161 E
+e works/b1/o/163 transport-belt 260,161 E
+e works/b1/o/164 transport-belt 261,161 E
+e works/b1/o/165 transport-belt 262,161 E
+e works/b1/o/166 transport-belt 263,161 E
+e works/b1/o/167 transport-belt 264,161 E
+e works/b1/o/168 transport-belt 265,161 E
+e works/b1/o/169 transport-belt 266,161 E
+e works/b1/o/170 transport-belt 257,164 E
+e works/b1/o/171 transport-belt 258,164 E
+e works/b1/o/172 transport-belt 259,164 E
+e works/b1/o/173 transport-belt 260,164 E
+e works/b1/o/174 transport-belt 261,164 E
+e works/b1/o/175 transport-belt 262,164 E
+e works/b1/o/176 transport-belt 263,164 E
+e works/b1/o/177 transport-belt 264,164 E
+e works/b1/o/178 transport-belt 265,164 E
+e works/b1/o/179 transport-belt 266,164 E
+e works/b2/a/m/m assembling-machine-1 272,172 recipe=electric-mining-drill
+e works/b2/c/m/m passive-provider-chest 272,175
+e works/b2/o/1 splitter 268,141 E
+e works/b2/o/2 transport-belt 269,141 S
+e works/b2/o/3 underground-belt 269,142 S ug=in
+e works/b2/o/4 underground-belt 269,144 S ug=out
+e works/b2/o/5 underground-belt 269,145 S ug=in
+e works/b2/o/6 underground-belt 269,147 S ug=out
+e works/b2/o/7 underground-belt 269,148 S ug=in
+e works/b2/o/8 underground-belt 269,150 S ug=out
+e works/b2/o/9 underground-belt 269,151 S ug=in
+e works/b2/o/10 underground-belt 269,153 S ug=out
+e works/b2/o/11 underground-belt 269,154 S ug=in
+e works/b2/o/12 underground-belt 269,156 S ug=out
+e works/b2/o/13 underground-belt 269,157 S ug=in
+e works/b2/o/14 underground-belt 269,159 S ug=out
+e works/b2/o/15 underground-belt 269,160 S ug=in
+e works/b2/o/16 underground-belt 269,162 S ug=out
+e works/b2/o/17 underground-belt 269,163 S ug=in
+e works/b2/o/18 underground-belt 269,165 S ug=out
+e works/b2/o/19 transport-belt 269,166 S
+e works/b2/o/20 transport-belt 269,167 S
+e works/b2/o/21 transport-belt 269,168 S
+e works/b2/o/22 transport-belt 269,169 S
+e works/b2/o/23 transport-belt 269,170 S
+e works/b2/o/24 transport-belt 269,171 S
+e works/b2/o/25 fast-inserter 270,171 W
+e works/b2/o/26 splitter 274,144 E
+e works/b2/o/27 transport-belt 275,144 S
+e works/b2/o/28 underground-belt 275,145 S ug=in
+e works/b2/o/29 underground-belt 275,147 S ug=out
+e works/b2/o/30 underground-belt 275,148 S ug=in
+e works/b2/o/31 underground-belt 275,150 S ug=out
+e works/b2/o/32 underground-belt 275,151 S ug=in
+e works/b2/o/33 underground-belt 275,153 S ug=out
+e works/b2/o/34 underground-belt 275,154 S ug=in
+e works/b2/o/35 underground-belt 275,156 S ug=out
+e works/b2/o/36 underground-belt 275,157 S ug=in
+e works/b2/o/37 underground-belt 275,159 S ug=out
+e works/b2/o/38 underground-belt 275,160 S ug=in
+e works/b2/o/39 underground-belt 275,162 S ug=out
+e works/b2/o/40 underground-belt 275,163 S ug=in
+e works/b2/o/41 underground-belt 275,165 S ug=out
+e works/b2/o/42 transport-belt 275,166 S
+e works/b2/o/43 transport-belt 275,167 S
+e works/b2/o/44 transport-belt 275,168 S
+e works/b2/o/45 transport-belt 275,169 S
+e works/b2/o/46 transport-belt 275,170 S
+e works/b2/o/47 transport-belt 275,171 S
+e works/b2/o/48 fast-inserter 274,171 E
+e works/b2/o/49 splitter 267,147 E
+e works/b2/o/50 transport-belt 268,147 S
+e works/b2/o/51 underground-belt 268,148 S ug=in
+e works/b2/o/52 underground-belt 268,150 S ug=out
+e works/b2/o/53 underground-belt 268,151 S ug=in
+e works/b2/o/54 underground-belt 268,153 S ug=out
+e works/b2/o/55 underground-belt 268,154 S ug=in
+e works/b2/o/56 underground-belt 268,156 S ug=out
+e works/b2/o/57 underground-belt 268,157 S ug=in
+e works/b2/o/58 underground-belt 268,159 S ug=out
+e works/b2/o/59 underground-belt 268,160 S ug=in
+e works/b2/o/60 underground-belt 268,162 S ug=out
+e works/b2/o/61 underground-belt 268,163 S ug=in
+e works/b2/o/62 underground-belt 268,165 S ug=out
+e works/b2/o/63 transport-belt 268,166 S
+e works/b2/o/64 transport-belt 268,167 S
+e works/b2/o/65 transport-belt 268,168 S
+e works/b2/o/66 transport-belt 268,169 S
+e works/b2/o/67 transport-belt 268,170 S
+e works/b2/o/68 transport-belt 268,171 S
+e works/b2/o/69 transport-belt 268,172 S
+e works/b2/o/70 long-handed-inserter 270,172 W
+e works/b2/o/72 medium-electric-pole 267,170
+e works/b2/o/73 medium-electric-pole 274,170
+e works/b2/o/74 medium-electric-pole 274,175
+e works/b2/o/75 transport-belt 267,140 E
+e works/b2/o/76 transport-belt 269,140 E
+e works/b2/o/77 transport-belt 270,140 E
+e works/b2/o/78 transport-belt 271,140 E
+e works/b2/o/79 transport-belt 272,140 E
+e works/b2/o/80 transport-belt 273,140 E
+e works/b2/o/81 transport-belt 274,140 E
+e works/b2/o/82 transport-belt 275,140 E
+e works/b2/o/83 transport-belt 276,140 E
+e works/b2/o/84 transport-belt 267,143 E
+e works/b2/o/85 transport-belt 268,143 E
+e works/b2/o/86 transport-belt 269,143 E
+e works/b2/o/87 transport-belt 270,143 E
+e works/b2/o/88 transport-belt 271,143 E
+e works/b2/o/89 transport-belt 272,143 E
+e works/b2/o/90 transport-belt 273,143 E
+e works/b2/o/91 transport-belt 275,143 E
+e works/b2/o/92 transport-belt 276,143 E
+e works/b2/o/93 transport-belt 268,146 E
+e works/b2/o/94 transport-belt 269,146 E
+e works/b2/o/95 transport-belt 270,146 E
+e works/b2/o/96 transport-belt 271,146 E
+e works/b2/o/97 transport-belt 272,146 E
+e works/b2/o/98 transport-belt 273,146 E
+e works/b2/o/99 transport-belt 274,146 E
+e works/b2/o/100 transport-belt 275,146 E
+e works/b2/o/101 transport-belt 276,146 E
+e works/b2/o/102 transport-belt 267,149 E
+e works/b2/o/103 transport-belt 268,149 E
+e works/b2/o/104 transport-belt 269,149 E
+e works/b2/o/105 transport-belt 270,149 E
+e works/b2/o/106 transport-belt 271,149 E
+e works/b2/o/107 transport-belt 272,149 E
+e works/b2/o/108 transport-belt 273,149 E
+e works/b2/o/109 transport-belt 274,149 E
+e works/b2/o/110 transport-belt 275,149 E
+e works/b2/o/111 transport-belt 276,149 E
+e works/b2/o/112 transport-belt 267,152 E
+e works/b2/o/113 transport-belt 268,152 E
+e works/b2/o/114 transport-belt 269,152 E
+e works/b2/o/115 transport-belt 270,152 E
+e works/b2/o/116 transport-belt 271,152 E
+e works/b2/o/117 transport-belt 272,152 E
+e works/b2/o/118 transport-belt 273,152 E
+e works/b2/o/119 transport-belt 274,152 E
+e works/b2/o/120 transport-belt 275,152 E
+e works/b2/o/121 transport-belt 276,152 E
+e works/b2/o/122 transport-belt 267,155 E
+e works/b2/o/123 transport-belt 268,155 E
+e works/b2/o/124 transport-belt 269,155 E
+e works/b2/o/125 transport-belt 270,155 E
+e works/b2/o/126 transport-belt 271,155 E
+e works/b2/o/127 transport-belt 272,155 E
+e works/b2/o/128 transport-belt 273,155 E
+e works/b2/o/129 transport-belt 274,155 E
+e works/b2/o/130 transport-belt 275,155 E
+e works/b2/o/131 transport-belt 276,155 E
+e works/b2/o/132 transport-belt 267,158 E
+e works/b2/o/133 transport-belt 268,158 E
+e works/b2/o/134 transport-belt 269,158 E
+e works/b2/o/135 transport-belt 270,158 E
+e works/b2/o/136 transport-belt 271,158 E
+e works/b2/o/137 transport-belt 272,158 E
+e works/b2/o/138 transport-belt 273,158 E
+e works/b2/o/139 transport-belt 274,158 E
+e works/b2/o/140 transport-belt 275,158 E
+e works/b2/o/141 transport-belt 276,158 E
+e works/b2/o/142 transport-belt 267,161 E
+e works/b2/o/143 transport-belt 268,161 E
+e works/b2/o/144 transport-belt 269,161 E
+e works/b2/o/145 transport-belt 270,161 E
+e works/b2/o/146 transport-belt 271,161 E
+e works/b2/o/147 transport-belt 272,161 E
+e works/b2/o/148 transport-belt 273,161 E
+e works/b2/o/149 transport-belt 274,161 E
+e works/b2/o/150 transport-belt 275,161 E
+e works/b2/o/151 transport-belt 276,161 E
+e works/b2/o/152 transport-belt 267,164 E
+e works/b2/o/153 transport-belt 268,164 E
+e works/b2/o/154 transport-belt 269,164 E
+e works/b2/o/155 transport-belt 270,164 E
+e works/b2/o/156 transport-belt 271,164 E
+e works/b2/o/157 transport-belt 272,164 E
+e works/b2/o/158 transport-belt 273,164 E
+e works/b2/o/159 transport-belt 274,164 E
+e works/b2/o/160 transport-belt 275,164 E
+e works/b2/o/161 transport-belt 276,164 E
+e works/b2/o/h fast-inserter 272,174 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e works/b3/a/m/m assembling-machine-1 282,172 recipe=gun-turret
+e works/b3/c/m/m passive-provider-chest 282,175
+e works/b3/o/1 splitter 278,141 E
+e works/b3/o/2 transport-belt 279,141 S
+e works/b3/o/3 underground-belt 279,142 S ug=in
+e works/b3/o/4 underground-belt 279,144 S ug=out
+e works/b3/o/5 underground-belt 279,145 S ug=in
+e works/b3/o/6 underground-belt 279,147 S ug=out
+e works/b3/o/7 underground-belt 279,148 S ug=in
+e works/b3/o/8 underground-belt 279,150 S ug=out
+e works/b3/o/9 underground-belt 279,151 S ug=in
+e works/b3/o/10 underground-belt 279,153 S ug=out
+e works/b3/o/11 underground-belt 279,154 S ug=in
+e works/b3/o/12 underground-belt 279,156 S ug=out
+e works/b3/o/13 underground-belt 279,157 S ug=in
+e works/b3/o/14 underground-belt 279,159 S ug=out
+e works/b3/o/15 underground-belt 279,160 S ug=in
+e works/b3/o/16 underground-belt 279,162 S ug=out
+e works/b3/o/17 underground-belt 279,163 S ug=in
+e works/b3/o/18 underground-belt 279,165 S ug=out
+e works/b3/o/19 transport-belt 279,166 S
+e works/b3/o/20 transport-belt 279,167 S
+e works/b3/o/21 transport-belt 279,168 S
+e works/b3/o/22 transport-belt 279,169 S
+e works/b3/o/23 transport-belt 279,170 S
+e works/b3/o/24 transport-belt 279,171 S
+e works/b3/o/25 fast-inserter 280,171 W
+e works/b3/o/26 splitter 284,144 E
+e works/b3/o/27 transport-belt 285,144 S
+e works/b3/o/28 underground-belt 285,145 S ug=in
+e works/b3/o/29 underground-belt 285,147 S ug=out
+e works/b3/o/30 underground-belt 285,148 S ug=in
+e works/b3/o/31 underground-belt 285,150 S ug=out
+e works/b3/o/32 underground-belt 285,151 S ug=in
+e works/b3/o/33 underground-belt 285,153 S ug=out
+e works/b3/o/34 underground-belt 285,154 S ug=in
+e works/b3/o/35 underground-belt 285,156 S ug=out
+e works/b3/o/36 underground-belt 285,157 S ug=in
+e works/b3/o/37 underground-belt 285,159 S ug=out
+e works/b3/o/38 underground-belt 285,160 S ug=in
+e works/b3/o/39 underground-belt 285,162 S ug=out
+e works/b3/o/40 underground-belt 285,163 S ug=in
+e works/b3/o/41 underground-belt 285,165 S ug=out
+e works/b3/o/42 transport-belt 285,166 S
+e works/b3/o/43 transport-belt 285,167 S
+e works/b3/o/44 transport-belt 285,168 S
+e works/b3/o/45 transport-belt 285,169 S
+e works/b3/o/46 transport-belt 285,170 S
+e works/b3/o/47 transport-belt 285,171 S
+e works/b3/o/48 fast-inserter 284,171 E
+e works/b3/o/49 splitter 277,153 E
+e works/b3/o/50 transport-belt 278,153 S
+e works/b3/o/51 underground-belt 278,154 S ug=in
+e works/b3/o/52 underground-belt 278,156 S ug=out
+e works/b3/o/53 underground-belt 278,157 S ug=in
+e works/b3/o/54 underground-belt 278,159 S ug=out
+e works/b3/o/55 underground-belt 278,160 S ug=in
+e works/b3/o/56 underground-belt 278,162 S ug=out
+e works/b3/o/57 underground-belt 278,163 S ug=in
+e works/b3/o/58 underground-belt 278,165 S ug=out
+e works/b3/o/59 transport-belt 278,166 S
+e works/b3/o/60 transport-belt 278,167 S
+e works/b3/o/61 transport-belt 278,168 S
+e works/b3/o/62 transport-belt 278,169 S
+e works/b3/o/63 transport-belt 278,170 S
+e works/b3/o/64 transport-belt 278,171 S
+e works/b3/o/65 transport-belt 278,172 S
+e works/b3/o/66 long-handed-inserter 280,172 W
+e works/b3/o/68 medium-electric-pole 277,170
+e works/b3/o/69 medium-electric-pole 284,170
+e works/b3/o/70 medium-electric-pole 284,175
+e works/b3/o/71 transport-belt 277,140 E
+e works/b3/o/72 transport-belt 279,140 E
+e works/b3/o/73 transport-belt 280,140 E
+e works/b3/o/74 transport-belt 281,140 E
+e works/b3/o/75 transport-belt 282,140 E
+e works/b3/o/76 transport-belt 283,140 E
+e works/b3/o/77 transport-belt 284,140 E
+e works/b3/o/78 transport-belt 285,140 E
+e works/b3/o/79 transport-belt 286,140 E
+e works/b3/o/80 transport-belt 277,143 E
+e works/b3/o/81 transport-belt 278,143 E
+e works/b3/o/82 transport-belt 279,143 E
+e works/b3/o/83 transport-belt 280,143 E
+e works/b3/o/84 transport-belt 281,143 E
+e works/b3/o/85 transport-belt 282,143 E
+e works/b3/o/86 transport-belt 283,143 E
+e works/b3/o/87 transport-belt 285,143 E
+e works/b3/o/88 transport-belt 286,143 E
+e works/b3/o/89 transport-belt 277,146 E
+e works/b3/o/90 transport-belt 278,146 E
+e works/b3/o/91 transport-belt 279,146 E
+e works/b3/o/92 transport-belt 280,146 E
+e works/b3/o/93 transport-belt 281,146 E
+e works/b3/o/94 transport-belt 282,146 E
+e works/b3/o/95 transport-belt 283,146 E
+e works/b3/o/96 transport-belt 284,146 E
+e works/b3/o/97 transport-belt 285,146 E
+e works/b3/o/98 transport-belt 286,146 E
+e works/b3/o/99 transport-belt 277,149 E
+e works/b3/o/100 transport-belt 278,149 E
+e works/b3/o/101 transport-belt 279,149 E
+e works/b3/o/102 transport-belt 280,149 E
+e works/b3/o/103 transport-belt 281,149 E
+e works/b3/o/104 transport-belt 282,149 E
+e works/b3/o/105 transport-belt 283,149 E
+e works/b3/o/106 transport-belt 284,149 E
+e works/b3/o/107 transport-belt 285,149 E
+e works/b3/o/108 transport-belt 286,149 E
+e works/b3/o/109 transport-belt 278,152 E
+e works/b3/o/110 transport-belt 279,152 E
+e works/b3/o/111 transport-belt 280,152 E
+e works/b3/o/112 transport-belt 281,152 E
+e works/b3/o/113 transport-belt 282,152 E
+e works/b3/o/114 transport-belt 283,152 E
+e works/b3/o/115 transport-belt 284,152 E
+e works/b3/o/116 transport-belt 285,152 E
+e works/b3/o/117 transport-belt 286,152 E
+e works/b3/o/118 transport-belt 277,155 E
+e works/b3/o/119 transport-belt 278,155 E
+e works/b3/o/120 transport-belt 279,155 E
+e works/b3/o/121 transport-belt 280,155 E
+e works/b3/o/122 transport-belt 281,155 E
+e works/b3/o/123 transport-belt 282,155 E
+e works/b3/o/124 transport-belt 283,155 E
+e works/b3/o/125 transport-belt 284,155 E
+e works/b3/o/126 transport-belt 285,155 E
+e works/b3/o/127 transport-belt 286,155 E
+e works/b3/o/128 transport-belt 277,158 E
+e works/b3/o/129 transport-belt 278,158 E
+e works/b3/o/130 transport-belt 279,158 E
+e works/b3/o/131 transport-belt 280,158 E
+e works/b3/o/132 transport-belt 281,158 E
+e works/b3/o/133 transport-belt 282,158 E
+e works/b3/o/134 transport-belt 283,158 E
+e works/b3/o/135 transport-belt 284,158 E
+e works/b3/o/136 transport-belt 285,158 E
+e works/b3/o/137 transport-belt 286,158 E
+e works/b3/o/138 transport-belt 277,161 E
+e works/b3/o/139 transport-belt 278,161 E
+e works/b3/o/140 transport-belt 279,161 E
+e works/b3/o/141 transport-belt 280,161 E
+e works/b3/o/142 transport-belt 281,161 E
+e works/b3/o/143 transport-belt 282,161 E
+e works/b3/o/144 transport-belt 283,161 E
+e works/b3/o/145 transport-belt 284,161 E
+e works/b3/o/146 transport-belt 285,161 E
+e works/b3/o/147 transport-belt 286,161 E
+e works/b3/o/148 transport-belt 277,164 E
+e works/b3/o/149 transport-belt 278,164 E
+e works/b3/o/150 transport-belt 279,164 E
+e works/b3/o/151 transport-belt 280,164 E
+e works/b3/o/152 transport-belt 281,164 E
+e works/b3/o/153 transport-belt 282,164 E
+e works/b3/o/154 transport-belt 283,164 E
+e works/b3/o/155 transport-belt 284,164 E
+e works/b3/o/156 transport-belt 285,164 E
+e works/b3/o/157 transport-belt 286,164 E
+e works/b3/o/h fast-inserter 282,174 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"gun-turret","type":"item"}}'
+e works/b4/o/1 splitter 288,141 E
+e works/b4/o/22 splitter 294,150 E
+e works/b4/o/41 splitter 287,153 E
+e works/b4/o/61 medium-electric-pole 287,170
+e works/b4/o/62 medium-electric-pole 294,170
+e works/b4/o/63 medium-electric-pole 294,175
+e works/b4/o/64 transport-belt 287,140 E
+e works/b4/o/65 transport-belt 289,140 E
+e works/b4/o/66 transport-belt 290,140 E
+e works/b4/o/67 transport-belt 291,140 E
+e works/b4/o/68 transport-belt 292,140 E
+e works/b4/o/69 transport-belt 293,140 E
+e works/b4/o/70 transport-belt 294,140 E
+e works/b4/o/71 transport-belt 295,140 E
+e works/b4/o/72 transport-belt 296,140 E
+e works/b4/o/73 transport-belt 287,143 E
+e works/b4/o/74 transport-belt 288,143 E
+e works/b4/o/75 transport-belt 289,143 E
+e works/b4/o/76 transport-belt 290,143 E
+e works/b4/o/77 transport-belt 291,143 E
+e works/b4/o/78 transport-belt 292,143 E
+e works/b4/o/79 transport-belt 293,143 E
+e works/b4/o/80 transport-belt 294,143 E
+e works/b4/o/81 transport-belt 295,143 E
+e works/b4/o/82 transport-belt 296,143 E
+e works/b4/o/83 transport-belt 287,146 E
+e works/b4/o/84 transport-belt 288,146 E
+e works/b4/o/85 transport-belt 289,146 E
+e works/b4/o/86 transport-belt 290,146 E
+e works/b4/o/87 transport-belt 291,146 E
+e works/b4/o/88 transport-belt 292,146 E
+e works/b4/o/89 transport-belt 293,146 E
+e works/b4/o/90 transport-belt 294,146 E
+e works/b4/o/91 transport-belt 295,146 E
+e works/b4/o/92 transport-belt 296,146 E
+e works/b4/o/93 transport-belt 287,149 E
+e works/b4/o/94 transport-belt 288,149 E
+e works/b4/o/95 transport-belt 289,149 E
+e works/b4/o/96 transport-belt 290,149 E
+e works/b4/o/97 transport-belt 291,149 E
+e works/b4/o/98 transport-belt 292,149 E
+e works/b4/o/99 transport-belt 293,149 E
+e works/b4/o/100 transport-belt 295,149 E
+e works/b4/o/101 transport-belt 296,149 E
+e works/b4/o/102 transport-belt 288,152 E
+e works/b4/o/103 transport-belt 289,152 E
+e works/b4/o/104 transport-belt 290,152 E
+e works/b4/o/105 transport-belt 291,152 E
+e works/b4/o/106 transport-belt 292,152 E
+e works/b4/o/107 transport-belt 293,152 E
+e works/b4/o/108 transport-belt 294,152 E
+e works/b4/o/109 transport-belt 295,152 E
+e works/b4/o/110 transport-belt 296,152 E
+e works/b4/o/111 transport-belt 287,155 E
+e works/b4/o/112 transport-belt 288,155 E
+e works/b4/o/113 transport-belt 289,155 E
+e works/b4/o/114 transport-belt 290,155 E
+e works/b4/o/115 transport-belt 291,155 E
+e works/b4/o/116 transport-belt 292,155 E
+e works/b4/o/117 transport-belt 293,155 E
+e works/b4/o/118 transport-belt 294,155 E
+e works/b4/o/119 transport-belt 295,155 E
+e works/b4/o/120 transport-belt 296,155 E
+e works/b4/o/121 transport-belt 287,158 E
+e works/b4/o/122 transport-belt 288,158 E
+e works/b4/o/123 transport-belt 289,158 E
+e works/b4/o/124 transport-belt 290,158 E
+e works/b4/o/125 transport-belt 291,158 E
+e works/b4/o/126 transport-belt 292,158 E
+e works/b4/o/127 transport-belt 293,158 E
+e works/b4/o/128 transport-belt 294,158 E
+e works/b4/o/129 transport-belt 295,158 E
+e works/b4/o/130 transport-belt 296,158 E
+e works/b4/o/131 transport-belt 287,161 E
+e works/b4/o/132 transport-belt 288,161 E
+e works/b4/o/133 transport-belt 289,161 E
+e works/b4/o/134 transport-belt 290,161 E
+e works/b4/o/135 transport-belt 291,161 E
+e works/b4/o/136 transport-belt 292,161 E
+e works/b4/o/137 transport-belt 293,161 E
+e works/b4/o/138 transport-belt 294,161 E
+e works/b4/o/139 transport-belt 295,161 E
+e works/b4/o/140 transport-belt 296,161 E
+e works/b4/o/141 transport-belt 287,164 E
+e works/b4/o/142 transport-belt 288,164 E
+e works/b4/o/143 transport-belt 289,164 E
+e works/b4/o/144 transport-belt 290,164 E
+e works/b4/o/145 transport-belt 291,164 E
+e works/b4/o/146 transport-belt 292,164 E
+e works/b4/o/147 transport-belt 293,164 E
+e works/b4/o/148 transport-belt 294,164 E
+e works/b4/o/149 transport-belt 295,164 E
+e works/b4/o/150 transport-belt 296,164 E
+e works/b5/o/1 splitter 298,141 E
+e works/b5/o/22 splitter 305,144 E
+e works/b5/o/46 splitter 297,147 E
+e works/b5/o/68 splitter 304,150 E
+e works/b5/o/89 medium-electric-pole 297,170
+e works/b5/o/90 medium-electric-pole 304,170
+e works/b5/o/91 medium-electric-pole 304,175
+e works/b5/o/92 transport-belt 297,140 E
+e works/b5/o/93 transport-belt 299,140 E
+e works/b5/o/94 transport-belt 300,140 E
+e works/b5/o/95 transport-belt 301,140 E
+e works/b5/o/96 transport-belt 302,140 E
+e works/b5/o/97 transport-belt 303,140 E
+e works/b5/o/98 transport-belt 304,140 E
+e works/b5/o/99 transport-belt 305,140 E
+e works/b5/o/100 transport-belt 306,140 E
+e works/b5/o/101 transport-belt 297,143 E
+e works/b5/o/102 transport-belt 298,143 E
+e works/b5/o/103 transport-belt 299,143 E
+e works/b5/o/104 transport-belt 300,143 E
+e works/b5/o/105 transport-belt 301,143 E
+e works/b5/o/106 transport-belt 302,143 E
+e works/b5/o/107 transport-belt 303,143 E
+e works/b5/o/108 transport-belt 304,143 E
+e works/b5/o/109 transport-belt 306,143 E
+e works/b5/o/110 transport-belt 298,146 E
+e works/b5/o/111 transport-belt 299,146 E
+e works/b5/o/112 transport-belt 300,146 E
+e works/b5/o/113 transport-belt 301,146 E
+e works/b5/o/114 transport-belt 302,146 E
+e works/b5/o/115 transport-belt 303,146 E
+e works/b5/o/116 transport-belt 304,146 E
+e works/b5/o/117 transport-belt 305,146 E
+e works/b5/o/118 transport-belt 306,146 E
+e works/b5/o/119 transport-belt 297,149 E
+e works/b5/o/120 transport-belt 298,149 E
+e works/b5/o/121 transport-belt 299,149 E
+e works/b5/o/122 transport-belt 300,149 E
+e works/b5/o/123 transport-belt 301,149 E
+e works/b5/o/124 transport-belt 302,149 E
+e works/b5/o/125 transport-belt 303,149 E
+e works/b5/o/126 transport-belt 305,149 E
+e works/b5/o/127 transport-belt 306,149 E
+e works/b5/o/128 transport-belt 297,152 E
+e works/b5/o/129 transport-belt 298,152 E
+e works/b5/o/130 transport-belt 299,152 E
+e works/b5/o/131 transport-belt 300,152 E
+e works/b5/o/132 transport-belt 301,152 E
+e works/b5/o/133 transport-belt 302,152 E
+e works/b5/o/134 transport-belt 303,152 E
+e works/b5/o/135 transport-belt 304,152 E
+e works/b5/o/136 transport-belt 305,152 E
+e works/b5/o/137 transport-belt 306,152 E
+e works/b5/o/138 transport-belt 297,155 E
+e works/b5/o/139 transport-belt 298,155 E
+e works/b5/o/140 transport-belt 299,155 E
+e works/b5/o/141 transport-belt 300,155 E
+e works/b5/o/142 transport-belt 301,155 E
+e works/b5/o/143 transport-belt 302,155 E
+e works/b5/o/144 transport-belt 303,155 E
+e works/b5/o/145 transport-belt 304,155 E
+e works/b5/o/146 transport-belt 305,155 E
+e works/b5/o/147 transport-belt 306,155 E
+e works/b5/o/148 transport-belt 297,158 E
+e works/b5/o/149 transport-belt 298,158 E
+e works/b5/o/150 transport-belt 299,158 E
+e works/b5/o/151 transport-belt 300,158 E
+e works/b5/o/152 transport-belt 301,158 E
+e works/b5/o/153 transport-belt 302,158 E
+e works/b5/o/154 transport-belt 303,158 E
+e works/b5/o/155 transport-belt 304,158 E
+e works/b5/o/156 transport-belt 305,158 E
+e works/b5/o/157 transport-belt 306,158 E
+e works/b5/o/158 transport-belt 297,161 E
+e works/b5/o/159 transport-belt 298,161 E
+e works/b5/o/160 transport-belt 299,161 E
+e works/b5/o/161 transport-belt 300,161 E
+e works/b5/o/162 transport-belt 301,161 E
+e works/b5/o/163 transport-belt 302,161 E
+e works/b5/o/164 transport-belt 303,161 E
+e works/b5/o/165 transport-belt 304,161 E
+e works/b5/o/166 transport-belt 305,161 E
+e works/b5/o/167 transport-belt 306,161 E
+e works/b5/o/168 transport-belt 297,164 E
+e works/b5/o/169 transport-belt 298,164 E
+e works/b5/o/170 transport-belt 299,164 E
+e works/b5/o/171 transport-belt 300,164 E
+e works/b5/o/172 transport-belt 301,164 E
+e works/b5/o/173 transport-belt 302,164 E
+e works/b5/o/174 transport-belt 303,164 E
+e works/b5/o/175 transport-belt 304,164 E
+e works/b5/o/176 transport-belt 305,164 E
+e works/b5/o/177 transport-belt 306,164 E
+e works/b6/o/1 splitter 308,150 E
+e works/b6/o/20 splitter 314,162 E
+e works/b6/o/31 splitter 307,165 E
+e works/b6/o/42 medium-electric-pole 307,170
+e works/b6/o/43 medium-electric-pole 314,170
+e works/b6/o/44 medium-electric-pole 314,175
+e works/b6/o/45 transport-belt 307,140 E
+e works/b6/o/46 transport-belt 308,140 E
+e works/b6/o/47 transport-belt 309,140 E
+e works/b6/o/48 transport-belt 310,140 E
+e works/b6/o/49 transport-belt 311,140 E
+e works/b6/o/50 transport-belt 312,140 E
+e works/b6/o/51 transport-belt 313,140 E
+e works/b6/o/52 transport-belt 314,140 E
+e works/b6/o/53 transport-belt 315,140 E
+e works/b6/o/54 transport-belt 316,140 E
+e works/b6/o/55 transport-belt 307,143 E
+e works/b6/o/56 transport-belt 308,143 E
+e works/b6/o/57 transport-belt 309,143 E
+e works/b6/o/58 transport-belt 310,143 E
+e works/b6/o/59 transport-belt 311,143 E
+e works/b6/o/60 transport-belt 312,143 E
+e works/b6/o/61 transport-belt 313,143 E
+e works/b6/o/62 transport-belt 314,143 E
+e works/b6/o/63 transport-belt 315,143 E
+e works/b6/o/64 transport-belt 316,143 E
+e works/b6/o/65 transport-belt 307,146 E
+e works/b6/o/66 transport-belt 308,146 E
+e works/b6/o/67 transport-belt 309,146 E
+e works/b6/o/68 transport-belt 310,146 E
+e works/b6/o/69 transport-belt 311,146 E
+e works/b6/o/70 transport-belt 312,146 E
+e works/b6/o/71 transport-belt 313,146 E
+e works/b6/o/72 transport-belt 314,146 E
+e works/b6/o/73 transport-belt 315,146 E
+e works/b6/o/74 transport-belt 316,146 E
+e works/b6/o/75 transport-belt 307,149 E
+e works/b6/o/76 transport-belt 309,149 E
+e works/b6/o/77 transport-belt 310,149 E
+e works/b6/o/78 transport-belt 311,149 E
+e works/b6/o/79 transport-belt 312,149 E
+e works/b6/o/80 transport-belt 313,149 E
+e works/b6/o/81 transport-belt 314,149 E
+e works/b6/o/82 transport-belt 315,149 E
+e works/b6/o/83 transport-belt 316,149 E
+e works/b6/o/84 transport-belt 307,152 E
+e works/b6/o/85 transport-belt 308,152 E
+e works/b6/o/86 transport-belt 309,152 E
+e works/b6/o/87 transport-belt 310,152 E
+e works/b6/o/88 transport-belt 311,152 E
+e works/b6/o/89 transport-belt 312,152 E
+e works/b6/o/90 transport-belt 313,152 E
+e works/b6/o/91 transport-belt 314,152 E
+e works/b6/o/92 transport-belt 315,152 E
+e works/b6/o/93 transport-belt 316,152 E
+e works/b6/o/94 transport-belt 307,155 E
+e works/b6/o/95 transport-belt 308,155 E
+e works/b6/o/96 transport-belt 309,155 E
+e works/b6/o/97 transport-belt 310,155 E
+e works/b6/o/98 transport-belt 311,155 E
+e works/b6/o/99 transport-belt 312,155 E
+e works/b6/o/100 transport-belt 313,155 E
+e works/b6/o/101 transport-belt 314,155 E
+e works/b6/o/102 transport-belt 315,155 E
+e works/b6/o/103 transport-belt 316,155 E
+e works/b6/o/104 transport-belt 307,158 E
+e works/b6/o/105 transport-belt 308,158 E
+e works/b6/o/106 transport-belt 309,158 E
+e works/b6/o/107 transport-belt 310,158 E
+e works/b6/o/108 transport-belt 311,158 E
+e works/b6/o/109 transport-belt 312,158 E
+e works/b6/o/110 transport-belt 313,158 E
+e works/b6/o/111 transport-belt 314,158 E
+e works/b6/o/112 transport-belt 315,158 E
+e works/b6/o/113 transport-belt 316,158 E
+e works/b6/o/114 transport-belt 307,161 E
+e works/b6/o/115 transport-belt 308,161 E
+e works/b6/o/116 transport-belt 309,161 E
+e works/b6/o/117 transport-belt 310,161 E
+e works/b6/o/118 transport-belt 311,161 E
+e works/b6/o/119 transport-belt 312,161 E
+e works/b6/o/120 transport-belt 313,161 E
+e works/b6/o/121 transport-belt 315,161 E
+e works/b6/o/122 transport-belt 316,161 E
+e works/b6/o/123 transport-belt 308,164 E
+e works/b6/o/124 transport-belt 309,164 E
+e works/b6/o/125 transport-belt 310,164 E
+e works/b6/o/126 transport-belt 311,164 E
+e works/b6/o/127 transport-belt 312,164 E
+e works/b6/o/128 transport-belt 313,164 E
+e works/b6/o/129 transport-belt 314,164 E
+e works/b6/o/130 transport-belt 315,164 E
+e works/b6/o/131 transport-belt 316,164 E
+e works/b7/a/m/m assembling-machine-1 322,172 recipe=medium-electric-pole
+e works/b7/c/m/m passive-provider-chest 322,175
+e works/b7/o/1 splitter 318,150 E
+e works/b7/o/2 transport-belt 319,150 S
+e works/b7/o/3 underground-belt 319,151 S ug=in
+e works/b7/o/4 underground-belt 319,153 S ug=out
+e works/b7/o/5 underground-belt 319,154 S ug=in
+e works/b7/o/6 underground-belt 319,156 S ug=out
+e works/b7/o/7 underground-belt 319,157 S ug=in
+e works/b7/o/8 underground-belt 319,159 S ug=out
+e works/b7/o/9 underground-belt 319,160 S ug=in
+e works/b7/o/10 underground-belt 319,162 S ug=out
+e works/b7/o/11 underground-belt 319,163 S ug=in
+e works/b7/o/12 underground-belt 319,165 S ug=out
+e works/b7/o/13 transport-belt 319,166 S
+e works/b7/o/14 transport-belt 319,167 S
+e works/b7/o/15 transport-belt 319,168 S
+e works/b7/o/16 transport-belt 319,169 S
+e works/b7/o/17 transport-belt 319,170 S
+e works/b7/o/18 transport-belt 319,171 S
+e works/b7/o/19 fast-inserter 320,171 W
+e works/b7/o/20 splitter 324,162 E
+e works/b7/o/21 transport-belt 325,162 S
+e works/b7/o/22 underground-belt 325,163 S ug=in
+e works/b7/o/23 underground-belt 325,165 S ug=out
+e works/b7/o/24 transport-belt 325,166 S
+e works/b7/o/25 transport-belt 325,167 S
+e works/b7/o/26 transport-belt 325,168 S
+e works/b7/o/27 transport-belt 325,169 S
+e works/b7/o/28 transport-belt 325,170 S
+e works/b7/o/29 transport-belt 325,171 S
+e works/b7/o/30 fast-inserter 324,171 E
+e works/b7/o/31 splitter 317,165 E
+e works/b7/o/32 transport-belt 318,165 S
+e works/b7/o/33 transport-belt 318,166 S
+e works/b7/o/34 transport-belt 318,167 S
+e works/b7/o/35 transport-belt 318,168 S
+e works/b7/o/36 transport-belt 318,169 S
+e works/b7/o/37 transport-belt 318,170 S
+e works/b7/o/38 transport-belt 318,171 S
+e works/b7/o/39 transport-belt 318,172 S
+e works/b7/o/40 long-handed-inserter 320,172 W
+e works/b7/o/42 medium-electric-pole 317,170
+e works/b7/o/43 medium-electric-pole 324,170
+e works/b7/o/44 medium-electric-pole 324,175
+e works/b7/o/45 transport-belt 317,140 E
+e works/b7/o/46 transport-belt 318,140 E
+e works/b7/o/47 transport-belt 319,140 E
+e works/b7/o/48 transport-belt 320,140 E
+e works/b7/o/49 transport-belt 321,140 E
+e works/b7/o/50 transport-belt 322,140 E
+e works/b7/o/51 transport-belt 323,140 E
+e works/b7/o/52 transport-belt 324,140 E
+e works/b7/o/53 transport-belt 325,140 E
+e works/b7/o/54 transport-belt 326,140 E
+e works/b7/o/55 transport-belt 317,143 E
+e works/b7/o/56 transport-belt 318,143 E
+e works/b7/o/57 transport-belt 319,143 E
+e works/b7/o/58 transport-belt 320,143 E
+e works/b7/o/59 transport-belt 321,143 E
+e works/b7/o/60 transport-belt 322,143 E
+e works/b7/o/61 transport-belt 323,143 E
+e works/b7/o/62 transport-belt 324,143 E
+e works/b7/o/63 transport-belt 325,143 E
+e works/b7/o/64 transport-belt 326,143 E
+e works/b7/o/65 transport-belt 317,146 E
+e works/b7/o/66 transport-belt 318,146 E
+e works/b7/o/67 transport-belt 319,146 E
+e works/b7/o/68 transport-belt 320,146 E
+e works/b7/o/69 transport-belt 321,146 E
+e works/b7/o/70 transport-belt 322,146 E
+e works/b7/o/71 transport-belt 323,146 E
+e works/b7/o/72 transport-belt 324,146 E
+e works/b7/o/73 transport-belt 325,146 E
+e works/b7/o/74 transport-belt 326,146 E
+e works/b7/o/75 transport-belt 317,149 E
+e works/b7/o/76 transport-belt 319,149 E
+e works/b7/o/77 transport-belt 320,149 E
+e works/b7/o/78 transport-belt 321,149 E
+e works/b7/o/79 transport-belt 322,149 E
+e works/b7/o/80 transport-belt 323,149 E
+e works/b7/o/81 transport-belt 324,149 E
+e works/b7/o/82 transport-belt 325,149 E
+e works/b7/o/83 transport-belt 326,149 E
+e works/b7/o/84 transport-belt 317,152 E
+e works/b7/o/85 transport-belt 318,152 E
+e works/b7/o/86 transport-belt 319,152 E
+e works/b7/o/87 transport-belt 320,152 E
+e works/b7/o/88 transport-belt 321,152 E
+e works/b7/o/89 transport-belt 322,152 E
+e works/b7/o/90 transport-belt 323,152 E
+e works/b7/o/91 transport-belt 324,152 E
+e works/b7/o/92 transport-belt 325,152 E
+e works/b7/o/93 transport-belt 326,152 E
+e works/b7/o/94 transport-belt 317,155 E
+e works/b7/o/95 transport-belt 318,155 E
+e works/b7/o/96 transport-belt 319,155 E
+e works/b7/o/97 transport-belt 320,155 E
+e works/b7/o/98 transport-belt 321,155 E
+e works/b7/o/99 transport-belt 322,155 E
+e works/b7/o/100 transport-belt 323,155 E
+e works/b7/o/101 transport-belt 324,155 E
+e works/b7/o/102 transport-belt 325,155 E
+e works/b7/o/103 transport-belt 326,155 E
+e works/b7/o/104 transport-belt 317,158 E
+e works/b7/o/105 transport-belt 318,158 E
+e works/b7/o/106 transport-belt 319,158 E
+e works/b7/o/107 transport-belt 320,158 E
+e works/b7/o/108 transport-belt 321,158 E
+e works/b7/o/109 transport-belt 322,158 E
+e works/b7/o/110 transport-belt 323,158 E
+e works/b7/o/111 transport-belt 324,158 E
+e works/b7/o/112 transport-belt 325,158 E
+e works/b7/o/113 transport-belt 326,158 E
+e works/b7/o/114 transport-belt 317,161 E
+e works/b7/o/115 transport-belt 318,161 E
+e works/b7/o/116 transport-belt 319,161 E
+e works/b7/o/117 transport-belt 320,161 E
+e works/b7/o/118 transport-belt 321,161 E
+e works/b7/o/119 transport-belt 322,161 E
+e works/b7/o/120 transport-belt 323,161 E
+e works/b7/o/121 transport-belt 325,161 E
+e works/b7/o/122 transport-belt 326,161 E
+e works/b7/o/123 transport-belt 318,164 E
+e works/b7/o/124 transport-belt 319,164 E
+e works/b7/o/125 transport-belt 320,164 E
+e works/b7/o/126 transport-belt 321,164 E
+e works/b7/o/127 transport-belt 322,164 E
+e works/b7/o/128 transport-belt 323,164 E
+e works/b7/o/129 transport-belt 324,164 E
+e works/b7/o/130 transport-belt 325,164 E
+e works/b7/o/131 transport-belt 326,164 E
+e works/b7/o/h fast-inserter 322,174 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
+e works/b8/a/m/m assembling-machine-1 332,172 recipe=steel-furnace
+e works/b8/c/m/m passive-provider-chest 332,175
+e works/b8/o/1 splitter 328,150 E
+e works/b8/o/2 transport-belt 329,150 S
+e works/b8/o/3 underground-belt 329,151 S ug=in
+e works/b8/o/4 underground-belt 329,153 S ug=out
+e works/b8/o/5 underground-belt 329,154 S ug=in
+e works/b8/o/6 underground-belt 329,156 S ug=out
+e works/b8/o/7 underground-belt 329,157 S ug=in
+e works/b8/o/8 underground-belt 329,159 S ug=out
+e works/b8/o/9 underground-belt 329,160 S ug=in
+e works/b8/o/10 underground-belt 329,162 S ug=out
+e works/b8/o/11 underground-belt 329,163 S ug=in
+e works/b8/o/12 underground-belt 329,165 S ug=out
+e works/b8/o/13 transport-belt 329,166 S
+e works/b8/o/14 transport-belt 329,167 S
+e works/b8/o/15 transport-belt 329,168 S
+e works/b8/o/16 transport-belt 329,169 S
+e works/b8/o/17 transport-belt 329,170 S
+e works/b8/o/18 transport-belt 329,171 S
+e works/b8/o/19 fast-inserter 330,171 W
+e works/b8/o/20 splitter 334,159 E
+e works/b8/o/21 transport-belt 335,159 S
+e works/b8/o/22 underground-belt 335,160 S ug=in
+e works/b8/o/23 underground-belt 335,162 S ug=out
+e works/b8/o/24 underground-belt 335,163 S ug=in
+e works/b8/o/25 underground-belt 335,165 S ug=out
+e works/b8/o/26 transport-belt 335,166 S
+e works/b8/o/27 transport-belt 335,167 S
+e works/b8/o/28 transport-belt 335,168 S
+e works/b8/o/29 transport-belt 335,169 S
+e works/b8/o/30 transport-belt 335,170 S
+e works/b8/o/31 transport-belt 335,171 S
+e works/b8/o/32 fast-inserter 334,171 E
+e works/b8/o/34 medium-electric-pole 327,170
+e works/b8/o/35 medium-electric-pole 334,170
+e works/b8/o/36 medium-electric-pole 334,175
+e works/b8/o/37 transport-belt 327,140 E
+e works/b8/o/38 transport-belt 328,140 E
+e works/b8/o/39 transport-belt 329,140 E
+e works/b8/o/40 transport-belt 330,140 E
+e works/b8/o/41 transport-belt 331,140 E
+e works/b8/o/42 transport-belt 332,140 E
+e works/b8/o/43 transport-belt 333,140 E
+e works/b8/o/44 transport-belt 334,140 E
+e works/b8/o/45 transport-belt 335,140 E
+e works/b8/o/46 transport-belt 336,140 E
+e works/b8/o/47 transport-belt 327,143 E
+e works/b8/o/48 transport-belt 328,143 E
+e works/b8/o/49 transport-belt 329,143 E
+e works/b8/o/50 transport-belt 330,143 E
+e works/b8/o/51 transport-belt 331,143 E
+e works/b8/o/52 transport-belt 332,143 E
+e works/b8/o/53 transport-belt 333,143 E
+e works/b8/o/54 transport-belt 334,143 E
+e works/b8/o/55 transport-belt 335,143 E
+e works/b8/o/56 transport-belt 336,143 E
+e works/b8/o/57 transport-belt 327,146 E
+e works/b8/o/58 transport-belt 328,146 E
+e works/b8/o/59 transport-belt 329,146 E
+e works/b8/o/60 transport-belt 330,146 E
+e works/b8/o/61 transport-belt 331,146 E
+e works/b8/o/62 transport-belt 332,146 E
+e works/b8/o/63 transport-belt 333,146 E
+e works/b8/o/64 transport-belt 334,146 E
+e works/b8/o/65 transport-belt 335,146 E
+e works/b8/o/66 transport-belt 336,146 E
+e works/b8/o/67 transport-belt 327,149 E
+e works/b8/o/68 transport-belt 329,149 E
+e works/b8/o/69 transport-belt 330,149 E
+e works/b8/o/70 transport-belt 331,149 E
+e works/b8/o/71 transport-belt 332,149 E
+e works/b8/o/72 transport-belt 333,149 E
+e works/b8/o/73 transport-belt 334,149 E
+e works/b8/o/74 transport-belt 335,149 E
+e works/b8/o/75 transport-belt 336,149 E
+e works/b8/o/76 transport-belt 327,152 E
+e works/b8/o/77 transport-belt 328,152 E
+e works/b8/o/78 transport-belt 329,152 E
+e works/b8/o/79 transport-belt 330,152 E
+e works/b8/o/80 transport-belt 331,152 E
+e works/b8/o/81 transport-belt 332,152 E
+e works/b8/o/82 transport-belt 333,152 E
+e works/b8/o/83 transport-belt 334,152 E
+e works/b8/o/84 transport-belt 335,152 E
+e works/b8/o/85 transport-belt 336,152 E
+e works/b8/o/86 transport-belt 327,155 E
+e works/b8/o/87 transport-belt 328,155 E
+e works/b8/o/88 transport-belt 329,155 E
+e works/b8/o/89 transport-belt 330,155 E
+e works/b8/o/90 transport-belt 331,155 E
+e works/b8/o/91 transport-belt 332,155 E
+e works/b8/o/92 transport-belt 333,155 E
+e works/b8/o/93 transport-belt 334,155 E
+e works/b8/o/94 transport-belt 335,155 E
+e works/b8/o/95 transport-belt 336,155 E
+e works/b8/o/96 transport-belt 327,158 E
+e works/b8/o/97 transport-belt 328,158 E
+e works/b8/o/98 transport-belt 329,158 E
+e works/b8/o/99 transport-belt 330,158 E
+e works/b8/o/100 transport-belt 331,158 E
+e works/b8/o/101 transport-belt 332,158 E
+e works/b8/o/102 transport-belt 333,158 E
+e works/b8/o/103 transport-belt 335,158 E
+e works/b8/o/104 transport-belt 336,158 E
+e works/b8/o/105 transport-belt 327,161 E
+e works/b8/o/106 transport-belt 328,161 E
+e works/b8/o/107 transport-belt 329,161 E
+e works/b8/o/108 transport-belt 330,161 E
+e works/b8/o/109 transport-belt 331,161 E
+e works/b8/o/110 transport-belt 332,161 E
+e works/b8/o/111 transport-belt 333,161 E
+e works/b8/o/112 transport-belt 334,161 E
+e works/b8/o/113 transport-belt 335,161 E
+e works/b8/o/114 transport-belt 336,161 E
+e works/b8/o/115 transport-belt 327,164 E
+e works/b8/o/116 transport-belt 328,164 E
+e works/b8/o/117 transport-belt 329,164 E
+e works/b8/o/118 transport-belt 330,164 E
+e works/b8/o/119 transport-belt 331,164 E
+e works/b8/o/120 transport-belt 332,164 E
+e works/b8/o/121 transport-belt 333,164 E
+e works/b8/o/122 transport-belt 334,164 E
+e works/b8/o/123 transport-belt 335,164 E
+e works/b8/o/124 transport-belt 336,164 E
+e works/b8/o/h fast-inserter 332,174 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"steel-furnace","type":"item"}}'
+e works/b9/a/m/m assembling-machine-1 342,172 recipe=splitter
+e works/b9/c/m/m passive-provider-chest 342,175
+e works/b9/o/1 splitter 338,141 E
+e works/b9/o/2 transport-belt 339,141 S
+e works/b9/o/3 underground-belt 339,142 S ug=in
+e works/b9/o/4 underground-belt 339,144 S ug=out
+e works/b9/o/5 underground-belt 339,145 S ug=in
+e works/b9/o/6 underground-belt 339,147 S ug=out
+e works/b9/o/7 underground-belt 339,148 S ug=in
+e works/b9/o/8 underground-belt 339,150 S ug=out
+e works/b9/o/9 underground-belt 339,151 S ug=in
+e works/b9/o/10 underground-belt 339,153 S ug=out
+e works/b9/o/11 underground-belt 339,154 S ug=in
+e works/b9/o/12 underground-belt 339,156 S ug=out
+e works/b9/o/13 underground-belt 339,157 S ug=in
+e works/b9/o/14 underground-belt 339,159 S ug=out
+e works/b9/o/15 underground-belt 339,160 S ug=in
+e works/b9/o/16 underground-belt 339,162 S ug=out
+e works/b9/o/17 underground-belt 339,163 S ug=in
+e works/b9/o/18 underground-belt 339,165 S ug=out
+e works/b9/o/19 transport-belt 339,166 S
+e works/b9/o/20 transport-belt 339,167 S
+e works/b9/o/21 transport-belt 339,168 S
+e works/b9/o/22 transport-belt 339,169 S
+e works/b9/o/23 transport-belt 339,170 S
+e works/b9/o/24 transport-belt 339,171 S
+e works/b9/o/25 fast-inserter 340,167 W
+e works/b9/o/26 fast-inserter 340,171 W
+e works/b9/o/27 splitter 344,144 E
+e works/b9/o/28 transport-belt 345,144 S
+e works/b9/o/29 underground-belt 345,145 S ug=in
+e works/b9/o/30 underground-belt 345,147 S ug=out
+e works/b9/o/31 underground-belt 345,148 S ug=in
+e works/b9/o/32 underground-belt 345,150 S ug=out
+e works/b9/o/33 underground-belt 345,151 S ug=in
+e works/b9/o/34 underground-belt 345,153 S ug=out
+e works/b9/o/35 underground-belt 345,154 S ug=in
+e works/b9/o/36 underground-belt 345,156 S ug=out
+e works/b9/o/37 underground-belt 345,157 S ug=in
+e works/b9/o/38 underground-belt 345,159 S ug=out
+e works/b9/o/39 underground-belt 345,160 S ug=in
+e works/b9/o/40 underground-belt 345,162 S ug=out
+e works/b9/o/41 underground-belt 345,163 S ug=in
+e works/b9/o/42 underground-belt 345,165 S ug=out
+e works/b9/o/43 transport-belt 345,166 S
+e works/b9/o/44 transport-belt 345,167 S
+e works/b9/o/45 fast-inserter 344,167 E
+e works/b9/o/46 splitter 337,147 E
+e works/b9/o/47 transport-belt 338,147 S
+e works/b9/o/48 underground-belt 338,148 S ug=in
+e works/b9/o/49 underground-belt 338,150 S ug=out
+e works/b9/o/50 underground-belt 338,151 S ug=in
+e works/b9/o/51 underground-belt 338,153 S ug=out
+e works/b9/o/52 underground-belt 338,154 S ug=in
+e works/b9/o/53 underground-belt 338,156 S ug=out
+e works/b9/o/54 underground-belt 338,157 S ug=in
+e works/b9/o/55 underground-belt 338,159 S ug=out
+e works/b9/o/56 underground-belt 338,160 S ug=in
+e works/b9/o/57 underground-belt 338,162 S ug=out
+e works/b9/o/58 underground-belt 338,163 S ug=in
+e works/b9/o/59 underground-belt 338,165 S ug=out
+e works/b9/o/60 transport-belt 338,166 S
+e works/b9/o/61 transport-belt 338,167 S
+e works/b9/o/62 transport-belt 338,168 S
+e works/b9/o/63 transport-belt 338,169 S
+e works/b9/o/64 transport-belt 338,170 S
+e works/b9/o/65 transport-belt 338,171 S
+e works/b9/o/66 transport-belt 338,172 S
+e works/b9/o/67 long-handed-inserter 340,172 W
+e works/b9/o/68 fast-inserter 342,170
+e works/b9/o/70 medium-electric-pole 337,170
+e works/b9/o/71 medium-electric-pole 344,170
+e works/b9/o/72 medium-electric-pole 344,175
+e works/b9/o/73 transport-belt 337,140 E
+e works/b9/o/74 transport-belt 339,140 E
+e works/b9/o/75 transport-belt 340,140 E
+e works/b9/o/76 transport-belt 341,140 E
+e works/b9/o/77 transport-belt 342,140 E
+e works/b9/o/78 transport-belt 343,140 E
+e works/b9/o/79 transport-belt 344,140 E
+e works/b9/o/80 transport-belt 345,140 E
+e works/b9/o/81 transport-belt 346,140 E
+e works/b9/o/82 transport-belt 337,143 E
+e works/b9/o/83 transport-belt 338,143 E
+e works/b9/o/84 transport-belt 339,143 E
+e works/b9/o/85 transport-belt 340,143 E
+e works/b9/o/86 transport-belt 341,143 E
+e works/b9/o/87 transport-belt 342,143 E
+e works/b9/o/88 transport-belt 343,143 E
+e works/b9/o/89 transport-belt 345,143 E
+e works/b9/o/90 transport-belt 346,143 E
+e works/b9/o/91 transport-belt 338,146 E
+e works/b9/o/92 transport-belt 339,146 E
+e works/b9/o/93 transport-belt 340,146 E
+e works/b9/o/94 transport-belt 341,146 E
+e works/b9/o/95 transport-belt 342,146 E
+e works/b9/o/96 transport-belt 343,146 E
+e works/b9/o/97 transport-belt 344,146 E
+e works/b9/o/98 transport-belt 345,146 E
+e works/b9/o/99 transport-belt 346,146 E
+e works/b9/o/100 transport-belt 337,149 E
+e works/b9/o/101 transport-belt 338,149 E
+e works/b9/o/102 transport-belt 339,149 E
+e works/b9/o/103 transport-belt 340,149 E
+e works/b9/o/104 transport-belt 341,149 E
+e works/b9/o/105 transport-belt 342,149 E
+e works/b9/o/106 transport-belt 343,149 E
+e works/b9/o/107 transport-belt 344,149 E
+e works/b9/o/108 transport-belt 345,149 E
+e works/b9/o/109 transport-belt 346,149 E
+e works/b9/o/110 transport-belt 337,152 E
+e works/b9/o/111 transport-belt 338,152 E
+e works/b9/o/112 transport-belt 339,152 E
+e works/b9/o/113 transport-belt 340,152 E
+e works/b9/o/114 transport-belt 341,152 E
+e works/b9/o/115 transport-belt 342,152 E
+e works/b9/o/116 transport-belt 343,152 E
+e works/b9/o/117 transport-belt 344,152 E
+e works/b9/o/118 transport-belt 345,152 E
+e works/b9/o/119 transport-belt 346,152 E
+e works/b9/o/120 transport-belt 337,155 E
+e works/b9/o/121 transport-belt 338,155 E
+e works/b9/o/122 transport-belt 339,155 E
+e works/b9/o/123 transport-belt 340,155 E
+e works/b9/o/124 transport-belt 341,155 E
+e works/b9/o/125 transport-belt 342,155 E
+e works/b9/o/126 transport-belt 343,155 E
+e works/b9/o/127 transport-belt 344,155 E
+e works/b9/o/128 transport-belt 345,155 E
+e works/b9/o/129 transport-belt 346,155 E
+e works/b9/o/130 transport-belt 337,158 E
+e works/b9/o/131 transport-belt 338,158 E
+e works/b9/o/132 transport-belt 339,158 E
+e works/b9/o/133 transport-belt 340,158 E
+e works/b9/o/134 transport-belt 341,158 E
+e works/b9/o/135 transport-belt 342,158 E
+e works/b9/o/136 transport-belt 343,158 E
+e works/b9/o/137 transport-belt 344,158 E
+e works/b9/o/138 transport-belt 345,158 E
+e works/b9/o/139 transport-belt 346,158 E
+e works/b9/o/140 transport-belt 337,161 E
+e works/b9/o/141 transport-belt 338,161 E
+e works/b9/o/142 transport-belt 339,161 E
+e works/b9/o/143 transport-belt 340,161 E
+e works/b9/o/144 transport-belt 341,161 E
+e works/b9/o/145 transport-belt 342,161 E
+e works/b9/o/146 transport-belt 343,161 E
+e works/b9/o/147 transport-belt 344,161 E
+e works/b9/o/148 transport-belt 345,161 E
+e works/b9/o/149 transport-belt 346,161 E
+e works/b9/o/150 transport-belt 337,164 E
+e works/b9/o/151 transport-belt 338,164 E
+e works/b9/o/152 transport-belt 339,164 E
+e works/b9/o/153 transport-belt 340,164 E
+e works/b9/o/154 transport-belt 341,164 E
+e works/b9/o/155 transport-belt 342,164 E
+e works/b9/o/156 transport-belt 343,164 E
+e works/b9/o/157 transport-belt 344,164 E
+e works/b9/o/158 transport-belt 345,164 E
+e works/b9/o/159 transport-belt 346,164 E
+e works/b9/o/h fast-inserter 342,174 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":19,"first_signal":{"name":"splitter","type":"item"}}'
+e works/b9/p/m/m assembling-machine-1 342,168 recipe=transport-belt
+e works/b10/a/m/m assembling-machine-1 352,172 recipe=underground-belt
+e works/b10/c/m/m passive-provider-chest 352,175
+e works/b10/o/1 splitter 348,141 E
+e works/b10/o/2 transport-belt 349,141 S
+e works/b10/o/3 underground-belt 349,142 S ug=in
+e works/b10/o/4 underground-belt 349,144 S ug=out
+e works/b10/o/5 underground-belt 349,145 S ug=in
+e works/b10/o/6 underground-belt 349,147 S ug=out
+e works/b10/o/7 underground-belt 349,148 S ug=in
+e works/b10/o/8 underground-belt 349,150 S ug=out
+e works/b10/o/9 underground-belt 349,151 S ug=in
+e works/b10/o/10 underground-belt 349,153 S ug=out
+e works/b10/o/11 underground-belt 349,154 S ug=in
+e works/b10/o/12 underground-belt 349,156 S ug=out
+e works/b10/o/13 underground-belt 349,157 S ug=in
+e works/b10/o/14 underground-belt 349,159 S ug=out
+e works/b10/o/15 underground-belt 349,160 S ug=in
+e works/b10/o/16 underground-belt 349,162 S ug=out
+e works/b10/o/17 underground-belt 349,163 S ug=in
+e works/b10/o/18 underground-belt 349,165 S ug=out
+e works/b10/o/19 transport-belt 349,166 S
+e works/b10/o/20 transport-belt 349,167 S
+e works/b10/o/21 transport-belt 349,168 S
+e works/b10/o/22 transport-belt 349,169 S
+e works/b10/o/23 transport-belt 349,170 S
+e works/b10/o/24 transport-belt 349,171 S
+e works/b10/o/25 fast-inserter 350,167 W
+e works/b10/o/26 fast-inserter 350,171 W
+e works/b10/o/27 splitter 354,144 E
+e works/b10/o/28 transport-belt 355,144 S
+e works/b10/o/29 underground-belt 355,145 S ug=in
+e works/b10/o/30 underground-belt 355,147 S ug=out
+e works/b10/o/31 underground-belt 355,148 S ug=in
+e works/b10/o/32 underground-belt 355,150 S ug=out
+e works/b10/o/33 underground-belt 355,151 S ug=in
+e works/b10/o/34 underground-belt 355,153 S ug=out
+e works/b10/o/35 underground-belt 355,154 S ug=in
+e works/b10/o/36 underground-belt 355,156 S ug=out
+e works/b10/o/37 underground-belt 355,157 S ug=in
+e works/b10/o/38 underground-belt 355,159 S ug=out
+e works/b10/o/39 underground-belt 355,160 S ug=in
+e works/b10/o/40 underground-belt 355,162 S ug=out
+e works/b10/o/41 underground-belt 355,163 S ug=in
+e works/b10/o/42 underground-belt 355,165 S ug=out
+e works/b10/o/43 transport-belt 355,166 S
+e works/b10/o/44 transport-belt 355,167 S
+e works/b10/o/45 fast-inserter 354,167 E
+e works/b10/o/46 fast-inserter 352,170
+e works/b10/o/48 medium-electric-pole 347,170
+e works/b10/o/49 medium-electric-pole 354,170
+e works/b10/o/50 medium-electric-pole 354,175
+e works/b10/o/51 transport-belt 347,140 E
+e works/b10/o/52 transport-belt 349,140 E
+e works/b10/o/53 transport-belt 350,140 E
+e works/b10/o/54 transport-belt 351,140 E
+e works/b10/o/55 transport-belt 352,140 E
+e works/b10/o/56 transport-belt 353,140 E
+e works/b10/o/57 transport-belt 354,140 E
+e works/b10/o/58 transport-belt 355,140 E
+e works/b10/o/59 transport-belt 356,140 E
+e works/b10/o/60 transport-belt 347,143 E
+e works/b10/o/61 transport-belt 348,143 E
+e works/b10/o/62 transport-belt 349,143 E
+e works/b10/o/63 transport-belt 350,143 E
+e works/b10/o/64 transport-belt 351,143 E
+e works/b10/o/65 transport-belt 352,143 E
+e works/b10/o/66 transport-belt 353,143 E
+e works/b10/o/67 transport-belt 355,143 E
+e works/b10/o/68 transport-belt 356,143 E
+e works/b10/o/69 transport-belt 347,146 E
+e works/b10/o/70 transport-belt 348,146 E
+e works/b10/o/71 transport-belt 349,146 E
+e works/b10/o/72 transport-belt 350,146 E
+e works/b10/o/73 transport-belt 351,146 E
+e works/b10/o/74 transport-belt 352,146 E
+e works/b10/o/75 transport-belt 353,146 E
+e works/b10/o/76 transport-belt 354,146 E
+e works/b10/o/77 transport-belt 355,146 E
+e works/b10/o/78 transport-belt 356,146 E
+e works/b10/o/79 transport-belt 347,149 E
+e works/b10/o/80 transport-belt 348,149 E
+e works/b10/o/81 transport-belt 349,149 E
+e works/b10/o/82 transport-belt 350,149 E
+e works/b10/o/83 transport-belt 351,149 E
+e works/b10/o/84 transport-belt 352,149 E
+e works/b10/o/85 transport-belt 353,149 E
+e works/b10/o/86 transport-belt 354,149 E
+e works/b10/o/87 transport-belt 355,149 E
+e works/b10/o/88 transport-belt 356,149 E
+e works/b10/o/89 transport-belt 347,152 E
+e works/b10/o/90 transport-belt 348,152 E
+e works/b10/o/91 transport-belt 349,152 E
+e works/b10/o/92 transport-belt 350,152 E
+e works/b10/o/93 transport-belt 351,152 E
+e works/b10/o/94 transport-belt 352,152 E
+e works/b10/o/95 transport-belt 353,152 E
+e works/b10/o/96 transport-belt 354,152 E
+e works/b10/o/97 transport-belt 355,152 E
+e works/b10/o/98 transport-belt 356,152 E
+e works/b10/o/99 transport-belt 347,155 E
+e works/b10/o/100 transport-belt 348,155 E
+e works/b10/o/101 transport-belt 349,155 E
+e works/b10/o/102 transport-belt 350,155 E
+e works/b10/o/103 transport-belt 351,155 E
+e works/b10/o/104 transport-belt 352,155 E
+e works/b10/o/105 transport-belt 353,155 E
+e works/b10/o/106 transport-belt 354,155 E
+e works/b10/o/107 transport-belt 355,155 E
+e works/b10/o/108 transport-belt 356,155 E
+e works/b10/o/109 transport-belt 347,158 E
+e works/b10/o/110 transport-belt 348,158 E
+e works/b10/o/111 transport-belt 349,158 E
+e works/b10/o/112 transport-belt 350,158 E
+e works/b10/o/113 transport-belt 351,158 E
+e works/b10/o/114 transport-belt 352,158 E
+e works/b10/o/115 transport-belt 353,158 E
+e works/b10/o/116 transport-belt 354,158 E
+e works/b10/o/117 transport-belt 355,158 E
+e works/b10/o/118 transport-belt 356,158 E
+e works/b10/o/119 transport-belt 347,161 E
+e works/b10/o/120 transport-belt 348,161 E
+e works/b10/o/121 transport-belt 349,161 E
+e works/b10/o/122 transport-belt 350,161 E
+e works/b10/o/123 transport-belt 351,161 E
+e works/b10/o/124 transport-belt 352,161 E
+e works/b10/o/125 transport-belt 353,161 E
+e works/b10/o/126 transport-belt 354,161 E
+e works/b10/o/127 transport-belt 355,161 E
+e works/b10/o/128 transport-belt 356,161 E
+e works/b10/o/129 transport-belt 347,164 E
+e works/b10/o/130 transport-belt 348,164 E
+e works/b10/o/131 transport-belt 349,164 E
+e works/b10/o/132 transport-belt 350,164 E
+e works/b10/o/133 transport-belt 351,164 E
+e works/b10/o/134 transport-belt 352,164 E
+e works/b10/o/135 transport-belt 353,164 E
+e works/b10/o/136 transport-belt 354,164 E
+e works/b10/o/137 transport-belt 355,164 E
+e works/b10/o/138 transport-belt 356,164 E
+e works/b10/o/h fast-inserter 352,174 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"underground-belt","type":"item"}}'
+e works/b10/p/m/m assembling-machine-1 352,168 recipe=transport-belt
+e works/b11/a/m/m assembling-machine-1 362,172 recipe=fast-inserter
+e works/b11/c/m/m passive-provider-chest 362,175
+e works/b11/o/1 splitter 358,141 E
+e works/b11/o/2 transport-belt 359,141 S
+e works/b11/o/3 underground-belt 359,142 S ug=in
+e works/b11/o/4 underground-belt 359,144 S ug=out
+e works/b11/o/5 underground-belt 359,145 S ug=in
+e works/b11/o/6 underground-belt 359,147 S ug=out
+e works/b11/o/7 underground-belt 359,148 S ug=in
+e works/b11/o/8 underground-belt 359,150 S ug=out
+e works/b11/o/9 underground-belt 359,151 S ug=in
+e works/b11/o/10 underground-belt 359,153 S ug=out
+e works/b11/o/11 underground-belt 359,154 S ug=in
+e works/b11/o/12 underground-belt 359,156 S ug=out
+e works/b11/o/13 underground-belt 359,157 S ug=in
+e works/b11/o/14 underground-belt 359,159 S ug=out
+e works/b11/o/15 underground-belt 359,160 S ug=in
+e works/b11/o/16 underground-belt 359,162 S ug=out
+e works/b11/o/17 underground-belt 359,163 S ug=in
+e works/b11/o/18 underground-belt 359,165 S ug=out
+e works/b11/o/19 transport-belt 359,166 S
+e works/b11/o/20 transport-belt 359,167 S
+e works/b11/o/21 transport-belt 359,168 S
+e works/b11/o/22 transport-belt 359,169 S
+e works/b11/o/23 transport-belt 359,170 S
+e works/b11/o/24 transport-belt 359,171 S
+e works/b11/o/25 fast-inserter 360,167 W
+e works/b11/o/26 fast-inserter 360,171 W
+e works/b11/o/27 splitter 364,144 E
+e works/b11/o/28 transport-belt 365,144 S
+e works/b11/o/29 underground-belt 365,145 S ug=in
+e works/b11/o/30 underground-belt 365,147 S ug=out
+e works/b11/o/31 underground-belt 365,148 S ug=in
+e works/b11/o/32 underground-belt 365,150 S ug=out
+e works/b11/o/33 underground-belt 365,151 S ug=in
+e works/b11/o/34 underground-belt 365,153 S ug=out
+e works/b11/o/35 underground-belt 365,154 S ug=in
+e works/b11/o/36 underground-belt 365,156 S ug=out
+e works/b11/o/37 underground-belt 365,157 S ug=in
+e works/b11/o/38 underground-belt 365,159 S ug=out
+e works/b11/o/39 underground-belt 365,160 S ug=in
+e works/b11/o/40 underground-belt 365,162 S ug=out
+e works/b11/o/41 underground-belt 365,163 S ug=in
+e works/b11/o/42 underground-belt 365,165 S ug=out
+e works/b11/o/43 transport-belt 365,166 S
+e works/b11/o/44 transport-belt 365,167 S
+e works/b11/o/45 fast-inserter 364,167 E
+e works/b11/o/46 splitter 357,147 E
+e works/b11/o/47 transport-belt 358,147 S
+e works/b11/o/48 underground-belt 358,148 S ug=in
+e works/b11/o/49 underground-belt 358,150 S ug=out
+e works/b11/o/50 underground-belt 358,151 S ug=in
+e works/b11/o/51 underground-belt 358,153 S ug=out
+e works/b11/o/52 underground-belt 358,154 S ug=in
+e works/b11/o/53 underground-belt 358,156 S ug=out
+e works/b11/o/54 underground-belt 358,157 S ug=in
+e works/b11/o/55 underground-belt 358,159 S ug=out
+e works/b11/o/56 underground-belt 358,160 S ug=in
+e works/b11/o/57 underground-belt 358,162 S ug=out
+e works/b11/o/58 underground-belt 358,163 S ug=in
+e works/b11/o/59 underground-belt 358,165 S ug=out
+e works/b11/o/60 transport-belt 358,166 S
+e works/b11/o/61 transport-belt 358,167 S
+e works/b11/o/62 transport-belt 358,168 S
+e works/b11/o/63 transport-belt 358,169 S
+e works/b11/o/64 transport-belt 358,170 S
+e works/b11/o/65 transport-belt 358,171 S
+e works/b11/o/66 transport-belt 358,172 S
+e works/b11/o/67 long-handed-inserter 360,168 W
+e works/b11/o/68 long-handed-inserter 360,172 W
+e works/b11/o/69 fast-inserter 362,170
+e works/b11/o/71 medium-electric-pole 357,170
+e works/b11/o/72 medium-electric-pole 364,170
+e works/b11/o/73 medium-electric-pole 364,175
+e works/b11/o/74 transport-belt 357,140 E
+e works/b11/o/75 transport-belt 359,140 E
+e works/b11/o/76 transport-belt 360,140 E
+e works/b11/o/77 transport-belt 361,140 E
+e works/b11/o/78 transport-belt 362,140 E
+e works/b11/o/79 transport-belt 363,140 E
+e works/b11/o/80 transport-belt 364,140 E
+e works/b11/o/81 transport-belt 365,140 E
+e works/b11/o/82 transport-belt 366,140 E
+e works/b11/o/83 transport-belt 357,143 E
+e works/b11/o/84 transport-belt 358,143 E
+e works/b11/o/85 transport-belt 359,143 E
+e works/b11/o/86 transport-belt 360,143 E
+e works/b11/o/87 transport-belt 361,143 E
+e works/b11/o/88 transport-belt 362,143 E
+e works/b11/o/89 transport-belt 363,143 E
+e works/b11/o/90 transport-belt 365,143 E
+e works/b11/o/91 transport-belt 366,143 E
+e works/b11/o/92 transport-belt 358,146 E
+e works/b11/o/93 transport-belt 359,146 E
+e works/b11/o/94 transport-belt 360,146 E
+e works/b11/o/95 transport-belt 361,146 E
+e works/b11/o/96 transport-belt 362,146 E
+e works/b11/o/97 transport-belt 363,146 E
+e works/b11/o/98 transport-belt 364,146 E
+e works/b11/o/99 transport-belt 365,146 E
+e works/b11/o/100 transport-belt 366,146 E
+e works/b11/o/101 transport-belt 357,149 E
+e works/b11/o/102 transport-belt 358,149 E
+e works/b11/o/103 transport-belt 359,149 E
+e works/b11/o/104 transport-belt 360,149 E
+e works/b11/o/105 transport-belt 361,149 E
+e works/b11/o/106 transport-belt 362,149 E
+e works/b11/o/107 transport-belt 363,149 E
+e works/b11/o/108 transport-belt 364,149 E
+e works/b11/o/109 transport-belt 365,149 E
+e works/b11/o/110 transport-belt 366,149 E
+e works/b11/o/111 transport-belt 357,152 E
+e works/b11/o/112 transport-belt 358,152 E
+e works/b11/o/113 transport-belt 359,152 E
+e works/b11/o/114 transport-belt 360,152 E
+e works/b11/o/115 transport-belt 361,152 E
+e works/b11/o/116 transport-belt 362,152 E
+e works/b11/o/117 transport-belt 363,152 E
+e works/b11/o/118 transport-belt 364,152 E
+e works/b11/o/119 transport-belt 365,152 E
+e works/b11/o/120 transport-belt 366,152 E
+e works/b11/o/121 transport-belt 357,155 E
+e works/b11/o/122 transport-belt 358,155 E
+e works/b11/o/123 transport-belt 359,155 E
+e works/b11/o/124 transport-belt 360,155 E
+e works/b11/o/125 transport-belt 361,155 E
+e works/b11/o/126 transport-belt 362,155 E
+e works/b11/o/127 transport-belt 363,155 E
+e works/b11/o/128 transport-belt 364,155 E
+e works/b11/o/129 transport-belt 365,155 E
+e works/b11/o/130 transport-belt 366,155 E
+e works/b11/o/131 transport-belt 357,158 E
+e works/b11/o/132 transport-belt 358,158 E
+e works/b11/o/133 transport-belt 359,158 E
+e works/b11/o/134 transport-belt 360,158 E
+e works/b11/o/135 transport-belt 361,158 E
+e works/b11/o/136 transport-belt 362,158 E
+e works/b11/o/137 transport-belt 363,158 E
+e works/b11/o/138 transport-belt 364,158 E
+e works/b11/o/139 transport-belt 365,158 E
+e works/b11/o/140 transport-belt 366,158 E
+e works/b11/o/141 transport-belt 357,161 E
+e works/b11/o/142 transport-belt 358,161 E
+e works/b11/o/143 transport-belt 359,161 E
+e works/b11/o/144 transport-belt 360,161 E
+e works/b11/o/145 transport-belt 361,161 E
+e works/b11/o/146 transport-belt 362,161 E
+e works/b11/o/147 transport-belt 363,161 E
+e works/b11/o/148 transport-belt 364,161 E
+e works/b11/o/149 transport-belt 365,161 E
+e works/b11/o/150 transport-belt 366,161 E
+e works/b11/o/151 transport-belt 357,164 E
+e works/b11/o/152 transport-belt 358,164 E
+e works/b11/o/153 transport-belt 359,164 E
+e works/b11/o/154 transport-belt 360,164 E
+e works/b11/o/155 transport-belt 361,164 E
+e works/b11/o/156 transport-belt 362,164 E
+e works/b11/o/157 transport-belt 363,164 E
+e works/b11/o/158 transport-belt 364,164 E
+e works/b11/o/159 transport-belt 365,164 E
+e works/b11/o/160 transport-belt 366,164 E
+e works/b11/o/h fast-inserter 362,174 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":77,"first_signal":{"name":"fast-inserter","type":"item"}}'
+e works/b11/p/m/m assembling-machine-1 362,168 recipe=inserter
+e works/b12/o/1 splitter 368,141 E
+e works/b12/o/26 splitter 374,144 E
+e works/b12/o/49 splitter 367,147 E
+e works/b12/o/72 medium-electric-pole 367,170
+e works/b12/o/73 medium-electric-pole 374,170
+e works/b12/o/74 medium-electric-pole 374,175
+e works/b12/o/75 transport-belt 367,140 E
+e works/b12/o/76 transport-belt 369,140 E
+e works/b12/o/77 transport-belt 370,140 E
+e works/b12/o/78 transport-belt 371,140 E
+e works/b12/o/79 transport-belt 372,140 E
+e works/b12/o/80 transport-belt 373,140 E
+e works/b12/o/81 transport-belt 374,140 E
+e works/b12/o/82 transport-belt 375,140 E
+e works/b12/o/83 transport-belt 376,140 E
+e works/b12/o/84 transport-belt 367,143 E
+e works/b12/o/85 transport-belt 368,143 E
+e works/b12/o/86 transport-belt 369,143 E
+e works/b12/o/87 transport-belt 370,143 E
+e works/b12/o/88 transport-belt 371,143 E
+e works/b12/o/89 transport-belt 372,143 E
+e works/b12/o/90 transport-belt 373,143 E
+e works/b12/o/91 transport-belt 375,143 E
+e works/b12/o/92 transport-belt 376,143 E
+e works/b12/o/93 transport-belt 368,146 E
+e works/b12/o/94 transport-belt 369,146 E
+e works/b12/o/95 transport-belt 370,146 E
+e works/b12/o/96 transport-belt 371,146 E
+e works/b12/o/97 transport-belt 372,146 E
+e works/b12/o/98 transport-belt 373,146 E
+e works/b12/o/99 transport-belt 374,146 E
+e works/b12/o/100 transport-belt 375,146 E
+e works/b12/o/101 transport-belt 376,146 E
+e works/b12/o/102 transport-belt 367,149 E
+e works/b12/o/103 transport-belt 368,149 E
+e works/b12/o/104 transport-belt 369,149 E
+e works/b12/o/105 transport-belt 370,149 E
+e works/b12/o/106 transport-belt 371,149 E
+e works/b12/o/107 transport-belt 372,149 E
+e works/b12/o/108 transport-belt 373,149 E
+e works/b12/o/109 transport-belt 374,149 E
+e works/b12/o/110 transport-belt 375,149 E
+e works/b12/o/111 transport-belt 376,149 E
+e works/b12/o/112 transport-belt 367,152 E
+e works/b12/o/113 transport-belt 368,152 E
+e works/b12/o/114 transport-belt 369,152 E
+e works/b12/o/115 transport-belt 370,152 E
+e works/b12/o/116 transport-belt 371,152 E
+e works/b12/o/117 transport-belt 372,152 E
+e works/b12/o/118 transport-belt 373,152 E
+e works/b12/o/119 transport-belt 374,152 E
+e works/b12/o/120 transport-belt 375,152 E
+e works/b12/o/121 transport-belt 376,152 E
+e works/b12/o/122 transport-belt 367,155 E
+e works/b12/o/123 transport-belt 368,155 E
+e works/b12/o/124 transport-belt 369,155 E
+e works/b12/o/125 transport-belt 370,155 E
+e works/b12/o/126 transport-belt 371,155 E
+e works/b12/o/127 transport-belt 372,155 E
+e works/b12/o/128 transport-belt 373,155 E
+e works/b12/o/129 transport-belt 374,155 E
+e works/b12/o/130 transport-belt 375,155 E
+e works/b12/o/131 transport-belt 376,155 E
+e works/b12/o/132 transport-belt 367,158 E
+e works/b12/o/133 transport-belt 368,158 E
+e works/b12/o/134 transport-belt 369,158 E
+e works/b12/o/135 transport-belt 370,158 E
+e works/b12/o/136 transport-belt 371,158 E
+e works/b12/o/137 transport-belt 372,158 E
+e works/b12/o/138 transport-belt 373,158 E
+e works/b12/o/139 transport-belt 374,158 E
+e works/b12/o/140 transport-belt 375,158 E
+e works/b12/o/141 transport-belt 376,158 E
+e works/b12/o/142 transport-belt 367,161 E
+e works/b12/o/143 transport-belt 368,161 E
+e works/b12/o/144 transport-belt 369,161 E
+e works/b12/o/145 transport-belt 370,161 E
+e works/b12/o/146 transport-belt 371,161 E
+e works/b12/o/147 transport-belt 372,161 E
+e works/b12/o/148 transport-belt 373,161 E
+e works/b12/o/149 transport-belt 374,161 E
+e works/b12/o/150 transport-belt 375,161 E
+e works/b12/o/151 transport-belt 376,161 E
+e works/b12/o/152 transport-belt 367,164 E
+e works/b12/o/153 transport-belt 368,164 E
+e works/b12/o/154 transport-belt 369,164 E
+e works/b12/o/155 transport-belt 370,164 E
+e works/b12/o/156 transport-belt 371,164 E
+e works/b12/o/157 transport-belt 372,164 E
+e works/b12/o/158 transport-belt 373,164 E
+e works/b12/o/159 transport-belt 374,164 E
+e works/b12/o/160 transport-belt 375,164 E
+e works/b12/o/161 transport-belt 376,164 E
+e works/b13/a/m/m assembling-machine-1 382,172 recipe=pipe
+e works/b13/c/m/m passive-provider-chest 382,175
+e works/b13/o/1 splitter 378,141 E
+e works/b13/o/2 transport-belt 379,141 S
+e works/b13/o/3 underground-belt 379,142 S ug=in
+e works/b13/o/4 underground-belt 379,144 S ug=out
+e works/b13/o/5 underground-belt 379,145 S ug=in
+e works/b13/o/6 underground-belt 379,147 S ug=out
+e works/b13/o/7 underground-belt 379,148 S ug=in
+e works/b13/o/8 underground-belt 379,150 S ug=out
+e works/b13/o/9 underground-belt 379,151 S ug=in
+e works/b13/o/10 underground-belt 379,153 S ug=out
+e works/b13/o/11 underground-belt 379,154 S ug=in
+e works/b13/o/12 underground-belt 379,156 S ug=out
+e works/b13/o/13 underground-belt 379,157 S ug=in
+e works/b13/o/14 underground-belt 379,159 S ug=out
+e works/b13/o/15 underground-belt 379,160 S ug=in
+e works/b13/o/16 underground-belt 379,162 S ug=out
+e works/b13/o/17 underground-belt 379,163 S ug=in
+e works/b13/o/18 underground-belt 379,165 S ug=out
+e works/b13/o/19 transport-belt 379,166 S
+e works/b13/o/20 transport-belt 379,167 S
+e works/b13/o/21 transport-belt 379,168 S
+e works/b13/o/22 transport-belt 379,169 S
+e works/b13/o/23 transport-belt 379,170 S
+e works/b13/o/24 transport-belt 379,171 S
+e works/b13/o/25 fast-inserter 380,171 W
+e works/b13/o/27 medium-electric-pole 377,170
+e works/b13/o/28 medium-electric-pole 384,170
+e works/b13/o/29 medium-electric-pole 384,175
+e works/b13/o/30 transport-belt 377,140 E
+e works/b13/o/31 transport-belt 379,140 E
+e works/b13/o/32 transport-belt 380,140 E
+e works/b13/o/33 transport-belt 381,140 E
+e works/b13/o/34 transport-belt 382,140 E
+e works/b13/o/35 transport-belt 383,140 E
+e works/b13/o/36 transport-belt 384,140 E
+e works/b13/o/37 transport-belt 385,140 E
+e works/b13/o/38 transport-belt 386,140 E
+e works/b13/o/39 transport-belt 377,143 E
+e works/b13/o/40 transport-belt 378,143 E
+e works/b13/o/41 transport-belt 379,143 E
+e works/b13/o/42 transport-belt 380,143 E
+e works/b13/o/43 transport-belt 381,143 E
+e works/b13/o/44 transport-belt 382,143 E
+e works/b13/o/45 transport-belt 383,143 E
+e works/b13/o/46 transport-belt 384,143 E
+e works/b13/o/47 transport-belt 385,143 E
+e works/b13/o/48 transport-belt 386,143 E
+e works/b13/o/49 transport-belt 377,146 E
+e works/b13/o/50 transport-belt 378,146 E
+e works/b13/o/51 transport-belt 379,146 E
+e works/b13/o/52 transport-belt 380,146 E
+e works/b13/o/53 transport-belt 381,146 E
+e works/b13/o/54 transport-belt 382,146 E
+e works/b13/o/55 transport-belt 383,146 E
+e works/b13/o/56 transport-belt 384,146 E
+e works/b13/o/57 transport-belt 385,146 E
+e works/b13/o/58 transport-belt 386,146 E
+e works/b13/o/59 transport-belt 377,149 E
+e works/b13/o/60 transport-belt 378,149 E
+e works/b13/o/61 transport-belt 379,149 E
+e works/b13/o/62 transport-belt 380,149 E
+e works/b13/o/63 transport-belt 381,149 E
+e works/b13/o/64 transport-belt 382,149 E
+e works/b13/o/65 transport-belt 383,149 E
+e works/b13/o/66 transport-belt 384,149 E
+e works/b13/o/67 transport-belt 385,149 E
+e works/b13/o/68 transport-belt 386,149 E
+e works/b13/o/69 transport-belt 377,152 E
+e works/b13/o/70 transport-belt 378,152 E
+e works/b13/o/71 transport-belt 379,152 E
+e works/b13/o/72 transport-belt 380,152 E
+e works/b13/o/73 transport-belt 381,152 E
+e works/b13/o/74 transport-belt 382,152 E
+e works/b13/o/75 transport-belt 383,152 E
+e works/b13/o/76 transport-belt 384,152 E
+e works/b13/o/77 transport-belt 385,152 E
+e works/b13/o/78 transport-belt 386,152 E
+e works/b13/o/79 transport-belt 377,155 E
+e works/b13/o/80 transport-belt 378,155 E
+e works/b13/o/81 transport-belt 379,155 E
+e works/b13/o/82 transport-belt 380,155 E
+e works/b13/o/83 transport-belt 381,155 E
+e works/b13/o/84 transport-belt 382,155 E
+e works/b13/o/85 transport-belt 383,155 E
+e works/b13/o/86 transport-belt 384,155 E
+e works/b13/o/87 transport-belt 385,155 E
+e works/b13/o/88 transport-belt 386,155 E
+e works/b13/o/89 transport-belt 377,158 E
+e works/b13/o/90 transport-belt 378,158 E
+e works/b13/o/91 transport-belt 379,158 E
+e works/b13/o/92 transport-belt 380,158 E
+e works/b13/o/93 transport-belt 381,158 E
+e works/b13/o/94 transport-belt 382,158 E
+e works/b13/o/95 transport-belt 383,158 E
+e works/b13/o/96 transport-belt 384,158 E
+e works/b13/o/97 transport-belt 385,158 E
+e works/b13/o/98 transport-belt 386,158 E
+e works/b13/o/99 transport-belt 377,161 E
+e works/b13/o/100 transport-belt 378,161 E
+e works/b13/o/101 transport-belt 379,161 E
+e works/b13/o/102 transport-belt 380,161 E
+e works/b13/o/103 transport-belt 381,161 E
+e works/b13/o/104 transport-belt 382,161 E
+e works/b13/o/105 transport-belt 383,161 E
+e works/b13/o/106 transport-belt 384,161 E
+e works/b13/o/107 transport-belt 385,161 E
+e works/b13/o/108 transport-belt 386,161 E
+e works/b13/o/109 transport-belt 377,164 E
+e works/b13/o/110 transport-belt 378,164 E
+e works/b13/o/111 transport-belt 379,164 E
+e works/b13/o/112 transport-belt 380,164 E
+e works/b13/o/113 transport-belt 381,164 E
+e works/b13/o/114 transport-belt 382,164 E
+e works/b13/o/115 transport-belt 383,164 E
+e works/b13/o/116 transport-belt 384,164 E
+e works/b13/o/117 transport-belt 385,164 E
+e works/b13/o/118 transport-belt 386,164 E
+e works/b13/o/h fast-inserter 382,174 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"pipe","type":"item"}}'
+e works/b14/a/m/m assembling-machine-1 400,172 recipe=fast-transport-belt
+e works/b14/c/m/m passive-provider-chest 400,175
+e works/b14/o/1 splitter 396,141 E
+e works/b14/o/2 transport-belt 397,141 S
+e works/b14/o/3 underground-belt 397,142 S ug=in
+e works/b14/o/4 underground-belt 397,144 S ug=out
+e works/b14/o/5 underground-belt 397,145 S ug=in
+e works/b14/o/6 underground-belt 397,147 S ug=out
+e works/b14/o/7 underground-belt 397,148 S ug=in
+e works/b14/o/8 underground-belt 397,150 S ug=out
+e works/b14/o/9 underground-belt 397,151 S ug=in
+e works/b14/o/10 underground-belt 397,153 S ug=out
+e works/b14/o/11 underground-belt 397,154 S ug=in
+e works/b14/o/12 underground-belt 397,156 S ug=out
+e works/b14/o/13 underground-belt 397,157 S ug=in
+e works/b14/o/14 underground-belt 397,159 S ug=out
+e works/b14/o/15 underground-belt 397,160 S ug=in
+e works/b14/o/16 underground-belt 397,162 S ug=out
+e works/b14/o/17 underground-belt 397,163 S ug=in
+e works/b14/o/18 underground-belt 397,165 S ug=out
+e works/b14/o/19 transport-belt 397,166 S
+e works/b14/o/20 transport-belt 397,167 S
+e works/b14/o/21 fast-inserter 398,167 W
+e works/b14/o/22 splitter 402,144 E
+e works/b14/o/23 transport-belt 403,144 S
+e works/b14/o/24 underground-belt 403,145 S ug=in
+e works/b14/o/25 underground-belt 403,147 S ug=out
+e works/b14/o/26 underground-belt 403,148 S ug=in
+e works/b14/o/27 underground-belt 403,150 S ug=out
+e works/b14/o/28 underground-belt 403,151 S ug=in
+e works/b14/o/29 underground-belt 403,153 S ug=out
+e works/b14/o/30 underground-belt 403,154 S ug=in
+e works/b14/o/31 underground-belt 403,156 S ug=out
+e works/b14/o/32 underground-belt 403,157 S ug=in
+e works/b14/o/33 underground-belt 403,159 S ug=out
+e works/b14/o/34 underground-belt 403,160 S ug=in
+e works/b14/o/35 underground-belt 403,162 S ug=out
+e works/b14/o/36 underground-belt 403,163 S ug=in
+e works/b14/o/37 underground-belt 403,165 S ug=out
+e works/b14/o/38 transport-belt 403,166 S
+e works/b14/o/39 transport-belt 403,167 S
+e works/b14/o/40 transport-belt 403,168 S
+e works/b14/o/41 transport-belt 403,169 S
+e works/b14/o/42 transport-belt 403,170 S
+e works/b14/o/43 transport-belt 403,171 S
+e works/b14/o/44 fast-inserter 402,167 E
+e works/b14/o/45 fast-inserter 402,171 E
+e works/b14/o/46 fast-inserter 400,170
+e works/b14/o/48 medium-electric-pole 395,170
+e works/b14/o/49 medium-electric-pole 402,170
+e works/b14/o/50 medium-electric-pole 402,175
+e works/b14/o/51 transport-belt 395,140 E
+e works/b14/o/52 transport-belt 397,140 E
+e works/b14/o/53 transport-belt 398,140 E
+e works/b14/o/54 transport-belt 399,140 E
+e works/b14/o/55 transport-belt 400,140 E
+e works/b14/o/56 transport-belt 401,140 E
+e works/b14/o/57 transport-belt 402,140 E
+e works/b14/o/58 transport-belt 403,140 E
+e works/b14/o/59 transport-belt 404,140 E
+e works/b14/o/60 transport-belt 395,143 E
+e works/b14/o/61 transport-belt 396,143 E
+e works/b14/o/62 transport-belt 397,143 E
+e works/b14/o/63 transport-belt 398,143 E
+e works/b14/o/64 transport-belt 399,143 E
+e works/b14/o/65 transport-belt 400,143 E
+e works/b14/o/66 transport-belt 401,143 E
+e works/b14/o/67 transport-belt 403,143 E
+e works/b14/o/68 transport-belt 404,143 E
+e works/b14/o/69 transport-belt 395,146 E
+e works/b14/o/70 transport-belt 396,146 E
+e works/b14/o/71 transport-belt 397,146 E
+e works/b14/o/72 transport-belt 398,146 E
+e works/b14/o/73 transport-belt 399,146 E
+e works/b14/o/74 transport-belt 400,146 E
+e works/b14/o/75 transport-belt 401,146 E
+e works/b14/o/76 transport-belt 402,146 E
+e works/b14/o/77 transport-belt 403,146 E
+e works/b14/o/78 transport-belt 404,146 E
+e works/b14/o/79 transport-belt 395,149 E
+e works/b14/o/80 transport-belt 396,149 E
+e works/b14/o/81 transport-belt 397,149 E
+e works/b14/o/82 transport-belt 398,149 E
+e works/b14/o/83 transport-belt 399,149 E
+e works/b14/o/84 transport-belt 400,149 E
+e works/b14/o/85 transport-belt 401,149 E
+e works/b14/o/86 transport-belt 402,149 E
+e works/b14/o/87 transport-belt 403,149 E
+e works/b14/o/88 transport-belt 404,149 E
+e works/b14/o/89 transport-belt 395,152 E
+e works/b14/o/90 transport-belt 396,152 E
+e works/b14/o/91 transport-belt 397,152 E
+e works/b14/o/92 transport-belt 398,152 E
+e works/b14/o/93 transport-belt 399,152 E
+e works/b14/o/94 transport-belt 400,152 E
+e works/b14/o/95 transport-belt 401,152 E
+e works/b14/o/96 transport-belt 402,152 E
+e works/b14/o/97 transport-belt 403,152 E
+e works/b14/o/98 transport-belt 404,152 E
+e works/b14/o/99 transport-belt 395,155 E
+e works/b14/o/100 transport-belt 396,155 E
+e works/b14/o/101 transport-belt 397,155 E
+e works/b14/o/102 transport-belt 398,155 E
+e works/b14/o/103 transport-belt 399,155 E
+e works/b14/o/104 transport-belt 400,155 E
+e works/b14/o/105 transport-belt 401,155 E
+e works/b14/o/106 transport-belt 402,155 E
+e works/b14/o/107 transport-belt 403,155 E
+e works/b14/o/108 transport-belt 404,155 E
+e works/b14/o/109 transport-belt 395,158 E
+e works/b14/o/110 transport-belt 396,158 E
+e works/b14/o/111 transport-belt 397,158 E
+e works/b14/o/112 transport-belt 398,158 E
+e works/b14/o/113 transport-belt 399,158 E
+e works/b14/o/114 transport-belt 400,158 E
+e works/b14/o/115 transport-belt 401,158 E
+e works/b14/o/116 transport-belt 402,158 E
+e works/b14/o/117 transport-belt 403,158 E
+e works/b14/o/118 transport-belt 404,158 E
+e works/b14/o/119 transport-belt 395,161 E
+e works/b14/o/120 transport-belt 396,161 E
+e works/b14/o/121 transport-belt 397,161 E
+e works/b14/o/122 transport-belt 398,161 E
+e works/b14/o/123 transport-belt 399,161 E
+e works/b14/o/124 transport-belt 400,161 E
+e works/b14/o/125 transport-belt 401,161 E
+e works/b14/o/126 transport-belt 402,161 E
+e works/b14/o/127 transport-belt 403,161 E
+e works/b14/o/128 transport-belt 404,161 E
+e works/b14/o/129 transport-belt 395,164 E
+e works/b14/o/130 transport-belt 396,164 E
+e works/b14/o/131 transport-belt 397,164 E
+e works/b14/o/132 transport-belt 398,164 E
+e works/b14/o/133 transport-belt 399,164 E
+e works/b14/o/134 transport-belt 400,164 E
+e works/b14/o/135 transport-belt 401,164 E
+e works/b14/o/136 transport-belt 402,164 E
+e works/b14/o/137 transport-belt 403,164 E
+e works/b14/o/138 transport-belt 404,164 E
+e works/b14/o/h fast-inserter 400,174 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":307,"first_signal":{"name":"fast-transport-belt","type":"item"}}'
+e works/b14/p/m/m assembling-machine-1 400,168 recipe=transport-belt
+e works/b15/a/m/m assembling-machine-1 410,172 recipe=transport-belt
+e works/b15/c/m/m passive-provider-chest 410,175
+e works/b15/o/1 splitter 406,141 E
+e works/b15/o/2 transport-belt 407,141 S
+e works/b15/o/3 underground-belt 407,142 S ug=in
+e works/b15/o/4 underground-belt 407,144 S ug=out
+e works/b15/o/5 underground-belt 407,145 S ug=in
+e works/b15/o/6 underground-belt 407,147 S ug=out
+e works/b15/o/7 underground-belt 407,148 S ug=in
+e works/b15/o/8 underground-belt 407,150 S ug=out
+e works/b15/o/9 underground-belt 407,151 S ug=in
+e works/b15/o/10 underground-belt 407,153 S ug=out
+e works/b15/o/11 underground-belt 407,154 S ug=in
+e works/b15/o/12 underground-belt 407,156 S ug=out
+e works/b15/o/13 underground-belt 407,157 S ug=in
+e works/b15/o/14 underground-belt 407,159 S ug=out
+e works/b15/o/15 underground-belt 407,160 S ug=in
+e works/b15/o/16 underground-belt 407,162 S ug=out
+e works/b15/o/17 underground-belt 407,163 S ug=in
+e works/b15/o/18 underground-belt 407,165 S ug=out
+e works/b15/o/19 transport-belt 407,166 S
+e works/b15/o/20 transport-belt 407,167 S
+e works/b15/o/21 transport-belt 407,168 S
+e works/b15/o/22 transport-belt 407,169 S
+e works/b15/o/23 transport-belt 407,170 S
+e works/b15/o/24 transport-belt 407,171 S
+e works/b15/o/25 fast-inserter 408,171 W
+e works/b15/o/26 splitter 412,144 E
+e works/b15/o/27 transport-belt 413,144 S
+e works/b15/o/28 underground-belt 413,145 S ug=in
+e works/b15/o/29 underground-belt 413,147 S ug=out
+e works/b15/o/30 underground-belt 413,148 S ug=in
+e works/b15/o/31 underground-belt 413,150 S ug=out
+e works/b15/o/32 underground-belt 413,151 S ug=in
+e works/b15/o/33 underground-belt 413,153 S ug=out
+e works/b15/o/34 underground-belt 413,154 S ug=in
+e works/b15/o/35 underground-belt 413,156 S ug=out
+e works/b15/o/36 underground-belt 413,157 S ug=in
+e works/b15/o/37 underground-belt 413,159 S ug=out
+e works/b15/o/38 underground-belt 413,160 S ug=in
+e works/b15/o/39 underground-belt 413,162 S ug=out
+e works/b15/o/40 underground-belt 413,163 S ug=in
+e works/b15/o/41 underground-belt 413,165 S ug=out
+e works/b15/o/42 transport-belt 413,166 S
+e works/b15/o/43 transport-belt 413,167 S
+e works/b15/o/44 transport-belt 413,168 S
+e works/b15/o/45 transport-belt 413,169 S
+e works/b15/o/46 transport-belt 413,170 S
+e works/b15/o/47 transport-belt 413,171 S
+e works/b15/o/48 fast-inserter 412,171 E
+e works/b15/o/50 medium-electric-pole 405,170
+e works/b15/o/51 medium-electric-pole 412,170
+e works/b15/o/52 medium-electric-pole 412,175
+e works/b15/o/53 transport-belt 405,140 E
+e works/b15/o/54 transport-belt 407,140 E
+e works/b15/o/55 transport-belt 408,140 E
+e works/b15/o/56 transport-belt 409,140 E
+e works/b15/o/57 transport-belt 410,140 E
+e works/b15/o/58 transport-belt 411,140 E
+e works/b15/o/59 transport-belt 412,140 E
+e works/b15/o/60 transport-belt 413,140 E
+e works/b15/o/61 transport-belt 414,140 E
+e works/b15/o/62 transport-belt 405,143 E
+e works/b15/o/63 transport-belt 406,143 E
+e works/b15/o/64 transport-belt 407,143 E
+e works/b15/o/65 transport-belt 408,143 E
+e works/b15/o/66 transport-belt 409,143 E
+e works/b15/o/67 transport-belt 410,143 E
+e works/b15/o/68 transport-belt 411,143 E
+e works/b15/o/69 transport-belt 413,143 E
+e works/b15/o/70 transport-belt 414,143 E
+e works/b15/o/71 transport-belt 405,146 E
+e works/b15/o/72 transport-belt 406,146 E
+e works/b15/o/73 transport-belt 407,146 E
+e works/b15/o/74 transport-belt 408,146 E
+e works/b15/o/75 transport-belt 409,146 E
+e works/b15/o/76 transport-belt 410,146 E
+e works/b15/o/77 transport-belt 411,146 E
+e works/b15/o/78 transport-belt 412,146 E
+e works/b15/o/79 transport-belt 413,146 E
+e works/b15/o/80 transport-belt 414,146 E
+e works/b15/o/81 transport-belt 405,149 E
+e works/b15/o/82 transport-belt 406,149 E
+e works/b15/o/83 transport-belt 407,149 E
+e works/b15/o/84 transport-belt 408,149 E
+e works/b15/o/85 transport-belt 409,149 E
+e works/b15/o/86 transport-belt 410,149 E
+e works/b15/o/87 transport-belt 411,149 E
+e works/b15/o/88 transport-belt 412,149 E
+e works/b15/o/89 transport-belt 413,149 E
+e works/b15/o/90 transport-belt 414,149 E
+e works/b15/o/91 transport-belt 405,152 E
+e works/b15/o/92 transport-belt 406,152 E
+e works/b15/o/93 transport-belt 407,152 E
+e works/b15/o/94 transport-belt 408,152 E
+e works/b15/o/95 transport-belt 409,152 E
+e works/b15/o/96 transport-belt 410,152 E
+e works/b15/o/97 transport-belt 411,152 E
+e works/b15/o/98 transport-belt 412,152 E
+e works/b15/o/99 transport-belt 413,152 E
+e works/b15/o/100 transport-belt 414,152 E
+e works/b15/o/101 transport-belt 405,155 E
+e works/b15/o/102 transport-belt 406,155 E
+e works/b15/o/103 transport-belt 407,155 E
+e works/b15/o/104 transport-belt 408,155 E
+e works/b15/o/105 transport-belt 409,155 E
+e works/b15/o/106 transport-belt 410,155 E
+e works/b15/o/107 transport-belt 411,155 E
+e works/b15/o/108 transport-belt 412,155 E
+e works/b15/o/109 transport-belt 413,155 E
+e works/b15/o/110 transport-belt 414,155 E
+e works/b15/o/111 transport-belt 405,158 E
+e works/b15/o/112 transport-belt 406,158 E
+e works/b15/o/113 transport-belt 407,158 E
+e works/b15/o/114 transport-belt 408,158 E
+e works/b15/o/115 transport-belt 409,158 E
+e works/b15/o/116 transport-belt 410,158 E
+e works/b15/o/117 transport-belt 411,158 E
+e works/b15/o/118 transport-belt 412,158 E
+e works/b15/o/119 transport-belt 413,158 E
+e works/b15/o/120 transport-belt 414,158 E
+e works/b15/o/121 transport-belt 405,161 E
+e works/b15/o/122 transport-belt 406,161 E
+e works/b15/o/123 transport-belt 407,161 E
+e works/b15/o/124 transport-belt 408,161 E
+e works/b15/o/125 transport-belt 409,161 E
+e works/b15/o/126 transport-belt 410,161 E
+e works/b15/o/127 transport-belt 411,161 E
+e works/b15/o/128 transport-belt 412,161 E
+e works/b15/o/129 transport-belt 413,161 E
+e works/b15/o/130 transport-belt 414,161 E
+e works/b15/o/131 transport-belt 405,164 E
+e works/b15/o/132 transport-belt 406,164 E
+e works/b15/o/133 transport-belt 407,164 E
+e works/b15/o/134 transport-belt 408,164 E
+e works/b15/o/135 transport-belt 409,164 E
+e works/b15/o/136 transport-belt 410,164 E
+e works/b15/o/137 transport-belt 411,164 E
+e works/b15/o/138 transport-belt 412,164 E
+e works/b15/o/139 transport-belt 413,164 E
+e works/b15/o/140 transport-belt 414,164 E
+e works/b15/o/h fast-inserter 410,174 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":923,"first_signal":{"name":"transport-belt","type":"item"}}'
+e works/cable/g/m/m assembling-machine-1 240,168 recipe=copper-cable
+e works/cable/o/1 splitter 236,153 E
+e works/cable/o/2 transport-belt 237,153 S
+e works/cable/o/3 underground-belt 237,154 S ug=in
+e works/cable/o/4 underground-belt 237,156 S ug=out
+e works/cable/o/5 underground-belt 237,157 S ug=in
+e works/cable/o/6 underground-belt 237,159 S ug=out
+e works/cable/o/7 underground-belt 237,160 S ug=in
+e works/cable/o/8 underground-belt 237,162 S ug=out
+e works/cable/o/9 underground-belt 237,163 S ug=in
+e works/cable/o/10 underground-belt 237,165 S ug=out
+e works/cable/o/11 transport-belt 237,166 S
+e works/cable/o/12 transport-belt 237,167 S
+e works/cable/o/13 transport-belt 237,168 S
+e works/cable/o/14 fast-inserter 238,167 W
+e works/cable/o/15 fast-inserter 238,168 W
+e works/cable/o/16 fast-inserter 242,167 W
+e works/cable/o/17 transport-belt 243,167
+e works/cable/o/18 transport-belt 243,166
+e works/cable/o/19 transport-belt 243,165
+e works/cable/o/20 medium-electric-pole 236,169
+e works/cable/o/21 medium-electric-pole 242,170
+e works/cable/o/22 transport-belt 236,140 E
+e works/cable/o/23 transport-belt 237,140 E
+e works/cable/o/24 transport-belt 238,140 E
+e works/cable/o/25 transport-belt 239,140 E
+e works/cable/o/26 transport-belt 240,140 E
+e works/cable/o/27 transport-belt 241,140 E
+e works/cable/o/28 transport-belt 242,140 E
+e works/cable/o/29 transport-belt 243,140 E
+e works/cable/o/30 transport-belt 236,143 E
+e works/cable/o/31 transport-belt 237,143 E
+e works/cable/o/32 transport-belt 238,143 E
+e works/cable/o/33 transport-belt 239,143 E
+e works/cable/o/34 transport-belt 240,143 E
+e works/cable/o/35 transport-belt 241,143 E
+e works/cable/o/36 transport-belt 242,143 E
+e works/cable/o/37 transport-belt 243,143 E
+e works/cable/o/38 transport-belt 236,146 E
+e works/cable/o/39 transport-belt 237,146 E
+e works/cable/o/40 transport-belt 238,146 E
+e works/cable/o/41 transport-belt 239,146 E
+e works/cable/o/42 transport-belt 240,146 E
+e works/cable/o/43 transport-belt 241,146 E
+e works/cable/o/44 transport-belt 242,146 E
+e works/cable/o/45 transport-belt 243,146 E
+e works/cable/o/46 transport-belt 236,149 E
+e works/cable/o/47 transport-belt 237,149 E
+e works/cable/o/48 transport-belt 238,149 E
+e works/cable/o/49 transport-belt 239,149 E
+e works/cable/o/50 transport-belt 240,149 E
+e works/cable/o/51 transport-belt 241,149 E
+e works/cable/o/52 transport-belt 242,149 E
+e works/cable/o/53 transport-belt 243,149 E
+e works/cable/o/54 transport-belt 237,152 E
+e works/cable/o/55 transport-belt 238,152 E
+e works/cable/o/56 transport-belt 239,152 E
+e works/cable/o/57 transport-belt 240,152 E
+e works/cable/o/58 transport-belt 241,152 E
+e works/cable/o/59 transport-belt 242,152 E
+e works/cable/o/60 transport-belt 243,152 E
+e works/cable/o/61 transport-belt 236,155 E
+e works/cable/o/62 transport-belt 237,155 E
+e works/cable/o/63 transport-belt 238,155 E
+e works/cable/o/64 transport-belt 239,155 E
+e works/cable/o/65 transport-belt 240,155 E
+e works/cable/o/66 transport-belt 241,155 E
+e works/cable/o/67 transport-belt 242,155 E
+e works/cable/o/68 transport-belt 243,155 E
+e works/cable/o/69 transport-belt 236,158 E
+e works/cable/o/70 transport-belt 237,158 E
+e works/cable/o/71 transport-belt 238,158 E
+e works/cable/o/72 transport-belt 239,158 E
+e works/cable/o/73 transport-belt 240,158 E
+e works/cable/o/74 transport-belt 241,158 E
+e works/cable/o/75 transport-belt 242,158 E
+e works/cable/o/76 transport-belt 243,158 E
+e works/cable/o/77 transport-belt 236,161 E
+e works/cable/o/78 transport-belt 237,161 E
+e works/cable/o/79 transport-belt 238,161 E
+e works/cable/o/80 transport-belt 239,161 E
+e works/cable/o/81 transport-belt 240,161 E
+e works/cable/o/82 transport-belt 241,161 E
+e works/cable/o/83 transport-belt 242,161 E
+e works/cable/o/84 transport-belt 243,161 E
+e works/cable/o/85 transport-belt 243,164 E
+e works/g1/g/m/m assembling-machine-1 184,168 recipe=iron-gear-wheel
+e works/g1/o/1 fast-splitter 180,141 E
+e works/g1/o/2 transport-belt 181,141 S
+e works/g1/o/3 underground-belt 181,142 S ug=in
+e works/g1/o/4 underground-belt 181,144 S ug=out
+e works/g1/o/5 underground-belt 181,145 S ug=in
+e works/g1/o/6 underground-belt 181,147 S ug=out
+e works/g1/o/7 underground-belt 181,148 S ug=in
+e works/g1/o/8 underground-belt 181,150 S ug=out
+e works/g1/o/9 underground-belt 181,151 S ug=in
+e works/g1/o/10 underground-belt 181,153 S ug=out
+e works/g1/o/11 underground-belt 181,154 S ug=in
+e works/g1/o/12 underground-belt 181,156 S ug=out
+e works/g1/o/13 underground-belt 181,157 S ug=in
+e works/g1/o/14 underground-belt 181,159 S ug=out
+e works/g1/o/15 underground-belt 181,160 S ug=in
+e works/g1/o/16 underground-belt 181,162 S ug=out
+e works/g1/o/17 underground-belt 181,163 S ug=in
+e works/g1/o/18 underground-belt 181,165 S ug=out
+e works/g1/o/19 transport-belt 181,166 S
+e works/g1/o/20 transport-belt 181,167 S
+e works/g1/o/21 transport-belt 181,168 S
+e works/g1/o/22 fast-inserter 182,167 W
+e works/g1/o/23 fast-inserter 182,168 W
+e works/g1/o/24 fast-inserter 186,167 W
+e works/g1/o/25 transport-belt 187,167
+e works/g1/o/26 transport-belt 187,166
+e works/g1/o/27 underground-belt 187,165 ug=in
+e works/g1/o/28 underground-belt 187,163 ug=out
+e works/g1/o/29 underground-belt 187,162 ug=in
+e works/g1/o/30 underground-belt 187,160 ug=out
+e works/g1/o/31 underground-belt 187,159 ug=in
+e works/g1/o/32 underground-belt 187,157 ug=out
+e works/g1/o/33 underground-belt 187,156 ug=in
+e works/g1/o/34 underground-belt 187,154 ug=out
+e works/g1/o/35 underground-belt 187,153 ug=in
+e works/g1/o/36 underground-belt 187,151 ug=out
+e works/g1/o/37 underground-belt 187,150 ug=in
+e works/g1/o/38 underground-belt 187,148 ug=out
+e works/g1/o/39 underground-belt 187,147 ug=in
+e works/g1/o/40 underground-belt 187,145 ug=out
+e works/g1/o/41 transport-belt 187,144
+e works/g1/o/42 medium-electric-pole 180,169
+e works/g1/o/43 medium-electric-pole 186,170
+e works/g1/o/44 fast-transport-belt 181,140 E
+e works/g1/o/45 fast-transport-belt 182,140 E
+e works/g1/o/46 fast-transport-belt 183,140 E
+e works/g1/o/47 fast-transport-belt 184,140 E
+e works/g1/o/48 fast-transport-belt 185,140 E
+e works/g1/o/49 fast-transport-belt 186,140 E
+e works/g1/o/50 fast-transport-belt 187,140 E
+e works/g1/o/51 transport-belt 180,146 E
+e works/g1/o/52 transport-belt 181,146 E
+e works/g1/o/53 transport-belt 182,146 E
+e works/g1/o/54 transport-belt 183,146 E
+e works/g1/o/55 transport-belt 184,146 E
+e works/g1/o/56 transport-belt 185,146 E
+e works/g1/o/57 transport-belt 186,146 E
+e works/g1/o/58 transport-belt 187,146 E
+e works/g1/o/59 transport-belt 180,149 E
+e works/g1/o/60 transport-belt 181,149 E
+e works/g1/o/61 transport-belt 182,149 E
+e works/g1/o/62 transport-belt 183,149 E
+e works/g1/o/63 transport-belt 184,149 E
+e works/g1/o/64 transport-belt 185,149 E
+e works/g1/o/65 transport-belt 186,149 E
+e works/g1/o/66 transport-belt 187,149 E
+e works/g1/o/67 transport-belt 180,152 E
+e works/g1/o/68 transport-belt 181,152 E
+e works/g1/o/69 transport-belt 182,152 E
+e works/g1/o/70 transport-belt 183,152 E
+e works/g1/o/71 transport-belt 184,152 E
+e works/g1/o/72 transport-belt 185,152 E
+e works/g1/o/73 transport-belt 186,152 E
+e works/g1/o/74 transport-belt 187,152 E
+e works/g1/o/75 transport-belt 180,155 E
+e works/g1/o/76 transport-belt 181,155 E
+e works/g1/o/77 transport-belt 182,155 E
+e works/g1/o/78 transport-belt 183,155 E
+e works/g1/o/79 transport-belt 184,155 E
+e works/g1/o/80 transport-belt 185,155 E
+e works/g1/o/81 transport-belt 186,155 E
+e works/g1/o/82 transport-belt 187,155 E
+e works/g1/o/83 transport-belt 180,158 E
+e works/g1/o/84 transport-belt 181,158 E
+e works/g1/o/85 transport-belt 182,158 E
+e works/g1/o/86 transport-belt 183,158 E
+e works/g1/o/87 transport-belt 184,158 E
+e works/g1/o/88 transport-belt 185,158 E
+e works/g1/o/89 transport-belt 186,158 E
+e works/g1/o/90 transport-belt 187,158 E
+e works/g1/o/91 transport-belt 187,143 E
+e works/g2/g/m/m assembling-machine-1 192,168 recipe=iron-gear-wheel
+e works/g2/o/1 fast-splitter 188,141 E
+e works/g2/o/2 transport-belt 189,141 S
+e works/g2/o/3 underground-belt 189,142 S ug=in
+e works/g2/o/4 underground-belt 189,144 S ug=out
+e works/g2/o/5 underground-belt 189,145 S ug=in
+e works/g2/o/6 underground-belt 189,147 S ug=out
+e works/g2/o/7 underground-belt 189,148 S ug=in
+e works/g2/o/8 underground-belt 189,150 S ug=out
+e works/g2/o/9 underground-belt 189,151 S ug=in
+e works/g2/o/10 underground-belt 189,153 S ug=out
+e works/g2/o/11 underground-belt 189,154 S ug=in
+e works/g2/o/12 underground-belt 189,156 S ug=out
+e works/g2/o/13 underground-belt 189,157 S ug=in
+e works/g2/o/14 underground-belt 189,159 S ug=out
+e works/g2/o/15 underground-belt 189,160 S ug=in
+e works/g2/o/16 underground-belt 189,162 S ug=out
+e works/g2/o/17 underground-belt 189,163 S ug=in
+e works/g2/o/18 underground-belt 189,165 S ug=out
+e works/g2/o/19 transport-belt 189,166 S
+e works/g2/o/20 transport-belt 189,167 S
+e works/g2/o/21 transport-belt 189,168 S
+e works/g2/o/22 fast-inserter 190,167 W
+e works/g2/o/23 fast-inserter 190,168 W
+e works/g2/o/24 fast-inserter 194,167 W
+e works/g2/o/25 transport-belt 195,167
+e works/g2/o/26 transport-belt 195,166
+e works/g2/o/27 underground-belt 195,165 ug=in
+e works/g2/o/28 underground-belt 195,163 ug=out
+e works/g2/o/29 underground-belt 195,162 ug=in
+e works/g2/o/30 underground-belt 195,160 ug=out
+e works/g2/o/31 underground-belt 195,159 ug=in
+e works/g2/o/32 underground-belt 195,157 ug=out
+e works/g2/o/33 underground-belt 195,156 ug=in
+e works/g2/o/34 underground-belt 195,154 ug=out
+e works/g2/o/35 underground-belt 195,153 ug=in
+e works/g2/o/36 underground-belt 195,151 ug=out
+e works/g2/o/37 underground-belt 195,150 ug=in
+e works/g2/o/38 underground-belt 195,148 ug=out
+e works/g2/o/39 underground-belt 195,147 ug=in
+e works/g2/o/40 underground-belt 195,145 ug=out
+e works/g2/o/41 transport-belt 195,144
+e works/g2/o/42 medium-electric-pole 188,169
+e works/g2/o/43 medium-electric-pole 194,170
+e works/g2/o/44 fast-transport-belt 189,140 E
+e works/g2/o/45 fast-transport-belt 190,140 E
+e works/g2/o/46 fast-transport-belt 191,140 E
+e works/g2/o/47 fast-transport-belt 192,140 E
+e works/g2/o/48 fast-transport-belt 193,140 E
+e works/g2/o/49 fast-transport-belt 194,140 E
+e works/g2/o/50 fast-transport-belt 195,140 E
+e works/g2/o/51 transport-belt 188,146 E
+e works/g2/o/52 transport-belt 189,146 E
+e works/g2/o/53 transport-belt 190,146 E
+e works/g2/o/54 transport-belt 191,146 E
+e works/g2/o/55 transport-belt 192,146 E
+e works/g2/o/56 transport-belt 193,146 E
+e works/g2/o/57 transport-belt 194,146 E
+e works/g2/o/58 transport-belt 195,146 E
+e works/g2/o/59 transport-belt 188,149 E
+e works/g2/o/60 transport-belt 189,149 E
+e works/g2/o/61 transport-belt 190,149 E
+e works/g2/o/62 transport-belt 191,149 E
+e works/g2/o/63 transport-belt 192,149 E
+e works/g2/o/64 transport-belt 193,149 E
+e works/g2/o/65 transport-belt 194,149 E
+e works/g2/o/66 transport-belt 195,149 E
+e works/g2/o/67 transport-belt 188,152 E
+e works/g2/o/68 transport-belt 189,152 E
+e works/g2/o/69 transport-belt 190,152 E
+e works/g2/o/70 transport-belt 191,152 E
+e works/g2/o/71 transport-belt 192,152 E
+e works/g2/o/72 transport-belt 193,152 E
+e works/g2/o/73 transport-belt 194,152 E
+e works/g2/o/74 transport-belt 195,152 E
+e works/g2/o/75 transport-belt 188,155 E
+e works/g2/o/76 transport-belt 189,155 E
+e works/g2/o/77 transport-belt 190,155 E
+e works/g2/o/78 transport-belt 191,155 E
+e works/g2/o/79 transport-belt 192,155 E
+e works/g2/o/80 transport-belt 193,155 E
+e works/g2/o/81 transport-belt 194,155 E
+e works/g2/o/82 transport-belt 195,155 E
+e works/g2/o/83 transport-belt 188,158 E
+e works/g2/o/84 transport-belt 189,158 E
+e works/g2/o/85 transport-belt 190,158 E
+e works/g2/o/86 transport-belt 191,158 E
+e works/g2/o/87 transport-belt 192,158 E
+e works/g2/o/88 transport-belt 193,158 E
+e works/g2/o/89 transport-belt 194,158 E
+e works/g2/o/90 transport-belt 195,158 E
+e works/g2/o/91 transport-belt 188,143 E
+e works/g2/o/92 transport-belt 189,143 E
+e works/g2/o/93 transport-belt 190,143 E
+e works/g2/o/94 transport-belt 191,143 E
+e works/g2/o/95 transport-belt 192,143 E
+e works/g2/o/96 transport-belt 193,143 E
+e works/g2/o/97 transport-belt 194,143 E
+e works/g2/o/98 transport-belt 195,143 E
+e works/g3/g/m/m assembling-machine-1 200,168 recipe=iron-gear-wheel
+e works/g3/o/1 fast-splitter 196,141 E
+e works/g3/o/2 transport-belt 197,141 S
+e works/g3/o/3 underground-belt 197,142 S ug=in
+e works/g3/o/4 underground-belt 197,144 S ug=out
+e works/g3/o/5 underground-belt 197,145 S ug=in
+e works/g3/o/6 underground-belt 197,147 S ug=out
+e works/g3/o/7 underground-belt 197,148 S ug=in
+e works/g3/o/8 underground-belt 197,150 S ug=out
+e works/g3/o/9 underground-belt 197,151 S ug=in
+e works/g3/o/10 underground-belt 197,153 S ug=out
+e works/g3/o/11 underground-belt 197,154 S ug=in
+e works/g3/o/12 underground-belt 197,156 S ug=out
+e works/g3/o/13 underground-belt 197,157 S ug=in
+e works/g3/o/14 underground-belt 197,159 S ug=out
+e works/g3/o/15 underground-belt 197,160 S ug=in
+e works/g3/o/16 underground-belt 197,162 S ug=out
+e works/g3/o/17 underground-belt 197,163 S ug=in
+e works/g3/o/18 underground-belt 197,165 S ug=out
+e works/g3/o/19 transport-belt 197,166 S
+e works/g3/o/20 transport-belt 197,167 S
+e works/g3/o/21 transport-belt 197,168 S
+e works/g3/o/22 fast-inserter 198,167 W
+e works/g3/o/23 fast-inserter 198,168 W
+e works/g3/o/24 fast-inserter 202,167 W
+e works/g3/o/25 transport-belt 203,167
+e works/g3/o/26 transport-belt 203,166
+e works/g3/o/27 underground-belt 203,165 ug=in
+e works/g3/o/28 underground-belt 203,163 ug=out
+e works/g3/o/29 underground-belt 203,162 ug=in
+e works/g3/o/30 underground-belt 203,160 ug=out
+e works/g3/o/31 underground-belt 203,159 ug=in
+e works/g3/o/32 underground-belt 203,157 ug=out
+e works/g3/o/33 underground-belt 203,156 ug=in
+e works/g3/o/34 underground-belt 203,154 ug=out
+e works/g3/o/35 underground-belt 203,153 ug=in
+e works/g3/o/36 underground-belt 203,151 ug=out
+e works/g3/o/37 underground-belt 203,150 ug=in
+e works/g3/o/38 underground-belt 203,148 ug=out
+e works/g3/o/39 underground-belt 203,147 ug=in
+e works/g3/o/40 underground-belt 203,145 ug=out
+e works/g3/o/41 transport-belt 203,144
+e works/g3/o/42 medium-electric-pole 196,169
+e works/g3/o/43 medium-electric-pole 202,170
+e works/g3/o/44 fast-transport-belt 197,140 E
+e works/g3/o/45 fast-transport-belt 198,140 E
+e works/g3/o/46 fast-transport-belt 199,140 E
+e works/g3/o/47 fast-transport-belt 200,140 E
+e works/g3/o/48 fast-transport-belt 201,140 E
+e works/g3/o/49 fast-transport-belt 202,140 E
+e works/g3/o/50 fast-transport-belt 203,140 E
+e works/g3/o/51 transport-belt 196,146 E
+e works/g3/o/52 transport-belt 197,146 E
+e works/g3/o/53 transport-belt 198,146 E
+e works/g3/o/54 transport-belt 199,146 E
+e works/g3/o/55 transport-belt 200,146 E
+e works/g3/o/56 transport-belt 201,146 E
+e works/g3/o/57 transport-belt 202,146 E
+e works/g3/o/58 transport-belt 203,146 E
+e works/g3/o/59 transport-belt 196,149 E
+e works/g3/o/60 transport-belt 197,149 E
+e works/g3/o/61 transport-belt 198,149 E
+e works/g3/o/62 transport-belt 199,149 E
+e works/g3/o/63 transport-belt 200,149 E
+e works/g3/o/64 transport-belt 201,149 E
+e works/g3/o/65 transport-belt 202,149 E
+e works/g3/o/66 transport-belt 203,149 E
+e works/g3/o/67 transport-belt 196,152 E
+e works/g3/o/68 transport-belt 197,152 E
+e works/g3/o/69 transport-belt 198,152 E
+e works/g3/o/70 transport-belt 199,152 E
+e works/g3/o/71 transport-belt 200,152 E
+e works/g3/o/72 transport-belt 201,152 E
+e works/g3/o/73 transport-belt 202,152 E
+e works/g3/o/74 transport-belt 203,152 E
+e works/g3/o/75 transport-belt 196,155 E
+e works/g3/o/76 transport-belt 197,155 E
+e works/g3/o/77 transport-belt 198,155 E
+e works/g3/o/78 transport-belt 199,155 E
+e works/g3/o/79 transport-belt 200,155 E
+e works/g3/o/80 transport-belt 201,155 E
+e works/g3/o/81 transport-belt 202,155 E
+e works/g3/o/82 transport-belt 203,155 E
+e works/g3/o/83 transport-belt 196,158 E
+e works/g3/o/84 transport-belt 197,158 E
+e works/g3/o/85 transport-belt 198,158 E
+e works/g3/o/86 transport-belt 199,158 E
+e works/g3/o/87 transport-belt 200,158 E
+e works/g3/o/88 transport-belt 201,158 E
+e works/g3/o/89 transport-belt 202,158 E
+e works/g3/o/90 transport-belt 203,158 E
+e works/g3/o/91 transport-belt 196,143 E
+e works/g3/o/92 transport-belt 197,143 E
+e works/g3/o/93 transport-belt 198,143 E
+e works/g3/o/94 transport-belt 199,143 E
+e works/g3/o/95 transport-belt 200,143 E
+e works/g3/o/96 transport-belt 201,143 E
+e works/g3/o/97 transport-belt 202,143 E
+e works/g3/o/98 transport-belt 203,143 E
+e works/g4/o/1 fast-splitter 204,141 E
+e works/g4/o/42 medium-electric-pole 204,169
+e works/g4/o/43 medium-electric-pole 210,170
+e works/g4/o/44 transport-belt 205,140 E
+e works/g4/o/45 transport-belt 206,140 E
+e works/g4/o/46 transport-belt 207,140 E
+e works/g4/o/47 transport-belt 208,140 E
+e works/g4/o/48 transport-belt 209,140 E
+e works/g4/o/49 transport-belt 210,140 E
+e works/g4/o/50 transport-belt 211,140 E
+e works/g4/o/51 transport-belt 204,146 E
+e works/g4/o/52 transport-belt 205,146 E
+e works/g4/o/53 transport-belt 206,146 E
+e works/g4/o/54 transport-belt 207,146 E
+e works/g4/o/55 transport-belt 208,146 E
+e works/g4/o/56 transport-belt 209,146 E
+e works/g4/o/57 transport-belt 210,146 E
+e works/g4/o/58 transport-belt 211,146 E
+e works/g4/o/59 transport-belt 204,149 E
+e works/g4/o/60 transport-belt 205,149 E
+e works/g4/o/61 transport-belt 206,149 E
+e works/g4/o/62 transport-belt 207,149 E
+e works/g4/o/63 transport-belt 208,149 E
+e works/g4/o/64 transport-belt 209,149 E
+e works/g4/o/65 transport-belt 210,149 E
+e works/g4/o/66 transport-belt 211,149 E
+e works/g4/o/67 transport-belt 204,152 E
+e works/g4/o/68 transport-belt 205,152 E
+e works/g4/o/69 transport-belt 206,152 E
+e works/g4/o/70 transport-belt 207,152 E
+e works/g4/o/71 transport-belt 208,152 E
+e works/g4/o/72 transport-belt 209,152 E
+e works/g4/o/73 transport-belt 210,152 E
+e works/g4/o/74 transport-belt 211,152 E
+e works/g4/o/75 transport-belt 204,155 E
+e works/g4/o/76 transport-belt 205,155 E
+e works/g4/o/77 transport-belt 206,155 E
+e works/g4/o/78 transport-belt 207,155 E
+e works/g4/o/79 transport-belt 208,155 E
+e works/g4/o/80 transport-belt 209,155 E
+e works/g4/o/81 transport-belt 210,155 E
+e works/g4/o/82 transport-belt 211,155 E
+e works/g4/o/83 transport-belt 204,158 E
+e works/g4/o/84 transport-belt 205,158 E
+e works/g4/o/85 transport-belt 206,158 E
+e works/g4/o/86 transport-belt 207,158 E
+e works/g4/o/87 transport-belt 208,158 E
+e works/g4/o/88 transport-belt 209,158 E
+e works/g4/o/89 transport-belt 210,158 E
+e works/g4/o/90 transport-belt 211,158 E
+e works/g4/o/91 transport-belt 204,143 E
+e works/g4/o/92 transport-belt 205,143 E
+e works/g4/o/93 transport-belt 206,143 E
+e works/g4/o/94 transport-belt 207,143 E
+e works/g4/o/95 transport-belt 208,143 E
+e works/g4/o/96 transport-belt 209,143 E
+e works/g4/o/97 transport-belt 210,143 E
+e works/g4/o/98 transport-belt 211,143 E
+e works/g5/o/1 splitter 212,141 E
+e works/g5/o/42 medium-electric-pole 212,169
+e works/g5/o/43 medium-electric-pole 218,170
+e works/g5/o/44 transport-belt 213,140 E
+e works/g5/o/45 transport-belt 214,140 E
+e works/g5/o/46 transport-belt 215,140 E
+e works/g5/o/47 transport-belt 216,140 E
+e works/g5/o/48 transport-belt 217,140 E
+e works/g5/o/49 transport-belt 218,140 E
+e works/g5/o/50 transport-belt 219,140 E
+e works/g5/o/51 transport-belt 212,146 E
+e works/g5/o/52 transport-belt 213,146 E
+e works/g5/o/53 transport-belt 214,146 E
+e works/g5/o/54 transport-belt 215,146 E
+e works/g5/o/55 transport-belt 216,146 E
+e works/g5/o/56 transport-belt 217,146 E
+e works/g5/o/57 transport-belt 218,146 E
+e works/g5/o/58 transport-belt 219,146 E
+e works/g5/o/59 transport-belt 212,149 E
+e works/g5/o/60 transport-belt 213,149 E
+e works/g5/o/61 transport-belt 214,149 E
+e works/g5/o/62 transport-belt 215,149 E
+e works/g5/o/63 transport-belt 216,149 E
+e works/g5/o/64 transport-belt 217,149 E
+e works/g5/o/65 transport-belt 218,149 E
+e works/g5/o/66 transport-belt 219,149 E
+e works/g5/o/67 transport-belt 212,152 E
+e works/g5/o/68 transport-belt 213,152 E
+e works/g5/o/69 transport-belt 214,152 E
+e works/g5/o/70 transport-belt 215,152 E
+e works/g5/o/71 transport-belt 216,152 E
+e works/g5/o/72 transport-belt 217,152 E
+e works/g5/o/73 transport-belt 218,152 E
+e works/g5/o/74 transport-belt 219,152 E
+e works/g5/o/75 transport-belt 212,155 E
+e works/g5/o/76 transport-belt 213,155 E
+e works/g5/o/77 transport-belt 214,155 E
+e works/g5/o/78 transport-belt 215,155 E
+e works/g5/o/79 transport-belt 216,155 E
+e works/g5/o/80 transport-belt 217,155 E
+e works/g5/o/81 transport-belt 218,155 E
+e works/g5/o/82 transport-belt 219,155 E
+e works/g5/o/83 transport-belt 212,158 E
+e works/g5/o/84 transport-belt 213,158 E
+e works/g5/o/85 transport-belt 214,158 E
+e works/g5/o/86 transport-belt 215,158 E
+e works/g5/o/87 transport-belt 216,158 E
+e works/g5/o/88 transport-belt 217,158 E
+e works/g5/o/89 transport-belt 218,158 E
+e works/g5/o/90 transport-belt 219,158 E
+e works/g5/o/91 transport-belt 212,143 E
+e works/g5/o/92 transport-belt 213,143 E
+e works/g5/o/93 transport-belt 214,143 E
+e works/g5/o/94 transport-belt 215,143 E
+e works/g5/o/95 transport-belt 216,143 E
+e works/g5/o/96 transport-belt 217,143 E
+e works/g5/o/97 transport-belt 218,143 E
+e works/g5/o/98 transport-belt 219,143 E
+e works/g6/o/1 splitter 220,141 E
+e works/g6/o/42 medium-electric-pole 220,169
+e works/g6/o/43 medium-electric-pole 226,170
+e works/g6/o/44 transport-belt 221,140 E
+e works/g6/o/45 transport-belt 222,140 E
+e works/g6/o/46 transport-belt 223,140 E
+e works/g6/o/47 transport-belt 224,140 E
+e works/g6/o/48 transport-belt 225,140 E
+e works/g6/o/49 transport-belt 226,140 E
+e works/g6/o/50 transport-belt 227,140 E
+e works/g6/o/51 transport-belt 220,146 E
+e works/g6/o/52 transport-belt 221,146 E
+e works/g6/o/53 transport-belt 222,146 E
+e works/g6/o/54 transport-belt 223,146 E
+e works/g6/o/55 transport-belt 224,146 E
+e works/g6/o/56 transport-belt 225,146 E
+e works/g6/o/57 transport-belt 226,146 E
+e works/g6/o/58 transport-belt 227,146 E
+e works/g6/o/59 transport-belt 220,149 E
+e works/g6/o/60 transport-belt 221,149 E
+e works/g6/o/61 transport-belt 222,149 E
+e works/g6/o/62 transport-belt 223,149 E
+e works/g6/o/63 transport-belt 224,149 E
+e works/g6/o/64 transport-belt 225,149 E
+e works/g6/o/65 transport-belt 226,149 E
+e works/g6/o/66 transport-belt 227,149 E
+e works/g6/o/67 transport-belt 220,152 E
+e works/g6/o/68 transport-belt 221,152 E
+e works/g6/o/69 transport-belt 222,152 E
+e works/g6/o/70 transport-belt 223,152 E
+e works/g6/o/71 transport-belt 224,152 E
+e works/g6/o/72 transport-belt 225,152 E
+e works/g6/o/73 transport-belt 226,152 E
+e works/g6/o/74 transport-belt 227,152 E
+e works/g6/o/75 transport-belt 220,155 E
+e works/g6/o/76 transport-belt 221,155 E
+e works/g6/o/77 transport-belt 222,155 E
+e works/g6/o/78 transport-belt 223,155 E
+e works/g6/o/79 transport-belt 224,155 E
+e works/g6/o/80 transport-belt 225,155 E
+e works/g6/o/81 transport-belt 226,155 E
+e works/g6/o/82 transport-belt 227,155 E
+e works/g6/o/83 transport-belt 220,158 E
+e works/g6/o/84 transport-belt 221,158 E
+e works/g6/o/85 transport-belt 222,158 E
+e works/g6/o/86 transport-belt 223,158 E
+e works/g6/o/87 transport-belt 224,158 E
+e works/g6/o/88 transport-belt 225,158 E
+e works/g6/o/89 transport-belt 226,158 E
+e works/g6/o/90 transport-belt 227,158 E
+e works/g6/o/91 transport-belt 220,143 E
+e works/g6/o/92 transport-belt 221,143 E
+e works/g6/o/93 transport-belt 222,143 E
+e works/g6/o/94 transport-belt 223,143 E
+e works/g6/o/95 transport-belt 224,143 E
+e works/g6/o/96 transport-belt 225,143 E
+e works/g6/o/97 transport-belt 226,143 E
+e works/g6/o/98 transport-belt 227,143 E
+e works/mines/o/1 splitter 164,150 E
+e works/mines/o/19 splitter 178,150 E
+e works/mines/o/65 medium-electric-pole 166,170
+e works/mines/o/66 medium-electric-pole 170,170
+e works/mines/o/67 medium-electric-pole 174,170
+e works/mines/o/68 medium-electric-pole 178,170
+e works/mines/o/69 medium-electric-pole 170,175
+e works/mines/o/70 medium-electric-pole 174,175
+e works/mines/o/71 fast-transport-belt 164,140 E
+e works/mines/o/72 fast-transport-belt 165,140 E
+e works/mines/o/73 fast-transport-belt 166,140 E
+e works/mines/o/74 fast-transport-belt 167,140 E
+e works/mines/o/75 fast-transport-belt 168,140 E
+e works/mines/o/76 fast-transport-belt 169,140 E
+e works/mines/o/77 fast-transport-belt 170,140 E
+e works/mines/o/78 fast-transport-belt 171,140 E
+e works/mines/o/79 fast-transport-belt 172,140 E
+e works/mines/o/80 fast-transport-belt 173,140 E
+e works/mines/o/81 fast-transport-belt 174,140 E
+e works/mines/o/82 fast-transport-belt 175,140 E
+e works/mines/o/83 fast-transport-belt 176,140 E
+e works/mines/o/84 fast-transport-belt 177,140 E
+e works/mines/o/85 fast-transport-belt 178,140 E
+e works/mines/o/86 fast-transport-belt 179,140 E
+e works/mines/o/87 transport-belt 164,146 E
+e works/mines/o/88 transport-belt 165,146 E
+e works/mines/o/89 transport-belt 166,146 E
+e works/mines/o/90 transport-belt 167,146 E
+e works/mines/o/91 transport-belt 168,146 E
+e works/mines/o/92 transport-belt 169,146 E
+e works/mines/o/93 transport-belt 170,146 E
+e works/mines/o/94 transport-belt 171,146 E
+e works/mines/o/95 transport-belt 172,146 E
+e works/mines/o/96 transport-belt 173,146 E
+e works/mines/o/97 transport-belt 174,146 E
+e works/mines/o/98 transport-belt 175,146 E
+e works/mines/o/99 transport-belt 176,146 E
+e works/mines/o/100 transport-belt 177,146 E
+e works/mines/o/101 transport-belt 178,146 E
+e works/mines/o/102 transport-belt 179,146 E
+e works/mines/o/103 transport-belt 165,149 E
+e works/mines/o/104 transport-belt 166,149 E
+e works/mines/o/105 transport-belt 167,149 E
+e works/mines/o/106 transport-belt 168,149 E
+e works/mines/o/107 transport-belt 169,149 E
+e works/mines/o/108 transport-belt 170,149 E
+e works/mines/o/109 transport-belt 171,149 E
+e works/mines/o/110 transport-belt 172,149 E
+e works/mines/o/111 transport-belt 173,149 E
+e works/mines/o/112 transport-belt 174,149 E
+e works/mines/o/113 transport-belt 175,149 E
+e works/mines/o/114 transport-belt 176,149 E
+e works/mines/o/115 transport-belt 177,149 E
+e works/mines/o/116 transport-belt 179,149 E
+e works/mines/o/117 transport-belt 164,152 E
+e works/mines/o/118 transport-belt 165,152 E
+e works/mines/o/119 transport-belt 166,152 E
+e works/mines/o/120 transport-belt 167,152 E
+e works/mines/o/121 transport-belt 168,152 E
+e works/mines/o/122 transport-belt 169,152 E
+e works/mines/o/123 transport-belt 170,152 E
+e works/mines/o/124 transport-belt 171,152 E
+e works/mines/o/125 transport-belt 172,152 E
+e works/mines/o/126 transport-belt 173,152 E
+e works/mines/o/127 transport-belt 174,152 E
+e works/mines/o/128 transport-belt 175,152 E
+e works/mines/o/129 transport-belt 176,152 E
+e works/mines/o/130 transport-belt 177,152 E
+e works/mines/o/131 transport-belt 178,152 E
+e works/mines/o/132 transport-belt 179,152 E
+e works/mines/o/133 transport-belt 164,155 E
+e works/mines/o/134 transport-belt 165,155 E
+e works/mines/o/135 transport-belt 166,155 E
+e works/mines/o/136 transport-belt 167,155 E
+e works/mines/o/137 transport-belt 168,155 E
+e works/mines/o/138 transport-belt 169,155 E
+e works/mines/o/139 transport-belt 170,155 E
+e works/mines/o/140 transport-belt 171,155 E
+e works/mines/o/141 transport-belt 172,155 E
+e works/mines/o/142 transport-belt 173,155 E
+e works/mines/o/143 transport-belt 174,155 E
+e works/mines/o/144 transport-belt 175,155 E
+e works/mines/o/145 transport-belt 176,155 E
+e works/mines/o/146 transport-belt 177,155 E
+e works/mines/o/147 transport-belt 178,155 E
+e works/mines/o/148 transport-belt 179,155 E
+e works/mines/o/149 transport-belt 164,158 E
+e works/mines/o/150 transport-belt 165,158 E
+e works/mines/o/151 transport-belt 166,158 E
+e works/mines/o/152 transport-belt 167,158 E
+e works/mines/o/153 transport-belt 168,158 E
+e works/mines/o/154 transport-belt 169,158 E
+e works/mines/o/155 transport-belt 170,158 E
+e works/mines/o/156 transport-belt 171,158 E
+e works/mines/o/157 transport-belt 172,158 E
+e works/mines/o/158 transport-belt 173,158 E
+e works/mines/o/159 transport-belt 174,158 E
+e works/mines/o/160 transport-belt 175,158 E
+e works/mines/o/161 transport-belt 176,158 E
+e works/mines/o/162 transport-belt 177,158 E
+e works/mines/o/163 transport-belt 178,158 E
+e works/mines/o/164 transport-belt 179,158 E
+e works/sticks/g/m/m assembling-machine-1 232,168 recipe=iron-stick
+e works/sticks/o/1 splitter 228,141 E
+e works/sticks/o/2 transport-belt 229,141 S
+e works/sticks/o/3 underground-belt 229,142 S ug=in
+e works/sticks/o/4 underground-belt 229,144 S ug=out
+e works/sticks/o/5 underground-belt 229,145 S ug=in
+e works/sticks/o/6 underground-belt 229,147 S ug=out
+e works/sticks/o/7 underground-belt 229,148 S ug=in
+e works/sticks/o/8 underground-belt 229,150 S ug=out
+e works/sticks/o/9 underground-belt 229,151 S ug=in
+e works/sticks/o/10 underground-belt 229,153 S ug=out
+e works/sticks/o/11 underground-belt 229,154 S ug=in
+e works/sticks/o/12 underground-belt 229,156 S ug=out
+e works/sticks/o/13 underground-belt 229,157 S ug=in
+e works/sticks/o/14 underground-belt 229,159 S ug=out
+e works/sticks/o/15 underground-belt 229,160 S ug=in
+e works/sticks/o/16 underground-belt 229,162 S ug=out
+e works/sticks/o/17 underground-belt 229,163 S ug=in
+e works/sticks/o/18 underground-belt 229,165 S ug=out
+e works/sticks/o/19 transport-belt 229,166 S
+e works/sticks/o/20 transport-belt 229,167 S
+e works/sticks/o/21 transport-belt 229,168 S
+e works/sticks/o/22 fast-inserter 230,167 W
+e works/sticks/o/23 fast-inserter 230,168 W
+e works/sticks/o/24 fast-inserter 234,167 W
+e works/sticks/o/25 transport-belt 235,167
+e works/sticks/o/26 transport-belt 235,166
+e works/sticks/o/27 underground-belt 235,165 ug=in
+e works/sticks/o/28 underground-belt 235,163 ug=out
+e works/sticks/o/29 transport-belt 235,162
+e works/sticks/o/30 medium-electric-pole 228,169
+e works/sticks/o/31 medium-electric-pole 234,170
+e works/sticks/o/32 transport-belt 229,140 E
+e works/sticks/o/33 transport-belt 230,140 E
+e works/sticks/o/34 transport-belt 231,140 E
+e works/sticks/o/35 transport-belt 232,140 E
+e works/sticks/o/36 transport-belt 233,140 E
+e works/sticks/o/37 transport-belt 234,140 E
+e works/sticks/o/38 transport-belt 235,140 E
+e works/sticks/o/39 transport-belt 228,143 E
+e works/sticks/o/40 transport-belt 229,143 E
+e works/sticks/o/41 transport-belt 230,143 E
+e works/sticks/o/42 transport-belt 231,143 E
+e works/sticks/o/43 transport-belt 232,143 E
+e works/sticks/o/44 transport-belt 233,143 E
+e works/sticks/o/45 transport-belt 234,143 E
+e works/sticks/o/46 transport-belt 235,143 E
+e works/sticks/o/47 transport-belt 228,146 E
+e works/sticks/o/48 transport-belt 229,146 E
+e works/sticks/o/49 transport-belt 230,146 E
+e works/sticks/o/50 transport-belt 231,146 E
+e works/sticks/o/51 transport-belt 232,146 E
+e works/sticks/o/52 transport-belt 233,146 E
+e works/sticks/o/53 transport-belt 234,146 E
+e works/sticks/o/54 transport-belt 235,146 E
+e works/sticks/o/55 transport-belt 228,149 E
+e works/sticks/o/56 transport-belt 229,149 E
+e works/sticks/o/57 transport-belt 230,149 E
+e works/sticks/o/58 transport-belt 231,149 E
+e works/sticks/o/59 transport-belt 232,149 E
+e works/sticks/o/60 transport-belt 233,149 E
+e works/sticks/o/61 transport-belt 234,149 E
+e works/sticks/o/62 transport-belt 235,149 E
+e works/sticks/o/63 transport-belt 228,152 E
+e works/sticks/o/64 transport-belt 229,152 E
+e works/sticks/o/65 transport-belt 230,152 E
+e works/sticks/o/66 transport-belt 231,152 E
+e works/sticks/o/67 transport-belt 232,152 E
+e works/sticks/o/68 transport-belt 233,152 E
+e works/sticks/o/69 transport-belt 234,152 E
+e works/sticks/o/70 transport-belt 235,152 E
+e works/sticks/o/71 transport-belt 228,155 E
+e works/sticks/o/72 transport-belt 229,155 E
+e works/sticks/o/73 transport-belt 230,155 E
+e works/sticks/o/74 transport-belt 231,155 E
+e works/sticks/o/75 transport-belt 232,155 E
+e works/sticks/o/76 transport-belt 233,155 E
+e works/sticks/o/77 transport-belt 234,155 E
+e works/sticks/o/78 transport-belt 235,155 E
+e works/sticks/o/79 transport-belt 228,158 E
+e works/sticks/o/80 transport-belt 229,158 E
+e works/sticks/o/81 transport-belt 230,158 E
+e works/sticks/o/82 transport-belt 231,158 E
+e works/sticks/o/83 transport-belt 232,158 E
+e works/sticks/o/84 transport-belt 233,158 E
+e works/sticks/o/85 transport-belt 234,158 E
+e works/sticks/o/86 transport-belt 235,158 E
+e works/sticks/o/87 transport-belt 235,161 E
+e ~br0_end/p1.b233 transport-belt 108,40 S net=br0_end
+e ~br0_end/p1.b234 transport-belt 108,41 S net=br0_end
+e ~br0_end/p1.b235 transport-belt 108,42 S net=br0_end
+e ~br0_end/p1.b236 transport-belt 108,43 S net=br0_end
+e ~br0_end/p1.b237 transport-belt 108,50 S net=br0_end
+e ~br0_end/p1.b238 transport-belt 108,51 S net=br0_end
+e ~br0_end/p1.b239 transport-belt 108,52 S net=br0_end
+e ~br0_end/p1.b240 transport-belt 108,53 S net=br0_end
+e ~br0_end/p1.b241 transport-belt 108,54 S net=br0_end
+e ~br0_end/p1.b242 transport-belt 108,55 S net=br0_end
+e ~br0_end/p1.b243 transport-belt 108,56 S net=br0_end
+e ~br0_end/p1.b244 transport-belt 108,57 S net=br0_end
+e ~br0_end/p1.b245 transport-belt 108,58 S net=br0_end
+e ~br0_end/p1.b246 transport-belt 108,59 S net=br0_end
+e ~br0_end/p1.b247 transport-belt 108,66 S net=br0_end
+e ~br0_end/p1.b248 transport-belt 108,67 S net=br0_end
+e ~br0_end/p1.b249 transport-belt 108,68 S net=br0_end
+e ~br0_end/p1.b250 transport-belt 108,69 S net=br0_end
+e ~br0_end/p1.b251 transport-belt 108,70 S net=br0_end
+e ~br0_end/p1.b252 transport-belt 108,71 S net=br0_end
+e ~br0_end/p1.b253 transport-belt 108,72 S net=br0_end
+e ~br0_end/p1.b254 transport-belt 108,73 S net=br0_end
+e ~br0_end/p1.b255 transport-belt 108,74 S net=br0_end
+e ~br0_end/p1.b256 transport-belt 108,75 S net=br0_end
+e ~br0_end/p1.b257 transport-belt 108,82 S net=br0_end
+e ~br0_end/p1.b258 transport-belt 108,83 S net=br0_end
+e ~br0_end/p1.b259 transport-belt 108,84 S net=br0_end
+e ~br0_end/p1.b260 transport-belt 108,85 S net=br0_end
+e ~br0_end/p1.b261 transport-belt 108,86 S net=br0_end
+e ~br0_end/p1.b262 transport-belt 108,87 S net=br0_end
+e ~br0_end/p1.b263 transport-belt 108,88 S net=br0_end
+e ~br0_end/p1.b264 transport-belt 108,89 S net=br0_end
+e ~br0_end/p1.b265 transport-belt 108,90 S net=br0_end
+e ~br0_end/p1.b266 transport-belt 108,91 S net=br0_end
+e ~br0_end/p1.b267 transport-belt 108,98 S net=br0_end
+e ~br0_end/p1.b268 transport-belt 108,99 S net=br0_end
+e ~br0_end/p1.b269 transport-belt 108,100 S net=br0_end
+e ~br0_end/p1.b270 transport-belt 108,101 S net=br0_end
+e ~br0_end/p1.b271 transport-belt 108,102 S net=br0_end
+e ~br0_end/p1.b272 transport-belt 108,103 S net=br0_end
+e ~br0_end/p1.b273 transport-belt 108,104 S net=br0_end
+e ~br0_end/p1.b274 transport-belt 108,105 S net=br0_end
+e ~br0_end/p1.b275 transport-belt 108,106 S net=br0_end
+e ~br0_end/p1.b276 transport-belt 108,107 S net=br0_end
+e ~br0_end/p1.b277 transport-belt 108,114 S net=br0_end
+e ~br0_end/p1.b278 transport-belt 108,115 S net=br0_end
+e ~br0_end/p1.b279 transport-belt 108,116 S net=br0_end
+e ~br0_end/p1.b280 transport-belt 108,117 S net=br0_end
+e ~br0_end/p1.b281 transport-belt 108,118 S net=br0_end
+e ~br0_end/p1.b282 transport-belt 108,119 S net=br0_end
+e ~br0_end/p1.b283 transport-belt 108,120 S net=br0_end
+e ~br0_end/p1.u22 underground-belt 108,44 S net=br0_end ug=in
+e ~br0_end/p1.u23 underground-belt 108,49 S net=br0_end ug=out
+e ~br0_end/p1.u24 underground-belt 108,60 S net=br0_end ug=in
+e ~br0_end/p1.u25 underground-belt 108,65 S net=br0_end ug=out
+e ~br0_end/p1.u26 underground-belt 108,76 S net=br0_end ug=in
+e ~br0_end/p1.u27 underground-belt 108,81 S net=br0_end ug=out
+e ~br0_end/p1.u28 underground-belt 108,92 S net=br0_end ug=in
+e ~br0_end/p1.u29 underground-belt 108,97 S net=br0_end ug=out
+e ~br0_end/p1.u30 underground-belt 108,108 S net=br0_end ug=in
+e ~br0_end/p1.u31 underground-belt 108,113 S net=br0_end ug=out
+e ~br0_end/p2.b0 transport-belt 125,125 E net=br0_end
+e ~br0_end/p2.b1 transport-belt 126,125 E net=br0_end
+e ~br0_end/p2.b2 transport-belt 127,125 E net=br0_end
+e ~br0_end/p2.b3 transport-belt 128,125 E net=br0_end
+e ~br0_end/p2.b4 transport-belt 129,125 E net=br0_end
+e ~br0_end/p2.b5 transport-belt 130,125 E net=br0_end
+e ~br0_end/p2.b6 transport-belt 131,125 E net=br0_end
+e ~br0_end/p2.b7 transport-belt 132,125 E net=br0_end
+e ~br0_end/p2.b8 transport-belt 133,125 E net=br0_end
+e ~br0_end/p2.b9 transport-belt 134,125 E net=br0_end
+e ~br0_end/p2.b10 transport-belt 135,125 E net=br0_end
+e ~br0_end/p2.b11 transport-belt 136,125 E net=br0_end
+e ~br0_end/p2.b12 transport-belt 137,125 E net=br0_end
+e ~br0_end/p2.b13 transport-belt 138,125 S net=br0_end
+e ~br0_end/p2.b14 transport-belt 138,126 S net=br0_end
+e ~br0_end/p2.b15 transport-belt 138,127 S net=br0_end
+e ~br0_end/p2.b16 transport-belt 138,128 S net=br0_end
+e ~br0_end/p2.b17 transport-belt 138,129 S net=br0_end
+e ~br0_end/p2.b18 transport-belt 138,130 S net=br0_end
+e ~br0_end/p2.b19 transport-belt 138,131 S net=br0_end
+e ~br0_end/p2.b20 transport-belt 138,132 S net=br0_end
+e ~br0_end/p2.b21 transport-belt 138,133 S net=br0_end
+e ~br0_end/p2.b22 transport-belt 138,134 S net=br0_end
+e ~br0_end/p2.b23 transport-belt 138,135 S net=br0_end
+e ~br0_end/p2.b24 transport-belt 138,136 S net=br0_end
+e ~br0_end/p2.b25 transport-belt 138,137 S net=br0_end
+e ~br0_end/p2.b26 transport-belt 138,138 S net=br0_end
+e ~br0_end/p2.b27 transport-belt 138,139 S net=br0_end
+e ~br0_end/p2.b28 transport-belt 138,146 S net=br0_end
+e ~br0_end/p2.b29 transport-belt 138,147 S net=br0_end
+e ~br0_end/p2.b30 transport-belt 138,148 S net=br0_end
+e ~br0_end/p2.b31 transport-belt 138,149 S net=br0_end
+e ~br0_end/p2.b32 transport-belt 138,150 S net=br0_end
+e ~br0_end/p2.b33 transport-belt 138,151 S net=br0_end
+e ~br0_end/p2.b34 transport-belt 138,152 S net=br0_end
+e ~br0_end/p2.b35 transport-belt 138,153 S net=br0_end
+e ~br0_end/p2.b36 transport-belt 138,154 S net=br0_end
+e ~br0_end/p2.b37 transport-belt 138,155 S net=br0_end
+e ~br0_end/p2.b38 transport-belt 138,156 E net=br0_end
+e ~br0_end/p2.b39 transport-belt 139,156 E net=br0_end
+e ~br0_end/p2.b40 transport-belt 140,156 E net=br0_end
+e ~br0_end/p2.b41 transport-belt 141,156 E net=br0_end
+e ~br0_end/p2.b42 transport-belt 142,156 E net=br0_end
+e ~br0_end/p2.b43 transport-belt 143,156 E net=br0_end
+e ~br0_end/p2.b44 transport-belt 144,156 E net=br0_end
+e ~br0_end/p2.b45 transport-belt 145,156 E net=br0_end
+e ~br0_end/p2.b46 transport-belt 146,156 E net=br0_end
+e ~br0_end/p2.b47 transport-belt 147,156 E net=br0_end
+e ~br0_end/p2.b48 transport-belt 148,156 E net=br0_end
+e ~br0_end/p2.b49 transport-belt 149,156 E net=br0_end
+e ~br0_end/p2.b50 transport-belt 150,156 E net=br0_end
+e ~br0_end/p2.b51 transport-belt 151,156 E net=br0_end
+e ~br0_end/p2.b52 transport-belt 152,156 E net=br0_end
+e ~br0_end/p2.b53 transport-belt 153,156 E net=br0_end
+e ~br0_end/p2.b54 transport-belt 160,156 E net=br0_end
+e ~br0_end/p2.b55 transport-belt 161,156 E net=br0_end
+e ~br0_end/p2.b56 transport-belt 162,156 E net=br0_end
+e ~br0_end/p2.b57 transport-belt 163,156 S net=br0_end
+e ~br0_end/p2.b58 transport-belt 163,157 S net=br0_end
+e ~br0_end/p2.b59 transport-belt 163,158 E net=br0_end
+e ~br0_end/p2.u0 underground-belt 113,125 E net=br0_end ug=in
+e ~br0_end/p2.u1 underground-belt 118,125 E net=br0_end ug=out
+e ~br0_end/p2.u2 underground-belt 119,125 E net=br0_end ug=in
+e ~br0_end/p2.u3 underground-belt 124,125 E net=br0_end ug=out
+e ~br0_end/p2.u4 underground-belt 138,140 S net=br0_end ug=in
+e ~br0_end/p2.u5 underground-belt 138,145 S net=br0_end ug=out
+e ~br0_end/p2.u6 underground-belt 154,156 E net=br0_end ug=in
+e ~br0_end/p2.u7 underground-belt 159,156 E net=br0_end ug=out
+e ~br0_end/p3.b0 transport-belt 254,158 E net=br0_end
+e ~br0_end/p3.b1 transport-belt 255,158 E net=br0_end
+e ~br0_end/p3.b2 transport-belt 256,158 E net=br0_end
+e ~br0_end/p4.b0 transport-belt 387,158 E net=br0_end
+e ~br0_end/p4.b1 transport-belt 388,158 E net=br0_end
+e ~br0_end/p4.b2 transport-belt 389,158 E net=br0_end
+e ~br0_end/p4.b3 transport-belt 390,158 E net=br0_end
+e ~br0_end/p4.b4 transport-belt 391,158 E net=br0_end
+e ~br0_end/p4.b5 transport-belt 392,158 E net=br0_end
+e ~br0_end/p4.b6 transport-belt 393,158 E net=br0_end
+e ~br0_end/p4.b7 transport-belt 394,158 E net=br0_end
+e ~cu0_end/p6.b52 transport-belt 78,40 S net=cu0_end
+e ~cu0_end/p6.b53 transport-belt 78,41 S net=cu0_end
+e ~cu0_end/p6.b54 transport-belt 78,42 S net=cu0_end
+e ~cu0_end/p6.b55 transport-belt 78,43 S net=cu0_end
+e ~cu0_end/p6.b56 transport-belt 78,50 S net=cu0_end
+e ~cu0_end/p6.b57 transport-belt 78,51 S net=cu0_end
+e ~cu0_end/p6.b58 transport-belt 78,52 S net=cu0_end
+e ~cu0_end/p6.b59 transport-belt 78,53 S net=cu0_end
+e ~cu0_end/p6.b60 transport-belt 78,54 S net=cu0_end
+e ~cu0_end/p6.b61 transport-belt 78,55 S net=cu0_end
+e ~cu0_end/p6.b62 transport-belt 78,56 S net=cu0_end
+e ~cu0_end/p6.b63 transport-belt 78,57 S net=cu0_end
+e ~cu0_end/p6.b64 transport-belt 78,58 S net=cu0_end
+e ~cu0_end/p6.b65 transport-belt 78,59 S net=cu0_end
+e ~cu0_end/p6.b66 transport-belt 78,60 S net=cu0_end
+e ~cu0_end/p6.b67 transport-belt 78,61 S net=cu0_end
+e ~cu0_end/p6.b68 transport-belt 78,62 S net=cu0_end
+e ~cu0_end/p6.b69 transport-belt 78,63 S net=cu0_end
+e ~cu0_end/p6.b70 transport-belt 78,64 S net=cu0_end
+e ~cu0_end/p6.b71 transport-belt 78,65 S net=cu0_end
+e ~cu0_end/p6.b72 transport-belt 78,66 S net=cu0_end
+e ~cu0_end/p6.b73 transport-belt 78,67 S net=cu0_end
+e ~cu0_end/p6.b74 transport-belt 78,68 S net=cu0_end
+e ~cu0_end/p6.b75 transport-belt 78,69 S net=cu0_end
+e ~cu0_end/p6.b76 transport-belt 78,70 S net=cu0_end
+e ~cu0_end/p6.b77 transport-belt 78,71 S net=cu0_end
+e ~cu0_end/p6.b78 transport-belt 78,72 S net=cu0_end
+e ~cu0_end/p6.b79 transport-belt 78,73 S net=cu0_end
+e ~cu0_end/p6.b80 transport-belt 78,74 S net=cu0_end
+e ~cu0_end/p6.b81 transport-belt 78,75 S net=cu0_end
+e ~cu0_end/p6.b82 transport-belt 78,76 S net=cu0_end
+e ~cu0_end/p6.b83 transport-belt 78,77 S net=cu0_end
+e ~cu0_end/p6.b84 transport-belt 78,78 S net=cu0_end
+e ~cu0_end/p6.b85 transport-belt 78,79 S net=cu0_end
+e ~cu0_end/p6.b86 transport-belt 78,80 S net=cu0_end
+e ~cu0_end/p6.b87 transport-belt 78,81 S net=cu0_end
+e ~cu0_end/p6.b88 transport-belt 78,82 S net=cu0_end
+e ~cu0_end/p6.b89 transport-belt 78,83 S net=cu0_end
+e ~cu0_end/p6.b90 transport-belt 78,84 S net=cu0_end
+e ~cu0_end/p6.b91 transport-belt 78,85 S net=cu0_end
+e ~cu0_end/p6.b92 transport-belt 78,86 S net=cu0_end
+e ~cu0_end/p6.b93 transport-belt 78,87 S net=cu0_end
+e ~cu0_end/p6.b94 transport-belt 78,88 S net=cu0_end
+e ~cu0_end/p6.u2 underground-belt 78,44 S net=cu0_end ug=in
+e ~cu0_end/p6.u3 underground-belt 78,49 S net=cu0_end ug=out
+e ~cu0_end/p13.b52 transport-belt 79,40 S net=cu0_end
+e ~cu0_end/p13.b53 transport-belt 79,41 S net=cu0_end
+e ~cu0_end/p13.b54 transport-belt 79,42 S net=cu0_end
+e ~cu0_end/p13.b55 transport-belt 79,43 S net=cu0_end
+e ~cu0_end/p13.b56 transport-belt 79,50 S net=cu0_end
+e ~cu0_end/p13.b57 transport-belt 79,51 S net=cu0_end
+e ~cu0_end/p13.b58 transport-belt 79,52 S net=cu0_end
+e ~cu0_end/p13.b59 transport-belt 79,53 S net=cu0_end
+e ~cu0_end/p13.b60 transport-belt 79,54 S net=cu0_end
+e ~cu0_end/p13.b61 transport-belt 79,55 S net=cu0_end
+e ~cu0_end/p13.b62 transport-belt 79,56 S net=cu0_end
+e ~cu0_end/p13.b63 transport-belt 79,57 S net=cu0_end
+e ~cu0_end/p13.b64 transport-belt 79,58 S net=cu0_end
+e ~cu0_end/p13.b65 transport-belt 79,59 S net=cu0_end
+e ~cu0_end/p13.b66 transport-belt 79,60 S net=cu0_end
+e ~cu0_end/p13.b67 transport-belt 79,61 S net=cu0_end
+e ~cu0_end/p13.b68 transport-belt 79,62 S net=cu0_end
+e ~cu0_end/p13.b69 transport-belt 79,63 S net=cu0_end
+e ~cu0_end/p13.b70 transport-belt 79,64 S net=cu0_end
+e ~cu0_end/p13.b71 transport-belt 79,65 S net=cu0_end
+e ~cu0_end/p13.b72 transport-belt 79,66 S net=cu0_end
+e ~cu0_end/p13.b73 transport-belt 79,67 S net=cu0_end
+e ~cu0_end/p13.b74 transport-belt 79,68 S net=cu0_end
+e ~cu0_end/p13.b75 transport-belt 79,69 S net=cu0_end
+e ~cu0_end/p13.b76 transport-belt 79,70 S net=cu0_end
+e ~cu0_end/p13.b77 transport-belt 79,71 S net=cu0_end
+e ~cu0_end/p13.b78 transport-belt 79,72 S net=cu0_end
+e ~cu0_end/p13.b79 transport-belt 79,73 S net=cu0_end
+e ~cu0_end/p13.b80 transport-belt 79,74 S net=cu0_end
+e ~cu0_end/p13.b81 transport-belt 79,75 S net=cu0_end
+e ~cu0_end/p13.b82 transport-belt 79,76 S net=cu0_end
+e ~cu0_end/p13.b83 transport-belt 79,77 S net=cu0_end
+e ~cu0_end/p13.b84 transport-belt 79,78 S net=cu0_end
+e ~cu0_end/p13.b85 transport-belt 79,79 S net=cu0_end
+e ~cu0_end/p13.b86 transport-belt 79,80 S net=cu0_end
+e ~cu0_end/p13.b87 transport-belt 79,81 S net=cu0_end
+e ~cu0_end/p13.b88 transport-belt 79,82 S net=cu0_end
+e ~cu0_end/p13.b89 transport-belt 79,83 S net=cu0_end
+e ~cu0_end/p13.b90 transport-belt 79,84 S net=cu0_end
+e ~cu0_end/p13.b91 transport-belt 79,85 S net=cu0_end
+e ~cu0_end/p13.b92 transport-belt 79,86 S net=cu0_end
+e ~cu0_end/p13.b93 transport-belt 79,87 S net=cu0_end
+e ~cu0_end/p13.b94 transport-belt 79,88 S net=cu0_end
+e ~cu0_end/p13.u2 underground-belt 79,44 S net=cu0_end ug=in
+e ~cu0_end/p13.u3 underground-belt 79,49 S net=cu0_end ug=out
+e ~cu0_end/p20.b0 transport-belt 107,93 E net=cu0_end
+e ~cu0_end/p20.b1 transport-belt 108,93 E net=cu0_end
+e ~cu0_end/p20.b2 transport-belt 109,93 E net=cu0_end
+e ~cu0_end/p20.b3 transport-belt 110,93 E net=cu0_end
+e ~cu0_end/p20.b4 transport-belt 111,93 E net=cu0_end
+e ~cu0_end/p20.b5 transport-belt 112,93 E net=cu0_end
+e ~cu0_end/p20.b6 transport-belt 113,93 E net=cu0_end
+e ~cu0_end/p20.b7 transport-belt 114,93 E net=cu0_end
+e ~cu0_end/p20.b8 transport-belt 115,93 E net=cu0_end
+e ~cu0_end/p20.b9 transport-belt 116,93 E net=cu0_end
+e ~cu0_end/p20.b10 transport-belt 117,93 E net=cu0_end
+e ~cu0_end/p20.b11 transport-belt 118,93 E net=cu0_end
+e ~cu0_end/p20.b12 transport-belt 125,93 E net=cu0_end
+e ~cu0_end/p20.b13 transport-belt 126,93 E net=cu0_end
+e ~cu0_end/p20.b14 transport-belt 127,93 E net=cu0_end
+e ~cu0_end/p20.b15 transport-belt 128,93 E net=cu0_end
+e ~cu0_end/p20.b16 transport-belt 129,93 E net=cu0_end
+e ~cu0_end/p20.b17 transport-belt 130,93 E net=cu0_end
+e ~cu0_end/p20.b18 transport-belt 131,93 E net=cu0_end
+e ~cu0_end/p20.b19 transport-belt 132,93 E net=cu0_end
+e ~cu0_end/p20.b20 transport-belt 133,93 E net=cu0_end
+e ~cu0_end/p20.b21 transport-belt 134,93 E net=cu0_end
+e ~cu0_end/p20.b22 transport-belt 135,93 E net=cu0_end
+e ~cu0_end/p20.b23 transport-belt 136,93 E net=cu0_end
+e ~cu0_end/p20.b24 transport-belt 137,93 E net=cu0_end
+e ~cu0_end/p20.b25 transport-belt 144,93 E net=cu0_end
+e ~cu0_end/p20.b26 transport-belt 145,93 E net=cu0_end
+e ~cu0_end/p20.b27 transport-belt 146,93 E net=cu0_end
+e ~cu0_end/p20.b28 transport-belt 147,93 E net=cu0_end
+e ~cu0_end/p20.b29 transport-belt 148,93 E net=cu0_end
+e ~cu0_end/p20.b30 transport-belt 149,93 E net=cu0_end
+e ~cu0_end/p20.b31 transport-belt 150,93 E net=cu0_end
+e ~cu0_end/p20.b32 transport-belt 151,93 E net=cu0_end
+e ~cu0_end/p20.b33 transport-belt 152,93 E net=cu0_end
+e ~cu0_end/p20.b34 transport-belt 153,93 E net=cu0_end
+e ~cu0_end/p20.b35 transport-belt 154,93 E net=cu0_end
+e ~cu0_end/p20.b36 transport-belt 155,93 E net=cu0_end
+e ~cu0_end/p20.b37 transport-belt 156,93 E net=cu0_end
+e ~cu0_end/p20.b38 transport-belt 157,93 E net=cu0_end
+e ~cu0_end/p20.b39 transport-belt 158,93 E net=cu0_end
+e ~cu0_end/p20.b40 transport-belt 159,93 E net=cu0_end
+e ~cu0_end/p20.b41 transport-belt 160,93 E net=cu0_end
+e ~cu0_end/p20.b42 transport-belt 161,93 S net=cu0_end
+e ~cu0_end/p20.b43 transport-belt 161,94 S net=cu0_end
+e ~cu0_end/p20.b44 transport-belt 161,95 S net=cu0_end
+e ~cu0_end/p20.b45 transport-belt 161,96 S net=cu0_end
+e ~cu0_end/p20.b46 transport-belt 161,97 S net=cu0_end
+e ~cu0_end/p20.b47 transport-belt 161,98 S net=cu0_end
+e ~cu0_end/p20.b48 transport-belt 161,99 S net=cu0_end
+e ~cu0_end/p20.b49 transport-belt 161,100 S net=cu0_end
+e ~cu0_end/p20.b50 transport-belt 161,101 S net=cu0_end
+e ~cu0_end/p20.b51 transport-belt 161,102 S net=cu0_end
+e ~cu0_end/p20.b52 transport-belt 161,103 S net=cu0_end
+e ~cu0_end/p20.b53 transport-belt 161,104 S net=cu0_end
+e ~cu0_end/p20.b54 transport-belt 161,105 S net=cu0_end
+e ~cu0_end/p20.b55 transport-belt 161,106 S net=cu0_end
+e ~cu0_end/p20.b56 transport-belt 161,107 S net=cu0_end
+e ~cu0_end/p20.b57 transport-belt 161,108 S net=cu0_end
+e ~cu0_end/p20.b58 transport-belt 161,109 S net=cu0_end
+e ~cu0_end/p20.b59 transport-belt 161,110 S net=cu0_end
+e ~cu0_end/p20.b60 transport-belt 161,111 S net=cu0_end
+e ~cu0_end/p20.b61 transport-belt 161,112 S net=cu0_end
+e ~cu0_end/p20.b62 transport-belt 161,113 S net=cu0_end
+e ~cu0_end/p20.b63 transport-belt 161,114 S net=cu0_end
+e ~cu0_end/p20.b64 transport-belt 161,115 S net=cu0_end
+e ~cu0_end/p20.b65 transport-belt 161,116 S net=cu0_end
+e ~cu0_end/p20.b66 transport-belt 161,117 S net=cu0_end
+e ~cu0_end/p20.b67 transport-belt 161,118 S net=cu0_end
+e ~cu0_end/p20.b68 transport-belt 161,119 S net=cu0_end
+e ~cu0_end/p20.b69 transport-belt 161,120 S net=cu0_end
+e ~cu0_end/p20.b70 transport-belt 161,121 S net=cu0_end
+e ~cu0_end/p20.b71 transport-belt 161,122 S net=cu0_end
+e ~cu0_end/p20.b72 transport-belt 161,123 S net=cu0_end
+e ~cu0_end/p20.b73 transport-belt 161,124 S net=cu0_end
+e ~cu0_end/p20.b74 transport-belt 161,125 S net=cu0_end
+e ~cu0_end/p20.b75 transport-belt 161,126 S net=cu0_end
+e ~cu0_end/p20.b76 transport-belt 161,127 S net=cu0_end
+e ~cu0_end/p20.b77 transport-belt 161,128 S net=cu0_end
+e ~cu0_end/p20.b78 transport-belt 161,129 S net=cu0_end
+e ~cu0_end/p20.b79 transport-belt 161,130 S net=cu0_end
+e ~cu0_end/p20.b80 transport-belt 161,131 S net=cu0_end
+e ~cu0_end/p20.b81 transport-belt 161,132 S net=cu0_end
+e ~cu0_end/p20.b82 transport-belt 161,133 S net=cu0_end
+e ~cu0_end/p20.b83 transport-belt 161,134 S net=cu0_end
+e ~cu0_end/p20.b84 transport-belt 161,135 S net=cu0_end
+e ~cu0_end/p20.b85 transport-belt 161,136 S net=cu0_end
+e ~cu0_end/p20.b86 transport-belt 161,137 S net=cu0_end
+e ~cu0_end/p20.b87 transport-belt 161,138 S net=cu0_end
+e ~cu0_end/p20.b88 transport-belt 161,139 S net=cu0_end
+e ~cu0_end/p20.b89 transport-belt 161,140 S net=cu0_end
+e ~cu0_end/p20.b90 transport-belt 161,141 S net=cu0_end
+e ~cu0_end/p20.b91 transport-belt 161,142 S net=cu0_end
+e ~cu0_end/p20.b92 transport-belt 161,143 S net=cu0_end
+e ~cu0_end/p20.b93 transport-belt 161,144 S net=cu0_end
+e ~cu0_end/p20.b94 transport-belt 161,145 S net=cu0_end
+e ~cu0_end/p20.b95 transport-belt 161,146 S net=cu0_end
+e ~cu0_end/p20.b96 transport-belt 161,147 E net=cu0_end
+e ~cu0_end/p20.b97 transport-belt 162,147 E net=cu0_end
+e ~cu0_end/p20.b98 transport-belt 163,147 S net=cu0_end
+e ~cu0_end/p20.b99 transport-belt 163,152 E net=cu0_end
+e ~cu0_end/p20.u0 underground-belt 83,93 E net=cu0_end ug=in
+e ~cu0_end/p20.u1 underground-belt 88,93 E net=cu0_end ug=out
+e ~cu0_end/p20.u2 underground-belt 89,93 E net=cu0_end ug=in
+e ~cu0_end/p20.u3 underground-belt 94,93 E net=cu0_end ug=out
+e ~cu0_end/p20.u4 underground-belt 95,93 E net=cu0_end ug=in
+e ~cu0_end/p20.u5 underground-belt 100,93 E net=cu0_end ug=out
+e ~cu0_end/p20.u6 underground-belt 101,93 E net=cu0_end ug=in
+e ~cu0_end/p20.u7 underground-belt 106,93 E net=cu0_end ug=out
+e ~cu0_end/p20.u8 underground-belt 119,93 E net=cu0_end ug=in
+e ~cu0_end/p20.u9 underground-belt 124,93 E net=cu0_end ug=out
+e ~cu0_end/p20.u10 underground-belt 138,93 E net=cu0_end ug=in
+e ~cu0_end/p20.u11 underground-belt 143,93 E net=cu0_end ug=out
+e ~cu0_end/p20.u12 underground-belt 163,148 S net=cu0_end ug=in
+e ~cu0_end/p20.u13 underground-belt 163,151 S net=cu0_end ug=out
+e ~cu0_end/p21.b0 transport-belt 254,152 E net=cu0_end
+e ~cu0_end/p21.b1 transport-belt 255,152 E net=cu0_end
+e ~cu0_end/p21.b2 transport-belt 256,152 E net=cu0_end
+e ~cu0_end/p22.b0 transport-belt 387,152 E net=cu0_end
+e ~cu0_end/p22.b1 transport-belt 388,152 E net=cu0_end
+e ~cu0_end/p22.b2 transport-belt 389,152 E net=cu0_end
+e ~cu0_end/p22.b3 transport-belt 390,152 E net=cu0_end
+e ~cu0_end/p22.b4 transport-belt 391,152 E net=cu0_end
+e ~cu0_end/p22.b5 transport-belt 392,152 E net=cu0_end
+e ~cu0_end/p22.b6 transport-belt 393,152 E net=cu0_end
+e ~cu0_end/p22.b7 transport-belt 394,152 E net=cu0_end
+e ~fe0_end/p4.b90 fast-transport-belt 72,40 S net=fe0_end
+e ~fe0_end/p9.b90 transport-belt 73,40 S net=fe0_end
+e ~fe0_end/p14.b90 transport-belt 74,40 S net=fe0_end
+e ~fe0_end/p19.b90 transport-belt 75,40 S net=fe0_end
+e ~fe0_end/p23.b0 fast-transport-belt 77,45 E net=fe0_end
+e ~fe0_end/p23.b1 fast-transport-belt 78,45 E net=fe0_end
+e ~fe0_end/p23.b2 fast-transport-belt 79,45 E net=fe0_end
+e ~fe0_end/p23.b3 fast-transport-belt 80,45 E net=fe0_end
+e ~fe0_end/p23.b4 fast-transport-belt 81,45 E net=fe0_end
+e ~fe0_end/p23.b5 fast-transport-belt 82,45 E net=fe0_end
+e ~fe0_end/p23.b6 fast-transport-belt 107,45 E net=fe0_end
+e ~fe0_end/p23.b7 fast-transport-belt 108,45 E net=fe0_end
+e ~fe0_end/p23.b8 fast-transport-belt 109,45 E net=fe0_end
+e ~fe0_end/p23.b9 fast-transport-belt 110,45 E net=fe0_end
+e ~fe0_end/p23.b10 fast-transport-belt 111,45 E net=fe0_end
+e ~fe0_end/p23.b11 fast-transport-belt 112,45 E net=fe0_end
+e ~fe0_end/p23.b12 fast-transport-belt 113,45 E net=fe0_end
+e ~fe0_end/p23.b13 fast-transport-belt 114,45 E net=fe0_end
+e ~fe0_end/p23.b14 fast-transport-belt 115,45 E net=fe0_end
+e ~fe0_end/p23.b15 fast-transport-belt 116,45 E net=fe0_end
+e ~fe0_end/p23.b16 fast-transport-belt 117,45 E net=fe0_end
+e ~fe0_end/p23.b17 fast-transport-belt 118,45 E net=fe0_end
+e ~fe0_end/p23.b18 fast-transport-belt 125,45 E net=fe0_end
+e ~fe0_end/p23.b19 fast-transport-belt 126,45 E net=fe0_end
+e ~fe0_end/p23.b20 fast-transport-belt 127,45 E net=fe0_end
+e ~fe0_end/p23.b21 fast-transport-belt 128,45 E net=fe0_end
+e ~fe0_end/p23.b22 fast-transport-belt 129,45 E net=fe0_end
+e ~fe0_end/p23.b23 fast-transport-belt 130,45 E net=fe0_end
+e ~fe0_end/p23.b24 fast-transport-belt 131,45 E net=fe0_end
+e ~fe0_end/p23.b25 fast-transport-belt 132,45 E net=fe0_end
+e ~fe0_end/p23.b26 fast-transport-belt 133,45 E net=fe0_end
+e ~fe0_end/p23.b27 fast-transport-belt 134,45 E net=fe0_end
+e ~fe0_end/p23.b28 fast-transport-belt 135,45 E net=fe0_end
+e ~fe0_end/p23.b29 fast-transport-belt 136,45 E net=fe0_end
+e ~fe0_end/p23.b30 fast-transport-belt 137,45 E net=fe0_end
+e ~fe0_end/p23.b31 fast-transport-belt 138,45 E net=fe0_end
+e ~fe0_end/p23.b32 fast-transport-belt 139,45 E net=fe0_end
+e ~fe0_end/p23.b33 fast-transport-belt 140,45 E net=fe0_end
+e ~fe0_end/p23.b34 fast-transport-belt 141,45 E net=fe0_end
+e ~fe0_end/p23.b35 fast-transport-belt 142,45 E net=fe0_end
+e ~fe0_end/p23.b36 fast-transport-belt 143,45 E net=fe0_end
+e ~fe0_end/p23.b37 fast-transport-belt 144,45 E net=fe0_end
+e ~fe0_end/p23.b38 fast-transport-belt 145,45 E net=fe0_end
+e ~fe0_end/p23.b39 fast-transport-belt 146,45 E net=fe0_end
+e ~fe0_end/p23.b40 fast-transport-belt 147,45 E net=fe0_end
+e ~fe0_end/p23.b41 fast-transport-belt 148,45 E net=fe0_end
+e ~fe0_end/p23.b42 fast-transport-belt 149,45 E net=fe0_end
+e ~fe0_end/p23.b43 fast-transport-belt 150,45 E net=fe0_end
+e ~fe0_end/p23.b44 fast-transport-belt 151,45 E net=fe0_end
+e ~fe0_end/p23.b45 fast-transport-belt 152,45 E net=fe0_end
+e ~fe0_end/p23.b46 fast-transport-belt 153,45 E net=fe0_end
+e ~fe0_end/p23.b47 fast-transport-belt 154,45 E net=fe0_end
+e ~fe0_end/p23.b48 fast-transport-belt 155,45 E net=fe0_end
+e ~fe0_end/p23.b49 fast-transport-belt 156,45 E net=fe0_end
+e ~fe0_end/p23.b50 fast-transport-belt 157,45 E net=fe0_end
+e ~fe0_end/p23.b51 fast-transport-belt 158,45 E net=fe0_end
+e ~fe0_end/p23.b52 fast-transport-belt 159,45 E net=fe0_end
+e ~fe0_end/p23.b53 fast-transport-belt 160,45 E net=fe0_end
+e ~fe0_end/p23.b54 fast-transport-belt 161,45 E net=fe0_end
+e ~fe0_end/p23.b55 fast-transport-belt 162,45 E net=fe0_end
+e ~fe0_end/p23.b56 fast-transport-belt 163,45 S net=fe0_end
+e ~fe0_end/p23.b57 fast-transport-belt 163,46 S net=fe0_end
+e ~fe0_end/p23.b58 fast-transport-belt 163,47 S net=fe0_end
+e ~fe0_end/p23.b59 fast-transport-belt 163,48 S net=fe0_end
+e ~fe0_end/p23.b60 fast-transport-belt 163,49 S net=fe0_end
+e ~fe0_end/p23.b61 fast-transport-belt 163,50 S net=fe0_end
+e ~fe0_end/p23.b62 fast-transport-belt 163,51 S net=fe0_end
+e ~fe0_end/p23.b63 fast-transport-belt 163,52 S net=fe0_end
+e ~fe0_end/p23.b64 fast-transport-belt 163,53 S net=fe0_end
+e ~fe0_end/p23.b65 fast-transport-belt 163,54 S net=fe0_end
+e ~fe0_end/p23.b66 fast-transport-belt 163,55 S net=fe0_end
+e ~fe0_end/p23.b67 fast-transport-belt 163,56 S net=fe0_end
+e ~fe0_end/p23.b68 fast-transport-belt 163,57 S net=fe0_end
+e ~fe0_end/p23.b69 fast-transport-belt 163,58 S net=fe0_end
+e ~fe0_end/p23.b70 fast-transport-belt 163,59 S net=fe0_end
+e ~fe0_end/p23.b71 fast-transport-belt 163,60 S net=fe0_end
+e ~fe0_end/p23.b72 fast-transport-belt 163,61 S net=fe0_end
+e ~fe0_end/p23.b73 fast-transport-belt 163,62 S net=fe0_end
+e ~fe0_end/p23.b74 fast-transport-belt 163,63 S net=fe0_end
+e ~fe0_end/p23.b75 fast-transport-belt 163,64 S net=fe0_end
+e ~fe0_end/p23.b76 fast-transport-belt 163,65 S net=fe0_end
+e ~fe0_end/p23.b77 fast-transport-belt 163,66 S net=fe0_end
+e ~fe0_end/p23.b78 fast-transport-belt 163,67 S net=fe0_end
+e ~fe0_end/p23.b79 fast-transport-belt 163,68 S net=fe0_end
+e ~fe0_end/p23.b80 fast-transport-belt 163,69 S net=fe0_end
+e ~fe0_end/p23.b81 fast-transport-belt 163,70 S net=fe0_end
+e ~fe0_end/p23.b82 fast-transport-belt 163,71 S net=fe0_end
+e ~fe0_end/p23.b83 fast-transport-belt 163,72 S net=fe0_end
+e ~fe0_end/p23.b84 fast-transport-belt 163,73 S net=fe0_end
+e ~fe0_end/p23.b85 fast-transport-belt 163,74 S net=fe0_end
+e ~fe0_end/p23.b86 fast-transport-belt 163,75 S net=fe0_end
+e ~fe0_end/p23.b87 fast-transport-belt 163,76 S net=fe0_end
+e ~fe0_end/p23.b88 fast-transport-belt 163,77 S net=fe0_end
+e ~fe0_end/p23.b89 fast-transport-belt 163,78 S net=fe0_end
+e ~fe0_end/p23.b90 fast-transport-belt 163,79 S net=fe0_end
+e ~fe0_end/p23.b91 fast-transport-belt 163,80 S net=fe0_end
+e ~fe0_end/p23.b92 fast-transport-belt 163,81 S net=fe0_end
+e ~fe0_end/p23.b93 fast-transport-belt 163,82 S net=fe0_end
+e ~fe0_end/p23.b94 fast-transport-belt 163,83 S net=fe0_end
+e ~fe0_end/p23.b95 fast-transport-belt 163,84 S net=fe0_end
+e ~fe0_end/p23.b96 fast-transport-belt 163,85 S net=fe0_end
+e ~fe0_end/p23.b97 fast-transport-belt 163,86 S net=fe0_end
+e ~fe0_end/p23.b98 fast-transport-belt 163,87 S net=fe0_end
+e ~fe0_end/p23.b99 fast-transport-belt 163,88 S net=fe0_end
+e ~fe0_end/p23.b100 fast-transport-belt 163,89 S net=fe0_end
+e ~fe0_end/p23.b101 fast-transport-belt 163,90 S net=fe0_end
+e ~fe0_end/p23.b102 fast-transport-belt 163,91 S net=fe0_end
+e ~fe0_end/p23.b103 fast-transport-belt 163,92 S net=fe0_end
+e ~fe0_end/p23.b104 fast-transport-belt 163,93 S net=fe0_end
+e ~fe0_end/p23.b105 fast-transport-belt 163,94 S net=fe0_end
+e ~fe0_end/p23.b106 fast-transport-belt 163,95 S net=fe0_end
+e ~fe0_end/p23.b107 fast-transport-belt 163,96 S net=fe0_end
+e ~fe0_end/p23.b108 fast-transport-belt 163,97 S net=fe0_end
+e ~fe0_end/p23.b109 fast-transport-belt 163,98 S net=fe0_end
+e ~fe0_end/p23.b110 fast-transport-belt 163,99 S net=fe0_end
+e ~fe0_end/p23.b111 fast-transport-belt 163,100 S net=fe0_end
+e ~fe0_end/p23.b112 fast-transport-belt 163,101 S net=fe0_end
+e ~fe0_end/p23.b113 fast-transport-belt 163,102 S net=fe0_end
+e ~fe0_end/p23.b114 fast-transport-belt 163,103 S net=fe0_end
+e ~fe0_end/p23.b115 fast-transport-belt 163,104 S net=fe0_end
+e ~fe0_end/p23.b116 fast-transport-belt 163,105 S net=fe0_end
+e ~fe0_end/p23.b117 fast-transport-belt 163,106 S net=fe0_end
+e ~fe0_end/p23.b118 fast-transport-belt 163,107 S net=fe0_end
+e ~fe0_end/p23.b119 fast-transport-belt 163,108 S net=fe0_end
+e ~fe0_end/p23.b120 fast-transport-belt 163,109 S net=fe0_end
+e ~fe0_end/p23.b121 fast-transport-belt 163,110 S net=fe0_end
+e ~fe0_end/p23.b122 fast-transport-belt 163,111 S net=fe0_end
+e ~fe0_end/p23.b123 fast-transport-belt 163,112 S net=fe0_end
+e ~fe0_end/p23.b124 fast-transport-belt 163,113 S net=fe0_end
+e ~fe0_end/p23.b125 fast-transport-belt 163,114 S net=fe0_end
+e ~fe0_end/p23.b126 fast-transport-belt 163,115 S net=fe0_end
+e ~fe0_end/p23.b127 fast-transport-belt 163,116 S net=fe0_end
+e ~fe0_end/p23.b128 fast-transport-belt 163,117 S net=fe0_end
+e ~fe0_end/p23.b129 fast-transport-belt 163,118 S net=fe0_end
+e ~fe0_end/p23.b130 fast-transport-belt 163,119 S net=fe0_end
+e ~fe0_end/p23.b131 fast-transport-belt 163,120 S net=fe0_end
+e ~fe0_end/p23.b132 fast-transport-belt 163,121 S net=fe0_end
+e ~fe0_end/p23.b133 fast-transport-belt 163,122 S net=fe0_end
+e ~fe0_end/p23.b134 fast-transport-belt 163,123 S net=fe0_end
+e ~fe0_end/p23.b135 fast-transport-belt 163,124 S net=fe0_end
+e ~fe0_end/p23.b136 fast-transport-belt 163,125 S net=fe0_end
+e ~fe0_end/p23.b137 fast-transport-belt 163,126 S net=fe0_end
+e ~fe0_end/p23.b138 fast-transport-belt 163,127 S net=fe0_end
+e ~fe0_end/p23.b139 fast-transport-belt 163,128 S net=fe0_end
+e ~fe0_end/p23.b140 fast-transport-belt 163,129 S net=fe0_end
+e ~fe0_end/p23.b141 fast-transport-belt 163,130 S net=fe0_end
+e ~fe0_end/p23.b142 fast-transport-belt 163,131 S net=fe0_end
+e ~fe0_end/p23.b143 fast-transport-belt 163,132 S net=fe0_end
+e ~fe0_end/p23.b144 fast-transport-belt 163,133 S net=fe0_end
+e ~fe0_end/p23.b145 fast-transport-belt 163,134 S net=fe0_end
+e ~fe0_end/p23.b146 fast-transport-belt 163,135 S net=fe0_end
+e ~fe0_end/p23.b147 fast-transport-belt 163,136 S net=fe0_end
+e ~fe0_end/p23.b148 fast-transport-belt 163,137 S net=fe0_end
+e ~fe0_end/p23.b149 fast-transport-belt 163,138 S net=fe0_end
+e ~fe0_end/p23.b150 fast-transport-belt 163,139 S net=fe0_end
+e ~fe0_end/p23.b151 fast-transport-belt 163,140 E net=fe0_end
+e ~fe0_end/p23.u0 fast-underground-belt 83,45 E net=fe0_end ug=in
+e ~fe0_end/p23.u1 fast-underground-belt 88,45 E net=fe0_end ug=out
+e ~fe0_end/p23.u2 fast-underground-belt 89,45 E net=fe0_end ug=in
+e ~fe0_end/p23.u3 fast-underground-belt 94,45 E net=fe0_end ug=out
+e ~fe0_end/p23.u4 fast-underground-belt 95,45 E net=fe0_end ug=in
+e ~fe0_end/p23.u5 fast-underground-belt 100,45 E net=fe0_end ug=out
+e ~fe0_end/p23.u6 fast-underground-belt 101,45 E net=fe0_end ug=in
+e ~fe0_end/p23.u7 fast-underground-belt 106,45 E net=fe0_end ug=out
+e ~fe0_end/p23.u8 fast-underground-belt 119,45 E net=fe0_end ug=in
+e ~fe0_end/p23.u9 fast-underground-belt 124,45 E net=fe0_end ug=out
+e ~fe0_end/p24.b0 transport-belt 254,140 E net=fe0_end
+e ~fe0_end/p24.b1 transport-belt 255,140 E net=fe0_end
+e ~fe0_end/p24.b2 transport-belt 256,140 E net=fe0_end
+e ~fe0_end/p25.b0 transport-belt 387,140 E net=fe0_end
+e ~fe0_end/p25.b1 transport-belt 388,140 E net=fe0_end
+e ~fe0_end/p25.b2 transport-belt 389,140 E net=fe0_end
+e ~fe0_end/p25.b3 transport-belt 390,140 E net=fe0_end
+e ~fe0_end/p25.b4 transport-belt 391,140 E net=fe0_end
+e ~fe0_end/p25.b5 transport-belt 392,140 E net=fe0_end
+e ~fe0_end/p25.b6 transport-belt 393,140 E net=fe0_end
+e ~fe0_end/p25.b7 transport-belt 394,140 E net=fe0_end
+e ~gc0_end/p4.b26 transport-belt 84,40 S net=gc0_end
+e ~gc0_end/p4.b27 transport-belt 84,41 S net=gc0_end
+e ~gc0_end/p4.b28 transport-belt 84,42 S net=gc0_end
+e ~gc0_end/p4.b29 transport-belt 84,43 S net=gc0_end
+e ~gc0_end/p4.b30 transport-belt 84,44 S net=gc0_end
+e ~gc0_end/p4.b31 transport-belt 84,45 S net=gc0_end
+e ~gc0_end/p4.b32 transport-belt 84,46 S net=gc0_end
+e ~gc0_end/p4.b33 transport-belt 84,47 S net=gc0_end
+e ~gc0_end/p4.b34 transport-belt 84,48 S net=gc0_end
+e ~gc0_end/p4.b35 transport-belt 84,49 S net=gc0_end
+e ~gc0_end/p4.b36 transport-belt 84,50 S net=gc0_end
+e ~gc0_end/p4.b37 transport-belt 84,51 S net=gc0_end
+e ~gc0_end/p4.b38 transport-belt 84,52 S net=gc0_end
+e ~gc0_end/p4.b39 transport-belt 84,53 S net=gc0_end
+e ~gc0_end/p4.b40 transport-belt 84,54 S net=gc0_end
+e ~gc0_end/p4.b41 transport-belt 84,55 S net=gc0_end
+e ~gc0_end/p4.b42 transport-belt 84,56 S net=gc0_end
+e ~gc0_end/p9.b0 transport-belt 107,61 E net=gc0_end
+e ~gc0_end/p9.b1 transport-belt 108,61 E net=gc0_end
+e ~gc0_end/p9.b2 transport-belt 109,61 E net=gc0_end
+e ~gc0_end/p9.b3 transport-belt 110,61 E net=gc0_end
+e ~gc0_end/p9.b4 transport-belt 111,61 E net=gc0_end
+e ~gc0_end/p9.b5 transport-belt 112,61 E net=gc0_end
+e ~gc0_end/p9.b6 transport-belt 113,61 E net=gc0_end
+e ~gc0_end/p9.b7 transport-belt 114,61 E net=gc0_end
+e ~gc0_end/p9.b8 transport-belt 115,61 E net=gc0_end
+e ~gc0_end/p9.b9 transport-belt 116,61 E net=gc0_end
+e ~gc0_end/p9.b10 transport-belt 117,61 E net=gc0_end
+e ~gc0_end/p9.b11 transport-belt 118,61 E net=gc0_end
+e ~gc0_end/p9.b12 transport-belt 125,61 E net=gc0_end
+e ~gc0_end/p9.b13 transport-belt 126,61 E net=gc0_end
+e ~gc0_end/p9.b14 transport-belt 127,61 E net=gc0_end
+e ~gc0_end/p9.b15 transport-belt 128,61 E net=gc0_end
+e ~gc0_end/p9.b16 transport-belt 129,61 E net=gc0_end
+e ~gc0_end/p9.b17 transport-belt 130,61 E net=gc0_end
+e ~gc0_end/p9.b18 transport-belt 131,61 E net=gc0_end
+e ~gc0_end/p9.b19 transport-belt 132,61 E net=gc0_end
+e ~gc0_end/p9.b20 transport-belt 133,61 E net=gc0_end
+e ~gc0_end/p9.b21 transport-belt 134,61 E net=gc0_end
+e ~gc0_end/p9.b22 transport-belt 135,61 E net=gc0_end
+e ~gc0_end/p9.b23 transport-belt 136,61 E net=gc0_end
+e ~gc0_end/p9.b24 transport-belt 137,61 E net=gc0_end
+e ~gc0_end/p9.b25 transport-belt 138,61 E net=gc0_end
+e ~gc0_end/p9.b26 transport-belt 139,61 E net=gc0_end
+e ~gc0_end/p9.b27 transport-belt 140,61 E net=gc0_end
+e ~gc0_end/p9.b28 transport-belt 141,61 E net=gc0_end
+e ~gc0_end/p9.b29 transport-belt 142,61 E net=gc0_end
+e ~gc0_end/p9.b30 transport-belt 143,61 E net=gc0_end
+e ~gc0_end/p9.b31 transport-belt 144,61 E net=gc0_end
+e ~gc0_end/p9.b32 transport-belt 145,61 E net=gc0_end
+e ~gc0_end/p9.b33 transport-belt 146,61 E net=gc0_end
+e ~gc0_end/p9.b34 transport-belt 147,61 E net=gc0_end
+e ~gc0_end/p9.b35 transport-belt 148,61 E net=gc0_end
+e ~gc0_end/p9.b36 transport-belt 149,61 E net=gc0_end
+e ~gc0_end/p9.b37 transport-belt 150,61 E net=gc0_end
+e ~gc0_end/p9.b38 transport-belt 151,61 E net=gc0_end
+e ~gc0_end/p9.b39 transport-belt 152,61 E net=gc0_end
+e ~gc0_end/p9.b40 transport-belt 153,61 E net=gc0_end
+e ~gc0_end/p9.b41 transport-belt 154,61 E net=gc0_end
+e ~gc0_end/p9.b42 transport-belt 155,61 E net=gc0_end
+e ~gc0_end/p9.b43 transport-belt 156,61 E net=gc0_end
+e ~gc0_end/p9.b44 transport-belt 157,61 E net=gc0_end
+e ~gc0_end/p9.b45 transport-belt 158,61 E net=gc0_end
+e ~gc0_end/p9.b46 transport-belt 159,61 E net=gc0_end
+e ~gc0_end/p9.b47 transport-belt 160,61 E net=gc0_end
+e ~gc0_end/p9.b48 transport-belt 161,61 E net=gc0_end
+e ~gc0_end/p9.b49 transport-belt 162,61 S net=gc0_end
+e ~gc0_end/p9.b50 transport-belt 162,62 S net=gc0_end
+e ~gc0_end/p9.b51 transport-belt 162,63 S net=gc0_end
+e ~gc0_end/p9.b52 transport-belt 162,64 S net=gc0_end
+e ~gc0_end/p9.b53 transport-belt 162,65 S net=gc0_end
+e ~gc0_end/p9.b54 transport-belt 162,66 S net=gc0_end
+e ~gc0_end/p9.b55 transport-belt 162,67 S net=gc0_end
+e ~gc0_end/p9.b56 transport-belt 162,68 S net=gc0_end
+e ~gc0_end/p9.b57 transport-belt 162,69 S net=gc0_end
+e ~gc0_end/p9.b58 transport-belt 162,70 S net=gc0_end
+e ~gc0_end/p9.b59 transport-belt 162,71 S net=gc0_end
+e ~gc0_end/p9.b60 transport-belt 162,72 S net=gc0_end
+e ~gc0_end/p9.b61 transport-belt 162,73 S net=gc0_end
+e ~gc0_end/p9.b62 transport-belt 162,74 S net=gc0_end
+e ~gc0_end/p9.b63 transport-belt 162,75 S net=gc0_end
+e ~gc0_end/p9.b64 transport-belt 162,76 S net=gc0_end
+e ~gc0_end/p9.b65 transport-belt 162,77 S net=gc0_end
+e ~gc0_end/p9.b66 transport-belt 162,78 S net=gc0_end
+e ~gc0_end/p9.b67 transport-belt 162,79 S net=gc0_end
+e ~gc0_end/p9.b68 transport-belt 162,80 S net=gc0_end
+e ~gc0_end/p9.b69 transport-belt 162,81 S net=gc0_end
+e ~gc0_end/p9.b70 transport-belt 162,82 S net=gc0_end
+e ~gc0_end/p9.b71 transport-belt 162,83 S net=gc0_end
+e ~gc0_end/p9.b72 transport-belt 162,84 S net=gc0_end
+e ~gc0_end/p9.b73 transport-belt 162,85 S net=gc0_end
+e ~gc0_end/p9.b74 transport-belt 162,86 S net=gc0_end
+e ~gc0_end/p9.b75 transport-belt 162,87 S net=gc0_end
+e ~gc0_end/p9.b76 transport-belt 162,88 S net=gc0_end
+e ~gc0_end/p9.b77 transport-belt 162,89 S net=gc0_end
+e ~gc0_end/p9.b78 transport-belt 162,90 S net=gc0_end
+e ~gc0_end/p9.b79 transport-belt 162,91 S net=gc0_end
+e ~gc0_end/p9.b80 transport-belt 162,92 S net=gc0_end
+e ~gc0_end/p9.b81 transport-belt 162,93 S net=gc0_end
+e ~gc0_end/p9.b82 transport-belt 162,94 S net=gc0_end
+e ~gc0_end/p9.b83 transport-belt 162,95 S net=gc0_end
+e ~gc0_end/p9.b84 transport-belt 162,96 S net=gc0_end
+e ~gc0_end/p9.b85 transport-belt 162,97 S net=gc0_end
+e ~gc0_end/p9.b86 transport-belt 162,98 S net=gc0_end
+e ~gc0_end/p9.b87 transport-belt 162,99 S net=gc0_end
+e ~gc0_end/p9.b88 transport-belt 162,100 S net=gc0_end
+e ~gc0_end/p9.b89 transport-belt 162,101 S net=gc0_end
+e ~gc0_end/p9.b90 transport-belt 162,102 S net=gc0_end
+e ~gc0_end/p9.b91 transport-belt 162,103 S net=gc0_end
+e ~gc0_end/p9.b92 transport-belt 162,104 S net=gc0_end
+e ~gc0_end/p9.b93 transport-belt 162,105 S net=gc0_end
+e ~gc0_end/p9.b94 transport-belt 162,106 S net=gc0_end
+e ~gc0_end/p9.b95 transport-belt 162,107 S net=gc0_end
+e ~gc0_end/p9.b96 transport-belt 162,108 S net=gc0_end
+e ~gc0_end/p9.b97 transport-belt 162,109 S net=gc0_end
+e ~gc0_end/p9.b98 transport-belt 162,110 S net=gc0_end
+e ~gc0_end/p9.b99 transport-belt 162,111 S net=gc0_end
+e ~gc0_end/p9.b100 transport-belt 162,112 S net=gc0_end
+e ~gc0_end/p9.b101 transport-belt 162,113 S net=gc0_end
+e ~gc0_end/p9.b102 transport-belt 162,114 S net=gc0_end
+e ~gc0_end/p9.b103 transport-belt 162,115 S net=gc0_end
+e ~gc0_end/p9.b104 transport-belt 162,116 S net=gc0_end
+e ~gc0_end/p9.b105 transport-belt 162,117 S net=gc0_end
+e ~gc0_end/p9.b106 transport-belt 162,118 S net=gc0_end
+e ~gc0_end/p9.b107 transport-belt 162,119 S net=gc0_end
+e ~gc0_end/p9.b108 transport-belt 162,120 S net=gc0_end
+e ~gc0_end/p9.b109 transport-belt 162,121 S net=gc0_end
+e ~gc0_end/p9.b110 transport-belt 162,122 S net=gc0_end
+e ~gc0_end/p9.b111 transport-belt 162,123 S net=gc0_end
+e ~gc0_end/p9.b112 transport-belt 162,124 S net=gc0_end
+e ~gc0_end/p9.b113 transport-belt 162,125 S net=gc0_end
+e ~gc0_end/p9.b114 transport-belt 162,126 S net=gc0_end
+e ~gc0_end/p9.b115 transport-belt 162,127 S net=gc0_end
+e ~gc0_end/p9.b116 transport-belt 162,128 S net=gc0_end
+e ~gc0_end/p9.b117 transport-belt 162,129 S net=gc0_end
+e ~gc0_end/p9.b118 transport-belt 162,130 S net=gc0_end
+e ~gc0_end/p9.b119 transport-belt 162,131 S net=gc0_end
+e ~gc0_end/p9.b120 transport-belt 162,132 S net=gc0_end
+e ~gc0_end/p9.b121 transport-belt 162,133 S net=gc0_end
+e ~gc0_end/p9.b122 transport-belt 162,134 S net=gc0_end
+e ~gc0_end/p9.b123 transport-belt 162,135 S net=gc0_end
+e ~gc0_end/p9.b124 transport-belt 162,136 S net=gc0_end
+e ~gc0_end/p9.b125 transport-belt 162,137 S net=gc0_end
+e ~gc0_end/p9.b126 transport-belt 162,138 S net=gc0_end
+e ~gc0_end/p9.b127 transport-belt 162,139 S net=gc0_end
+e ~gc0_end/p9.b128 transport-belt 162,140 S net=gc0_end
+e ~gc0_end/p9.b129 transport-belt 162,141 S net=gc0_end
+e ~gc0_end/p9.b130 transport-belt 162,142 S net=gc0_end
+e ~gc0_end/p9.b131 transport-belt 162,143 S net=gc0_end
+e ~gc0_end/p9.b132 transport-belt 162,144 S net=gc0_end
+e ~gc0_end/p9.b133 transport-belt 162,145 S net=gc0_end
+e ~gc0_end/p9.b134 transport-belt 162,146 E net=gc0_end
+e ~gc0_end/p9.b135 transport-belt 163,146 E net=gc0_end
+e ~gc0_end/p9.u0 underground-belt 89,61 E net=gc0_end ug=in
+e ~gc0_end/p9.u1 underground-belt 94,61 E net=gc0_end ug=out
+e ~gc0_end/p9.u2 underground-belt 95,61 E net=gc0_end ug=in
+e ~gc0_end/p9.u3 underground-belt 100,61 E net=gc0_end ug=out
+e ~gc0_end/p9.u4 underground-belt 101,61 E net=gc0_end ug=in
+e ~gc0_end/p9.u5 underground-belt 106,61 E net=gc0_end ug=out
+e ~gc0_end/p9.u6 underground-belt 119,61 E net=gc0_end ug=in
+e ~gc0_end/p9.u7 underground-belt 124,61 E net=gc0_end ug=out
+e ~gc0_end/p11.b0 transport-belt 254,146 E net=gc0_end
+e ~gc0_end/p11.b1 transport-belt 255,146 E net=gc0_end
+e ~gc0_end/p11.b2 transport-belt 256,146 E net=gc0_end
+e ~gc0_end/p12.b0 transport-belt 387,146 E net=gc0_end
+e ~gc0_end/p12.b1 transport-belt 388,146 E net=gc0_end
+e ~gc0_end/p12.u0 underground-belt 389,146 E net=gc0_end ug=in
+e ~gc0_end/p12.u1 underground-belt 394,146 E net=gc0_end ug=out
+e ~rc0_end/p9.b0 transport-belt 254,155 E net=rc0_end
+e ~rc0_end/p9.b1 transport-belt 255,155 E net=rc0_end
+e ~rc0_end/p9.b2 transport-belt 256,155 E net=rc0_end
+e ~rc0_end/p10.b0 transport-belt 387,155 E net=rc0_end
+e ~rc0_end/p10.b1 transport-belt 388,155 E net=rc0_end
+e ~rc0_end/p10.b2 transport-belt 389,155 E net=rc0_end
+e ~rc0_end/p10.b3 transport-belt 390,155 E net=rc0_end
+e ~rc0_end/p10.b4 transport-belt 391,155 E net=rc0_end
+e ~rc0_end/p10.b5 transport-belt 392,155 E net=rc0_end
+e ~rc0_end/p10.b6 transport-belt 393,155 E net=rc0_end
+e ~rc0_end/p10.b7 transport-belt 394,155 E net=rc0_end
+e ~st0_end/p3.b42 transport-belt 90,40 S net=st0_end
+e ~st0_end/p3.b43 transport-belt 90,41 S net=st0_end
+e ~st0_end/p3.b44 transport-belt 90,42 S net=st0_end
+e ~st0_end/p3.b45 transport-belt 90,43 S net=st0_end
+e ~st0_end/p3.b46 transport-belt 90,44 S net=st0_end
+e ~st0_end/p3.b47 transport-belt 90,45 S net=st0_end
+e ~st0_end/p3.b48 transport-belt 90,46 S net=st0_end
+e ~st0_end/p3.b49 transport-belt 90,47 S net=st0_end
+e ~st0_end/p3.b50 transport-belt 90,48 S net=st0_end
+e ~st0_end/p3.b51 transport-belt 90,49 S net=st0_end
+e ~st0_end/p3.b52 transport-belt 90,50 S net=st0_end
+e ~st0_end/p3.b53 transport-belt 90,51 S net=st0_end
+e ~st0_end/p3.b54 transport-belt 90,52 S net=st0_end
+e ~st0_end/p3.b55 transport-belt 90,53 S net=st0_end
+e ~st0_end/p3.b56 transport-belt 90,54 S net=st0_end
+e ~st0_end/p3.b57 transport-belt 90,55 S net=st0_end
+e ~st0_end/p3.b58 transport-belt 90,56 S net=st0_end
+e ~st0_end/p3.b59 transport-belt 90,57 S net=st0_end
+e ~st0_end/p3.b60 transport-belt 90,58 S net=st0_end
+e ~st0_end/p3.b61 transport-belt 90,59 S net=st0_end
+e ~st0_end/p3.b62 transport-belt 90,60 S net=st0_end
+e ~st0_end/p3.b63 transport-belt 90,61 S net=st0_end
+e ~st0_end/p3.b64 transport-belt 90,62 S net=st0_end
+e ~st0_end/p3.b65 transport-belt 90,63 S net=st0_end
+e ~st0_end/p3.b66 transport-belt 90,64 S net=st0_end
+e ~st0_end/p3.b67 transport-belt 90,65 S net=st0_end
+e ~st0_end/p3.b68 transport-belt 90,66 S net=st0_end
+e ~st0_end/p3.b69 transport-belt 90,67 S net=st0_end
+e ~st0_end/p3.b70 transport-belt 90,68 S net=st0_end
+e ~st0_end/p3.b71 transport-belt 90,69 S net=st0_end
+e ~st0_end/p3.b72 transport-belt 90,70 S net=st0_end
+e ~st0_end/p3.b73 transport-belt 90,71 S net=st0_end
+e ~st0_end/p3.b74 transport-belt 90,72 S net=st0_end
+e ~st0_end/p6.b0 transport-belt 95,77 E net=st0_end
+e ~st0_end/p6.b1 transport-belt 96,77 E net=st0_end
+e ~st0_end/p6.b2 transport-belt 97,77 E net=st0_end
+e ~st0_end/p6.b3 transport-belt 98,77 E net=st0_end
+e ~st0_end/p6.b4 transport-belt 99,77 E net=st0_end
+e ~st0_end/p6.b5 transport-belt 100,77 E net=st0_end
+e ~st0_end/p6.b6 transport-belt 101,77 E net=st0_end
+e ~st0_end/p6.b7 transport-belt 102,77 E net=st0_end
+e ~st0_end/p6.b8 transport-belt 103,77 E net=st0_end
+e ~st0_end/p6.b9 transport-belt 104,77 E net=st0_end
+e ~st0_end/p6.b10 transport-belt 105,77 E net=st0_end
+e ~st0_end/p6.b11 transport-belt 106,77 E net=st0_end
+e ~st0_end/p6.b12 transport-belt 107,77 E net=st0_end
+e ~st0_end/p6.b13 transport-belt 108,77 E net=st0_end
+e ~st0_end/p6.b14 transport-belt 109,77 E net=st0_end
+e ~st0_end/p6.b15 transport-belt 110,77 E net=st0_end
+e ~st0_end/p6.b16 transport-belt 111,77 E net=st0_end
+e ~st0_end/p6.b17 transport-belt 112,77 E net=st0_end
+e ~st0_end/p6.b18 transport-belt 113,77 E net=st0_end
+e ~st0_end/p6.b19 transport-belt 114,77 E net=st0_end
+e ~st0_end/p6.b20 transport-belt 115,77 E net=st0_end
+e ~st0_end/p6.b21 transport-belt 116,77 E net=st0_end
+e ~st0_end/p6.b22 transport-belt 117,77 E net=st0_end
+e ~st0_end/p6.b23 transport-belt 118,77 E net=st0_end
+e ~st0_end/p6.b24 transport-belt 125,77 E net=st0_end
+e ~st0_end/p6.b25 transport-belt 126,77 E net=st0_end
+e ~st0_end/p6.b26 transport-belt 127,77 E net=st0_end
+e ~st0_end/p6.b27 transport-belt 128,77 E net=st0_end
+e ~st0_end/p6.b28 transport-belt 129,77 E net=st0_end
+e ~st0_end/p6.b29 transport-belt 130,77 E net=st0_end
+e ~st0_end/p6.b30 transport-belt 131,77 E net=st0_end
+e ~st0_end/p6.b31 transport-belt 132,77 E net=st0_end
+e ~st0_end/p6.b32 transport-belt 133,77 E net=st0_end
+e ~st0_end/p6.b33 transport-belt 134,77 E net=st0_end
+e ~st0_end/p6.b34 transport-belt 135,77 E net=st0_end
+e ~st0_end/p6.b35 transport-belt 136,77 E net=st0_end
+e ~st0_end/p6.b36 transport-belt 137,77 E net=st0_end
+e ~st0_end/p6.b37 transport-belt 138,77 E net=st0_end
+e ~st0_end/p6.b38 transport-belt 139,77 S net=st0_end
+e ~st0_end/p6.b39 transport-belt 139,78 S net=st0_end
+e ~st0_end/p6.b40 transport-belt 139,79 S net=st0_end
+e ~st0_end/p6.b41 transport-belt 139,80 S net=st0_end
+e ~st0_end/p6.b42 transport-belt 139,81 S net=st0_end
+e ~st0_end/p6.b43 transport-belt 139,82 S net=st0_end
+e ~st0_end/p6.b44 transport-belt 139,83 S net=st0_end
+e ~st0_end/p6.b45 transport-belt 139,84 S net=st0_end
+e ~st0_end/p6.b46 transport-belt 139,85 S net=st0_end
+e ~st0_end/p6.b47 transport-belt 139,86 S net=st0_end
+e ~st0_end/p6.b48 transport-belt 139,87 S net=st0_end
+e ~st0_end/p6.b49 transport-belt 139,88 S net=st0_end
+e ~st0_end/p6.b50 transport-belt 139,89 S net=st0_end
+e ~st0_end/p6.b51 transport-belt 139,90 S net=st0_end
+e ~st0_end/p6.b52 transport-belt 139,91 S net=st0_end
+e ~st0_end/p6.b53 transport-belt 139,92 S net=st0_end
+e ~st0_end/p6.b54 transport-belt 139,93 S net=st0_end
+e ~st0_end/p6.b55 transport-belt 139,94 S net=st0_end
+e ~st0_end/p6.b56 transport-belt 139,95 S net=st0_end
+e ~st0_end/p6.b57 transport-belt 139,96 S net=st0_end
+e ~st0_end/p6.b58 transport-belt 139,97 S net=st0_end
+e ~st0_end/p6.b59 transport-belt 139,98 S net=st0_end
+e ~st0_end/p6.b60 transport-belt 139,99 S net=st0_end
+e ~st0_end/p6.b61 transport-belt 139,100 S net=st0_end
+e ~st0_end/p6.b62 transport-belt 139,101 S net=st0_end
+e ~st0_end/p6.b63 transport-belt 139,102 S net=st0_end
+e ~st0_end/p6.b64 transport-belt 139,103 S net=st0_end
+e ~st0_end/p6.b65 transport-belt 139,104 S net=st0_end
+e ~st0_end/p6.b66 transport-belt 139,105 S net=st0_end
+e ~st0_end/p6.b67 transport-belt 139,106 S net=st0_end
+e ~st0_end/p6.b68 transport-belt 139,107 S net=st0_end
+e ~st0_end/p6.b69 transport-belt 139,108 S net=st0_end
+e ~st0_end/p6.b70 transport-belt 139,109 S net=st0_end
+e ~st0_end/p6.b71 transport-belt 139,110 S net=st0_end
+e ~st0_end/p6.b72 transport-belt 139,111 S net=st0_end
+e ~st0_end/p6.b73 transport-belt 139,112 S net=st0_end
+e ~st0_end/p6.b74 transport-belt 139,113 S net=st0_end
+e ~st0_end/p6.b75 transport-belt 139,114 S net=st0_end
+e ~st0_end/p6.b76 transport-belt 139,115 S net=st0_end
+e ~st0_end/p6.b77 transport-belt 139,116 S net=st0_end
+e ~st0_end/p6.b78 transport-belt 139,117 S net=st0_end
+e ~st0_end/p6.b79 transport-belt 139,118 S net=st0_end
+e ~st0_end/p6.b80 transport-belt 139,119 S net=st0_end
+e ~st0_end/p6.b81 transport-belt 139,120 S net=st0_end
+e ~st0_end/p6.b82 transport-belt 139,121 S net=st0_end
+e ~st0_end/p6.b83 transport-belt 139,122 S net=st0_end
+e ~st0_end/p6.b84 transport-belt 139,123 S net=st0_end
+e ~st0_end/p6.b85 transport-belt 139,124 S net=st0_end
+e ~st0_end/p6.b86 transport-belt 139,125 S net=st0_end
+e ~st0_end/p6.b87 transport-belt 139,126 S net=st0_end
+e ~st0_end/p6.b88 transport-belt 139,127 S net=st0_end
+e ~st0_end/p6.b89 transport-belt 139,128 S net=st0_end
+e ~st0_end/p6.b90 transport-belt 139,129 S net=st0_end
+e ~st0_end/p6.b91 transport-belt 139,130 S net=st0_end
+e ~st0_end/p6.b92 transport-belt 139,131 S net=st0_end
+e ~st0_end/p6.b93 transport-belt 139,132 S net=st0_end
+e ~st0_end/p6.b94 transport-belt 139,133 S net=st0_end
+e ~st0_end/p6.b95 transport-belt 139,134 S net=st0_end
+e ~st0_end/p6.b96 transport-belt 139,135 S net=st0_end
+e ~st0_end/p6.b97 transport-belt 139,136 S net=st0_end
+e ~st0_end/p6.b98 transport-belt 139,137 S net=st0_end
+e ~st0_end/p6.b99 transport-belt 139,138 S net=st0_end
+e ~st0_end/p6.b100 transport-belt 139,139 S net=st0_end
+e ~st0_end/p6.b101 transport-belt 139,140 S net=st0_end
+e ~st0_end/p6.b102 transport-belt 139,141 S net=st0_end
+e ~st0_end/p6.b103 transport-belt 139,142 S net=st0_end
+e ~st0_end/p6.b104 transport-belt 139,143 S net=st0_end
+e ~st0_end/p6.b105 transport-belt 139,144 S net=st0_end
+e ~st0_end/p6.b106 transport-belt 139,145 S net=st0_end
+e ~st0_end/p6.b107 transport-belt 139,146 S net=st0_end
+e ~st0_end/p6.b108 transport-belt 139,147 S net=st0_end
+e ~st0_end/p6.b109 transport-belt 139,148 S net=st0_end
+e ~st0_end/p6.b110 transport-belt 139,149 E net=st0_end
+e ~st0_end/p6.b111 transport-belt 140,149 E net=st0_end
+e ~st0_end/p6.b112 transport-belt 141,149 E net=st0_end
+e ~st0_end/p6.b113 transport-belt 142,149 E net=st0_end
+e ~st0_end/p6.b114 transport-belt 143,149 E net=st0_end
+e ~st0_end/p6.b115 transport-belt 144,149 E net=st0_end
+e ~st0_end/p6.b116 transport-belt 145,149 E net=st0_end
+e ~st0_end/p6.b117 transport-belt 146,149 E net=st0_end
+e ~st0_end/p6.b118 transport-belt 147,149 E net=st0_end
+e ~st0_end/p6.b119 transport-belt 148,149 E net=st0_end
+e ~st0_end/p6.b120 transport-belt 149,149 E net=st0_end
+e ~st0_end/p6.b121 transport-belt 150,149 E net=st0_end
+e ~st0_end/p6.b122 transport-belt 151,149 E net=st0_end
+e ~st0_end/p6.b123 transport-belt 152,149 E net=st0_end
+e ~st0_end/p6.b124 transport-belt 153,149 E net=st0_end
+e ~st0_end/p6.b125 transport-belt 154,149 E net=st0_end
+e ~st0_end/p6.b126 transport-belt 155,149 E net=st0_end
+e ~st0_end/p6.b127 transport-belt 156,149 E net=st0_end
+e ~st0_end/p6.b128 transport-belt 157,149 E net=st0_end
+e ~st0_end/p6.b129 transport-belt 158,149 E net=st0_end
+e ~st0_end/p6.b130 transport-belt 159,149 E net=st0_end
+e ~st0_end/p6.b131 transport-belt 160,149 E net=st0_end
+e ~st0_end/p6.b132 transport-belt 161,149 E net=st0_end
+e ~st0_end/p6.b133 transport-belt 162,149 E net=st0_end
+e ~st0_end/p6.b134 transport-belt 163,149 E net=st0_end
+e ~st0_end/p6.u0 underground-belt 119,77 E net=st0_end ug=in
+e ~st0_end/p6.u1 underground-belt 124,77 E net=st0_end ug=out
+e ~st0_end/p7.b0 transport-belt 254,149 E net=st0_end
+e ~st0_end/p7.b1 transport-belt 255,149 E net=st0_end
+e ~st0_end/p7.b2 transport-belt 256,149 E net=st0_end
+e ~st0_end/p8.b0 transport-belt 387,149 E net=st0_end
+e ~st0_end/p8.b1 transport-belt 388,149 E net=st0_end
+e ~st0_end/p8.u0 underground-belt 389,149 E net=st0_end ug=in
+e ~st0_end/p8.u1 underground-belt 394,149 E net=st0_end ug=out
+e ~works/n1_b0/b0 transport-belt 254,143 E net=works/n1_b0
+e ~works/n1_b0/b1 transport-belt 255,143 E net=works/n1_b0
+e ~works/n1_b0/b2 transport-belt 256,143 E net=works/n1_b0
+e ~works/n1_b0/p1.b0 transport-belt 387,143 E net=works/n1_b0
+e ~works/n1_b0/p1.b1 transport-belt 388,143 E net=works/n1_b0
+e ~works/n1_b0/p1.b2 transport-belt 389,143 E net=works/n1_b0
+e ~works/n1_b0/p1.b3 transport-belt 390,143 E net=works/n1_b0
+e ~works/n1_b0/p1.b4 transport-belt 391,143 E net=works/n1_b0
+e ~works/n1_b0/p1.b5 transport-belt 392,143 E net=works/n1_b0
+e ~works/n1_b0/p1.b6 transport-belt 393,143 E net=works/n1_b0
+e ~works/n1_b0/p1.b7 transport-belt 394,143 E net=works/n1_b0
+e ~works/n7_b0/b0 transport-belt 254,161 E net=works/n7_b0
+e ~works/n7_b0/b1 transport-belt 255,161 E net=works/n7_b0
+e ~works/n7_b0/b2 transport-belt 256,161 E net=works/n7_b0
+e ~works/n7_b0/p1.b0 transport-belt 387,161 E net=works/n7_b0
+e ~works/n7_b0/p1.b1 transport-belt 388,161 E net=works/n7_b0
+e ~works/n7_b0/p1.b2 transport-belt 389,161 E net=works/n7_b0
+e ~works/n7_b0/p1.b3 transport-belt 390,161 E net=works/n7_b0
+e ~works/n7_b0/p1.b4 transport-belt 391,161 E net=works/n7_b0
+e ~works/n7_b0/p1.b5 transport-belt 392,161 E net=works/n7_b0
+e ~works/n7_b0/p1.b6 transport-belt 393,161 E net=works/n7_b0
+e ~works/n7_b0/p1.b7 transport-belt 394,161 E net=works/n7_b0
+e ~works/n8_b0/b0 transport-belt 254,164 E net=works/n8_b0
+e ~works/n8_b0/b1 transport-belt 255,164 E net=works/n8_b0
+e ~works/n8_b0/b2 transport-belt 256,164 E net=works/n8_b0
+e ~works/n8_b0/p1.b0 transport-belt 387,164 E net=works/n8_b0
+e ~works/n8_b0/p1.b1 transport-belt 388,164 E net=works/n8_b0
+e ~works/n8_b0/p1.b2 transport-belt 389,164 E net=works/n8_b0
+e ~works/n8_b0/p1.b3 transport-belt 390,164 E net=works/n8_b0
+e ~works/n8_b0/p1.b4 transport-belt 391,164 E net=works/n8_b0
+e ~works/n8_b0/p1.b5 transport-belt 392,164 E net=works/n8_b0
+e ~works/n8_b0/p1.b6 transport-belt 393,164 E net=works/n8_b0
+e ~works/n8_b0/p1.b7 transport-belt 394,164 E net=works/n8_b0
+w 0 copper +power/p0 +power/p29
+w 0 copper +power/p12 works/b13/o/28
+w 0 copper +power/p12 works/b14/o/48
+w 0 copper +power/p22 works/mines/o/69
+w 0 copper +power/p22 works/mines/o/70
+w 0 copper +power/p29 +power/p30
+w 0 copper +power/p30 +power/p31
+w 0 copper +power/p31 +power/p32
+w 0 copper +power/p32 +power/p33
+w 0 copper +power/p33 +power/p34
+w 0 copper +power/p34 +power/p35
+w 0 copper +power/p35 +power/p36
+w 0 copper +power/p36 +power/p37
+w 0 copper +power/p37 +power/p38
+w 0 copper +power/p38 +power/p39
+w 0 copper +power/p39 +power/p40
+w 0 copper +power/p40 +power/p41
+w 0 copper +power/p41 +power/p42
+w 0 copper +power/p42 works/g2/o/42
+w 0 copper works/b0/o/62 works/b0/o/63
+w 0 copper works/b0/o/62 works/cable/o/21
+w 0 copper works/b0/o/63 works/b0/o/64
+w 0 copper works/b0/o/63 works/b1/o/91
+w 0 copper works/b1/o/91 works/b1/o/92
+w 0 copper works/b1/o/92 works/b1/o/93
+w 0 copper works/b1/o/92 works/b2/o/72
+w 0 copper works/b2/o/72 works/b2/o/73
+w 0 copper works/b2/o/73 works/b2/o/74
+w 0 copper works/b2/o/73 works/b3/o/68
+w 0 copper works/b3/o/68 works/b3/o/69
+w 0 copper works/b3/o/69 works/b3/o/70
+w 0 copper works/b3/o/69 works/b4/o/61
+w 0 copper works/b4/o/61 works/b4/o/62
+w 0 copper works/b4/o/62 works/b4/o/63
+w 0 copper works/b4/o/62 works/b5/o/89
+w 0 copper works/b5/o/89 works/b5/o/90
+w 0 copper works/b5/o/90 works/b5/o/91
+w 0 copper works/b5/o/90 works/b6/o/42
+w 0 copper works/b6/o/42 works/b6/o/43
+w 0 copper works/b6/o/43 works/b6/o/44
+w 0 copper works/b6/o/43 works/b7/o/42
+w 0 copper works/b7/o/42 works/b7/o/43
+w 0 copper works/b7/o/43 works/b7/o/44
+w 0 copper works/b7/o/43 works/b8/o/34
+w 0 copper works/b8/o/34 works/b8/o/35
+w 0 copper works/b8/o/35 works/b8/o/36
+w 0 copper works/b8/o/35 works/b9/o/70
+w 0 copper works/b9/o/70 works/b9/o/71
+w 0 copper works/b9/o/71 works/b9/o/72
+w 0 copper works/b9/o/71 works/b10/o/48
+w 0 copper works/b10/o/48 works/b10/o/49
+w 0 copper works/b10/o/49 works/b10/o/50
+w 0 copper works/b10/o/49 works/b11/o/71
+w 0 copper works/b11/o/71 works/b11/o/72
+w 0 copper works/b11/o/72 works/b11/o/73
+w 0 copper works/b11/o/72 works/b12/o/72
+w 0 copper works/b12/o/72 works/b12/o/73
+w 0 copper works/b12/o/73 works/b12/o/74
+w 0 copper works/b12/o/73 works/b13/o/27
+w 0 copper works/b13/o/27 works/b13/o/28
+w 0 copper works/b13/o/28 works/b13/o/29
+w 0 copper works/b14/o/48 works/b14/o/49
+w 0 copper works/b14/o/49 works/b14/o/50
+w 0 copper works/b14/o/49 works/b15/o/50
+w 0 copper works/b15/o/50 works/b15/o/51
+w 0 copper works/b15/o/51 works/b15/o/52
+w 0 copper works/cable/o/20 works/cable/o/21
+w 0 copper works/cable/o/20 works/sticks/o/31
+w 0 copper works/g1/o/42 works/g1/o/43
+w 0 copper works/g1/o/42 works/mines/o/68
+w 0 copper works/g1/o/43 works/g2/o/42
+w 0 copper works/g2/o/42 works/g2/o/43
+w 0 copper works/g2/o/43 works/g3/o/42
+w 0 copper works/g3/o/42 works/g3/o/43
+w 0 copper works/g3/o/43 works/g4/o/42
+w 0 copper works/g4/o/42 works/g4/o/43
+w 0 copper works/g4/o/43 works/g5/o/42
+w 0 copper works/g5/o/42 works/g5/o/43
+w 0 copper works/g5/o/43 works/g6/o/42
+w 0 copper works/g6/o/42 works/g6/o/43
+w 0 copper works/g6/o/43 works/sticks/o/30
+w 0 copper works/mines/o/65 works/mines/o/66
+w 0 copper works/mines/o/66 works/mines/o/67
+w 0 copper works/mines/o/66 works/mines/o/69
+w 0 copper works/mines/o/67 works/mines/o/68
+w 0 copper works/sticks/o/30 works/sticks/o/31

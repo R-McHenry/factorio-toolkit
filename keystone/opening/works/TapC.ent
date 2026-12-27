@@ -1,0 +1,2 @@
+sp: splitter 10,-44 E output_priority=left
+b: transport-belt 11,-45 E

@@ -1,0 +1,12 @@
+# TEST (private game): the cut works, its feed and the benches it lacks pasted on the minute-80 save with their parts given
+from h80
+on mon repeat 1m when time >= 81m do game --file t_mon.lua
+[
+  game --file t_place.lua clear
+  at +5s
+  paste works.fkp @0,0 ghosts
+  paste feed.fkp @0,0 ghosts
+  at +2s
+  game --file t_place.lua build
+]
+end +160m

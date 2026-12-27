@@ -1,0 +1,3 @@
+sp: splitter 75,38 S output_priority=left
+b: transport-belt 75,39 S
+c: transport-belt 76,39 E

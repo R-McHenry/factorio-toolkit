@@ -1,0 +1,139 @@
+import Assembler, Chest, Requester from "machines.fk"
+
+module Source<entity, item> box (0, 0) (0, 0) {
+  m = Literal<file="one.ent", entity=$entity> @(0, 0)
+  port take: out $item @cells (0, 0)
+}
+module TapA box (17, 51) (17, 51) {
+  l = Literal<file="TapA.ent"> @(0, 0)
+  port out: out iron-plate @(17, 51, e)
+}
+module TapB box (22, 3) (23, 4) {
+  l = Literal<file="TapB.ent"> @(0, 0)
+  port out: out iron-plate @(23, 3, n)
+}
+module TapC box (10, -45) (11, -44) {
+  l = Literal<file="TapC.ent"> @(0, 0)
+  port out: out copper-plate @(11, -45, e)
+}
+module Head72 box (72, 39) (72, 39) {
+  l = Literal<file="Head72.ent"> @(0, 0)
+  port in: in iron-plate @(72, 39, n)
+}
+module Head73 box (73, 39) (73, 39) {
+  l = Literal<file="Head73.ent"> @(0, 0)
+  port in: in iron-plate @(73, 39, n)
+}
+module Head74 box (74, 39) (74, 39) {
+  l = Literal<file="Head74.ent"> @(0, 0)
+  port in: in iron-plate @(74, 39, n)
+}
+module Head75 box (75, 38) (76, 39) {
+  l = Literal<file="Head75.ent"> @(0, 0)
+  port in: in iron-plate @(75, 38, n)
+  port out: out iron-plate @(76, 39, e)
+}
+module Head78 box (78, 39) (78, 39) {
+  l = Literal<file="Head78.ent"> @(0, 0)
+  port in: in copper-plate @(78, 39, n)
+}
+module Head79 box (79, 39) (79, 39) {
+  l = Literal<file="Head79.ent"> @(0, 0)
+  port in: in copper-plate @(79, 39, n)
+}
+module Head84 box (84, 39) (84, 39) {
+  l = Literal<file="Head84.ent"> @(0, 0)
+  port in: in electronic-circuit @(84, 39, n)
+}
+module Head90 box (90, 39) (90, 39) {
+  l = Literal<file="Head90.ent"> @(0, 0)
+  port in: in steel-plate @(90, 39, n)
+}
+module Head108 box (108, 39) (108, 39) {
+  l = Literal<file="Head108.ent"> @(0, 0)
+  port in: in stone-brick @(108, 39, n)
+}
+module Trunk box (415, 140) (415, 158) {
+  l = Literal<file="Trunk.ent"> @(0, 0)
+  port i140: in iron-plate @(415, 140, w)
+  port o140: out iron-plate @(415, 140, e)
+  port i143: in iron-gear-wheel @(415, 143, w)
+  port o143: out iron-gear-wheel @(415, 143, e)
+  port i146: in electronic-circuit @(415, 146, w)
+  port o146: out electronic-circuit @(415, 146, e)
+  port i149: in steel-plate @(415, 149, w)
+  port o149: out steel-plate @(415, 149, e)
+  port i158: in stone-brick @(415, 158, w)
+  port o158: out stone-brick @(415, 158, e)
+}
+
+box (-20, -52) (490, 200)
+ta = TapA @(0, 0)
+tb = TapB @(0, 0)
+tc = TapC @(0, 0)
+st = Source<entity=passive-provider-chest, item=steel-plate> @(13, 55)
+br = Source<entity=storage-chest, item=stone-brick> @(57, 10)
+steelfeed = Literal<file="steelfeed.ent"> @(0, 0)
+h72 = Head72 @(0, 0)
+h73 = Head73 @(0, 0)
+h74 = Head74 @(0, 0)
+h75 = Head75 @(0, 0)
+h78 = Head78 @(0, 0)
+h79 = Head79 @(0, 0)
+h84 = Head84 @(0, 0)
+h90 = Head90 @(0, 0)
+h108 = Head108 @(0, 0)
+cab0 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(84, 22)
+cab1 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(90, 22)
+cab2 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(96, 22)
+gc0 = Assembler<entity=assembling-machine-1, recipe=electronic-circuit> @(87, 30)
+gc1 = Assembler<entity=assembling-machine-1, recipe=electronic-circuit> @(94, 30)
+tr = Trunk @(0, 0)
+m_pipe_0 = Assembler<entity=assembling-machine-1, recipe=pipe> @(340, 98)
+m_pipe_1 = Assembler<entity=assembling-machine-1, recipe=pipe> @(351, 98)
+m_steam_engine = Assembler<entity=assembling-machine-1, recipe=steam-engine> @(362, 98)
+m_boiler = Assembler<entity=assembling-machine-1, recipe=boiler> @(373, 98)
+m_burner_inserter = Assembler<entity=assembling-machine-1, recipe=burner-inserter> @(384, 98)
+m_inserter = Assembler<entity=assembling-machine-1, recipe=inserter> @(395, 98)
+m_long_handed_inserter = Assembler<entity=assembling-machine-1, recipe=long-handed-inserter> @(340, 108)
+m_pipe_to_ground = Assembler<entity=assembling-machine-1, recipe=pipe-to-ground> @(351, 108)
+m_assembling_machine_1 = Assembler<entity=assembling-machine-1, recipe=assembling-machine-1> @(362, 108)
+m_chemical_plant = Assembler<entity=assembling-machine-1, recipe=chemical-plant> @(373, 108)
+m_oil_refinery = Assembler<entity=assembling-machine-1, recipe=oil-refinery> @(384, 108)
+m_pumpjack = Assembler<entity=assembling-machine-1, recipe=pumpjack> @(395, 108)
+m_firearm_magazine_0 = Assembler<entity=assembling-machine-1, recipe=firearm-magazine> @(340, 118)
+m_firearm_magazine_1 = Assembler<entity=assembling-machine-1, recipe=firearm-magazine> @(351, 118)
+m_iron_chest = Assembler<entity=assembling-machine-1, recipe=iron-chest> @(362, 118)
+box0 = Chest<entity=storage-chest> @(373, 118)
+box1 = Chest<entity=storage-chest> @(384, 118)
+box2 = Chest<entity=storage-chest> @(395, 118)
+box3 = Chest<entity=storage-chest> @(340, 128)
+box4 = Chest<entity=storage-chest> @(351, 128)
+furn = Requester<item=stone-furnace, count=20> @(362, 128)
+ports = Literal<file="ports.ent"> @(0, 0)
+
+net cb: cab0.take rate=1.3/s, cab1.take rate=1.3/s, cab2.take rate=1.3/s -> gc0.feed, gc1.feed
+net x_assembling_machine_1: m_assembling_machine_1.take -> box1.fill
+net x_boiler: m_boiler.take -> box0.fill
+net x_burner_inserter: m_burner_inserter.take -> box0.fill
+net x_chemical_plant: m_chemical_plant.take -> box2.fill
+net x_firearm_magazine: m_firearm_magazine_0.take, m_firearm_magazine_1.take -> box3.fill
+net x_inserter: m_inserter.take -> m_long_handed_inserter.feed, box4.fill
+net x_iron_chest: m_iron_chest.take -> box4.fill
+net x_long_handed_inserter: m_long_handed_inserter.take -> box1.fill
+net x_oil_refinery: m_oil_refinery.take -> box2.fill
+net x_pipe: m_pipe_0.take, m_pipe_1.take -> m_steam_engine.feed, m_boiler.feed, m_pipe_to_ground.feed, m_chemical_plant.feed, m_oil_refinery.feed, m_pumpjack.feed
+net x_pipe_to_ground: m_pipe_to_ground.take -> box1.fill
+net x_pumpjack: m_pumpjack.take -> box2.fill
+net x_steam_engine: m_steam_engine.take -> box0.fill
+net x_stone_furnace: furn.take rate=0.2/s -> m_boiler.feed
+net extra_iron: h75.out rate=4/s -> m_pipe_0.feed, m_pipe_1.feed, m_steam_engine.feed, m_burner_inserter.feed, m_inserter.feed, m_long_handed_inserter.feed, m_pipe_to_ground.feed, m_assembling_machine_1.feed, m_firearm_magazine_0.feed, m_firearm_magazine_1.feed, m_iron_chest.feed
+net tr_iron_gear_wheel: tr.o143 rate=4/s -> m_steam_engine.feed, m_burner_inserter.feed, m_inserter.feed, m_long_handed_inserter.feed, m_assembling_machine_1.feed, m_chemical_plant.feed, m_oil_refinery.feed, m_pumpjack.feed
+net tr_electronic_circuit: tr.o146 rate=4/s -> m_inserter.feed, m_assembling_machine_1.feed, m_chemical_plant.feed, m_oil_refinery.feed, m_pumpjack.feed
+net tr_steel_plate: tr.o149 rate=4/s -> m_chemical_plant.feed, m_oil_refinery.feed, m_pumpjack.feed
+net tr_stone_brick: tr.o158 rate=4/s -> m_oil_refinery.feed
+net iron_plate: ta.out rate=8/s, tb.out rate=6/s -> h72.in, h73.in, h74.in, h75.in, gc0.feed, gc1.feed
+net copper_plate: tc.out rate=6/s -> h78.in, h79.in, cab0.feed, cab1.feed, cab2.feed
+net steel_plate: st.take rate=1/s -> h90.in
+net stone_brick: br.take rate=1/s -> h108.in
+net electronic_circuit: gc0.take, gc1.take -> h84.in
