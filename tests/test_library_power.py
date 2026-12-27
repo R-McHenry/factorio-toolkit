@@ -113,7 +113,7 @@ class Power(unittest.TestCase):
         of water are plain pipes."""
         _d, r, j = compiled(ENGINES)
         self.assertTrue(j.verdict.complete, [f.text() for f in j.findings if not f.warning])
-        self.assertEqual(carried(j), {"water": (True, 60.0), "steam": (True, 60.0),
+        self.assertEqual(carried(j), {"water": (True, 6.0), "steam": (True, 60.0),
                                       "coal": (True, 0.45)})
         pieces = kit.counts(r.layout, "~water")
         self.assertEqual(set(pieces), {"pipe"}, pieces)
@@ -125,13 +125,13 @@ class Power(unittest.TestCase):
         M42: the same set behind a module's own inlet pipe on the cell inside its water port."""
         _d, r, j = compiled(STEAM_SET)
         self.assertTrue(j.verdict.complete, [f.text() for f in j.findings if not f.warning])
-        self.assertEqual(carried(j), {"water": (True, 120.0), "coal": (True, 0.9),
+        self.assertEqual(carried(j), {"water": (True, 12.0), "coal": (True, 0.9),
                                       "steam/0/steam": (True, 60.0),
                                       "steam/1/steam": (True, 60.0)})
         self.assertEqual(set(kit.counts(r.layout, "~water")), {"pipe"})
         _d, r, j = compiled(WRAPPED, {"inlet.ent": "inlet: pipe -2,0\n"})
         self.assertTrue(j.verdict.complete, [f.text() for f in j.findings if not f.warning])
-        self.assertEqual(carried(j)["water"], (True, 120.0))
+        self.assertEqual(carried(j)["water"], (True, 12.0))
         self.assertEqual(set(kit.counts(r.layout, "~water")), {"pipe"})
 
 

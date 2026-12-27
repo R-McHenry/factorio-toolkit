@@ -43,6 +43,7 @@ unless ``reset=False``. Reading drops ``RESET_CB`` again.
 """
 from __future__ import annotations
 
+import difflib
 import json
 import os
 
@@ -138,29 +139,44 @@ def _lists(kind):
     return common | set(rec.get("bp") or ()), set(rec.get("cb") or ())
 
 
-def unknown_field(catalog, name, which, field):
-    """A ``set``'s field that entity ``name``'s type does not have, as a sentence naming it and
-    the fields it does have (``which`` is ``bp`` or ``cb``); None when the type has it, or when
-    the game's data does not know the type. A check line, never a refusal: the game may take a
-    field it does not list."""
+#: fields the game still takes and no longer writes (``blueprint_fields.json`` notes)
+_LEGACY = {"roboport": ("read_logistics",)}
+#: attributes a ``set`` may give that the toolkit reads or turns into fields itself, on any kind,
+#: and on some kinds only (``fk.asks.nominal``)
+_READ_ANY = ("control_behavior", "tags", "recipe_quality", "fuel") + TOOLKIT_ATTRS
+_READ_KIND = {"inserter": ("filter", "pick", "drop"), "underground-belt": ("ug",),
+              "offshore-pump": ("rate",), "mining-drill": ("rate", "yield", "resource")}
+
+
+def unknown_field(catalog, name, field):
+    """``(sentence, near fields)`` when a blueprint of entity ``name`` cannot carry ``field``
+    (the game drops it without a word), else None; None too where the game's data does not know
+    the entity."""
     doc = blueprint_fields()
     if not doc or not catalog.has_entity(name):
         return None
     kind = catalog.kind(name)
-    rec = (doc.get("types") or {}).get(kind)
-    ver = doc.get("version") or "the game"
-    if which == "cb":
-        have = rec.get("cb") if rec else None
-        if have is None:
-            return (f"{field}: a {name} ({kind}) has no control behaviour in a blueprint ({ver})")
-    else:
-        have = rec.get("bp") if rec else doc.get("common") or []
-    if field in have:
+    bp, cb = _lists(kind)
+    have = (bp | cb) - set(_OWN)
+    if field in have or field in _LEGACY.get(kind, ()) or field in _READ_ANY \
+            or field in _READ_KIND.get(kind, ()):
         return None
-    shown = [f for f in have if f not in _OWN]
-    return (f"{field}: a {name} ({kind}) has no such "
-            f"{'control behaviour ' if which == 'cb' else ''}field in a blueprint ({ver}); its "
-            f"fields: {', '.join(shown) or 'none'}")
+    near = _near(field, have)
+    ver = doc.get("version") or "the game"
+    return (f"{field}: a {name} has no such field in a blueprint ({ver}), so the game drops it; "
+            + (f"near it: {', '.join(near)}" if near
+               else f"its fields: {', '.join(sorted(have))}"), near)
+
+
+def _near(field, have) -> list:
+    """The fields of ``have`` that look like ``field``: by their words and their letters."""
+    words = set(field.replace("-", "_").split("_"))
+
+    def like(f):
+        other = set(f.replace("-", "_").split("_"))
+        return (len(words & other) / len(words | other)
+                + difflib.SequenceMatcher(None, field, f).ratio())
+    return [f for f in sorted(have, key=lambda f: (-like(f), f)) if like(f) >= 0.8][:3]
 
 
 def _bad_constant(name):

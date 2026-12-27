@@ -80,6 +80,10 @@ class GameFactsTest(unittest.TestCase):
         steam = facts.steam_per_s()
         self.assertEqual((steam["boiler"], steam["steam-engine"], steam["steam-turbine"]),
                          (60.0, 30.0, 60.0))
+        water = facts.water_per_s()                     # a unit of water is ten of steam
+        self.assertEqual(set(water), {"boiler", "heat-exchanger"})
+        self.assertAlmostEqual(water["boiler"], 6.0)
+        self.assertAlmostEqual(water["heat-exchanger"], 10.309, places=3)
         self.assertEqual(facts.heat_w()["nuclear-reactor"], 40e6)
 
     def test_C3_mining(self):

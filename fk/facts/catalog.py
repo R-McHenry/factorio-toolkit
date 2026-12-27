@@ -5,7 +5,7 @@ Copied from C:\\fk-lead\\repo\\fk\\catalog.py (d6018d3) with its measured fixtur
 (Factorio 2.0 + Space Age prototypes). Added for V1: a default path, ``load()`` with no argument,
 ``kind`` (the entity type), ``recipe_rates`` (per-second ingredients and products, fluids included)
 and the few base-game facts the fixture does not carry (``FUEL_USE_W``, ``FUEL_VALUE_J``,
-``MINING_TIME``, ``STEAM_PER_S``, ``MINING_RADIUS``). Every other module takes a Catalog
+``MINING_TIME``, ``STEAM_PER_S``, ``WATER_PER_S``, ``MINING_RADIUS``). Every other module takes a Catalog
 instance instead of opening the fixture itself. 2.0 added to the six inserters' rows the values
 read from the game (2.0.77, docs/LAB-LANES-20261020.md "Prototype values"): ``rotation_speed``,
 ``extension_speed``, ``bulk``, ``stack_size_bonus`` (the stack inserter's own +4 hand) and
@@ -43,7 +43,7 @@ from . import learned as _learned
 from . import pack as _pack
 
 __all__ = ["Catalog", "DEFAULT_PATH", "FLUID_PATH", "FUEL_USE_W", "FUEL_VALUE_J", "MINING_TIME",
-           "MINING_RADIUS", "STEAM_PER_S", "HEAT_W", "REACTOR_FUEL_S", "CIRCUIT_WIRE_REACH",
+           "MINING_RADIUS", "STEAM_PER_S", "WATER_PER_S", "HEAT_W", "REACTOR_FUEL_S", "CIRCUIT_WIRE_REACH",
            "FluidBox", "PipeConn", "TIER_MATES", "expected"]
 
 #: The run's mod pack (env FK_PACK, :mod:`fkcore.pack`): its catalog is fkcore/data/packs/<pack>/,
@@ -63,11 +63,13 @@ FUEL_VALUE_J = _facts.fuels("chemical")
 #: Mining time per resource a drill mines into items (an electric drill at mining speed 0.5 makes
 #: 0.5/s of a time-1 ore), in the game's order.
 MINING_TIME = _facts.solid_resources()
-#: Steam per second: a boiler makes it from as much water (1.8 MW, 15 C to 165 C at the steam's
-#: 0.2 kJ a unit per degree: 60/s), a steam engine uses it at full power (fluid_usage_per_tick
-#: 0.5: 30/s, 900 kW). 2.0 (the starter reactor): an exchanger turns 10 MW into 500 C steam,
-#: 103.09/s; a turbine takes 60/s (5.82 MW).
+#: Steam per second: what a boiler makes (1.8 MW, 15 C to 165 C at the steam's 0.2 kJ a unit
+#: per degree: 60/s) and what a steam engine uses at full power (fluid_usage_per_tick 0.5: 30/s,
+#: 900 kW). 2.0 (the starter reactor): an exchanger turns 10 MW into 500 C steam, 103.09/s; a
+#: turbine takes 60/s (5.82 MW).
 STEAM_PER_S = _facts.steam_per_s()
+#: Water per second a boiler or an exchanger takes: 6/s and 10.3/s, a tenth of its steam.
+WATER_PER_S = _facts.water_per_s()
 #: Heat in watts (2.0, the starter reactor): a reactor makes 40 MW while a cell burns (200 s, 8 GJ)
 #: whatever is drawn; an exchanger takes 10 MW (a heating tower 40 MW). The netlist carries heat as
 #: the item ``heat`` in MW.

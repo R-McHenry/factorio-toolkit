@@ -24,6 +24,7 @@ from . import bare as baremod
 from . import carriers as carriersmod
 from . import flat as flatmod
 from . import flow as flowmod
+from . import fluids as fluidsmod
 from . import lanes as lanesmod
 from . import leaks as leaksmod
 from . import offnet as offnetmod
@@ -132,6 +133,14 @@ def judge(design, layout, table, *, routed=None, options=None, catalog=None,
         for a, b in g.facing:
             if a not in named and b not in named and not flat.inside(a, b):
                 f = _turned_finding(g, a, b, f"{a}, {b}", UNRESOLVED)
+                stray.append(f)
+                found.append(f)
+    if only is None:
+        # J1: two fluids in a segment no net is in; a net's own are among its leaks
+        for text, cell, names in fluidsmod.mixed(g, flat, cat):
+            if not names:
+                f = Finding("fluid-mix", f"{cell[0]},{cell[1]}", text, step="judge",
+                            cls=UNRESOLVED)
                 stray.append(f)
                 found.append(f)
     unchecked = 0

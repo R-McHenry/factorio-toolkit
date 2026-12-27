@@ -21,6 +21,7 @@ of another net ends on it.
 from __future__ import annotations
 
 from ..design.model import CONSUMER, DRIVER
+from . import fluids as fluidsmod
 from . import lanes as lanesmod
 
 __all__ = ["leaks", "trace"]
@@ -195,6 +196,9 @@ def leaks(lg, flat) -> dict:
                 lane = {"L": "left lane", "R": "right lane"}.get(n.lane, "")
                 say(x, f"{x} reaches the {lane} of {n.key}, where {net} is {who} ({c.port})")
     _fluid_leaks(lg, flat, graph, out)
+    for text, _cell, nets in fluidsmod.mixed(graph, flat, lg.catalog):
+        for net in nets:
+            say(net, text)
     return {k: tuple(dict.fromkeys(v)) for k, v in sorted(out.items())}
 
 

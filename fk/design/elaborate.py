@@ -1177,6 +1177,7 @@ def elaborate(source, params: dict | None = None, *, catalog=None,
     # TEST: M32 nets on the two sides of a buffer's port are not joined
     # TEST: M33 a buffer without a wire port is an error finding
     from ..facts.catalog import Catalog
+    from ..layout.blueprint import unknown_field
     from ..layout.record import Layout, InstRec
     from ..circuits import signals as sigmod, wires as wiremod, settings as setmod
     from . import power as powermod
@@ -1267,6 +1268,13 @@ def elaborate(source, params: dict | None = None, *, catalog=None,
                 fld = "items"
             changes[fld] = setmod.text_of(got)
             settings.append(M.Setting(key, fld, got, st.line))
+            # Y8: a field this entity cannot carry would be dropped by the game in silence
+            inside = got.keys() if fld == "control_behavior" and isinstance(got, dict) else ()
+            for word in (fld, *inside):
+                odd = unknown_field(cat, el.entities[key].name, word)
+                if odd is not None:
+                    el.find("unknown-setting", key, odd[0], st.line,
+                            advice=f"set {label}: {odd[1][0]} = ..." if odd[1] else "")
         el.entities[key] = el.entities[key].with_attrs(**changes)             # R4
 
     # seeds (S4)

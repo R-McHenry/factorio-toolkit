@@ -8,8 +8,8 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 212 |
-| Tests | 2291 |
+| Test files | 214 |
+| Tests | 2297 |
 | Of them xfail | 1 |
 | Tests naming no id | 56 |
 | Promises in SPEC.md | 300 |
@@ -25,7 +25,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 3. Who decides what | 7 | 6 | 1 | 24 |
 | 4. Nets | 14 | 14 | 0 | 118 |
 | 5. Asks | 9 | 9 | 0 | 75 |
-| 6. Judging and the verdict | 10 | 10 | 0 | 126 |
+| 6. Judging and the verdict | 10 | 10 | 0 | 129 |
 | 7. What stands | 7 | 7 | 0 | 67 |
 | 8. Sharing a belt | 4 | 4 | 0 | 50 |
 | 9. Reuse | 6 | 6 | 0 | 43 |
@@ -38,7 +38,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 16. Covers | 14 | 14 | 0 | 113 |
 | 17. The language | 47 | 46 | 1 | 328 |
 | 18. Working with a game | 23 | 23 | 0 | 273 |
-| 19. Circuits | 20 | 18 | 2 | 98 |
+| 19. Circuits | 20 | 18 | 2 | 101 |
 | 20. Terrain | 9 | 7 | 2 | 72 |
 
 ## By promise
@@ -133,7 +133,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 
 | Promise | Tests | Files |
 |---|---|---|
-| J1 | 37 | test_compile_p26_promises.py (1), test_corpus_p39_bus.py (1), test_filtered_pick.py (1), test_judge_bare_ports.py (3), test_judge_core.py (7), test_judge_lanes.py (6), test_judge_pair_capacity.py (3), test_judge_pair_seed.py (2), test_judge_pass18_pair_feed_take.py (2), test_judge_ports.py (2), test_merge_p39_merge.py (2), test_router_calls.py (1), test_router_fluid_merged.py (2), test_router_p38_lane_stop.py (1), test_router_pass18_pair_feed_take.py (1), test_router_pass25_pair_two_feeds.py (2) |
+| J1 | 40 | test_compile_p26_promises.py (1), test_corpus_p39_bus.py (1), test_filtered_pick.py (1), test_judge_bare_ports.py (3), test_judge_core.py (7), test_judge_fluid_mix.py (3), test_judge_lanes.py (6), test_judge_pair_capacity.py (3), test_judge_pair_seed.py (2), test_judge_pass18_pair_feed_take.py (2), test_judge_ports.py (2), test_merge_p39_merge.py (2), test_router_calls.py (1), test_router_fluid_merged.py (2), test_router_p38_lane_stop.py (1), test_router_pass18_pair_feed_take.py (1), test_router_pass25_pair_two_feeds.py (2) |
 | J2 | 8 | test_judge_core.py (1), test_judge_pass18_together_names.py (3), test_judge_pass24_driver_waits.py (1), test_router_calls.py (1), test_router_p44_named_tier.py (2) |
 | J3 | 13 | test_design_p29_seeds_add_net.py (1), test_judge_core.py (10), test_router_calls.py (1), test_router_p40_tier_floor.py (1) |
 | J4 | 3 | test_judge_core.py (1), test_router_calls.py (1), test_router_p44_named_tier.py (1) |
@@ -417,7 +417,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | Y5 | 8 | test_circuits.py (2), test_game_live_p49.py (1), test_game_live_p58_stock.py (3), test_lang_parser.py (1), test_library_p49_stock.py (1) |
 | Y6 | 7 | test_circuits.py (2), test_circuits_p29_connectors.py (2), test_circuits_p33_ride.py (1), test_library_p49_stock.py (2) |
 | Y7 | 6 | test_circuits.py (3), test_circuits_p29_connectors.py (1), test_circuits_p33_ride.py (1), test_library_p49_stock.py (1) |
-| Y8 | 13 | test_circuits.py (4), test_game_live_p49.py (1), test_lang_parser.py (2), test_library_p49_stock.py (6) |
+| Y8 | 16 | test_circuits.py (4), test_design_unknown_setting.py (3), test_game_live_p49.py (1), test_lang_parser.py (2), test_library_p49_stock.py (6) |
 | Y9 | 14 | test_circuits.py (8), test_circuits_p29_connectors.py (1), test_circuits_p33_ride.py (2), test_covers_p29_wire_poles.py (1), test_game_live_p33.py (1), test_library_p49_stock.py (1) |
 | Y10 | 3 | test_circuits.py (2), test_circuits_p33_ride.py (1) |
 | Y11 | 4 | test_circuits.py (1), test_design_power_search_edit.py (3) |
@@ -497,6 +497,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_design_p52_remove.py | 8 | 0 | B12 B16 B19 | B12 |
 | test_design_power_search_edit.py | 34 | 0 | B11 B12 B13 B16 B19 G5 G23 M19 M20 M23 M26 M27 M31 N6 Q12 S4 S5 X1 Y1 Y11 | B11 B12 B16 B19 M19 M26 M27 N6 Q12 S4 S5 Y11 |
 | test_design_stack.py | 24 | 0 | G9 J7 M3 M21 M22 | M21 M22 |
+| test_design_unknown_setting.py | 3 | 0 | Y8 | Y8 |
 | test_facts.py | 25 | 0 | C3 F2 G6 N5 Q9 | C3 F2 G6 N5 Q9 |
 | test_facts_module_inventory.py | 5 | 0 | M38 | M38 |
 | test_facts_p30_cliffs_pumps.py | 15 | 0 | B18 G1 R2 X10 X12 Z1 Z3 Z4 | R2 X10 X12 |
@@ -531,6 +532,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_judge_bare_ports.py | 4 | 0 | J1 J7 N1 S2 S3 | J1 J5 R1 S3 |
 | test_judge_busy_lane.py | 8 | 0 | F1 P2 | C5 F1 |
 | test_judge_core.py | 40 | 0 | A4 A5 A6 A7 A8 B3 B9 C5 J1 J2 J3 J4 J5 J6 J7 N3 N5 | A4 A5 A6 A7 A8 F1 J1 J2 J3 J4 J5 J6 J7 N3 |
+| test_judge_fluid_mix.py | 3 | 0 | J1 | J1 |
 | test_judge_lanes.py | 15 | 0 | E1 F1 G12 J1 N2 N5 N8 N10 Q9 | E1 F1 J1 N5 N8 N10 Q9 |
 | test_judge_moving_lane.py | 2 | 0 | C5 F1 | C5 F1 |
 | test_judge_offnet.py | 17 | 0 | A8 J5 J9 | J5 J9 |

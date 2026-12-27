@@ -5782,7 +5782,15 @@ Written on a copy of `15e7b46`, not committed. No game was needed but for the me
 - **N5, mended:** a run of pipes over 320 tiles was called complete (`keystone/blocks/oil.fk` at ten segments, 343 wide). The judge had
   the check, but tied a run to a net by the net names on its pipes, which a Literal's pipes do not have.
 - **Mended:** a file that imports a name it defines itself (`Refinery` importing `Refinery`) ended in a RecursionError; it is refused with both lines (M2).
-- The toolkit counts 60 water a second to a boiler; the game's boilers took 6 (`keystone/bench/steam_stat.lua`). Not mended yet.
+- The toolkit counts 60 water a second to a boiler; the game's boilers took 6 (`keystone/bench/steam_stat.lua`). **Mended** (M20): `facts.water_per_s`, a
+  tenth of the steam (the two fluids' heat capacities); 6/s a boiler, 10.3/s an exchanger. The rates the steam and reactor blocks
+  state on their water ports (600 and 495 a unit) stand above that and compile complete.
+- **J1, mended:** a water pipe on a turbine's steam end was judged complete: the leak check knew a fluid box only as a net's end or
+  a pipe naming its net. `fk/judge/fluids.py` reads whole pipe segments; a box's fluid is the game's where it is fixed, an offshore
+  pump's water where nothing else names it. Joins inside a Literal behind ports are read too (two fluids are never right).
+- **Y8, mended:** a `set` of a field the entity cannot carry is an `unknown-setting` finding with the near fields. An error, not a
+  warning: the command line prints no warnings. A roboport's `read_logistics` passes (the game still takes it). Fields written in a
+  Literal's file are not held to this.
 - A piece pasted from a file of its own beside a standing one is not wired to it; pasting a file that holds both is.
 
 ## Cells a route must leave alone (Z5, S6)

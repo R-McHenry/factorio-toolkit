@@ -12,7 +12,8 @@ What the file holds:
 - ``resources`` (mining time, category, results), ``fuels`` (fuel value, category), ``modules``
   (category, tier, effects), ``fluids`` (heat capacity, temperatures), ``recipes`` (allowed
   effects: which take productivity);
-- ``steam_per_s`` and ``heat_w``, worked out from the above (see ``notes``);
+- ``steam_per_s`` and ``heat_w``, worked out from the above (see ``notes``), and from
+  ``steam_per_s`` the water a boiler takes for it (``water_per_s``);
 - ``circuit``: the usual wire reach and the wire connector ids; ``signals``: every signal that
   can go on a wire, by type, and ``never_transmit``, those a combinator takes but never sends.
 
@@ -29,7 +30,7 @@ from . import pack as _pack
 __all__ = ["PATH", "load", "entity", "energy_w", "is_burner", "burns", "mining_radius", "drop_vector",
            "mining_time", "mines", "solid_resources", "fuel_value", "fuels", "spoils",
            "spoil_result", "module_slots",
-           "module_effects", "productive", "steam_per_s", "heat_w", "wire_reach", "signals",
+           "module_effects", "productive", "steam_per_s", "water_per_s", "heat_w", "wire_reach", "signals",
            "never_transmit", "electric_consumer", "signal_type", "is_signal", "never_sent",
            "SIGNAL_TYPES"]
 
@@ -187,6 +188,15 @@ def productive() -> frozenset:
 
 def steam_per_s() -> dict:
     return {n: float(v) for n, v in load()["steam_per_s"].items()}
+
+
+def water_per_s() -> dict:
+    """{boiler or exchanger: water per second}: its energy heats the water over the same
+    degrees as the steam it gives, at water's heat capacity, ten times steam's: a unit of water
+    is ten of steam (6/s for a boiler's 60, 10.3/s for an exchanger's 103; both measured)."""
+    d = load()
+    ratio = d["fluids"]["steam"]["heat_capacity_j"] / d["fluids"]["water"]["heat_capacity_j"]
+    return {n: v * ratio for n, v in steam_per_s().items() if d["entities"][n]["type"] == "boiler"}
 
 
 def heat_w() -> dict:

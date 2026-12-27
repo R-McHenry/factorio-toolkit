@@ -26,7 +26,7 @@ from ..facts import facts as _facts
 from ..facts import quality as _quality
 from ..facts import rates as _rates
 from ..facts import sets as _sets
-from ..facts.catalog import REACTOR_FUEL_S, STEAM_PER_S, HEAT_W
+from ..facts.catalog import REACTOR_FUEL_S, STEAM_PER_S, WATER_PER_S, HEAT_W
 
 __all__ = ["machine_rates", "beacon_effect", "port_rate", "is_machine", "fuel_entries",
            "fuel_items", "burner_fuels"]
@@ -314,11 +314,12 @@ def machine_rates(layout, entity, catalog, duty: float | None = None) -> dict:
         recipe_effects, productive, cap, mining, speed, wet = None, False, None, False, 1.0, {}
     elif kind == "boiler":
         if cat_row.get("energy_source") == "heat" or name == "heat-exchanger":
+            takes = {"heat": HEAT_W.get(name, 0.0) / 1e6, "water": WATER_PER_S.get(name, 0.0)}
             steam = STEAM_PER_S.get(name, 0.0)
-            takes, makes = {"heat": HEAT_W.get(name, 0.0) / 1e6, "water": steam}, {"steam": steam}
         else:
+            takes = {"water": WATER_PER_S.get(name, WATER_PER_S.get("boiler", 0.0))}
             steam = STEAM_PER_S.get(name, STEAM_PER_S.get("boiler", 0.0))
-            takes, makes = {"water": steam}, {"steam": steam}
+        makes = {"steam": steam}
         recipe_effects, productive, cap, mining, speed, wet = None, False, None, False, 1.0, {}
     elif kind == "generator":
         steam = STEAM_PER_S.get(name) or float(row.get("fluid_per_s") or 0.0)

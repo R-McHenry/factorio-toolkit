@@ -301,7 +301,11 @@ Rails are left out.
 - **J1.** One judge grades every route, on three things: every driver reaches every consumer
   as the net's reach mode asks; nothing leaks (no item of one net reaches another net's
   connection, and no lane carries items the player did not put together); and the net's asks
-  are met. A stretch of a net that its own ends do not show (a loop's, or a side road's that
+  are met. Two fluids in one pipe segment are a fault too: pipe connections that meet in the
+  game join, whether or not a net names the pieces, and where the game (a box of a fixed fluid,
+  an offshore pump's water) and the design (a net's connection or pipe) speak for two fluids in
+  what so joins, both ends and the cells they meet at are named: a leak of each net in the
+  segment, else a finding the verdict counts. A stretch of a net that its own ends do not show (a loop's, or a side road's that
   comes back to where it left) is owed as it is written: where it names a belt port and nothing
   stands on its side of the edge, the net is not connected.
   What arrives at a consumer's port is held against the nets that end there, on a belt
@@ -1232,7 +1236,8 @@ poles, roboports and beacons.
   written power ports, each a copper connector on a named entity.
 - **M20.** An edge port or a cell port states its direction and its items, and carries its own
   ask (A5). Where the port stands on a machine, the ask comes from the Literal's entity: its
-  recipe, modules and beacons (A2).
+  recipe, modules and beacons (A2). A boiler or a heat exchanger takes in water a tenth of the
+  steam it makes (6/s and 10.3/s, measured in the game).
 
 **Stacks**
 
@@ -1594,7 +1599,9 @@ poles, roboports and beacons.
 - **Y8.** Every circuit setting is a `set` on a named entity (M28), written as the game's
   blueprint has the field. The toolkit puts in parameters and signal names and interprets
   nothing else. Selector combinators, a recipe set by a signal and requests set by a signal are
-  fields like any other.
+  fields like any other. A field the entity's kind cannot carry in a blueprint (the game's data)
+  is kept as written and is a finding that names the fields near it, for the game drops it
+  without a word.
 
 **Placing wires**
 

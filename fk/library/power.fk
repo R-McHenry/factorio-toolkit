@@ -26,7 +26,8 @@
 # cover (`place_poles`) takes each engine, turbine, panel and accumulator as a target (Q4).
 # The figures a port asks come from the game's data (M20): a boiler makes 60 steam a second on
 # 1.8 MW of fuel, an engine takes 30 (900 kW), a heat exchanger makes 103 on 10 MW of heat, a
-# turbine takes 60 (5.8 MW). Water is asked at the figure of the steam it becomes.
+# turbine takes 60 (5.8 MW). A unit of water boils into ten of steam, so a boiler takes 6 water
+# a second and an exchanger 10.3.
 #
 # Heat is no net. It passes by contact, from a reactor's edge into a heat pipe or an
 # exchanger's back standing on it, and the toolkit neither places nor judges that: a reactor
@@ -204,7 +205,7 @@ module StarterPlant<fuel = uranium-fuel-cell, below = 650> box (-4, -2) (3, 17) 
   set feed: circuit_condition = {first_signal: {type: virtual, name: signal-T}, comparator: "<", constant: $below}
   set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $fuel, quality: normal, comparator: "=", count: 1}]}]}
   wire temp red: reactor.temp -> feed
-  port water: in water @cells box (1, 6) (3, 7) rate=206.18/s
+  port water: in water @cells box (1, 6) (3, 7) rate=20.62/s
   net steam_w: west.steam -> w1.steam, w2.steam
   net steam_e: east.steam -> e1.steam, e2.steam
 }
