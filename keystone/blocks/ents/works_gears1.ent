@@ -1,0 +1,91 @@
+$split 0,1 E
+$belt 1,1 S
+$under 1,2 S ug=in
+$under 1,4 S ug=out
+$under 1,5 S ug=in
+$under 1,7 S ug=out
+$under 1,8 S ug=in
+$under 1,10 S ug=out
+$under 1,11 S ug=in
+$under 1,13 S ug=out
+$under 1,14 S ug=in
+$under 1,16 S ug=out
+$under 1,17 S ug=in
+$under 1,19 S ug=out
+$under 1,20 S ug=in
+$under 1,22 S ug=out
+$under 1,23 S ug=in
+$under 1,25 S ug=out
+$belt 1,26 S
+$belt 1,27 S
+$belt 1,28 S
+$hand 2,27 W
+$hand 2,28 W
+$hand 6,27 W
+$belt 7,27 N
+$belt 7,26 N
+$under 7,25 N ug=in
+$under 7,23 N ug=out
+$under 7,22 N ug=in
+$under 7,20 N ug=out
+$under 7,19 N ug=in
+$under 7,17 N ug=out
+$under 7,16 N ug=in
+$under 7,14 N ug=out
+$under 7,13 N ug=in
+$under 7,11 N ug=out
+$under 7,10 N ug=in
+$under 7,8 N ug=out
+$under 7,7 N ug=in
+$under 7,5 N ug=out
+$belt 7,4 N
+$pole 0,29
+$pole 6,30
+$belt 1,0 E
+$belt 2,0 E
+$belt 3,0 E
+$belt 4,0 E
+$belt 5,0 E
+$belt 6,0 E
+$belt 7,0 E
+$belt 0,6 E
+$belt 1,6 E
+$belt 2,6 E
+$belt 3,6 E
+$belt 4,6 E
+$belt 5,6 E
+$belt 6,6 E
+$belt 7,6 E
+$belt 0,9 E
+$belt 1,9 E
+$belt 2,9 E
+$belt 3,9 E
+$belt 4,9 E
+$belt 5,9 E
+$belt 6,9 E
+$belt 7,9 E
+$belt 0,12 E
+$belt 1,12 E
+$belt 2,12 E
+$belt 3,12 E
+$belt 4,12 E
+$belt 5,12 E
+$belt 6,12 E
+$belt 7,12 E
+$belt 0,15 E
+$belt 1,15 E
+$belt 2,15 E
+$belt 3,15 E
+$belt 4,15 E
+$belt 5,15 E
+$belt 6,15 E
+$belt 7,15 E
+$belt 0,18 E
+$belt 1,18 E
+$belt 2,18 E
+$belt 3,18 E
+$belt 4,18 E
+$belt 5,18 E
+$belt 6,18 E
+$belt 7,18 E
+$belt 7,3 E

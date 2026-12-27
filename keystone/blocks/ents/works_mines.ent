@@ -1,0 +1,164 @@
+$split 0,10 E
+$belt 1,10 S
+$under 1,11 S ug=in
+$under 1,13 S ug=out
+$under 1,14 S ug=in
+$under 1,16 S ug=out
+$under 1,17 S ug=in
+$under 1,19 S ug=out
+$under 1,20 S ug=in
+$under 1,22 S ug=out
+$under 1,23 S ug=in
+$under 1,25 S ug=out
+$belt 1,26 S
+$belt 1,27 S
+$belt 1,28 S
+$belt 1,29 S
+$belt 1,30 S
+$belt 1,31 S
+$split 14,10 E
+$belt 15,10 S
+$under 15,11 S ug=in
+$under 15,13 S ug=out
+$under 15,14 S ug=in
+$under 15,16 S ug=out
+$under 15,17 S ug=in
+$under 15,19 S ug=out
+$under 15,20 S ug=in
+$under 15,22 S ug=out
+$under 15,23 S ug=in
+$under 15,25 S ug=out
+$belt 15,26 S
+$belt 15,27 S
+$belt 15,28 S
+$belt 15,29 S
+$belt 15,30 S
+$belt 15,31 S
+$hand 2,31 W
+$hand 14,31 E
+$hand 6,31 E
+$hand 10,31 W
+h1: $hand 4,34 N
+h2: $hand 12,34 N
+long-handed-inserter 8,34 S
+pipe-to-ground 0,29 W
+pipe-to-ground 2,29 E
+pipe 3,29
+pipe 4,29
+pipe 5,29
+pipe 6,29
+pipe 7,29
+pipe 7,30
+$belt 0,35 E
+$belt 1,35 E
+$belt 2,35 S
+$belt 0,37 E
+$belt 1,37 E
+$belt 2,37 N
+$belt 2,36 E
+$belt 3,36 E
+$belt 4,36 E
+$belt 5,36 E
+$belt 6,36 E
+$belt 7,36 E
+$belt 8,36 E
+$pole 2,30
+$pole 6,30
+$pole 10,30
+$pole 14,30
+$pole 6,35
+$pole 10,35
+$belt 0,0 E
+$belt 1,0 E
+$belt 2,0 E
+$belt 3,0 E
+$belt 4,0 E
+$belt 5,0 E
+$belt 6,0 E
+$belt 7,0 E
+$belt 8,0 E
+$belt 9,0 E
+$belt 10,0 E
+$belt 11,0 E
+$belt 12,0 E
+$belt 13,0 E
+$belt 14,0 E
+$belt 15,0 E
+$belt 0,6 E
+$belt 1,6 E
+$belt 2,6 E
+$belt 3,6 E
+$belt 4,6 E
+$belt 5,6 E
+$belt 6,6 E
+$belt 7,6 E
+$belt 8,6 E
+$belt 9,6 E
+$belt 10,6 E
+$belt 11,6 E
+$belt 12,6 E
+$belt 13,6 E
+$belt 14,6 E
+$belt 15,6 E
+$belt 1,9 E
+$belt 2,9 E
+$belt 3,9 E
+$belt 4,9 E
+$belt 5,9 E
+$belt 6,9 E
+$belt 7,9 E
+$belt 8,9 E
+$belt 9,9 E
+$belt 10,9 E
+$belt 11,9 E
+$belt 12,9 E
+$belt 13,9 E
+$belt 15,9 E
+$belt 0,12 E
+$belt 1,12 E
+$belt 2,12 E
+$belt 3,12 E
+$belt 4,12 E
+$belt 5,12 E
+$belt 6,12 E
+$belt 7,12 E
+$belt 8,12 E
+$belt 9,12 E
+$belt 10,12 E
+$belt 11,12 E
+$belt 12,12 E
+$belt 13,12 E
+$belt 14,12 E
+$belt 15,12 E
+$belt 0,15 E
+$belt 1,15 E
+$belt 2,15 E
+$belt 3,15 E
+$belt 4,15 E
+$belt 5,15 E
+$belt 6,15 E
+$belt 7,15 E
+$belt 8,15 E
+$belt 9,15 E
+$belt 10,15 E
+$belt 11,15 E
+$belt 12,15 E
+$belt 13,15 E
+$belt 14,15 E
+$belt 15,15 E
+$belt 0,18 E
+$belt 1,18 E
+$belt 2,18 E
+$belt 3,18 E
+$belt 4,18 E
+$belt 5,18 E
+$belt 6,18 E
+$belt 7,18 E
+$belt 8,18 E
+$belt 9,18 E
+$belt 10,18 E
+$belt 11,18 E
+$belt 12,18 E
+$belt 13,18 E
+$belt 14,18 E
+$belt 15,18 E

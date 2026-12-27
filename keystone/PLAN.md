@@ -58,6 +58,12 @@ A group is laid with one, two or four lanes, never three: three do not balance w
 
 Every supply joins its own lanes at the head, from however many places it is made in, and is balanced there, so that no user hangs on one maker. Circuits stand east of the bus from x 175 in rows of two cells, growing south; they take their iron and copper before the bus begins.
 
+## The core, as it is joined first
+
+All users stand east of the bus with their west edges at x 178 or beyond, for that is where their ports are; the west side is kept for later. From the north: green circuits, red circuits, the works, plastic and the refinery with sulfur, science, labs. That is the order in which a shortage is felt last to first, but for circuits and plastic, which must come before what they feed.
+
+The first joined base is this core alone: iron, copper, steel, coal, stone brick, crude and water come free onto the heads of their lanes at the rates of phase one as built, and nothing else is free. Mines into smelters are measured already; the long belts to the fields and the power plant come after.
+
 ## How we work
 
 The plan and what a block has to do are written here, by me. Building the blocks and running the tests goes to helpers, who bring back numbers and whatever surprised them, mend nothing on the way, and measure in the toolkit's own games by its own rules. The game answers one question at a time, on whatever ground suits the question, and the answer changes this plan; then the save is done with. Whole bases now and then, on free items, to see if the plan holds together. The full run comes last.
@@ -87,6 +93,7 @@ Phase one, as built: iron 8 + 8 + 7 segments, steel 8 + 3, copper 8 + 4.
 | `blocks/science.fk` `Science<n>` | red, green and blue packs from the bus, each kind on its own row; a segment is 28 x 36, thirty of each a minute, 4.2 MW | 72 red, 60 green, 60 blue at 2 segments, drawing 11.1 iron, 1.2 copper, 1.0 green and 1.5 red circuits, 1.05 steel, 0.5 sulfur a second; one input cut stops only what needs it, and it recovers; extended while running, nothing standing touched |
 | `blocks/mine.fk` `Mine<ore, n>` | drills either side of a belt, 2 ore a second a segment of 7 x 7; three strips of five (60 drills) fill a fast belt, one below the other | into `Plates<8>` 1,800 plates and into `Steel<8>` 360 steel a minute, drill-fed; as a strip runs out the output stays full till a fifth of the drills are dry, then falls evenly; extended while running, nothing standing touched |
 | `blocks/steam.fk` `Steam<n>` | boilers and engines, 18 MW a segment of 35 x 14, 4.5 coal a second; one pump does for twenty | 36 and 72 MW at full and half load; coal cut till dark, back in two minutes; hands burn coal themselves |
+| `blocks/works.fk` `Works`, `Bench<good>` | what the base builds itself of, each good to a stock limit in chests for the robots: ports, poles, mines, belts, hands, machines, drills, furnaces, pipes, turrets, rounds; 240 x 38 | all 17 at their limits in 34 minutes, 15 ports in six; at the rates of `SUPPLIES.md` all kept up, drawing 22 iron, 3.3 steel, 2.4 green and 1.6 red circuits a second; without red circuits only ports stop; a bench added while running, nothing standing touched |
 
 Red circuits, as built: two cells in phase one, six in phase three. Two cells take 720 green and 720 plastic a minute; the 1,130 green of phase one has that in it, so one row of `Circuits` (1,440) does.
 

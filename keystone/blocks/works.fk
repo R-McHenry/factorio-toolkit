@@ -1,0 +1,1053 @@
+# The works that make what the base builds itself and its land out of. Written by keystone/bench/works_gen.py; change it there.
+# A trunk of nine belts runs east (a belt every third row: iron, gears, green, steel, copper, red, brick, sticks, cable);
+# below it stand the benches, each taking what it needs off the trunk by a splitter and a column of its own, making one good
+# into a chest the robots take from, until the robots' network holds `limit` of it. Phase one is `Works`; all it takes comes
+# in on its west edge: iron plate 30 a second at most (one fast belt), green circuits 3, steel 3, copper 1, red circuits 1.2, stone brick 1,
+# coal and sulfur 0.4, water by pipe.  A further bench: `Bench<good=Splitter> @(east end, 0)`.
+import Assembler, ChemPlant, Provider from "machines.fk"
+
+# a bench of any good: `good` names one of the bench modules below; all have the same ports
+module Bench<good> box (0, 0) (9, 35) {
+  u = $good @(0, 0)
+  port i0: in iron-plate @(0, 0, w)
+  port o0: out iron-plate @(9, 0, e)
+  port i1: in iron-gear-wheel @(0, 3, w)
+  port o1: out iron-gear-wheel @(9, 3, e)
+  port i2: in electronic-circuit @(0, 6, w)
+  port o2: out electronic-circuit @(9, 6, e)
+  port i3: in steel-plate @(0, 9, w)
+  port o3: out steel-plate @(9, 9, e)
+  port i4: in copper-plate @(0, 12, w)
+  port o4: out copper-plate @(9, 12, e)
+  port i5: in advanced-circuit @(0, 15, w)
+  port o5: out advanced-circuit @(9, 15, e)
+  port i6: in stone-brick @(0, 18, w)
+  port o6: out stone-brick @(9, 18, e)
+  port i7: in iron-stick @(0, 21, w)
+  port o7: out iron-stick @(9, 21, e)
+  port i8: in copper-cable @(0, 24, w)
+  port o8: out copper-cable @(9, 24, e)
+  net a0: i0 -> u.i0
+  net z0: u.o0 -> o0
+  net a1: i1 -> u.i1
+  net z1: u.o1 -> o1
+  net a2: i2 -> u.i2
+  net z2: u.o2 -> o2
+  net a3: i3 -> u.i3
+  net z3: u.o3 -> o3
+  net a4: i4 -> u.i4
+  net z4: u.o4 -> o4
+  net a5: i5 -> u.i5
+  net z5: u.o5 -> o5
+  net a6: i6 -> u.i6
+  net z6: u.o6 -> o6
+  net a7: i7 -> u.i7
+  net z7: u.o7 -> o7 rate=0.5/s
+  net a8: i8 -> u.i8
+  net z8: u.o8 -> o8 rate=0.5/s
+}
+
+module Mines<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2, limit = 2000> box (0, 0) (15, 37) {
+  o = Literal<file="ents/works_mines.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  set o/h1: connect_to_logistic_network = true
+  set o/h1: logistic_condition = {first_signal: {type: item, name: land-mine}, comparator: "<", constant: $limit}
+  set o/h2: connect_to_logistic_network = true
+  set o/h2: logistic_condition = {first_signal: {type: item, name: land-mine}, comparator: "<", constant: $limit}
+  a = Assembler<entity=$m, recipe=land-mine> @(4, 32)
+  b = Assembler<entity=$m, recipe=land-mine> @(12, 32)
+  x = ChemPlant<recipe=explosives> @(8, 32)
+  ca = Provider @(4, 35)
+  cb = Provider @(12, 35)
+  port i0: in iron-plate @(0, 0, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port o0: out iron-plate @(15, 0, e)
+  port o2: out electronic-circuit @(15, 6, e)
+  port o3: out steel-plate @(15, 9, e)
+  port o4: out copper-plate @(15, 12, e)
+  port o5: out advanced-circuit @(15, 15, e)
+  port o6: out stone-brick @(15, 18, e)
+  port water: in water @(0, 29, w)
+  port coal: in coal @(0, 35, w)
+  port sulfur: in sulfur @(0, 37, w)
+  net t0: i0 -> o0
+  net t2: i2 -> o2
+  net t3: i3 -> o3, a.feed rate=0.0834/s, b.feed rate=0.0834/s
+  net t4: i4 -> o4
+  net t5: i5 -> o5
+  net t6: i6 -> o6
+  net w: water -> x.in1 rate=3.34/s
+  net cl: coal -> x.feed rate=0.167/s
+  net su: sulfur -> x.feed rate=0.167/s
+  net ex: x.take -> a.feed rate=0.167/s, b.feed rate=0.167/s
+  net ma: a.take -> ca.fill rate=0.334/s
+  net mb: b.take -> cb.fill rate=0.334/s
+}
+
+module Gears1<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2> box (0, 0) (7, 35) {
+  o = Literal<file="ents/works_gears1.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  g = Assembler<entity=$m, recipe=iron-gear-wheel> @(4, 28)
+  port i0: in iron-plate @(0, 0, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port o0: out iron-plate @(7, 0, e)
+  port o1: out iron-gear-wheel @(7, 3, e)
+  port o2: out electronic-circuit @(7, 6, e)
+  port o3: out steel-plate @(7, 9, e)
+  port o4: out copper-plate @(7, 12, e)
+  port o5: out advanced-circuit @(7, 15, e)
+  port o6: out stone-brick @(7, 18, e)
+  net t0: i0 -> o0, g.feed rate=3/s
+  net t1: g.take -> o1
+  net t2: i2 -> o2
+  net t3: i3 -> o3
+  net t4: i4 -> o4
+  net t5: i5 -> o5
+  net t6: i6 -> o6
+}
+
+module Gears<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2> box (0, 0) (7, 35) {
+  o = Literal<file="ents/works_gears.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  g = Assembler<entity=$m, recipe=iron-gear-wheel> @(4, 28)
+  port i0: in iron-plate @(0, 0, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port i1: in iron-gear-wheel @(0, 3, w)
+  port o0: out iron-plate @(7, 0, e)
+  port o1: out iron-gear-wheel @(7, 3, e)
+  port o2: out electronic-circuit @(7, 6, e)
+  port o3: out steel-plate @(7, 9, e)
+  port o4: out copper-plate @(7, 12, e)
+  port o5: out advanced-circuit @(7, 15, e)
+  port o6: out stone-brick @(7, 18, e)
+  net t0: i0 -> o0, g.feed rate=3/s
+  net t1: i1, g.take -> o1
+  net t2: i2 -> o2
+  net t3: i3 -> o3
+  net t4: i4 -> o4
+  net t5: i5 -> o5
+  net t6: i6 -> o6
+}
+
+module Sticks<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2> box (0, 0) (7, 35) {
+  o = Literal<file="ents/works_sticks.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  g = Assembler<entity=$m, recipe=iron-stick> @(4, 28)
+  port i0: in iron-plate @(0, 0, w)
+  port i1: in iron-gear-wheel @(0, 3, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port o0: out iron-plate @(7, 0, e)
+  port o1: out iron-gear-wheel @(7, 3, e)
+  port o2: out electronic-circuit @(7, 6, e)
+  port o3: out steel-plate @(7, 9, e)
+  port o4: out copper-plate @(7, 12, e)
+  port o5: out advanced-circuit @(7, 15, e)
+  port o6: out stone-brick @(7, 18, e)
+  port o7: out iron-stick @(7, 21, e)
+  net t0: i0 -> o0, g.feed rate=0.6/s
+  net t1: i1 -> o1
+  net t2: i2 -> o2
+  net t3: i3 -> o3
+  net t4: i4 -> o4
+  net t5: i5 -> o5
+  net t6: i6 -> o6
+  net t7: g.take -> o7
+}
+
+module Cable<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2> box (0, 0) (7, 35) {
+  o = Literal<file="ents/works_cable.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  g = Assembler<entity=$m, recipe=copper-cable> @(4, 28)
+  port i0: in iron-plate @(0, 0, w)
+  port i1: in iron-gear-wheel @(0, 3, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port i7: in iron-stick @(0, 21, w)
+  port o0: out iron-plate @(7, 0, e)
+  port o1: out iron-gear-wheel @(7, 3, e)
+  port o2: out electronic-circuit @(7, 6, e)
+  port o3: out steel-plate @(7, 9, e)
+  port o4: out copper-plate @(7, 12, e)
+  port o5: out advanced-circuit @(7, 15, e)
+  port o6: out stone-brick @(7, 18, e)
+  port o7: out iron-stick @(7, 21, e)
+  port o8: out copper-cable @(7, 24, e)
+  net t0: i0 -> o0
+  net t1: i1 -> o1
+  net t2: i2 -> o2
+  net t3: i3 -> o3
+  net t4: i4 -> o4, g.feed rate=0.4/s
+  net t5: i5 -> o5
+  net t6: i6 -> o6
+  net t7: i7 -> o7
+  net t8: g.take -> o8
+}
+
+module Roboport<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2, limit = 15> box (0, 0) (9, 35) {
+  o = Literal<file="ents/works_roboport.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  set o/h: connect_to_logistic_network = true
+  set o/h: logistic_condition = {first_signal: {type: item, name: roboport}, comparator: "<", constant: $limit}
+  a = Assembler<entity=$m, recipe=roboport> @(5, 32)
+  c = Provider @(5, 35)
+  port i0: in iron-plate @(0, 0, w)
+  port i1: in iron-gear-wheel @(0, 3, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port i7: in iron-stick @(0, 21, w)
+  port i8: in copper-cable @(0, 24, w)
+  port o0: out iron-plate @(9, 0, e)
+  port o1: out iron-gear-wheel @(9, 3, e)
+  port o2: out electronic-circuit @(9, 6, e)
+  port o3: out steel-plate @(9, 9, e)
+  port o4: out copper-plate @(9, 12, e)
+  port o5: out advanced-circuit @(9, 15, e)
+  port o6: out stone-brick @(9, 18, e)
+  port o7: out iron-stick @(9, 21, e)
+  port o8: out copper-cable @(9, 24, e)
+  net t0: i0 -> o0
+  net t1: i1 -> o1, a.feed rate=1.125/s
+  net t2: i2 -> o2
+  net t3: i3 -> o3, a.feed rate=1.125/s
+  net t4: i4 -> o4
+  net t5: i5 -> o5, a.feed rate=1.125/s
+  net t6: i6 -> o6
+  net t7: i7 -> o7
+  net t8: i8 -> o8
+  net made: a.take -> c.fill rate=0.025/s
+}
+
+module Assembler2<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2, limit = 30> box (0, 0) (9, 35) {
+  o = Literal<file="ents/works_assembler2.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  set o/h: connect_to_logistic_network = true
+  set o/h: logistic_condition = {first_signal: {type: item, name: assembling-machine-2}, comparator: "<", constant: $limit}
+  p = Assembler<entity=$m, recipe=assembling-machine-1> @(5, 28)
+  a = Assembler<entity=$m, recipe=assembling-machine-2> @(5, 32)
+  c = Provider @(5, 35)
+  port i0: in iron-plate @(0, 0, w)
+  port i1: in iron-gear-wheel @(0, 3, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port i7: in iron-stick @(0, 21, w)
+  port i8: in copper-cable @(0, 24, w)
+  port o0: out iron-plate @(9, 0, e)
+  port o1: out iron-gear-wheel @(9, 3, e)
+  port o2: out electronic-circuit @(9, 6, e)
+  port o3: out steel-plate @(9, 9, e)
+  port o4: out copper-plate @(9, 12, e)
+  port o5: out advanced-circuit @(9, 15, e)
+  port o6: out stone-brick @(9, 18, e)
+  port o7: out iron-stick @(9, 21, e)
+  port o8: out copper-cable @(9, 24, e)
+  net t0: i0 -> o0, p.feed rate=0.6/s
+  net t1: i1 -> o1, p.feed rate=0.3333/s, a.feed rate=0.3333/s
+  net t2: i2 -> o2, p.feed rate=0.2/s, a.feed rate=0.2/s
+  net t3: i3 -> o3, a.feed rate=0.1333/s
+  net t4: i4 -> o4
+  net t5: i5 -> o5
+  net t6: i6 -> o6
+  net t7: i7 -> o7
+  net t8: i8 -> o8
+  net mid: p.take -> a.feed rate=0.06667/s
+  net made: a.take -> c.fill rate=0.06667/s
+}
+
+module Drill<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2, limit = 30> box (0, 0) (9, 35) {
+  o = Literal<file="ents/works_drill.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  set o/h: connect_to_logistic_network = true
+  set o/h: logistic_condition = {first_signal: {type: item, name: electric-mining-drill}, comparator: "<", constant: $limit}
+  a = Assembler<entity=$m, recipe=electric-mining-drill> @(5, 32)
+  c = Provider @(5, 35)
+  port i0: in iron-plate @(0, 0, w)
+  port i1: in iron-gear-wheel @(0, 3, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port i7: in iron-stick @(0, 21, w)
+  port i8: in copper-cable @(0, 24, w)
+  port o0: out iron-plate @(9, 0, e)
+  port o1: out iron-gear-wheel @(9, 3, e)
+  port o2: out electronic-circuit @(9, 6, e)
+  port o3: out steel-plate @(9, 9, e)
+  port o4: out copper-plate @(9, 12, e)
+  port o5: out advanced-circuit @(9, 15, e)
+  port o6: out stone-brick @(9, 18, e)
+  port o7: out iron-stick @(9, 21, e)
+  port o8: out copper-cable @(9, 24, e)
+  net t0: i0 -> o0, a.feed rate=0.8333/s
+  net t1: i1 -> o1, a.feed rate=0.4167/s
+  net t2: i2 -> o2, a.feed rate=0.25/s
+  net t3: i3 -> o3
+  net t4: i4 -> o4
+  net t5: i5 -> o5
+  net t6: i6 -> o6
+  net t7: i7 -> o7
+  net t8: i8 -> o8
+  net made: a.take -> c.fill rate=0.08333/s
+}
+
+module Turret<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2, limit = 20> box (0, 0) (9, 35) {
+  o = Literal<file="ents/works_turret.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  set o/h: connect_to_logistic_network = true
+  set o/h: logistic_condition = {first_signal: {type: item, name: gun-turret}, comparator: "<", constant: $limit}
+  a = Assembler<entity=$m, recipe=gun-turret> @(5, 32)
+  c = Provider @(5, 35)
+  port i0: in iron-plate @(0, 0, w)
+  port i1: in iron-gear-wheel @(0, 3, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port i7: in iron-stick @(0, 21, w)
+  port i8: in copper-cable @(0, 24, w)
+  port o0: out iron-plate @(9, 0, e)
+  port o1: out iron-gear-wheel @(9, 3, e)
+  port o2: out electronic-circuit @(9, 6, e)
+  port o3: out steel-plate @(9, 9, e)
+  port o4: out copper-plate @(9, 12, e)
+  port o5: out advanced-circuit @(9, 15, e)
+  port o6: out stone-brick @(9, 18, e)
+  port o7: out iron-stick @(9, 21, e)
+  port o8: out copper-cable @(9, 24, e)
+  net t0: i0 -> o0, a.feed rate=0.3333/s
+  net t1: i1 -> o1, a.feed rate=0.1667/s
+  net t2: i2 -> o2
+  net t3: i3 -> o3
+  net t4: i4 -> o4, a.feed rate=0.1667/s
+  net t5: i5 -> o5
+  net t6: i6 -> o6
+  net t7: i7 -> o7
+  net t8: i8 -> o8
+  net made: a.take -> c.fill rate=0.01667/s
+}
+
+module Rounds<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2, limit = 100> box (0, 0) (9, 35) {
+  o = Literal<file="ents/works_rounds.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  set o/h: connect_to_logistic_network = true
+  set o/h: logistic_condition = {first_signal: {type: item, name: piercing-rounds-magazine}, comparator: "<", constant: $limit}
+  p = Assembler<entity=$m, recipe=firearm-magazine> @(5, 28)
+  a = Assembler<entity=$m, recipe=piercing-rounds-magazine> @(5, 32)
+  c = Provider @(5, 35)
+  port i0: in iron-plate @(0, 0, w)
+  port i1: in iron-gear-wheel @(0, 3, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port i7: in iron-stick @(0, 21, w)
+  port i8: in copper-cable @(0, 24, w)
+  port o0: out iron-plate @(9, 0, e)
+  port o1: out iron-gear-wheel @(9, 3, e)
+  port o2: out electronic-circuit @(9, 6, e)
+  port o3: out steel-plate @(9, 9, e)
+  port o4: out copper-plate @(9, 12, e)
+  port o5: out advanced-circuit @(9, 15, e)
+  port o6: out stone-brick @(9, 18, e)
+  port o7: out iron-stick @(9, 21, e)
+  port o8: out copper-cable @(9, 24, e)
+  net t0: i0 -> o0, p.feed rate=0.3333/s
+  net t1: i1 -> o1
+  net t2: i2 -> o2
+  net t3: i3 -> o3, a.feed rate=0.04167/s
+  net t4: i4 -> o4, a.feed rate=0.08333/s
+  net t5: i5 -> o5
+  net t6: i6 -> o6
+  net t7: i7 -> o7
+  net t8: i8 -> o8
+  net mid: p.take -> a.feed rate=0.08333/s
+  net made: a.take -> c.fill rate=0.08333/s
+}
+
+module ChemicalPlant<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2, limit = 10> box (0, 0) (9, 35) {
+  o = Literal<file="ents/works_chemicalplant.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  set o/h: connect_to_logistic_network = true
+  set o/h: logistic_condition = {first_signal: {type: item, name: chemical-plant}, comparator: "<", constant: $limit}
+  p = Assembler<entity=$m, recipe=pipe> @(5, 28)
+  a = Assembler<entity=$m, recipe=chemical-plant> @(5, 32)
+  c = Provider @(5, 35)
+  port i0: in iron-plate @(0, 0, w)
+  port i1: in iron-gear-wheel @(0, 3, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port i7: in iron-stick @(0, 21, w)
+  port i8: in copper-cable @(0, 24, w)
+  port o0: out iron-plate @(9, 0, e)
+  port o1: out iron-gear-wheel @(9, 3, e)
+  port o2: out electronic-circuit @(9, 6, e)
+  port o3: out steel-plate @(9, 9, e)
+  port o4: out copper-plate @(9, 12, e)
+  port o5: out advanced-circuit @(9, 15, e)
+  port o6: out stone-brick @(9, 18, e)
+  port o7: out iron-stick @(9, 21, e)
+  port o8: out copper-cable @(9, 24, e)
+  net t0: i0 -> o0, p.feed rate=0.08333/s
+  net t1: i1 -> o1, a.feed rate=0.08333/s
+  net t2: i2 -> o2, a.feed rate=0.08333/s
+  net t3: i3 -> o3, a.feed rate=0.08333/s
+  net t4: i4 -> o4
+  net t5: i5 -> o5
+  net t6: i6 -> o6
+  net t7: i7 -> o7
+  net t8: i8 -> o8
+  net mid: p.take -> a.feed rate=0.08333/s
+  net made: a.take -> c.fill rate=0.01667/s
+}
+
+module BigPole<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2, limit = 30> box (0, 0) (9, 35) {
+  o = Literal<file="ents/works_bigpole.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  set o/h: connect_to_logistic_network = true
+  set o/h: logistic_condition = {first_signal: {type: item, name: big-electric-pole}, comparator: "<", constant: $limit}
+  a = Assembler<entity=$m, recipe=big-electric-pole> @(5, 32)
+  c = Provider @(5, 35)
+  port i0: in iron-plate @(0, 0, w)
+  port i1: in iron-gear-wheel @(0, 3, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port i7: in iron-stick @(0, 21, w)
+  port i8: in copper-cable @(0, 24, w)
+  port o0: out iron-plate @(9, 0, e)
+  port o1: out iron-gear-wheel @(9, 3, e)
+  port o2: out electronic-circuit @(9, 6, e)
+  port o3: out steel-plate @(9, 9, e)
+  port o4: out copper-plate @(9, 12, e)
+  port o5: out advanced-circuit @(9, 15, e)
+  port o6: out stone-brick @(9, 18, e)
+  port o7: out iron-stick @(9, 21, e)
+  port o8: out copper-cable @(9, 24, e)
+  net t0: i0 -> o0
+  net t1: i1 -> o1
+  net t2: i2 -> o2
+  net t3: i3 -> o3, a.feed rate=0.25/s
+  net t4: i4 -> o4
+  net t5: i5 -> o5
+  net t6: i6 -> o6
+  net t7: i7 -> o7, a.feed rate=0.4/s
+  net t8: i8 -> o8, a.feed rate=0.2/s
+  net made: a.take -> c.fill rate=0.05/s
+}
+
+module MediumPole<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2, limit = 100> box (0, 0) (9, 35) {
+  o = Literal<file="ents/works_mediumpole.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  set o/h: connect_to_logistic_network = true
+  set o/h: logistic_condition = {first_signal: {type: item, name: medium-electric-pole}, comparator: "<", constant: $limit}
+  a = Assembler<entity=$m, recipe=medium-electric-pole> @(5, 32)
+  c = Provider @(5, 35)
+  port i0: in iron-plate @(0, 0, w)
+  port i1: in iron-gear-wheel @(0, 3, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port i7: in iron-stick @(0, 21, w)
+  port i8: in copper-cable @(0, 24, w)
+  port o0: out iron-plate @(9, 0, e)
+  port o1: out iron-gear-wheel @(9, 3, e)
+  port o2: out electronic-circuit @(9, 6, e)
+  port o3: out steel-plate @(9, 9, e)
+  port o4: out copper-plate @(9, 12, e)
+  port o5: out advanced-circuit @(9, 15, e)
+  port o6: out stone-brick @(9, 18, e)
+  port o7: out iron-stick @(9, 21, e)
+  port o8: out copper-cable @(9, 24, e)
+  net t0: i0 -> o0
+  net t1: i1 -> o1
+  net t2: i2 -> o2
+  net t3: i3 -> o3, a.feed rate=0.3333/s
+  net t4: i4 -> o4
+  net t5: i5 -> o5
+  net t6: i6 -> o6
+  net t7: i7 -> o7, a.feed rate=0.6667/s
+  net t8: i8 -> o8, a.feed rate=0.3333/s
+  net made: a.take -> c.fill rate=0.1667/s
+}
+
+module Furnace<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2, limit = 40> box (0, 0) (9, 35) {
+  o = Literal<file="ents/works_furnace.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  set o/h: connect_to_logistic_network = true
+  set o/h: logistic_condition = {first_signal: {type: item, name: steel-furnace}, comparator: "<", constant: $limit}
+  a = Assembler<entity=$m, recipe=steel-furnace> @(5, 32)
+  c = Provider @(5, 35)
+  port i0: in iron-plate @(0, 0, w)
+  port i1: in iron-gear-wheel @(0, 3, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port i7: in iron-stick @(0, 21, w)
+  port i8: in copper-cable @(0, 24, w)
+  port o0: out iron-plate @(9, 0, e)
+  port o1: out iron-gear-wheel @(9, 3, e)
+  port o2: out electronic-circuit @(9, 6, e)
+  port o3: out steel-plate @(9, 9, e)
+  port o4: out copper-plate @(9, 12, e)
+  port o5: out advanced-circuit @(9, 15, e)
+  port o6: out stone-brick @(9, 18, e)
+  port o7: out iron-stick @(9, 21, e)
+  port o8: out copper-cable @(9, 24, e)
+  net t0: i0 -> o0
+  net t1: i1 -> o1
+  net t2: i2 -> o2
+  net t3: i3 -> o3, a.feed rate=0.6/s
+  net t4: i4 -> o4
+  net t5: i5 -> o5
+  net t6: i6 -> o6, a.feed rate=1/s
+  net t7: i7 -> o7
+  net t8: i8 -> o8
+  net made: a.take -> c.fill rate=0.1/s
+}
+
+module Splitter<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2, limit = 40> box (0, 0) (9, 35) {
+  o = Literal<file="ents/works_splitter.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  set o/h: connect_to_logistic_network = true
+  set o/h: logistic_condition = {first_signal: {type: item, name: splitter}, comparator: "<", constant: $limit}
+  p = Assembler<entity=$m, recipe=transport-belt> @(5, 28)
+  a = Assembler<entity=$m, recipe=splitter> @(5, 32)
+  c = Provider @(5, 35)
+  port i0: in iron-plate @(0, 0, w)
+  port i1: in iron-gear-wheel @(0, 3, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port i7: in iron-stick @(0, 21, w)
+  port i8: in copper-cable @(0, 24, w)
+  port o0: out iron-plate @(9, 0, e)
+  port o1: out iron-gear-wheel @(9, 3, e)
+  port o2: out electronic-circuit @(9, 6, e)
+  port o3: out steel-plate @(9, 9, e)
+  port o4: out copper-plate @(9, 12, e)
+  port o5: out advanced-circuit @(9, 15, e)
+  port o6: out stone-brick @(9, 18, e)
+  port o7: out iron-stick @(9, 21, e)
+  port o8: out copper-cable @(9, 24, e)
+  net t0: i0 -> o0, p.feed rate=0.1667/s, a.feed rate=0.4167/s
+  net t1: i1 -> o1, p.feed rate=0.1667/s
+  net t2: i2 -> o2, a.feed rate=0.4167/s
+  net t3: i3 -> o3
+  net t4: i4 -> o4
+  net t5: i5 -> o5
+  net t6: i6 -> o6
+  net t7: i7 -> o7
+  net t8: i8 -> o8
+  net mid: p.take -> a.feed rate=0.3333/s
+  net made: a.take -> c.fill rate=0.08333/s
+}
+
+module Underground<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2, limit = 60> box (0, 0) (9, 35) {
+  o = Literal<file="ents/works_underground.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  set o/h: connect_to_logistic_network = true
+  set o/h: logistic_condition = {first_signal: {type: item, name: underground-belt}, comparator: "<", constant: $limit}
+  p = Assembler<entity=$m, recipe=transport-belt> @(5, 28)
+  a = Assembler<entity=$m, recipe=underground-belt> @(5, 32)
+  c = Provider @(5, 35)
+  port i0: in iron-plate @(0, 0, w)
+  port i1: in iron-gear-wheel @(0, 3, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port i7: in iron-stick @(0, 21, w)
+  port i8: in copper-cable @(0, 24, w)
+  port o0: out iron-plate @(9, 0, e)
+  port o1: out iron-gear-wheel @(9, 3, e)
+  port o2: out electronic-circuit @(9, 6, e)
+  port o3: out steel-plate @(9, 9, e)
+  port o4: out copper-plate @(9, 12, e)
+  port o5: out advanced-circuit @(9, 15, e)
+  port o6: out stone-brick @(9, 18, e)
+  port o7: out iron-stick @(9, 21, e)
+  port o8: out copper-cable @(9, 24, e)
+  net t0: i0 -> o0, p.feed rate=0.2083/s, a.feed rate=0.8333/s
+  net t1: i1 -> o1, p.feed rate=0.2083/s
+  net t2: i2 -> o2
+  net t3: i3 -> o3
+  net t4: i4 -> o4
+  net t5: i5 -> o5
+  net t6: i6 -> o6
+  net t7: i7 -> o7
+  net t8: i8 -> o8
+  net mid: p.take -> a.feed rate=0.4167/s
+  net made: a.take -> c.fill rate=0.1667/s
+}
+
+module FastInserter<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2, limit = 100> box (0, 0) (9, 35) {
+  o = Literal<file="ents/works_fastinserter.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  set o/h: connect_to_logistic_network = true
+  set o/h: logistic_condition = {first_signal: {type: item, name: fast-inserter}, comparator: "<", constant: $limit}
+  p = Assembler<entity=$m, recipe=inserter> @(5, 28)
+  a = Assembler<entity=$m, recipe=fast-inserter> @(5, 32)
+  c = Provider @(5, 35)
+  port i0: in iron-plate @(0, 0, w)
+  port i1: in iron-gear-wheel @(0, 3, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port i7: in iron-stick @(0, 21, w)
+  port i8: in copper-cable @(0, 24, w)
+  port o0: out iron-plate @(9, 0, e)
+  port o1: out iron-gear-wheel @(9, 3, e)
+  port o2: out electronic-circuit @(9, 6, e)
+  port o3: out steel-plate @(9, 9, e)
+  port o4: out copper-plate @(9, 12, e)
+  port o5: out advanced-circuit @(9, 15, e)
+  port o6: out stone-brick @(9, 18, e)
+  port o7: out iron-stick @(9, 21, e)
+  port o8: out copper-cable @(9, 24, e)
+  net t0: i0 -> o0, p.feed rate=0.25/s, a.feed rate=0.5/s
+  net t1: i1 -> o1, p.feed rate=0.25/s
+  net t2: i2 -> o2, p.feed rate=0.25/s, a.feed rate=0.5/s
+  net t3: i3 -> o3
+  net t4: i4 -> o4
+  net t5: i5 -> o5
+  net t6: i6 -> o6
+  net t7: i7 -> o7
+  net t8: i8 -> o8
+  net mid: p.take -> a.feed rate=0.25/s
+  net made: a.take -> c.fill rate=0.25/s
+}
+
+module Inserter<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2, limit = 150> box (0, 0) (9, 35) {
+  o = Literal<file="ents/works_inserter.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  set o/h: connect_to_logistic_network = true
+  set o/h: logistic_condition = {first_signal: {type: item, name: inserter}, comparator: "<", constant: $limit}
+  a = Assembler<entity=$m, recipe=inserter> @(5, 32)
+  c = Provider @(5, 35)
+  port i0: in iron-plate @(0, 0, w)
+  port i1: in iron-gear-wheel @(0, 3, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port i7: in iron-stick @(0, 21, w)
+  port i8: in copper-cable @(0, 24, w)
+  port o0: out iron-plate @(9, 0, e)
+  port o1: out iron-gear-wheel @(9, 3, e)
+  port o2: out electronic-circuit @(9, 6, e)
+  port o3: out steel-plate @(9, 9, e)
+  port o4: out copper-plate @(9, 12, e)
+  port o5: out advanced-circuit @(9, 15, e)
+  port o6: out stone-brick @(9, 18, e)
+  port o7: out iron-stick @(9, 21, e)
+  port o8: out copper-cable @(9, 24, e)
+  net t0: i0 -> o0, a.feed rate=0.5/s
+  net t1: i1 -> o1, a.feed rate=0.5/s
+  net t2: i2 -> o2, a.feed rate=0.5/s
+  net t3: i3 -> o3
+  net t4: i4 -> o4
+  net t5: i5 -> o5
+  net t6: i6 -> o6
+  net t7: i7 -> o7
+  net t8: i8 -> o8
+  net made: a.take -> c.fill rate=0.5/s
+}
+
+module Pipe<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2, limit = 300> box (0, 0) (9, 35) {
+  o = Literal<file="ents/works_pipe.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  set o/h: connect_to_logistic_network = true
+  set o/h: logistic_condition = {first_signal: {type: item, name: pipe}, comparator: "<", constant: $limit}
+  a = Assembler<entity=$m, recipe=pipe> @(5, 32)
+  c = Provider @(5, 35)
+  port i0: in iron-plate @(0, 0, w)
+  port i1: in iron-gear-wheel @(0, 3, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port i7: in iron-stick @(0, 21, w)
+  port i8: in copper-cable @(0, 24, w)
+  port o0: out iron-plate @(9, 0, e)
+  port o1: out iron-gear-wheel @(9, 3, e)
+  port o2: out electronic-circuit @(9, 6, e)
+  port o3: out steel-plate @(9, 9, e)
+  port o4: out copper-plate @(9, 12, e)
+  port o5: out advanced-circuit @(9, 15, e)
+  port o6: out stone-brick @(9, 18, e)
+  port o7: out iron-stick @(9, 21, e)
+  port o8: out copper-cable @(9, 24, e)
+  net t0: i0 -> o0, a.feed rate=1/s
+  net t1: i1 -> o1
+  net t2: i2 -> o2
+  net t3: i3 -> o3
+  net t4: i4 -> o4
+  net t5: i5 -> o5
+  net t6: i6 -> o6
+  net t7: i7 -> o7
+  net t8: i8 -> o8
+  net made: a.take -> c.fill rate=1/s
+}
+
+module FastBelt<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2, limit = 200> box (0, 0) (9, 35) {
+  o = Literal<file="ents/works_fastbelt.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  set o/h: connect_to_logistic_network = true
+  set o/h: logistic_condition = {first_signal: {type: item, name: fast-transport-belt}, comparator: "<", constant: $limit}
+  p = Assembler<entity=$m, recipe=transport-belt> @(5, 28)
+  a = Assembler<entity=$m, recipe=fast-transport-belt> @(5, 32)
+  c = Provider @(5, 35)
+  port i0: in iron-plate @(0, 0, w)
+  port i1: in iron-gear-wheel @(0, 3, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port i7: in iron-stick @(0, 21, w)
+  port i8: in copper-cable @(0, 24, w)
+  port o0: out iron-plate @(9, 0, e)
+  port o1: out iron-gear-wheel @(9, 3, e)
+  port o2: out electronic-circuit @(9, 6, e)
+  port o3: out steel-plate @(9, 9, e)
+  port o4: out copper-plate @(9, 12, e)
+  port o5: out advanced-circuit @(9, 15, e)
+  port o6: out stone-brick @(9, 18, e)
+  port o7: out iron-stick @(9, 21, e)
+  port o8: out copper-cable @(9, 24, e)
+  net t0: i0 -> o0, p.feed rate=0.1667/s
+  net t1: i1 -> o1, p.feed rate=0.1667/s, a.feed rate=1.667/s
+  net t2: i2 -> o2
+  net t3: i3 -> o3
+  net t4: i4 -> o4
+  net t5: i5 -> o5
+  net t6: i6 -> o6
+  net t7: i7 -> o7
+  net t8: i8 -> o8
+  net mid: p.take -> a.feed rate=0.3333/s
+  net made: a.take -> c.fill rate=0.3333/s
+}
+
+module Belt<belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, hand = fast-inserter, pole = medium-electric-pole, m = assembling-machine-2, limit = 600> box (0, 0) (9, 35) {
+  o = Literal<file="ents/works_belt.ent", belt=$belt, under=$under, split=$split, hand=$hand, pole=$pole> @(0, 0)
+  set o/h: connect_to_logistic_network = true
+  set o/h: logistic_condition = {first_signal: {type: item, name: transport-belt}, comparator: "<", constant: $limit}
+  a = Assembler<entity=$m, recipe=transport-belt> @(5, 32)
+  c = Provider @(5, 35)
+  port i0: in iron-plate @(0, 0, w)
+  port i1: in iron-gear-wheel @(0, 3, w)
+  port i2: in electronic-circuit @(0, 6, w)
+  port i3: in steel-plate @(0, 9, w)
+  port i4: in copper-plate @(0, 12, w)
+  port i5: in advanced-circuit @(0, 15, w)
+  port i6: in stone-brick @(0, 18, w)
+  port i7: in iron-stick @(0, 21, w)
+  port i8: in copper-cable @(0, 24, w)
+  port o0: out iron-plate @(9, 0, e)
+  port o1: out iron-gear-wheel @(9, 3, e)
+  port o2: out electronic-circuit @(9, 6, e)
+  port o3: out steel-plate @(9, 9, e)
+  port o4: out copper-plate @(9, 12, e)
+  port o5: out advanced-circuit @(9, 15, e)
+  port o6: out stone-brick @(9, 18, e)
+  port o7: out iron-stick @(9, 21, e)
+  port o8: out copper-cable @(9, 24, e)
+  net t0: i0 -> o0, a.feed rate=1/s
+  net t1: i1 -> o1, a.feed rate=1/s
+  net t2: i2 -> o2
+  net t3: i3 -> o3
+  net t4: i4 -> o4
+  net t5: i5 -> o5
+  net t6: i6 -> o6
+  net t7: i7 -> o7
+  net t8: i8 -> o8
+  net made: a.take -> c.fill rate=2/s
+}
+
+# The whole works of phase one, west to east. It grows at its east end: a further bench is one more instance there and nine nets.
+module Works box (0, 0) (239, 37) {
+  mines = Mines @(0, 0)
+  g1 = Gears1 @(16, 0)
+  g2 = Gears @(24, 0)
+  g3 = Gears @(32, 0)
+  g4 = Gears @(40, 0)
+  g5 = Gears @(48, 0)
+  g6 = Gears @(56, 0)
+  sticks = Sticks @(64, 0)
+  cable = Cable @(72, 0)
+  b0 = Roboport @(80, 0)
+  b1 = Assembler2 @(90, 0)
+  b2 = Drill @(100, 0)
+  b3 = Turret @(110, 0)
+  b4 = Rounds @(120, 0)
+  b5 = ChemicalPlant @(130, 0)
+  b6 = BigPole @(140, 0)
+  b7 = MediumPole @(150, 0)
+  b8 = Furnace @(160, 0)
+  b9 = Splitter @(170, 0)
+  b10 = Underground @(180, 0)
+  b11 = FastInserter @(190, 0)
+  b12 = Inserter @(200, 0)
+  b13 = Pipe @(210, 0)
+  b14 = FastBelt @(220, 0)
+  b15 = Belt @(230, 0)
+  port i0: in iron-plate @(0, 0, w)
+  port o0: out iron-plate @(239, 0, e)
+  port o1: out iron-gear-wheel @(239, 3, e)
+  port i2: in electronic-circuit @(0, 6, w)
+  port o2: out electronic-circuit @(239, 6, e)
+  port i3: in steel-plate @(0, 9, w)
+  port o3: out steel-plate @(239, 9, e)
+  port i4: in copper-plate @(0, 12, w)
+  port o4: out copper-plate @(239, 12, e)
+  port i5: in advanced-circuit @(0, 15, w)
+  port o5: out advanced-circuit @(239, 15, e)
+  port i6: in stone-brick @(0, 18, w)
+  port o6: out stone-brick @(239, 18, e)
+  port o7: out iron-stick @(239, 21, e)
+  port o8: out copper-cable @(239, 24, e)
+  port water: in water @(0, 29, w)
+  port coal: in coal @(0, 35, w)
+  port sulfur: in sulfur @(0, 37, w)
+  net w: water -> mines.water
+  net cl: coal -> mines.coal
+  net su: sulfur -> mines.sulfur
+  net n0_mines: i0 -> mines.i0
+  net n0_g1: mines.o0 -> g1.i0
+  net n0_g2: g1.o0 -> g2.i0
+  net n0_g3: g2.o0 -> g3.i0
+  net n0_g4: g3.o0 -> g4.i0
+  net n0_g5: g4.o0 -> g5.i0
+  net n0_g6: g5.o0 -> g6.i0
+  net n0_sticks: g6.o0 -> sticks.i0
+  net n0_cable: sticks.o0 -> cable.i0
+  net n0_b0: cable.o0 -> b0.i0
+  net n0_b1: b0.o0 -> b1.i0
+  net n0_b2: b1.o0 -> b2.i0
+  net n0_b3: b2.o0 -> b3.i0
+  net n0_b4: b3.o0 -> b4.i0
+  net n0_b5: b4.o0 -> b5.i0
+  net n0_b6: b5.o0 -> b6.i0
+  net n0_b7: b6.o0 -> b7.i0
+  net n0_b8: b7.o0 -> b8.i0
+  net n0_b9: b8.o0 -> b9.i0
+  net n0_b10: b9.o0 -> b10.i0
+  net n0_b11: b10.o0 -> b11.i0
+  net n0_b12: b11.o0 -> b12.i0
+  net n0_b13: b12.o0 -> b13.i0
+  net n0_b14: b13.o0 -> b14.i0
+  net n0_b15: b14.o0 -> b15.i0
+  net n0_end: b15.o0 -> o0
+  net n1_g2: g1.o1 -> g2.i1
+  net n1_g3: g2.o1 -> g3.i1
+  net n1_g4: g3.o1 -> g4.i1
+  net n1_g5: g4.o1 -> g5.i1
+  net n1_g6: g5.o1 -> g6.i1
+  net n1_sticks: g6.o1 -> sticks.i1
+  net n1_cable: sticks.o1 -> cable.i1
+  net n1_b0: cable.o1 -> b0.i1
+  net n1_b1: b0.o1 -> b1.i1
+  net n1_b2: b1.o1 -> b2.i1
+  net n1_b3: b2.o1 -> b3.i1
+  net n1_b4: b3.o1 -> b4.i1
+  net n1_b5: b4.o1 -> b5.i1
+  net n1_b6: b5.o1 -> b6.i1
+  net n1_b7: b6.o1 -> b7.i1
+  net n1_b8: b7.o1 -> b8.i1
+  net n1_b9: b8.o1 -> b9.i1
+  net n1_b10: b9.o1 -> b10.i1
+  net n1_b11: b10.o1 -> b11.i1
+  net n1_b12: b11.o1 -> b12.i1
+  net n1_b13: b12.o1 -> b13.i1
+  net n1_b14: b13.o1 -> b14.i1
+  net n1_b15: b14.o1 -> b15.i1
+  net n1_end: b15.o1 -> o1
+  net n2_mines: i2 -> mines.i2
+  net n2_g1: mines.o2 -> g1.i2
+  net n2_g2: g1.o2 -> g2.i2
+  net n2_g3: g2.o2 -> g3.i2
+  net n2_g4: g3.o2 -> g4.i2
+  net n2_g5: g4.o2 -> g5.i2
+  net n2_g6: g5.o2 -> g6.i2
+  net n2_sticks: g6.o2 -> sticks.i2
+  net n2_cable: sticks.o2 -> cable.i2
+  net n2_b0: cable.o2 -> b0.i2
+  net n2_b1: b0.o2 -> b1.i2
+  net n2_b2: b1.o2 -> b2.i2
+  net n2_b3: b2.o2 -> b3.i2
+  net n2_b4: b3.o2 -> b4.i2
+  net n2_b5: b4.o2 -> b5.i2
+  net n2_b6: b5.o2 -> b6.i2
+  net n2_b7: b6.o2 -> b7.i2
+  net n2_b8: b7.o2 -> b8.i2
+  net n2_b9: b8.o2 -> b9.i2
+  net n2_b10: b9.o2 -> b10.i2
+  net n2_b11: b10.o2 -> b11.i2
+  net n2_b12: b11.o2 -> b12.i2
+  net n2_b13: b12.o2 -> b13.i2
+  net n2_b14: b13.o2 -> b14.i2
+  net n2_b15: b14.o2 -> b15.i2
+  net n2_end: b15.o2 -> o2
+  net n3_mines: i3 -> mines.i3
+  net n3_g1: mines.o3 -> g1.i3
+  net n3_g2: g1.o3 -> g2.i3
+  net n3_g3: g2.o3 -> g3.i3
+  net n3_g4: g3.o3 -> g4.i3
+  net n3_g5: g4.o3 -> g5.i3
+  net n3_g6: g5.o3 -> g6.i3
+  net n3_sticks: g6.o3 -> sticks.i3
+  net n3_cable: sticks.o3 -> cable.i3
+  net n3_b0: cable.o3 -> b0.i3
+  net n3_b1: b0.o3 -> b1.i3
+  net n3_b2: b1.o3 -> b2.i3
+  net n3_b3: b2.o3 -> b3.i3
+  net n3_b4: b3.o3 -> b4.i3
+  net n3_b5: b4.o3 -> b5.i3
+  net n3_b6: b5.o3 -> b6.i3
+  net n3_b7: b6.o3 -> b7.i3
+  net n3_b8: b7.o3 -> b8.i3
+  net n3_b9: b8.o3 -> b9.i3
+  net n3_b10: b9.o3 -> b10.i3
+  net n3_b11: b10.o3 -> b11.i3
+  net n3_b12: b11.o3 -> b12.i3
+  net n3_b13: b12.o3 -> b13.i3
+  net n3_b14: b13.o3 -> b14.i3
+  net n3_b15: b14.o3 -> b15.i3
+  net n3_end: b15.o3 -> o3
+  net n4_mines: i4 -> mines.i4
+  net n4_g1: mines.o4 -> g1.i4
+  net n4_g2: g1.o4 -> g2.i4
+  net n4_g3: g2.o4 -> g3.i4
+  net n4_g4: g3.o4 -> g4.i4
+  net n4_g5: g4.o4 -> g5.i4
+  net n4_g6: g5.o4 -> g6.i4
+  net n4_sticks: g6.o4 -> sticks.i4
+  net n4_cable: sticks.o4 -> cable.i4
+  net n4_b0: cable.o4 -> b0.i4
+  net n4_b1: b0.o4 -> b1.i4
+  net n4_b2: b1.o4 -> b2.i4
+  net n4_b3: b2.o4 -> b3.i4
+  net n4_b4: b3.o4 -> b4.i4
+  net n4_b5: b4.o4 -> b5.i4
+  net n4_b6: b5.o4 -> b6.i4
+  net n4_b7: b6.o4 -> b7.i4
+  net n4_b8: b7.o4 -> b8.i4
+  net n4_b9: b8.o4 -> b9.i4
+  net n4_b10: b9.o4 -> b10.i4
+  net n4_b11: b10.o4 -> b11.i4
+  net n4_b12: b11.o4 -> b12.i4
+  net n4_b13: b12.o4 -> b13.i4
+  net n4_b14: b13.o4 -> b14.i4
+  net n4_b15: b14.o4 -> b15.i4
+  net n4_end: b15.o4 -> o4
+  net n5_mines: i5 -> mines.i5
+  net n5_g1: mines.o5 -> g1.i5
+  net n5_g2: g1.o5 -> g2.i5
+  net n5_g3: g2.o5 -> g3.i5
+  net n5_g4: g3.o5 -> g4.i5
+  net n5_g5: g4.o5 -> g5.i5
+  net n5_g6: g5.o5 -> g6.i5
+  net n5_sticks: g6.o5 -> sticks.i5
+  net n5_cable: sticks.o5 -> cable.i5
+  net n5_b0: cable.o5 -> b0.i5
+  net n5_b1: b0.o5 -> b1.i5
+  net n5_b2: b1.o5 -> b2.i5
+  net n5_b3: b2.o5 -> b3.i5
+  net n5_b4: b3.o5 -> b4.i5
+  net n5_b5: b4.o5 -> b5.i5
+  net n5_b6: b5.o5 -> b6.i5
+  net n5_b7: b6.o5 -> b7.i5
+  net n5_b8: b7.o5 -> b8.i5
+  net n5_b9: b8.o5 -> b9.i5
+  net n5_b10: b9.o5 -> b10.i5
+  net n5_b11: b10.o5 -> b11.i5
+  net n5_b12: b11.o5 -> b12.i5
+  net n5_b13: b12.o5 -> b13.i5
+  net n5_b14: b13.o5 -> b14.i5
+  net n5_b15: b14.o5 -> b15.i5
+  net n5_end: b15.o5 -> o5
+  net n6_mines: i6 -> mines.i6
+  net n6_g1: mines.o6 -> g1.i6
+  net n6_g2: g1.o6 -> g2.i6
+  net n6_g3: g2.o6 -> g3.i6
+  net n6_g4: g3.o6 -> g4.i6
+  net n6_g5: g4.o6 -> g5.i6
+  net n6_g6: g5.o6 -> g6.i6
+  net n6_sticks: g6.o6 -> sticks.i6
+  net n6_cable: sticks.o6 -> cable.i6
+  net n6_b0: cable.o6 -> b0.i6
+  net n6_b1: b0.o6 -> b1.i6
+  net n6_b2: b1.o6 -> b2.i6
+  net n6_b3: b2.o6 -> b3.i6
+  net n6_b4: b3.o6 -> b4.i6
+  net n6_b5: b4.o6 -> b5.i6
+  net n6_b6: b5.o6 -> b6.i6
+  net n6_b7: b6.o6 -> b7.i6
+  net n6_b8: b7.o6 -> b8.i6
+  net n6_b9: b8.o6 -> b9.i6
+  net n6_b10: b9.o6 -> b10.i6
+  net n6_b11: b10.o6 -> b11.i6
+  net n6_b12: b11.o6 -> b12.i6
+  net n6_b13: b12.o6 -> b13.i6
+  net n6_b14: b13.o6 -> b14.i6
+  net n6_b15: b14.o6 -> b15.i6
+  net n6_end: b15.o6 -> o6
+  net n7_cable: sticks.o7 -> cable.i7
+  net n7_b0: cable.o7 -> b0.i7
+  net n7_b1: b0.o7 -> b1.i7
+  net n7_b2: b1.o7 -> b2.i7
+  net n7_b3: b2.o7 -> b3.i7
+  net n7_b4: b3.o7 -> b4.i7
+  net n7_b5: b4.o7 -> b5.i7
+  net n7_b6: b5.o7 -> b6.i7
+  net n7_b7: b6.o7 -> b7.i7
+  net n7_b8: b7.o7 -> b8.i7
+  net n7_b9: b8.o7 -> b9.i7
+  net n7_b10: b9.o7 -> b10.i7
+  net n7_b11: b10.o7 -> b11.i7
+  net n7_b12: b11.o7 -> b12.i7
+  net n7_b13: b12.o7 -> b13.i7
+  net n7_b14: b13.o7 -> b14.i7
+  net n7_b15: b14.o7 -> b15.i7
+  net n7_end: b15.o7 -> o7 rate=0.5/s
+  net n8_b0: cable.o8 -> b0.i8
+  net n8_b1: b0.o8 -> b1.i8
+  net n8_b2: b1.o8 -> b2.i8
+  net n8_b3: b2.o8 -> b3.i8
+  net n8_b4: b3.o8 -> b4.i8
+  net n8_b5: b4.o8 -> b5.i8
+  net n8_b6: b5.o8 -> b6.i8
+  net n8_b7: b6.o8 -> b7.i8
+  net n8_b8: b7.o8 -> b8.i8
+  net n8_b9: b8.o8 -> b9.i8
+  net n8_b10: b9.o8 -> b10.i8
+  net n8_b11: b10.o8 -> b11.i8
+  net n8_b12: b11.o8 -> b12.i8
+  net n8_b13: b12.o8 -> b13.i8
+  net n8_b14: b13.o8 -> b14.i8
+  net n8_b15: b14.o8 -> b15.i8
+  net n8_end: b15.o8 -> o8 rate=0.5/s
+}

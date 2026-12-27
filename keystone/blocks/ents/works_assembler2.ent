@@ -1,0 +1,179 @@
+$split 1,1 E
+$belt 2,1 S
+$under 2,2 S ug=in
+$under 2,4 S ug=out
+$under 2,5 S ug=in
+$under 2,7 S ug=out
+$under 2,8 S ug=in
+$under 2,10 S ug=out
+$under 2,11 S ug=in
+$under 2,13 S ug=out
+$under 2,14 S ug=in
+$under 2,16 S ug=out
+$under 2,17 S ug=in
+$under 2,19 S ug=out
+$under 2,20 S ug=in
+$under 2,22 S ug=out
+$under 2,23 S ug=in
+$under 2,25 S ug=out
+$belt 2,26 S
+$belt 2,27 S
+$hand 3,27 W
+$split 8,4 E
+$belt 9,4 S
+$under 9,5 S ug=in
+$under 9,7 S ug=out
+$under 9,8 S ug=in
+$under 9,10 S ug=out
+$under 9,11 S ug=in
+$under 9,13 S ug=out
+$under 9,14 S ug=in
+$under 9,16 S ug=out
+$under 9,17 S ug=in
+$under 9,19 S ug=out
+$under 9,20 S ug=in
+$under 9,22 S ug=out
+$under 9,23 S ug=in
+$under 9,25 S ug=out
+$belt 9,26 S
+$belt 9,27 S
+$belt 9,28 S
+$belt 9,29 S
+$belt 9,30 S
+$belt 9,31 S
+$belt 9,32 S
+long-handed-inserter 7,28 E
+long-handed-inserter 7,32 E
+$split 0,7 E
+$belt 1,7 S
+$under 1,8 S ug=in
+$under 1,10 S ug=out
+$under 1,11 S ug=in
+$under 1,13 S ug=out
+$under 1,14 S ug=in
+$under 1,16 S ug=out
+$under 1,17 S ug=in
+$under 1,19 S ug=out
+$under 1,20 S ug=in
+$under 1,22 S ug=out
+$under 1,23 S ug=in
+$under 1,25 S ug=out
+$belt 1,26 S
+$belt 1,27 S
+$belt 1,28 S
+$belt 1,29 S
+$belt 1,30 S
+$belt 1,31 S
+$belt 1,32 S
+long-handed-inserter 3,28 W
+long-handed-inserter 3,32 W
+$split 7,10 E
+$belt 8,10 S
+$under 8,11 S ug=in
+$under 8,13 S ug=out
+$under 8,14 S ug=in
+$under 8,16 S ug=out
+$under 8,17 S ug=in
+$under 8,19 S ug=out
+$under 8,20 S ug=in
+$under 8,22 S ug=out
+$under 8,23 S ug=in
+$under 8,25 S ug=out
+$belt 8,26 S
+$belt 8,27 S
+$belt 8,28 S
+$belt 8,29 S
+$belt 8,30 S
+$belt 8,31 S
+$hand 7,31 E
+$hand 5,30 N
+h: $hand 5,34 N
+$pole 0,30
+$pole 7,30
+$pole 7,35
+$belt 0,0 E
+$belt 2,0 E
+$belt 3,0 E
+$belt 4,0 E
+$belt 5,0 E
+$belt 6,0 E
+$belt 7,0 E
+$belt 8,0 E
+$belt 9,0 E
+$belt 0,3 E
+$belt 1,3 E
+$belt 2,3 E
+$belt 3,3 E
+$belt 4,3 E
+$belt 5,3 E
+$belt 6,3 E
+$belt 7,3 E
+$belt 9,3 E
+$belt 1,6 E
+$belt 2,6 E
+$belt 3,6 E
+$belt 4,6 E
+$belt 5,6 E
+$belt 6,6 E
+$belt 7,6 E
+$belt 8,6 E
+$belt 9,6 E
+$belt 0,9 E
+$belt 1,9 E
+$belt 2,9 E
+$belt 3,9 E
+$belt 4,9 E
+$belt 5,9 E
+$belt 6,9 E
+$belt 8,9 E
+$belt 9,9 E
+$belt 0,12 E
+$belt 1,12 E
+$belt 2,12 E
+$belt 3,12 E
+$belt 4,12 E
+$belt 5,12 E
+$belt 6,12 E
+$belt 7,12 E
+$belt 8,12 E
+$belt 9,12 E
+$belt 0,15 E
+$belt 1,15 E
+$belt 2,15 E
+$belt 3,15 E
+$belt 4,15 E
+$belt 5,15 E
+$belt 6,15 E
+$belt 7,15 E
+$belt 8,15 E
+$belt 9,15 E
+$belt 0,18 E
+$belt 1,18 E
+$belt 2,18 E
+$belt 3,18 E
+$belt 4,18 E
+$belt 5,18 E
+$belt 6,18 E
+$belt 7,18 E
+$belt 8,18 E
+$belt 9,18 E
+$belt 0,21 E
+$belt 1,21 E
+$belt 2,21 E
+$belt 3,21 E
+$belt 4,21 E
+$belt 5,21 E
+$belt 6,21 E
+$belt 7,21 E
+$belt 8,21 E
+$belt 9,21 E
+$belt 0,24 E
+$belt 1,24 E
+$belt 2,24 E
+$belt 3,24 E
+$belt 4,24 E
+$belt 5,24 E
+$belt 6,24 E
+$belt 7,24 E
+$belt 8,24 E
+$belt 9,24 E
