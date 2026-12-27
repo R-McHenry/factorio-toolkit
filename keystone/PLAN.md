@@ -94,6 +94,8 @@ Phase one, as built: iron 8 + 8 + 7 segments, steel 8 + 3, copper 8 + 4.
 | `blocks/mine.fk` `Mine<ore, n>` | drills either side of a belt, 2 ore a second a segment of 7 x 7; three strips of five (60 drills) fill a fast belt, one below the other | into `Plates<8>` 1,800 plates and into `Steel<8>` 360 steel a minute, drill-fed; as a strip runs out the output stays full till a fifth of the drills are dry, then falls evenly; extended while running, nothing standing touched |
 | `blocks/steam.fk` `Steam<n>` | boilers and engines, 18 MW a segment of 35 x 14, 4.5 coal a second; one pump does for twenty | 36 and 72 MW at full and half load; coal cut till dark, back in two minutes; hands burn coal themselves |
 | `blocks/works.fk` `Works`, `Bench<good>` | what the base builds itself of, each good to a stock limit in chests for the robots: ports, poles, mines, belts, hands, machines, drills, furnaces, pipes, turrets, rounds; 240 x 38 | all 17 at their limits in 34 minutes, 15 ports in six; at the rates of `SUPPLIES.md` all kept up, drawing 22 iron, 3.3 steel, 2.4 green and 1.6 red circuits a second; without red circuits only ports stop; a bench added while running, nothing standing touched |
+| `blocks/sulfur.fk` `Sulfur<n>` | sulfur from gas and water; 240 a minute a segment of 3 columns, 17 high, 7 to a fast belt | 240 and 720 at 1 and 3; full for ten minutes and back at once; extended while running, nothing standing touched |
+| `blocks/labs.fk` `Labs<n>` | labs in pairs on four belts, a lane to each of eight kinds; a further kind is only packs on an empty lane | 10 and 60 labs use 10 and 60 of three kinds a minute; a fourth kind added while running, full rate in six minutes; none holds more than two of a kind |
 
 Red circuits, as built: two cells in phase one, six in phase three. Two cells take 720 green and 720 plastic a minute; the 1,130 green of phase one has that in it, so one row of `Circuits` (1,440) does.
 
@@ -104,3 +106,7 @@ Gas has nothing to crack into, so gas standing full stops the refineries, and li
 When a supply is short the first user on the bus takes its belt whole and the last gets nothing; `Tap` cannot share out what is not there. So what must never stop (the works, that everything is mended and enlarged with) stands first on the bus, and science last. A block at half feed likewise stops from its far end.
 
 Power stands at the coal: the field at 393,-148 has 4.9M and the great lake forty tiles north of it. 72 MW burn 18 coal a second, 65,000 an hour. An electric coal mine stops in the dark and the plant then never starts again, so **the mine of the power plant hangs on a grid of its own**: two boilers and four engines beside it that carry its drills and nothing else (36 drills, 3.2 MW).
+
+Sulfur: one segment does for phase one, with 150 wanted.
+
+Labs have lanes for eight kinds and that is enough up to the planets. Four studies near the end take ten kinds at once and there are eleven in all. Those labs will be another block, of biolabs, which do more with each pack, laid beside these when Gleba has given them; it takes eleven kinds from the start, and packs that rot must be able to leave it. No more is spent on `Labs` for that.

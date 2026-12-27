@@ -1,0 +1,58 @@
+# The shared sulfur supply. A segment is 3 x 17: two chemical plants, 4 sulfur a second (240 a minute) from 60 gas and 60 water.
+# Segments stand in a row, each at the east end of the last; all ports are on the west edge and never move (rows):
+#   in  gas 0, water 2                          out  sulfur 8 (a fast belt: 7 segments fill it, 1,680 a minute)
+# The upper plants fill one lane of the out belt and the lower the other. Past 7 segments, stand another row.
+import ChemPlant from "machines.fk"
+
+module SulfurSeg box (0, 0) (2, 16) {
+  b = Literal<file="ents/sulfur_seg.ent"> @(0, 0)
+  u = ChemPlant<recipe=sulfur> @(1, 5)
+  d = ChemPlant<recipe=sulfur> @(1, 11, rot 2)
+  port ga_i: in petroleum-gas @(0, 0, w)
+  port ga_o: out petroleum-gas @(2, 0, e)
+  port gb_i: in petroleum-gas @(0, 16, w)
+  port gb_o: out petroleum-gas @(2, 16, e)
+  port wa_i: in water @(0, 2, w)
+  port wa_o: out water @(2, 2, e)
+  port wb_i: in water @(0, 14, w)
+  port wb_o: out water @(2, 14, e)
+  port s_i: in sulfur @(2, 8, e)
+  port s_o: out sulfur @(0, 8, w)
+  net ga: ga_i -> ga_o, u.in2
+  net gb: gb_i -> gb_o, d.in2
+  net wa: wa_i -> wa_o, u.in1
+  net wb: wb_i -> wb_o, d.in1
+  net s: s_i, u.take, d.take -> s_o
+}
+
+module SulfurHead box (0, 0) (2, 16) {
+  b = Literal<file="ents/sulfur_head.ent"> @(0, 0)
+  port gas: in petroleum-gas @(0, 0, w)
+  port ga_e: out petroleum-gas @(2, 0, e)
+  port gb_e: out petroleum-gas @(2, 16, e)
+  port water: in water @(0, 2, w)
+  port wa_e: out water @(2, 2, e)
+  port wb_e: out water @(2, 14, e)
+  port out: out sulfur @(0, 8, w)
+  port s_e: in sulfur @(2, 8, e)
+  net g: gas -> ga_e, gb_e
+  net w: water -> wa_e, wb_e
+  net s: s_e -> out
+}
+
+# n segments (2n plants, n at most 7). Growing is Sulfur<n+1> pasted at the same place.
+module Sulfur<n = 1> box (0, 0) (2 + 3 * $n, 16) {
+  head = SulfurHead @(0, 0)
+  row = Stack<cell=SulfurSeg, n=$n, along=ga_o> @(3, 0)
+  port gas: in petroleum-gas @(0, 0, w) rate=(60 * $n)/s
+  port water: in water @(0, 2, w) rate=(60 * $n)/s
+  port out: out sulfur @(0, 8, w) rate=(4 * $n)/s
+  net g: gas -> head.gas
+  net w: water -> head.water
+  net s: head.out -> out
+  net a: head.ga_e -> row[0].ga_i
+  net b: head.gb_e -> row[0].gb_i
+  net c: head.wa_e -> row[0].wa_i
+  net e: head.wb_e -> row[0].wb_i
+  net so: row[0].s_o -> head.s_e
+}

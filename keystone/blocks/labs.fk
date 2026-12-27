@@ -1,0 +1,45 @@
+# Labs on four belts of two packs each, a lane each: eight kinds. Every lab has a hand to every belt from the start, so a further
+# kind is only packs on a lane that stands: nothing in the block is added, moved or cut. A hand takes only what its lab wants,
+# and no lane carries two kinds, so no lab fills with one and starves of another. A segment is 6 x 9: two labs, two poles.
+#   in, west (row: left lane, right lane):   0: red, green    1: blue, military    7: production, utility    8: space, spare
+# A belt that is not fed stands empty. Packs run east. Growing is Labs<n+1> pasted at the same place.
+import Lab from "machines.fk"
+
+module LabPair<p1 = automation-science-pack, p2 = logistic-science-pack, p3 = chemical-science-pack, p4 = military-science-pack, p5 = production-science-pack, p6 = utility-science-pack, p7 = space-science-pack, p8 = metallurgic-science-pack> box (0, 0) (5, 8) {
+  c = Literal<file="ents/labs_pair.ent", belt=transport-belt> @(0, 0)
+  a = Lab<use=1/60> @(1, 4)
+  b = Lab<use=1/60> @(4, 4)
+  port p1_i, p2_i: in $p1 | $p2 @(0, 0, w)
+  port p1_o, p2_o: out $p1 | $p2 @(5, 0, e)
+  port p3_i, p4_i: in $p3 | $p4 @(0, 1, w)
+  port p3_o, p4_o: out $p3 | $p4 @(5, 1, e)
+  port p5_i, p6_i: in $p5 | $p6 @(0, 7, w)
+  port p5_o, p6_o: out $p5 | $p6 @(5, 7, e)
+  port p7_i, p8_i: in $p7 | $p8 @(0, 8, w)
+  port p7_o, p8_o: out $p7 | $p8 @(5, 8, e)
+  net p1: p1_i -> p1_o, a.feed, b.feed
+  net p2: p2_i -> p2_o, a.feed, b.feed
+  net p3: p3_i -> p3_o, a.feed, b.feed
+  net p4: p4_i -> p4_o, a.feed, b.feed
+  net p5: p5_i -> p5_o, a.feed, b.feed
+  net p6: p6_i -> p6_o, a.feed, b.feed
+  net p7: p7_i -> p7_o, a.feed, b.feed
+  net p8: p8_i -> p8_o, a.feed, b.feed
+}
+
+# n segments, 2n labs.
+module Labs<n = 1, p1 = automation-science-pack, p2 = logistic-science-pack, p3 = chemical-science-pack, p4 = military-science-pack, p5 = production-science-pack, p6 = utility-science-pack, p7 = space-science-pack, p8 = metallurgic-science-pack> box (0, 0) (6 * $n - 1, 8) {
+  row = Stack<cell=LabPair, p1=$p1, p2=$p2, p3=$p3, p4=$p4, p5=$p5, p6=$p6, p7=$p7, p8=$p8, n=$n, along=p1_o> @(0, 0)
+  port p1, p2: in $p1 | $p2 @(0, 0, w)
+  port p3, p4: in $p3 | $p4 @(0, 1, w)
+  port p5, p6: in $p5 | $p6 @(0, 7, w)
+  port p7, p8: in $p7 | $p8 @(0, 8, w)
+  net p1_: p1 -> row[0].p1_i
+  net p2_: p2 -> row[0].p2_i
+  net p3_: p3 -> row[0].p3_i
+  net p4_: p4 -> row[0].p4_i
+  net p5_: p5 -> row[0].p5_i
+  net p6_: p6 -> row[0].p6_i
+  net p7_: p7 -> row[0].p7_i
+  net p8_: p8 -> row[0].p8_i
+}

@@ -1,0 +1,37 @@
+# the west head of the sulfur supply (3 x 17): gas down column 0, water down column 2, both under what they cross
+pipe 0,0
+pipe 1,0
+pipe 2,0
+pipe 0,16
+pipe 1,16
+pipe 2,16
+pipe-to-ground 0,1 N
+pipe-to-ground 0,3 S
+pipe 0,4
+pipe 0,5
+pipe 0,6
+pipe-to-ground 0,7 N
+pipe-to-ground 0,9 S
+pipe 0,10
+pipe 0,11
+pipe 0,12
+pipe 0,13
+pipe 0,14
+pipe 0,15
+pipe 0,2
+pipe 1,2
+pipe 2,2
+pipe 2,3
+pipe 2,4
+pipe 2,5
+pipe 2,6
+pipe-to-ground 2,7 N
+pipe-to-ground 2,9 S
+pipe 2,10
+pipe 2,11
+pipe 2,12
+pipe 2,13
+pipe 2,14
+fast-transport-belt 0,8 W
+fast-transport-belt 1,8 W
+fast-transport-belt 2,8 W

@@ -1,0 +1,25 @@
+# one sulfur segment (3 x 17): gas rows 0 and 16, water rows 2 and 14, plants facing the middle, sulfur out west on row 8
+pipe 0,0
+pipe 1,0
+pipe 2,0
+pipe 0,2
+pipe 1,2
+pipe 2,2
+pipe 0,14
+pipe 1,14
+pipe 2,14
+pipe 0,16
+pipe 1,16
+pipe 2,16
+pipe-to-ground 2,1 N
+pipe-to-ground 2,3 S
+pipe 0,3
+pipe-to-ground 0,13 N
+pipe-to-ground 0,15 S
+pipe 2,13
+fast-transport-belt 0,8 W
+fast-transport-belt 1,8 W
+fast-transport-belt 2,8 W
+fast-inserter 1,7 N
+fast-inserter 1,9 S
+medium-electric-pole 2,7
