@@ -10,3 +10,5 @@
 - (ships) A paste over a standing platform clears settings the file does not hold (belt reading, pump conditions, turret targets), and lays a second tile ghost where one stands. `fk` has no paste of bare foundation.
 - Copper wires, robots: a layout pasted as ghosts over standing poles got fewer wires than the same layout pasted built; roboports stayed dead (Vulcanus yard; `bench/vulc_build_wires.txt`). A minimal case is being made.
 - A crater's cells are taken up to one cell too wide (it stands at any fraction of a cell): `check_ground` flags belts at (-274..-268,13) that stand in the game. Safe side; to be exact its cells would be measured at fractions of a cell.
+- **Mended: a pipe laid on an underground pipe's end** (the Aquilo power block's water net): when a pair ended on a machine's connection tile, a second machine whose connection is the same tile was joined there with a pipe on the same cell, and writing the layout stopped. `fk/router/search/fluid_route.py`, `tests/test_router_pipe_ends.py`.
+- A cryogenic plant's second fluid goes in at its third box (`fluid3`), not its second; the judge reports the leak when it is wrong.

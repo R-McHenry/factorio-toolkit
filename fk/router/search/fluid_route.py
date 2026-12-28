@@ -738,6 +738,7 @@ def _grow(w, net, groups, root, mode, reach, limit):
     (None, reason)."""
     placed = []
     pipes, ports = set(), {t for t, _h in groups[root]["ports"]}
+    taken = set()                    # every tile of ``placed``: a pair's end is no way in either
     heads = {}
     for grp in groups:
         for t, h in grp["ports"]:
@@ -761,13 +762,14 @@ def _grow(w, net, groups, root, mode, reach, limit):
         w.take(path, net)
         placed += path
         pipes |= {t for t, kind, _d in path if kind == PIPE}
+        taken |= {t for t, _kind, _d in path}
         joined.add(i)
         ports |= {t for t, _h in grp["ports"]}
-        ports -= pipes
+        ports -= taken
         for j in range(len(groups)):            # a pipe on another group's tile joins it too
             if j not in joined and any(t in pipes for t, _h in groups[j]["ports"]):
                 joined.add(j)
-                ports |= {t for t, _h in groups[j]["ports"]} - pipes
+                ports |= {t for t, _h in groups[j]["ports"]} - taken
     return placed, None
 
 

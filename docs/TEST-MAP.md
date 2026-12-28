@@ -8,8 +8,8 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 228 |
-| Tests | 2338 |
+| Test files | 229 |
+| Tests | 2339 |
 | Of them xfail | 1 |
 | Tests naming no id | 57 |
 | Promises in SPEC.md | 302 |
@@ -25,7 +25,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 3. Who decides what | 7 | 6 | 1 | 24 |
 | 4. Nets | 14 | 14 | 0 | 118 |
 | 5. Asks | 9 | 9 | 0 | 75 |
-| 6. Judging and the verdict | 12 | 12 | 0 | 137 |
+| 6. Judging and the verdict | 12 | 12 | 0 | 138 |
 | 7. What stands | 7 | 7 | 0 | 77 |
 | 8. Sharing a belt | 4 | 4 | 0 | 50 |
 | 9. Reuse | 6 | 6 | 0 | 45 |
@@ -138,7 +138,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | J3 | 13 | test_design_p29_seeds_add_net.py (1), test_judge_core.py (10), test_router_calls.py (1), test_router_p40_tier_floor.py (1) |
 | J4 | 3 | test_judge_core.py (1), test_router_calls.py (1), test_router_p44_named_tier.py (1) |
 | J5 | 13 | test_compile_context.py (6), test_compile_p26_promises.py (2), test_judge_core.py (3), test_judge_offnet.py (2) |
-| J6 | 5 | test_compile_context.py (3), test_design_elaborate.py (1), test_judge_core.py (1) |
+| J6 | 6 | test_compile_context.py (3), test_design_elaborate.py (1), test_judge_core.py (1), test_router_pipe_ends.py (1) |
 | J7 | 29 | test_design_elaborate.py (3), test_design_p29_seeds_add_net.py (1), test_design_stack.py (1), test_judge_bare_ports.py (1), test_judge_core.py (3), test_judge_p32_overdelivery.py (2), test_judge_p46_scope.py (4), test_judge_pass18_shared_end.py (2), test_merge_p39_kiss.py (2), test_merge_p39_merge.py (3), test_planner_p34_rate_plan.py (1), test_router_calls.py (1), test_router_p38_two_partners.py (1), test_router_p44_hierarchy.py (1), test_router_pass18_stone_reason.py (2), test_router_sushi_edge.py (1) |
 | J8 | 1 | test_sushi.py (1) |
 | J9 | 20 | test_judge_loose_pipe.py (4), test_judge_offnet.py (16) |
@@ -667,6 +667,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_router_pass25_pair_two_feeds.py | 4 | 0 | F1 H1 J1 P2 | F1 H1 N3 |
 | test_router_pass25_rider_rides.py | 2 | 0 | H1 H4 | H2 H4 S2 S3 |
 | test_router_pass25_uneven.py | 2 | 0 | C5 F1 | C5 F1 P2 |
+| test_router_pipe_ends.py | 1 | 0 | J6 | J6 |
 | test_router_port_cells.py | 2 | 0 | M17 | M17 |
 | test_router_splitter_port.py | 1 | 0 | M14 | M14 |
 | test_router_standing_renamed.py | 2 | 0 | S2 S4 | S2 S4 |
