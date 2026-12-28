@@ -213,6 +213,13 @@ No ground there takes them whole: works 110 x 66, yard 206 x 136. On the site th
 
 The home mines need not wait for all of it. A row of furnaces is changed for foundries where it stands closest to running short: iron first, the eastern trio falling fastest.
 
+**Half the yard, on its ground** (`fields/vulc_yard.fk`, 3,850 pieces with the works beside it, `bench/vulc_yard_*`; pasted at once over the running base). Over five hours of my run the packs held exactly 72 a minute, foundries 33 an hour, large drills at their limit, and nothing was without power. **It launched 13.4 rockets an hour for three hours, then 15.5 for two** when the ship asked for more packs and foundries at a time: 2,000 packs, 20 foundries, 20 drills and 500 calcite came up each half hour. Of the four goods in the table that is the packs, the foundries and the drills, and one rocket of calcite in the hour where phase two wants 27. So calcite asks for the second half, for which the ground is kept but not yet marked.
+
+- What binds is rocket fuel, 730 an hour out of seven refineries' heavy oil; an eighth should bring it to about fifteen rockets steadily.
+- **A silo serves what a ship asks in the order of the item list, so packs come last.** A ship asks for no more than the yard can send while it waits.
+- Red circuits, electric engines and small drills come from home; five hundred carrying robots serve the silos.
+- About seventy rockets of pieces, and ten of robots, to bring it here. Robots have not built it yet.
+
 ## Fulgora, and what comes home from it
 
 Scrap is one part in a hundred holmium, so sixty packs a minute want some 7,000 to 9,000 scrap, and everything else follows from that: four segments of the sorter, 24 large drills, two pack segments. **Joined end to end on flat ground there, under its lightning, it gave sixty packs a minute for three hours** (my run; the helper's two hours before it), and beside them **8,300 processing units and 4,100 structures an hour**. That is twice the units home needs and most of its structures; the first attempt threw them away.
