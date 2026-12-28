@@ -1,0 +1,54 @@
+# The pack chain of Gleba: fruit in, agricultural packs out, 45 a minute a segment (38 x 46). Segments stand side by side,
+# each 38 east of the last, and nothing standing is touched: fruit and water run through eastwards, packs and seeds
+# westwards, and everything else is a segment's own.
+#   in   yumako 0 (belt, west), jellynut 2 (an underground belt that comes up at x 2: the belt west of the block, or the neighbour's, goes in), water 22 (pipe, west)
+#   out  packs 18 (belt, west), seeds 9 (belt, west)
+# Rows: 0..3 fruit and bioflux | 5..7 chambers: yumako, bioflux, jellynut, nutrients | 9 seeds | 10..11 the nutrient loop, its
+# splitter taking the rot out | 13..15 spoilage store, the assembler that starts the loop, breeders E1 E2 E3, pack chamber |
+# 14, 17 the egg belt, which ends in the fire | 20 the rot, to the fire | 22 water | 23..26 turrets and their chests |
+# 34..44 the keeper: a branch of the loop, its own spoilage chest, assembler and breeder, panels and accumulators of its
+# own, a grid that touches no other.
+# What keeps it alive:
+#   every belt ends in the fire or in a hand that takes only spoilage;
+#   the nutrient belt is a loop and its splitter takes the rot out of it;
+#   an assembler makes nutrients of stored spoilage for the loop whenever the loop is bare;
+#   eggs: a decider lets the hand put one egg into a breeder only while it holds 30 nutrients and no egg, and into the pack
+#   chamber only while it holds bioflux and no egg, so that none lies in an idle machine;
+#   the keeper lives on the loop's surplus, or on its own spoilage when that stops, power cut or not, and its spare eggs
+#   go to the head of the egg belt.
+# Written by bench/gleb_gen.py (ents/gleb_chain.ent).
+import Duty from "stock.fk"
+
+module ChainSeg box (0, 0) (37, 45) {
+  b = Literal<file="ents/gleb_chain.ent"> @(0, 0)
+  clk = Duty<period=39600, on=9000> @(7, 33)          # the keeper's chest feeds its assembler 2.5 minutes in 11: a craft
+  tmr = Duty<period=36000, on=7200, out=signal-F> @(1, 16)    # the store starts the loop 2 minutes in 10
+  wire duty green: clk.enable -> dk.in
+  wire low red: branch -> dk.in
+  wire go0 red: dk.out -> kfeed
+  wire loop red: loop -> boot, e1a, e1b, e2a, e2b, e3a, e3b, db.in, dr.in, tap
+  wire full green: store -> dr.in
+  wire room green: dr.out -> rot
+  wire kept green: branch -> kboot
+  wire fruit green: fruit, seedbelt, tmr.enable -> relay, sfeed, db.in
+  wire one red: k -> kin
+  wire go4 red: db.out -> sfeed
+  wire egg1 red: e1 -> d1.in
+  wire go1 green: d1.out -> e1i
+  wire egg2 red: e2 -> d2.in
+  wire go2 green: d2.out -> e2i
+  wire egg3 red: e3 -> d3.in
+  wire go3 green: d3.out -> e3i
+  wire flux red: p -> dp.in
+  wire gop green: dp.out -> pi, pj
+  port yumako: in yumako @(0, 0, w) rate=2.1/s
+  port jelly: in jellynut @(2, 2, w) rate=1/s
+  port yumako_o: out yumako @(37, 0, e)
+  port jelly_o: out jellynut @(36, 2, e)
+  port seeds_i: in yumako-seed @(37, 9, e)
+  port seeds: out yumako-seed @(0, 9, w)
+  port packs_i: in agricultural-science-pack @(37, 18, e)
+  port packs: out agricultural-science-pack @(0, 18, w) rate=0.75/s
+  port water: in water @(0, 22, w) rate=23/s
+  port water_o: out water @(37, 22, e)
+}

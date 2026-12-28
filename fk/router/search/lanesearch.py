@@ -910,6 +910,32 @@ def _children(mv):
     return (mv[1],)
 
 
+def _from_ends(succ, carried, start, done):
+    """(state, the states it hands on to by its move and by carry hands) for ``start`` and
+    all below it that ``done`` does not hold, each after those it hands on to, so a caller sums a tree up from
+    its ends. No call per tile: a belt may be thousands long. States that form a loop come once each, the loop
+    cut where the walk closes it."""
+    def down(s):
+        mv = succ.get(s)
+        return [c for c in (_children(mv) if mv is not None else ()) if c is not None] \
+            + list(carried.get(s, ()))
+    if start in done:
+        return
+    seen, rows = {start}, down(start)
+    open_ = [(start, rows, iter(rows))]
+    while open_:
+        s, rows, left = open_[-1]
+        for c in left:
+            if c not in seen and c not in done:
+                seen.add(c)
+                more = down(c)
+                open_.append((c, more, iter(more)))
+                break
+        else:
+            open_.pop()
+            yield s, rows
+
+
 def _ids(sets):
     """{lane: set of ids} -> (L, R) ids, or None where a lane holds two."""
     out = []
@@ -1831,16 +1857,9 @@ class LaneTree:
         carried = self.carried()
 
         def below(s):
-            if s in desc:
-                return desc[s]
-            got, mv = {s}, self.succ.get(s)
-            if mv is not None:
-                for c in _children(mv):
-                    got |= below(c)
-            for c in carried.get(s, ()):       # what a carry hand takes on from here
-                got |= below(c)
-            desc[s] = got
-            return got
+            for q, down in _from_ends(self.succ, carried, s, desc):    # and past a carry hand
+                desc[q] = {q}.union(*(desc.get(c, ()) for c in down))
+            return desc[s]
         if self.any_reach:
             # a net `any` (``LaneJob.any_ids``): a driver joins wherever its items reach some
             # consumer, as the judge has it (``connect.Dealt``: each driver reaches one, each
@@ -3420,12 +3439,8 @@ def _carry_room(tree, job, skip=None):
     dem = {}
 
     def below(s):
-        if s not in dem:
-            dem[s] = 0.0                   # (a loop is no tree: counted once)
-            mv = tree.succ.get(s)
-            dem[s] = at.get(s, 0.0) + sum(below(c) for c in (_children(mv) if mv else ())
-                                          if c is not None) \
-                + sum(below(c) for c in carried.get(s, ()))
+        for q, down in _from_ends(tree.succ, carried, s, dem):  # (a loop is no tree: cut once)
+            dem[q] = at.get(q, 0.0) + sum(dem.get(c, 0.0) for c in down)
         return dem[s]
     room = {}
     todo = [(r, INF) for r, (_i, how) in tree.roots.items() if how[0] != "carry"]
@@ -5308,13 +5323,9 @@ def _ahead(tree, goals, over):
     desc, carried = {}, tree.carried()
 
     def below(s):
-        if s in desc:
-            return desc[s]
-        got, mv = set(), tree.succ.get(s)
-        for c in list(_children(mv) if mv is not None else ()) + list(carried.get(s, ())):
-            got |= {c} | below(c)
-        desc[s] = got
-        return got
+        for q, down in _from_ends(tree.succ, carried, s, desc):
+            desc[q] = set(down).union(*(desc.get(c, ()) for c in down))
+        return desc[s]
     return {s for s in tree.own() if below(s) & ends}, ends
 
 
