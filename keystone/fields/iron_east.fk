@@ -1,18 +1,19 @@
 # The first district on real ground: the eastern iron field at 542,-68 (10.8M), mined and smelted beside it. World cells:
 # paste at @0,0. Ground: keystone/fields/east.ground. Compiled by keystone/bench/iron_east_make.py.
 #   west edge, x 446:  coal in (4.3 a second), plates out on two fast belts, steel out on one
-#   x 456..511:        Plates<8>, Plates<8>, Steel<8> (30 ore a second each)
+#   x 456..511:        Plates<8>, Plates<8>, Steel<8> (30 ore a second each); the steel row's backstop 3 further west,
+#                      which stops its ore while its outlet is backed up (blocks/smelter.fk, SteelBackstop)
 #   x 519..578:        eight Mine strips in three chains, a chain to a row of furnaces; the game refuses the 32 drills over no ore
 #                      (nothing lost). The east end of a0 lies on a rock, which the robots clear as they build.
 # The strips' lattice (head column 519, rows from -96; a0 starts two segments further east, past a cliff) is the one bench/fields.py found best for this field.
 import Mine, MineW from "../blocks/mine.fk"
-import Plates, Steel from "../blocks/smelter.fk"
+import Plates, SteelBackstop from "../blocks/smelter.fk"
 
 box (446, -104) (579, -38)
 
 pa = Plates<n=8> @(456, -94)
 pb = Plates<n=8> @(456, -79)
-st = Steel<n=8> @(456, -64)
+st = SteelBackstop<n=8> @(456, -64)
 
 a0 = MineW<n=3> @(533, -97)
 a1 = Mine<n=6> @(519, -89)

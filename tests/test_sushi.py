@@ -366,12 +366,13 @@ class Circuits(unittest.TestCase):
     def test_J8_the_judge_reads_no_circuit(self):
         """J8: no name the judge's code uses (a module, an attribute, a variable) is a wire, a
         signal, a circuit or a condition: a limit, a condition or a signal never changes a
-        verdict."""
+        verdict. ``unwired`` alone looks whether a wire is there (J12), a warning; that it
+        changes no verdict is ``tests/test_judge_unwired.py``."""
         import ast
         import fk.judge as judge
         root = os.path.dirname(judge.__file__)
         for name in sorted(os.listdir(root)):
-            if not name.endswith(".py"):
+            if not name.endswith(".py") or name == "unwired.py":
                 continue
             with open(os.path.join(root, name), encoding="utf-8") as f:
                 tree = ast.parse(f.read())
@@ -383,7 +384,7 @@ class Circuits(unittest.TestCase):
                     names.add(node.attr)
                 elif isinstance(node, (ast.Import, ast.ImportFrom)):
                     names |= {a.name for a in node.names} | {getattr(node, "module", "") or ""}
-            for n in names:
+            for n in names - ({"unwired", "unwiredmod"} if name == "calls.py" else set()):
                 for word in ("circuit", "signal", "wire", "control", "condition"):
                     self.assertNotIn(word, n.lower(), f"{name} uses {n}")
 

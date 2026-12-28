@@ -340,6 +340,7 @@ Rails are left out.
   can come to, and what stands next to that), never the rest of the layout, and gives what the
   whole layout gives.
 - **J8.** The judge reads no circuit. A limit, a condition or a signal never changes a verdict.
+  It says only whether a wire of the design is in the layout (J12).
 - **J9.** The judge reads belts through nets, so a belt no net reaches is not checked, and the
   judge says so. A belt of the design's own (transport belt, underground or splitter, M27) is on
   a net when items one of the nets puts on can come to it by the lane physics (F1), from any
@@ -367,6 +368,9 @@ Rails are left out.
 - **J11.** A hand of the design's own with nothing standing where it takes or puts down is in no
   net's reading. The judge names all such hands in one warning, `bare-hand`, with their cells; it
   may be meant (overboard, into lava) and is not counted. Hands behind ports (J10) are not read.
+- **J12.** A circuit wire of the design with an end that no wire of its colour in the layout
+  reaches is named in one warning, `unwired`. The judge asks only whether the wire is there: a
+  layout judged before its wires are placed (Y9) has the warning and the same verdict.
 
 ## 7. What stands
 

@@ -3,12 +3,12 @@
 #   mine      x 456..507: six strips in two chains, their ore leaving east (strips turned, rot 2). Chain a (y -228..-208),
 #             53 drills; chain b (y -207..-187), the 60 drills of most ore of its 67, for a belt carries 30 a second.
 #   split     at (511,-206) a splitter that fills the steel row first; the plates take what it cannot.
-#   smelters  x 520..575: Steel<8> (y -231..-211, 30 ore a second, 360 steel a minute) and under it Plates<6> (y -209..-197, 22.5 ore a second, 1,350 plates a minute).
+#   smelters  x 520..575: Steel<8> (its backstop from x 517) (y -231..-211, 30 ore a second, 360 steel a minute) and under it Plates<6> (y -209..-197, 22.5 ore a second, 1,350 plates a minute).
 #             The field gives 56 ore a second at first and some 38 after ten hours: one steel row stays full that long (to
 #             some 19 hours), a second would not for an hour; the plates get 22.5 ore a second for the first hour and 8 after ten.
 #   north edge y -236: coal in at x 510 (3 a second), steel out at x 512, plates out at x 514, a fast belt each.
 import MineHead, MineHeadW, MineSegPart from "../blocks/mine.fk"
-import Plates, Steel from "../blocks/smelter.fk"
+import Plates, SteelBackstop from "../blocks/smelter.fk"
 
 # one splitter: the north way first
 module OreSplit box (0, 0) (0, 1) {
@@ -22,7 +22,7 @@ module OreSplit box (0, 0) (0, 1) {
 
 box (452, -236) (578, -182)
 
-st = Steel<n=8> @(520, -231)
+st = SteelBackstop<n=8> @(520, -231)
 pa = Plates<n=6> @(520, -209)
 split = OreSplit @(511, -206)
 

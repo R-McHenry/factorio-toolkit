@@ -1,5 +1,5 @@
 """Compile the second eastern iron district on its real ground.
-    python3.12 keystone/bench/iron_east2_make.py        -> .game/mod/iron-east2.fkp
+    python3.12 keystone/bench/iron_east2_make.py [OLD.fkp]   -> .game/mod/iron-east2.fkp  (OLD: what stands, to change over with fewest cells)
 Nothing is laid on water or a cliff, or on another's cells (phase one, the nuclear piece, the western copper); belts and
 furnaces keep off rocks too (the robots clear the rocks under the drills). Every drill has ore under it (check_ground)."""
 import os, sys, time
@@ -24,13 +24,25 @@ say("elaborated", len(d.findings), "findings")
 start = standing_layout(d)
 both = [(k, c) for k, e in start.entities.items() for c in start.cells(cat, e) if c in hard | others]
 say("pieces of the design on water, cliffs or others:", both[:10] or "none")
-r = route(d, start, t, options=Options(keep_off=off, effort=Scoped(default=Effort(lanes=True, ground=True, tier="fast-transport-belt"))))
+opts = Options(keep_off=off, effort=Scoped(default=Effort(lanes=True, ground=True, tier="fast-transport-belt")))
+old = sys.argv[1] if len(sys.argv) > 1 else None      # a layout that stands: grow from it, moving as little as can be
+plan = None
+if old:
+    cat0 = Catalog.load()
+    mine = {c for e in start.entities.values() for c in start.cells(cat0, e)}       # the design's own pieces
+    stood = standing_layout(d, old)
+    under = [k for k, e in stood.entities.items() if k not in start.entities and set(stood.cells(cat0, e)) & mine]
+    stood = stood.with_entities(remove=under)      # routes of the old file that now lie under a piece of the design
+    plan = plan_routes(d, stood, t, options=opts); start = plan.layout
+r = route(d, start, t, options=opts, plan=plan)
 say("routed")
 j = judge(d, r.layout, t, routed=r)
 for x in (*d.findings, *j.findings):
     if x.code != "unmated": print("  ", "warn" if x.warning else "ERR", x.code, x.where, x.msg[:300])
 say("verdict", "complete" if j.verdict.complete else j.verdict)
-layout = r.layout
+wired = place_wires(d, r.layout, keep_off=off)      # the steel row's backstop: sensor to gate
+for x in wired.findings: print("   wire", x.code, x.msg[:300])
+layout = wired.layout
 poles = [k for k, e in layout.entities.items() if e.name.endswith("electric-pole")]
 cover = place_poles(layout, pole="medium-electric-pole", standing=poles, keep_off=off)
 for x in cover.findings[:20]: print("   cover", x.code, x.msg[:300])

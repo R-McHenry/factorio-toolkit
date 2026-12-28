@@ -8,12 +8,12 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 226 |
-| Tests | 2334 |
+| Test files | 227 |
+| Tests | 2335 |
 | Of them xfail | 1 |
 | Tests naming no id | 57 |
-| Promises in SPEC.md | 301 |
-| Promises a test names | 288 |
+| Promises in SPEC.md | 302 |
+| Promises a test names | 289 |
 | Promises no test names | 13 |
 
 ## By part
@@ -25,7 +25,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 3. Who decides what | 7 | 6 | 1 | 24 |
 | 4. Nets | 14 | 14 | 0 | 118 |
 | 5. Asks | 9 | 9 | 0 | 75 |
-| 6. Judging and the verdict | 11 | 11 | 0 | 136 |
+| 6. Judging and the verdict | 12 | 12 | 0 | 137 |
 | 7. What stands | 7 | 7 | 0 | 74 |
 | 8. Sharing a belt | 4 | 4 | 0 | 50 |
 | 9. Reuse | 6 | 6 | 0 | 45 |
@@ -144,6 +144,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | J9 | 20 | test_judge_loose_pipe.py (4), test_judge_offnet.py (16) |
 | J10 | 4 | test_judge_ports.py (4) |
 | J11 | 3 | test_judge_hands.py (3) |
+| J12 | 2 | test_judge_unwired.py (1), test_sushi.py (1) |
 
 ### 7. What stands
 
@@ -557,6 +558,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_judge_pass24_quick.py | 5 | 0 | A4 | A4 J1 |
 | test_judge_pass24_split_share.py | 3 | 0 | A2 A4 F1 P1 | A4 F1 J1 |
 | test_judge_ports.py | 10 | 0 | J1 J10 M17 M34 | J1 J10 M34 |
+| test_judge_unwired.py | 1 | 0 | J12 | J8 J12 |
 | test_lanes_graph.py | 25 | 0 | A4 A6 C5 F1 F2 | A4 C5 F1 |
 | test_lanes_physics.py | 36 | 0 | F1 F2 | F1 F2 |
 | test_lang_expr.py | 18 | 0 | G23 M4 M8 M9 M10 M11 | G23 M8 M9 M10 M11 |
@@ -681,7 +683,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_scripts_p50_imports.py | 2 | 0 | B18 | B18 |
 | test_scripts_p50_recipes.py | 19 | 0 | B9 B12 B13 G26 K19 | - |
 | test_server_state.py | 8 | 0 | K10 | - |
-| test_sushi.py | 27 | 0 | G14 J8 M32 M33 M34 M35 N7 N8 N9 N10 N11 N12 N13 | J8 M32 M33 M34 M35 N7 N8 N9 N10 N11 N12 N13 |
+| test_sushi.py | 27 | 0 | G14 J8 J12 M32 M33 M34 M35 N7 N8 N9 N10 N11 N12 N13 | J8 M32 M33 M34 M35 N7 N8 N9 N10 N11 N12 N13 |
 | test_terrain_p26.py | 17 | 0 | G1 Z1 Z2 Z3 Z4 Z5 | Z1 Z2 Z3 Z4 |
 | test_terrain_p29_cliffs.py | 9 | 0 | B18 G1 Z1 Z2 | B18 G1 Z1 Z2 |
 | test_test_map.py | 2 | 0 | D2 | D2 |

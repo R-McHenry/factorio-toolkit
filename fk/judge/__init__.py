@@ -14,7 +14,8 @@
 - ``table``      ``Judged``, its rows and the verdict (J5, O5)
 - ``calls``      ``judge``, ``judge_unit``, ``judge_net``, ``ends`` (B9, A8)
 
-Circuits are not part of the judge (Y11, J8): no verdict reads a wire, a signal or a condition.
+Circuits are not part of the judge (Y11, J8): no verdict reads a wire, a signal or a condition;
+``unwired`` warns of a wire of the design that the layout lacks (J12).
 """
 from .table import Judged, JudgeRow, JudgeNet, Verdict
 from .calls import judge, judge_unit, judge_net, ends
