@@ -213,12 +213,14 @@ No ground there takes them whole: works 110 x 66, yard 206 x 136. On the site th
 
 The home mines need not wait for all of it. A row of furnaces is changed for foundries where it stands closest to running short: iron first, the eastern trio falling fastest.
 
-**Half the yard, on its ground** (`fields/vulc_yard.fk`, 3,850 pieces with the works beside it, `bench/vulc_yard_*`; pasted at once over the running base). Over five hours of my run the packs held exactly 72 a minute, foundries 33 an hour, large drills at their limit, and nothing was without power. **It launched 13.4 rockets an hour for three hours, then 15.5 for two** when the ship asked for more packs and foundries at a time: 2,000 packs, 20 foundries, 20 drills and 500 calcite came up each half hour. Of the four goods in the table that is the packs, the foundries and the drills, and one rocket of calcite in the hour where phase two wants 27. So calcite asks for the second half, for which the ground is kept but not yet marked.
+**Half the yard, on its ground** (`fields/vulc_yard.fk`, 3,850 pieces with the works beside it, `bench/vulc_yard_*`; pasted at once over the running base). Over five hours of my run the packs held exactly 72 a minute, foundries 33 an hour, large drills at their limit, and nothing was without power. **It launched 13.4 rockets an hour for three hours, then 15.5 for two** when the ship asked for more packs and foundries at a time: 2,000 packs, 20 foundries, 20 drills and 500 calcite came up each half hour. Of the four goods in the table that is the packs, the foundries and the drills, and one rocket of calcite in the hour where phase two wants 27. **Perhaps no second half is needed:** once home has its foundries and drills their rockets fall away, and thirteen of calcite an hour are 108 a minute, about the need that is known (110; 225 is what phase two as built could melt). That is being tried before more is drawn; the ground is kept.
 
 - What binds is rocket fuel, 730 an hour out of seven refineries' heavy oil; an eighth should bring it to about fifteen rockets steadily.
 - **A silo serves what a ship asks in the order of the item list, so packs come last.** A ship asks for no more than the yard can send while it waits.
 - Red circuits, electric engines and small drills come from home; five hundred carrying robots serve the silos.
-- About seventy rockets of pieces, and ten of robots, to bring it here. Robots have not built it yet.
+- **Robots build it from what the ships bring** (`bench/vulc_build.plan`, the helper's run, from the running base; 102 rockets at 32 an hour): the works at minute 63, the first foundry at 65, the first silo standing at 198, the first rocket at 232, then some 17 rockets an hour. What sets the time is the freight, so the works fly first and make what the yard needs on the spot: its 10 foundries, its 12 large drills, and **both silos, for a silo weighs ten tonnes and no rocket lifts one**.
+- With an eighth refinery the parts made carry 17 rockets an hour; then processing units bind, for want of plastic.
+- The ship that waited overhead without guns was destroyed after 165 minutes. What stays over Vulcanus needs guns of its own.
 
 ## Fulgora, and what comes home from it
 
@@ -338,6 +340,17 @@ In the game the eastern twin gives what the drawn one gives (3,061 iron and 2,33
 
 The order of building follows from the same sum. The power plant (7,700 iron) and the iron district (23,300, with 1,540 green circuits and 1,380 steel) come first, with the iron trunks in yellow; that much the opening has to make out of the small fields by the kit. From then on three thousand plates a minute pay for the rest.
 
+## The ship to the edge
+
+**It gets there** (`blocks/edge_ship.fk`, `bench/edge_*`): the Aquilo ship with a new bow, five railguns level with its front and collectors between them, eight more gun turrets, 1,200 railgun rounds in the hold. Three copies at 30 km/s arrived after 55 minutes and one at 42 after 39, no tile lost; at 55 and 75 the ship was lost (the helper's flights).
+
+- **One railgun round breaks a huge rock, with no railgun study at all**; rockets do nothing to one. A flight uses about a thousand rounds and 260 huge rocks are on the way. Railguns also shoot the big ones: held to the huge ones, a flight wants 5,000 rockets, far more than the deck makes.
+- **Railguns are what is lost**: up to five a flight, put back at once out of the hold. So eleven are made, five to stand and six over. Set five rows ahead of the hull all died in four minutes.
+- The bow cannot be hung on a ship that stands. **So the Aquilo ship is built to this drawing from the first**, and only the railguns are added over Aquilo. It has not been flown on the way to Aquilo in this form.
+- The rounds are 240 rockets from home, the greatest freight of all. Steel and cable for making them on deck would be 27: not built, worth it.
+- The studies: railgun and fusion reactor 2,000 each, stellar discovery 1,000, quantum processor 500: 5,500 of ten kinds of pack and 2,000 military. The fusion reactor is asked for by the last study, not by the ship.
+- From Aquilo: 5,500 cryogenic packs and 1,100 quantum processors, for which some 7,900 lithium plates, 23,000 fluoroketone and 16,500 ice.
+
 ## The opening
 
 Everything phase one is built of hangs on 27 studies: some 2,000 red and 1,800 green packs and 350 blue, less what the kit knows. And the first true piece of the base, power and one furnace row of the iron district with a yellow trunk, wants some 25,000 iron all told, circuits and steel counted. So the opening has one task: **to reach that first row as soon as can be**, and nothing it builds has to last.
@@ -379,7 +392,7 @@ Home first, whole, then the arm. Two things I had not seen. Ports cannot be buil
 ## What I do not know yet
 
 - **Where the oil comes from.** Phase two asks for some 630 crude a second as built, half of it known need; a well starts near ten and sinks to two. Wells carry phase one. After that: coal made into oil (it wants Vulcanus's packs), modules that make more plastic of the same gas, or both.
-- **What the way from Aquilo to the edge asks of a ship.** The way to Aquilo is flown without a railgun (the Aquilo ship, above). Beyond it come huge rocks, and only railguns, made on Aquilo, break them: how many, on what power, and how much ammunition a flight to the edge uses is to be measured on a ship given its railguns.
+- **What Aquilo needs to make**: 5,500 cryogenic packs, 1,100 quantum processors and eleven railguns' worth of the rest (below, the ship to the edge). A base there is not sized or drawn.
 - **Purple and yellow packs at home, and phase two's metal cast in foundries**: summed up, not drawn on their ground.
 - **How it all joins in time.** Each piece has its own hour measured from its own start. No play has yet carried one piece's end into the next one's beginning, but for home into the arm.
 

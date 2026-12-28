@@ -3,7 +3,7 @@
 # drills, a calcite drill pair, a second steam head with turbines and a condenser, six pumpjacks. The one landing pad of
 # the planet is the start's, so the silo cells stand without a yard head: their nets come straight from the makers.
 # The second half goes east of x 180 and in the free ground at x 60..120, y 150..215 (not drawn).
-# Compiled by bench/vulc_yard_make.py.
+# Compiled by bench/vulc_yard_make.py (liquefaction: seven refineries and one).
 import Cast from "../blocks/vulcw_cast.fk"
 import Lds from "../blocks/vulcw_solid.fk"
 import Liquefy, Crack from "../blocks/vulcw_coal.fk"
@@ -42,6 +42,8 @@ proc = Processors<n=4> @(173, 165)
 lds = Lds<n=1> @(178, 114)
 silos = Stack<cell=SiloCell, n=2, along=f_o> @(101, 184)
 liqa = Liquefy<n=7> @(-36, 152)
+# the eighth refinery: a row holds seven (the coal lane), so it starts the second row
+liqb = Liquefy<n=1> @(22, 155)
 hc = Crack<n=4> @(-10, 186)
 lc = Crack<n=2, recipe=light-oil-cracking, from=light-oil, to=petroleum-gas> @(14, 186)
 plas = Plastic<n=1> @(13, 170)
@@ -64,16 +66,16 @@ port mcopper: in molten-copper @(-21, 146, n)
 port acid_src: in sulfuric-acid @(20, 59, w)
 port lava: in lava @(-84, 96, w)
 
-net co: coaly.out, coalz.out -> liqa.coal.l, plas.coal
+net co: coaly.out, coalz.out -> liqa.coal.l, liqb.coal.l, plas.coal
 net wa: cond2.out -> hc.water, lc.water
 net lv: lava -> cu2.lava, fe2.lava
-net ca: calc2.out -> cu2.calcite, fe2.calcite, head2.calcite, liqa.coal.r
+net ca: calc2.out -> cu2.calcite, fe2.calcite, head2.calcite, liqa.coal.r, liqb.coal.r
 net cf: calc3.out -> ch1.fill, ch2.fill, ch3.fill, ch4.fill
 net sa: cu2.stone -> voida.stone, voidb.stone
 net sb: fe2.stone -> voidc.stone
 net mc: mcopper, cu2.out -> cua.metal, cur.metal, lds.copper
 net mi: miron, fe2.out -> fe.metal, lds.iron
-net ac: acid_src, j0.out, j1.out, j2.out, j3.out, j4.out, j5.out -> head2.acid, liqa.acid, proc.acid
+net ac: acid_src, j0.out, j1.out, j2.out, j3.out, j4.out, j5.out -> head2.acid, liqa.acid, liqb.acid, proc.acid
 net st0: head2.s_o -> turb[0].s_i
 net st: turb[-1].s_o -> cond2.steam
 net c1: cua.out -> green.copper, green.copper2
@@ -82,7 +84,7 @@ net fe1: fe.out -> green.iron
 net gc: green.out -> red.green, proc.green
 net rc: red.out -> proc.red
 net pl: plas.out -> red.plastic, lds.plastic
-net hv: liqa.heavy -> hc.oil
+net hv: liqa.heavy, liqb.heavy -> hc.oil
 net lt: hc.out -> lc.oil, fuel.light, fuelb.light, fuelc.light
 net gs: lc.out -> plas.gas
 net ld: lds.out -> silos[0].ul_i.r

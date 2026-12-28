@@ -1,0 +1,4160 @@
+fkp 3 vulc_build_s2
+area box -512,-320,255,223
+cover +power
+cover +robots
+e +power/p42_pw_ medium-electric-pole 128,58 power=0
+e +power/p61_pw_ medium-electric-pole 109,-54 power=0
+e +power/b8 big-electric-pole 56,-9
+e +power/s2_232 medium-electric-pole -22,74
+e +power/s2_242 medium-electric-pole 167,94
+e +power/s2_457 medium-electric-pole 128,47
+e +power/s1_473 big-electric-pole 147,66
+e w_cub/row/2/b/16 medium-electric-pole -3,140
+e w_ref/row/0/e/22 medium-electric-pole 41,84
+e +power/w_B2082 big-electric-pole 47,126
+e +power/w_P2089 medium-electric-pole 100,-37
+e +power/w_M2114 medium-electric-pole -40,77
+e +power/w_M2115 medium-electric-pole -45,84
+e y_calc2/row/0/b/1 fast-transport-belt 165,81 W
+e y_calc2/row/0/b/2 fast-transport-belt 166,81 W
+e y_calc2/row/0/b/3 fast-transport-belt 167,81 W
+e y_calc2/row/0/b/4 fast-transport-belt 168,81 W
+e y_calc2/row/0/b/5 fast-transport-belt 169,81 W
+e y_calc2/row/0/b/6 fast-transport-belt 170,81 W
+e y_calc2/row/0/b/7 medium-electric-pole 170,80
+e y_calc2/row/0/n/m/m big-mining-drill 167,78 S resource=calcite
+e y_calc2/row/0/s/m/m big-mining-drill 167,84 resource=calcite
+e y_calc3/row/0/b/1 fast-transport-belt 172,81 W
+e y_calc3/row/0/b/2 fast-transport-belt 173,81 W
+e y_calc3/row/0/b/3 fast-transport-belt 174,81 W
+e y_calc3/row/0/b/4 fast-transport-belt 175,81 W
+e y_calc3/row/0/b/5 fast-transport-belt 176,81 W
+e y_calc3/row/0/b/6 fast-transport-belt 177,81 W
+e y_calc3/row/0/b/7 medium-electric-pole 177,80
+e y_calc3/row/0/n/m/m big-mining-drill 174,78 S resource=calcite
+e y_calc3/row/0/s/m/m big-mining-drill 174,84 resource=calcite
+e y_ch1/m/m passive-provider-chest 146,209
+e y_ch2/m/m passive-provider-chest 150,208
+e y_ch3/m/m passive-provider-chest 154,210
+e y_ch4/m/m passive-provider-chest 153,204
+e y_coaly/row/0/b/1 fast-transport-belt -58,70 W
+e y_coaly/row/0/b/2 fast-transport-belt -57,70 W
+e y_coaly/row/0/b/3 fast-transport-belt -56,70 W
+e y_coaly/row/0/b/4 fast-transport-belt -55,70 W
+e y_coaly/row/0/b/5 fast-transport-belt -54,70 W
+e y_coaly/row/0/b/6 fast-transport-belt -53,70 W
+e y_coaly/row/0/b/7 medium-electric-pole -53,69
+e y_coaly/row/0/n/m/m big-mining-drill -56,67 S resource=coal
+e y_coaly/row/0/s/m/m big-mining-drill -56,73 resource=coal
+e y_coaly/row/1/b/1 fast-transport-belt -52,70 W
+e y_coaly/row/1/b/2 fast-transport-belt -51,70 W
+e y_coaly/row/1/b/3 fast-transport-belt -50,70 W
+e y_coaly/row/1/b/4 fast-transport-belt -49,70 W
+e y_coaly/row/1/b/5 fast-transport-belt -48,70 W
+e y_coaly/row/1/b/6 fast-transport-belt -47,70 W
+e y_coaly/row/1/b/7 medium-electric-pole -47,69
+e y_coaly/row/1/n/m/m big-mining-drill -50,67 S resource=coal
+e y_coaly/row/1/s/m/m big-mining-drill -50,73 resource=coal
+e y_coalz/row/0/b/1 fast-transport-belt -42,96 W
+e y_coalz/row/0/b/2 fast-transport-belt -41,96 W
+e y_coalz/row/0/b/3 fast-transport-belt -40,96 W
+e y_coalz/row/0/b/4 fast-transport-belt -39,96 W
+e y_coalz/row/0/b/5 fast-transport-belt -38,96 W
+e y_coalz/row/0/b/6 fast-transport-belt -37,96 W
+e y_coalz/row/0/b/7 medium-electric-pole -37,95
+e y_coalz/row/0/n/m/m big-mining-drill -40,93 S resource=coal
+e y_coalz/row/0/s/m/m big-mining-drill -40,99 resource=coal
+e y_coalz/row/1/b/1 fast-transport-belt -36,96 W
+e y_coalz/row/1/b/2 fast-transport-belt -35,96 W
+e y_coalz/row/1/b/3 fast-transport-belt -34,96 W
+e y_coalz/row/1/b/4 fast-transport-belt -33,96 W
+e y_coalz/row/1/b/5 fast-transport-belt -32,96 W
+e y_coalz/row/1/b/6 fast-transport-belt -31,96 W
+e y_coalz/row/1/b/7 medium-electric-pole -31,95
+e y_coalz/row/1/n/m/m big-mining-drill -34,93 S resource=coal
+e y_coalz/row/1/s/m/m big-mining-drill -34,99 resource=coal
+e y_cond2/row/0/b/1 pipe 24,171
+e y_cond2/row/0/b/2 pipe 25,171
+e y_cond2/row/0/b/3 pipe 26,171
+e y_cond2/row/0/b/4 pipe 27,171
+e y_cond2/row/0/b/5 pipe 24,175
+e y_cond2/row/0/b/6 pipe 25,175
+e y_cond2/row/0/b/7 pipe 26,175
+e y_cond2/row/0/b/8 pipe 27,175
+e y_cond2/row/0/b/9 medium-electric-pole 27,173
+e y_cond2/row/0/p/m/m chemical-plant 25,173 recipe=steam-condensation
+e y_cu2/row/0/b/1 pipe 140,34
+e y_cu2/row/0/b/2 pipe 141,34
+e y_cu2/row/0/b/3 pipe 142,34
+e y_cu2/row/0/b/4 pipe 143,34
+e y_cu2/row/0/b/5 pipe 144,34
+e y_cu2/row/0/b/6 pipe 145,34
+e y_cu2/row/0/b/7 pipe 146,34
+e y_cu2/row/0/b/8 pipe 147,34
+e y_cu2/row/0/b/9 pipe-to-ground 140,35
+e y_cu2/row/0/b/10 fast-transport-belt 140,36 E
+e y_cu2/row/0/b/11 fast-transport-belt 141,36 E
+e y_cu2/row/0/b/12 fast-transport-belt 142,36 E
+e y_cu2/row/0/b/13 fast-transport-belt 143,36 E
+e y_cu2/row/0/b/14 fast-transport-belt 144,36 E
+e y_cu2/row/0/b/15 fast-transport-belt 145,36 E
+e y_cu2/row/0/b/16 fast-transport-belt 146,36 E
+e y_cu2/row/0/b/17 fast-transport-belt 147,36 E
+e y_cu2/row/0/b/18 pipe-to-ground 140,37 S
+e y_cu2/row/0/b/19 pipe 140,38
+e y_cu2/row/0/b/20 pipe 140,39
+e y_cu2/row/0/b/21 pipe 146,39
+e y_cu2/row/0/b/22 pipe 146,40
+e y_cu2/row/0/b/23 pipe 146,41
+e y_cu2/row/0/b/24 pipe 146,42
+e y_cu2/row/0/b/25 pipe-to-ground 146,43
+e y_cu2/row/0/b/26 fast-transport-belt 140,44 W
+e y_cu2/row/0/b/27 fast-transport-belt 141,44 W
+e y_cu2/row/0/b/28 fast-transport-belt 142,44 W
+e y_cu2/row/0/b/29 fast-transport-belt 143,44 W
+e y_cu2/row/0/b/30 fast-transport-belt 144,44 W
+e y_cu2/row/0/b/31 fast-transport-belt 145,44 W
+e y_cu2/row/0/b/32 fast-transport-belt 146,44 W
+e y_cu2/row/0/b/33 fast-transport-belt 147,44 W
+e y_cu2/row/0/b/34 pipe-to-ground 146,45 S
+e y_cu2/row/0/b/35 pipe 140,46
+e y_cu2/row/0/b/36 pipe 141,46
+e y_cu2/row/0/b/37 pipe 142,46
+e y_cu2/row/0/b/38 pipe 143,46
+e y_cu2/row/0/b/39 pipe 144,46
+e y_cu2/row/0/b/40 pipe 145,46
+e y_cu2/row/0/b/41 pipe 146,46
+e y_cu2/row/0/b/42 pipe 147,46
+e y_cu2/row/0/b/43 fast-inserter 144,37
+e y_cu2/row/0/b/44 fast-inserter 141,43
+e y_cu2/row/0/b/45 fast-inserter 142,43
+e y_cu2/row/0/b/46 fast-inserter 143,43
+e y_cu2/row/0/b/47 medium-electric-pole 146,37
+e y_cu2/row/0/b/48 medium-electric-pole 140,42
+e y_cu2/row/0/f/m/m foundry 143,40 E recipe=molten-copper-from-lava
+e y_cu2/row/1/b/1 pipe 148,34
+e y_cu2/row/1/b/2 pipe 149,34
+e y_cu2/row/1/b/3 pipe 150,34
+e y_cu2/row/1/b/4 pipe 151,34
+e y_cu2/row/1/b/5 pipe 152,34
+e y_cu2/row/1/b/6 pipe 153,34
+e y_cu2/row/1/b/7 pipe 154,34
+e y_cu2/row/1/b/8 pipe 155,34
+e y_cu2/row/1/b/9 pipe-to-ground 148,35
+e y_cu2/row/1/b/10 fast-transport-belt 148,36 E
+e y_cu2/row/1/b/11 fast-transport-belt 149,36 E
+e y_cu2/row/1/b/12 fast-transport-belt 150,36 E
+e y_cu2/row/1/b/13 fast-transport-belt 151,36 E
+e y_cu2/row/1/b/14 fast-transport-belt 152,36 E
+e y_cu2/row/1/b/15 fast-transport-belt 153,36 E
+e y_cu2/row/1/b/16 fast-transport-belt 154,36 E
+e y_cu2/row/1/b/17 fast-transport-belt 155,36 E
+e y_cu2/row/1/b/18 pipe-to-ground 148,37 S
+e y_cu2/row/1/b/19 pipe 148,38
+e y_cu2/row/1/b/20 pipe 148,39
+e y_cu2/row/1/b/21 pipe 154,39
+e y_cu2/row/1/b/22 pipe 154,40
+e y_cu2/row/1/b/23 pipe 154,41
+e y_cu2/row/1/b/24 pipe 154,42
+e y_cu2/row/1/b/25 pipe-to-ground 154,43
+e y_cu2/row/1/b/26 fast-transport-belt 148,44 W
+e y_cu2/row/1/b/27 fast-transport-belt 149,44 W
+e y_cu2/row/1/b/28 fast-transport-belt 150,44 W
+e y_cu2/row/1/b/29 fast-transport-belt 151,44 W
+e y_cu2/row/1/b/30 fast-transport-belt 152,44 W
+e y_cu2/row/1/b/31 fast-transport-belt 153,44 W
+e y_cu2/row/1/b/32 fast-transport-belt 154,44 W
+e y_cu2/row/1/b/33 fast-transport-belt 155,44 W
+e y_cu2/row/1/b/34 pipe-to-ground 154,45 S
+e y_cu2/row/1/b/35 pipe 148,46
+e y_cu2/row/1/b/36 pipe 149,46
+e y_cu2/row/1/b/37 pipe 150,46
+e y_cu2/row/1/b/38 pipe 151,46
+e y_cu2/row/1/b/39 pipe 152,46
+e y_cu2/row/1/b/40 pipe 153,46
+e y_cu2/row/1/b/41 pipe 154,46
+e y_cu2/row/1/b/42 pipe 155,46
+e y_cu2/row/1/b/43 fast-inserter 152,37
+e y_cu2/row/1/b/44 fast-inserter 149,43
+e y_cu2/row/1/b/45 fast-inserter 150,43
+e y_cu2/row/1/b/46 fast-inserter 151,43
+e y_cu2/row/1/b/47 medium-electric-pole 154,37
+e y_cu2/row/1/b/48 medium-electric-pole 148,42
+e y_cu2/row/1/f/m/m foundry 151,40 E recipe=molten-copper-from-lava
+e y_cua/row/0/b/1 fast-transport-belt 150,113 W
+e y_cua/row/0/b/2 fast-transport-belt 151,113 W
+e y_cua/row/0/b/3 fast-transport-belt 152,113 W
+e y_cua/row/0/b/4 fast-transport-belt 153,113 W
+e y_cua/row/0/b/5 fast-transport-belt 154,113 W
+e y_cua/row/0/b/6 fast-transport-belt 155,113 W
+e y_cua/row/0/b/7 fast-inserter 152,114 S
+e y_cua/row/0/b/8 fast-inserter 153,114 S
+e y_cua/row/0/b/9 fast-inserter 154,114 S
+e y_cua/row/0/b/10 pipe 150,120
+e y_cua/row/0/b/11 pipe 151,120
+e y_cua/row/0/b/12 pipe 152,120
+e y_cua/row/0/b/13 pipe 153,120
+e y_cua/row/0/b/14 pipe 154,120
+e y_cua/row/0/b/15 pipe 155,120
+e y_cua/row/0/b/16 medium-electric-pole 155,115
+e y_cua/row/0/f/m/m foundry 152,117 recipe=casting-copper
+e y_cua/row/1/b/1 fast-transport-belt 156,113 W
+e y_cua/row/1/b/2 fast-transport-belt 157,113 W
+e y_cua/row/1/b/3 fast-transport-belt 158,113 W
+e y_cua/row/1/b/4 fast-transport-belt 159,113 W
+e y_cua/row/1/b/5 fast-transport-belt 160,113 W
+e y_cua/row/1/b/6 fast-transport-belt 161,113 W
+e y_cua/row/1/b/7 fast-inserter 158,114 S
+e y_cua/row/1/b/8 fast-inserter 159,114 S
+e y_cua/row/1/b/9 fast-inserter 160,114 S
+e y_cua/row/1/b/10 pipe 156,120
+e y_cua/row/1/b/11 pipe 157,120
+e y_cua/row/1/b/12 pipe 158,120
+e y_cua/row/1/b/13 pipe 159,120
+e y_cua/row/1/b/14 pipe 160,120
+e y_cua/row/1/b/15 pipe 161,120
+e y_cua/row/1/b/16 medium-electric-pole 161,115
+e y_cua/row/1/f/m/m foundry 158,117 recipe=casting-copper
+e y_cua/row/2/b/1 fast-transport-belt 162,113 W
+e y_cua/row/2/b/2 fast-transport-belt 163,113 W
+e y_cua/row/2/b/3 fast-transport-belt 164,113 W
+e y_cua/row/2/b/4 fast-transport-belt 165,113 W
+e y_cua/row/2/b/5 fast-transport-belt 166,113 W
+e y_cua/row/2/b/6 fast-transport-belt 167,113 W
+e y_cua/row/2/b/7 fast-inserter 164,114 S
+e y_cua/row/2/b/8 fast-inserter 165,114 S
+e y_cua/row/2/b/9 fast-inserter 166,114 S
+e y_cua/row/2/b/10 pipe 162,120
+e y_cua/row/2/b/11 pipe 163,120
+e y_cua/row/2/b/12 pipe 164,120
+e y_cua/row/2/b/13 pipe 165,120
+e y_cua/row/2/b/14 pipe 166,120
+e y_cua/row/2/b/15 pipe 167,120
+e y_cua/row/2/b/16 medium-electric-pole 167,115
+e y_cua/row/2/f/m/m foundry 164,117 recipe=casting-copper
+e y_cur/row/0/b/1 fast-transport-belt 165,124 W
+e y_cur/row/0/b/2 fast-transport-belt 166,124 W
+e y_cur/row/0/b/3 fast-transport-belt 167,124 W
+e y_cur/row/0/b/4 fast-transport-belt 168,124 W
+e y_cur/row/0/b/5 fast-transport-belt 169,124 W
+e y_cur/row/0/b/6 fast-transport-belt 170,124 W
+e y_cur/row/0/b/7 fast-inserter 167,125 S
+e y_cur/row/0/b/8 fast-inserter 168,125 S
+e y_cur/row/0/b/9 fast-inserter 169,125 S
+e y_cur/row/0/b/10 pipe 165,131
+e y_cur/row/0/b/11 pipe 166,131
+e y_cur/row/0/b/12 pipe 167,131
+e y_cur/row/0/b/13 pipe 168,131
+e y_cur/row/0/b/14 pipe 169,131
+e y_cur/row/0/b/15 pipe 170,131
+e y_cur/row/0/b/16 medium-electric-pole 170,126
+e y_cur/row/0/f/m/m foundry 167,128 recipe=casting-copper
+e y_fe2/row/0/b/1 pipe 114,71
+e y_fe2/row/0/b/2 pipe 115,71
+e y_fe2/row/0/b/3 pipe 116,71
+e y_fe2/row/0/b/4 pipe 117,71
+e y_fe2/row/0/b/5 pipe 118,71
+e y_fe2/row/0/b/6 pipe 119,71
+e y_fe2/row/0/b/7 pipe 120,71
+e y_fe2/row/0/b/8 pipe 121,71
+e y_fe2/row/0/b/9 pipe-to-ground 114,72
+e y_fe2/row/0/b/10 fast-transport-belt 114,73 E
+e y_fe2/row/0/b/11 fast-transport-belt 115,73 E
+e y_fe2/row/0/b/12 fast-transport-belt 116,73 E
+e y_fe2/row/0/b/13 fast-transport-belt 117,73 E
+e y_fe2/row/0/b/14 fast-transport-belt 118,73 E
+e y_fe2/row/0/b/15 fast-transport-belt 119,73 E
+e y_fe2/row/0/b/16 fast-transport-belt 120,73 E
+e y_fe2/row/0/b/17 fast-transport-belt 121,73 E
+e y_fe2/row/0/b/18 pipe-to-ground 114,74 S
+e y_fe2/row/0/b/19 pipe 114,75
+e y_fe2/row/0/b/20 pipe 114,76
+e y_fe2/row/0/b/21 pipe 120,76
+e y_fe2/row/0/b/22 pipe 120,77
+e y_fe2/row/0/b/23 pipe 120,78
+e y_fe2/row/0/b/24 pipe 120,79
+e y_fe2/row/0/b/25 pipe-to-ground 120,80
+e y_fe2/row/0/b/26 fast-transport-belt 114,81 W
+e y_fe2/row/0/b/27 fast-transport-belt 115,81 W
+e y_fe2/row/0/b/28 fast-transport-belt 116,81 W
+e y_fe2/row/0/b/29 fast-transport-belt 117,81 W
+e y_fe2/row/0/b/30 fast-transport-belt 118,81 W
+e y_fe2/row/0/b/31 fast-transport-belt 119,81 W
+e y_fe2/row/0/b/32 fast-transport-belt 120,81 W
+e y_fe2/row/0/b/33 fast-transport-belt 121,81 W
+e y_fe2/row/0/b/34 pipe-to-ground 120,82 S
+e y_fe2/row/0/b/35 pipe 114,83
+e y_fe2/row/0/b/36 pipe 115,83
+e y_fe2/row/0/b/37 pipe 116,83
+e y_fe2/row/0/b/38 pipe 117,83
+e y_fe2/row/0/b/39 pipe 118,83
+e y_fe2/row/0/b/40 pipe 119,83
+e y_fe2/row/0/b/41 pipe 120,83
+e y_fe2/row/0/b/42 pipe 121,83
+e y_fe2/row/0/b/43 fast-inserter 118,74
+e y_fe2/row/0/b/44 fast-inserter 115,80
+e y_fe2/row/0/b/45 fast-inserter 116,80
+e y_fe2/row/0/b/46 fast-inserter 117,80
+e y_fe2/row/0/b/47 medium-electric-pole 120,74
+e y_fe2/row/0/b/48 medium-electric-pole 114,79
+e y_fe2/row/0/f/m/m foundry 117,77 E recipe=molten-iron-from-lava
+e y_fe/row/0/b/1 fast-transport-belt 114,106 W
+e y_fe/row/0/b/2 fast-transport-belt 115,106 W
+e y_fe/row/0/b/3 fast-transport-belt 116,106 W
+e y_fe/row/0/b/4 fast-transport-belt 117,106 W
+e y_fe/row/0/b/5 fast-transport-belt 118,106 W
+e y_fe/row/0/b/6 fast-transport-belt 119,106 W
+e y_fe/row/0/b/7 fast-inserter 116,107 S
+e y_fe/row/0/b/8 fast-inserter 117,107 S
+e y_fe/row/0/b/9 fast-inserter 118,107 S
+e y_fe/row/0/b/10 pipe 114,113
+e y_fe/row/0/b/11 pipe 115,113
+e y_fe/row/0/b/12 pipe 116,113
+e y_fe/row/0/b/13 pipe 117,113
+e y_fe/row/0/b/14 pipe 118,113
+e y_fe/row/0/b/15 pipe 119,113
+e y_fe/row/0/b/16 medium-electric-pole 119,108
+e y_fe/row/0/f/m/m foundry 116,110 recipe=casting-iron
+e y_fe/row/1/b/1 fast-transport-belt 120,106 W
+e y_fe/row/1/b/2 fast-transport-belt 121,106 W
+e y_fe/row/1/b/3 fast-transport-belt 122,106 W
+e y_fe/row/1/b/4 fast-transport-belt 123,106 W
+e y_fe/row/1/b/5 fast-transport-belt 124,106 W
+e y_fe/row/1/b/6 fast-transport-belt 125,106 W
+e y_fe/row/1/b/7 fast-inserter 122,107 S
+e y_fe/row/1/b/8 fast-inserter 123,107 S
+e y_fe/row/1/b/9 fast-inserter 124,107 S
+e y_fe/row/1/b/10 pipe 120,113
+e y_fe/row/1/b/11 pipe 121,113
+e y_fe/row/1/b/12 pipe 122,113
+e y_fe/row/1/b/13 pipe 123,113
+e y_fe/row/1/b/14 pipe 124,113
+e y_fe/row/1/b/15 pipe 125,113
+e y_fe/row/1/b/16 medium-electric-pole 125,108
+e y_fe/row/1/f/m/m foundry 122,110 recipe=casting-iron
+e y_fuel/row/0/a1/m/m assembling-machine-2 41,183 recipe=rocket-fuel
+e y_fuel/row/0/a2/m/m assembling-machine-2 44,183 recipe=rocket-fuel
+e y_fuel/row/0/b/1 pipe 30,180
+e y_fuel/row/0/b/2 pipe 31,180
+e y_fuel/row/0/b/3 pipe 32,180
+e y_fuel/row/0/b/4 pipe 33,180
+e y_fuel/row/0/b/5 pipe 34,180
+e y_fuel/row/0/b/6 pipe 35,180
+e y_fuel/row/0/b/7 pipe 36,180
+e y_fuel/row/0/b/8 pipe 37,180
+e y_fuel/row/0/b/9 pipe 38,180
+e y_fuel/row/0/b/10 pipe 39,180
+e y_fuel/row/0/b/11 pipe 40,180
+e y_fuel/row/0/b/12 pipe 41,180
+e y_fuel/row/0/b/13 pipe 42,180
+e y_fuel/row/0/b/14 pipe 43,180
+e y_fuel/row/0/b/15 pipe 44,180
+e y_fuel/row/0/b/16 pipe 45,180
+e y_fuel/row/0/b/17 pipe 34,181
+e y_fuel/row/0/b/18 pipe 41,181
+e y_fuel/row/0/b/19 pipe 44,181
+e y_fuel/row/0/b/20 fast-inserter 31,185
+e y_fuel/row/0/b/21 pipe-to-ground 32,185
+e y_fuel/row/0/b/22 medium-electric-pole 33,185
+e y_fuel/row/0/b/23 fast-inserter 35,185
+e y_fuel/row/0/b/24 medium-electric-pole 38,185
+e y_fuel/row/0/b/25 pipe-to-ground 39,185
+e y_fuel/row/0/b/26 long-handed-inserter 40,185
+e y_fuel/row/0/b/27 fast-inserter 41,185 S
+e y_fuel/row/0/b/28 medium-electric-pole 42,185
+e y_fuel/row/0/b/29 long-handed-inserter 43,185
+e y_fuel/row/0/b/30 fast-inserter 44,185 S
+e y_fuel/row/0/b/31 fast-transport-belt 31,186 E
+e y_fuel/row/0/b/32 fast-transport-belt 32,186 E
+e y_fuel/row/0/b/33 fast-transport-belt 33,186 E
+e y_fuel/row/0/b/34 fast-transport-belt 34,186 E
+e y_fuel/row/0/b/35 fast-transport-belt 35,186 E
+e y_fuel/row/0/b/36 fast-transport-belt 36,186 E
+e y_fuel/row/0/b/37 fast-transport-belt 37,186 E
+e y_fuel/row/0/b/38 fast-transport-belt 38,186 E
+e y_fuel/row/0/b/39 fast-transport-belt 39,186 E
+e y_fuel/row/0/b/40 fast-transport-belt 40,186 E
+e y_fuel/row/0/b/41 fast-transport-belt 41,186 E
+e y_fuel/row/0/b/42 fast-transport-belt 42,186 E
+e y_fuel/row/0/b/43 fast-transport-belt 43,186 E
+e y_fuel/row/0/b/44 fast-transport-belt 44,186 E
+e y_fuel/row/0/b/45 fast-transport-belt 30,187 W
+e y_fuel/row/0/b/46 fast-transport-belt 31,187 W
+e y_fuel/row/0/b/47 fast-transport-belt 32,187 W
+e y_fuel/row/0/b/48 fast-transport-belt 33,187 W
+e y_fuel/row/0/b/49 fast-transport-belt 34,187 W
+e y_fuel/row/0/b/50 fast-transport-belt 35,187 W
+e y_fuel/row/0/b/51 fast-transport-belt 36,187 W
+e y_fuel/row/0/b/52 fast-transport-belt 37,187 W
+e y_fuel/row/0/b/53 fast-transport-belt 38,187 W
+e y_fuel/row/0/b/54 fast-transport-belt 39,187 W
+e y_fuel/row/0/b/55 fast-transport-belt 40,187 W
+e y_fuel/row/0/b/56 fast-transport-belt 41,187 W
+e y_fuel/row/0/b/57 fast-transport-belt 42,187 W
+e y_fuel/row/0/b/58 fast-transport-belt 43,187 W
+e y_fuel/row/0/b/59 fast-transport-belt 44,187 W
+e y_fuel/row/0/b/60 fast-transport-belt 45,187 W
+e y_fuel/row/0/b/61 pipe-to-ground 32,188 S
+e y_fuel/row/0/b/62 pipe-to-ground 39,188 S
+e y_fuel/row/0/b/63 pipe 30,189
+e y_fuel/row/0/b/64 pipe 31,189
+e y_fuel/row/0/b/65 pipe 32,189
+e y_fuel/row/0/b/66 pipe 33,189
+e y_fuel/row/0/b/67 pipe 34,189
+e y_fuel/row/0/b/68 pipe 35,189
+e y_fuel/row/0/b/69 pipe 36,189
+e y_fuel/row/0/b/70 pipe 37,189
+e y_fuel/row/0/b/71 pipe 38,189
+e y_fuel/row/0/b/72 pipe 39,189
+e y_fuel/row/0/b/73 pipe 40,189
+e y_fuel/row/0/b/74 pipe 41,189
+e y_fuel/row/0/b/75 pipe 42,189
+e y_fuel/row/0/b/76 pipe 43,189
+e y_fuel/row/0/b/77 pipe 44,189
+e y_fuel/row/0/b/78 pipe 45,189
+e y_fuel/row/0/gp/m/m chemical-plant 31,183 S recipe=solid-fuel-from-petroleum-gas circuit_condition='{"comparator":">=","constant":30000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}' circuit_enabled=true
+e y_fuel/row/0/lp/m/m chemical-plant 35,183 recipe=solid-fuel-from-light-oil circuit_condition='{"comparator":"<","constant":30000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}' circuit_enabled=true
+e y_fuel/row/0/tk/m/m storage-tank 38,183
+e y_fuelb/row/0/a1/m/m assembling-machine-2 62,201 recipe=rocket-fuel
+e y_fuelb/row/0/a2/m/m assembling-machine-2 65,201 recipe=rocket-fuel
+e y_fuelb/row/0/b/1 pipe 51,198
+e y_fuelb/row/0/b/2 pipe 52,198
+e y_fuelb/row/0/b/3 pipe 53,198
+e y_fuelb/row/0/b/4 pipe 54,198
+e y_fuelb/row/0/b/5 pipe 55,198
+e y_fuelb/row/0/b/6 pipe 56,198
+e y_fuelb/row/0/b/7 pipe 57,198
+e y_fuelb/row/0/b/8 pipe 58,198
+e y_fuelb/row/0/b/9 pipe 59,198
+e y_fuelb/row/0/b/10 pipe 60,198
+e y_fuelb/row/0/b/11 pipe 61,198
+e y_fuelb/row/0/b/12 pipe 62,198
+e y_fuelb/row/0/b/13 pipe 63,198
+e y_fuelb/row/0/b/14 pipe 64,198
+e y_fuelb/row/0/b/15 pipe 65,198
+e y_fuelb/row/0/b/16 pipe 66,198
+e y_fuelb/row/0/b/17 pipe 55,199
+e y_fuelb/row/0/b/18 pipe 62,199
+e y_fuelb/row/0/b/19 pipe 65,199
+e y_fuelb/row/0/b/20 fast-inserter 52,203
+e y_fuelb/row/0/b/21 pipe-to-ground 53,203
+e y_fuelb/row/0/b/22 medium-electric-pole 54,203
+e y_fuelb/row/0/b/23 fast-inserter 56,203
+e y_fuelb/row/0/b/24 medium-electric-pole 59,203
+e y_fuelb/row/0/b/25 pipe-to-ground 60,203
+e y_fuelb/row/0/b/26 long-handed-inserter 61,203
+e y_fuelb/row/0/b/27 fast-inserter 62,203 S
+e y_fuelb/row/0/b/28 medium-electric-pole 63,203
+e y_fuelb/row/0/b/29 long-handed-inserter 64,203
+e y_fuelb/row/0/b/30 fast-inserter 65,203 S
+e y_fuelb/row/0/b/31 fast-transport-belt 52,204 E
+e y_fuelb/row/0/b/32 fast-transport-belt 53,204 E
+e y_fuelb/row/0/b/33 fast-transport-belt 54,204 E
+e y_fuelb/row/0/b/34 fast-transport-belt 55,204 E
+e y_fuelb/row/0/b/35 fast-transport-belt 56,204 E
+e y_fuelb/row/0/b/36 fast-transport-belt 57,204 E
+e y_fuelb/row/0/b/37 fast-transport-belt 58,204 E
+e y_fuelb/row/0/b/38 fast-transport-belt 59,204 E
+e y_fuelb/row/0/b/39 fast-transport-belt 60,204 E
+e y_fuelb/row/0/b/40 fast-transport-belt 61,204 E
+e y_fuelb/row/0/b/41 fast-transport-belt 62,204 E
+e y_fuelb/row/0/b/42 fast-transport-belt 63,204 E
+e y_fuelb/row/0/b/43 fast-transport-belt 64,204 E
+e y_fuelb/row/0/b/44 fast-transport-belt 65,204 E
+e y_fuelb/row/0/b/45 fast-transport-belt 51,205 W
+e y_fuelb/row/0/b/46 fast-transport-belt 52,205 W
+e y_fuelb/row/0/b/47 fast-transport-belt 53,205 W
+e y_fuelb/row/0/b/48 fast-transport-belt 54,205 W
+e y_fuelb/row/0/b/49 fast-transport-belt 55,205 W
+e y_fuelb/row/0/b/50 fast-transport-belt 56,205 W
+e y_fuelb/row/0/b/51 fast-transport-belt 57,205 W
+e y_fuelb/row/0/b/52 fast-transport-belt 58,205 W
+e y_fuelb/row/0/b/53 fast-transport-belt 59,205 W
+e y_fuelb/row/0/b/54 fast-transport-belt 60,205 W
+e y_fuelb/row/0/b/55 fast-transport-belt 61,205 W
+e y_fuelb/row/0/b/56 fast-transport-belt 62,205 W
+e y_fuelb/row/0/b/57 fast-transport-belt 63,205 W
+e y_fuelb/row/0/b/58 fast-transport-belt 64,205 W
+e y_fuelb/row/0/b/59 fast-transport-belt 65,205 W
+e y_fuelb/row/0/b/60 fast-transport-belt 66,205 W
+e y_fuelb/row/0/b/61 pipe-to-ground 53,206 S
+e y_fuelb/row/0/b/62 pipe-to-ground 60,206 S
+e y_fuelb/row/0/b/63 pipe 51,207
+e y_fuelb/row/0/b/64 pipe 52,207
+e y_fuelb/row/0/b/65 pipe 53,207
+e y_fuelb/row/0/b/66 pipe 54,207
+e y_fuelb/row/0/b/67 pipe 55,207
+e y_fuelb/row/0/b/68 pipe 56,207
+e y_fuelb/row/0/b/69 pipe 57,207
+e y_fuelb/row/0/b/70 pipe 58,207
+e y_fuelb/row/0/b/71 pipe 59,207
+e y_fuelb/row/0/b/72 pipe 60,207
+e y_fuelb/row/0/b/73 pipe 61,207
+e y_fuelb/row/0/b/74 pipe 62,207
+e y_fuelb/row/0/b/75 pipe 63,207
+e y_fuelb/row/0/b/76 pipe 64,207
+e y_fuelb/row/0/b/77 pipe 65,207
+e y_fuelb/row/0/b/78 pipe 66,207
+e y_fuelb/row/0/gp/m/m chemical-plant 52,201 S recipe=solid-fuel-from-petroleum-gas circuit_condition='{"comparator":">=","constant":30000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}' circuit_enabled=true
+e y_fuelb/row/0/lp/m/m chemical-plant 56,201 recipe=solid-fuel-from-light-oil circuit_condition='{"comparator":"<","constant":30000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}' circuit_enabled=true
+e y_fuelb/row/0/tk/m/m storage-tank 59,201
+e y_green/row/0/b/1 fast-inserter 112,160
+e y_green/row/0/b/2 fast-inserter 112,179 S
+e y_green/row/0/b/3 fast-inserter 115,160
+e y_green/row/0/b/4 fast-inserter 115,179 S
+e y_green/row/0/b/5 fast-inserter 118,160
+e y_green/row/0/b/6 fast-inserter 118,179 S
+e y_green/row/0/b/7 fast-inserter 112,164
+e y_green/row/0/b/8 fast-inserter 112,175 S
+e y_green/row/0/b/9 fast-inserter 113,164
+e y_green/row/0/b/10 fast-inserter 113,175 S
+e y_green/row/0/b/11 fast-inserter 114,164
+e y_green/row/0/b/12 fast-inserter 114,175 S
+e y_green/row/0/b/13 fast-inserter 116,164
+e y_green/row/0/b/14 fast-inserter 116,175 S
+e y_green/row/0/b/15 fast-inserter 117,164
+e y_green/row/0/b/16 fast-inserter 117,175 S
+e y_green/row/0/b/17 fast-inserter 118,164
+e y_green/row/0/b/18 fast-inserter 118,175 S
+e y_green/row/0/b/19 fast-inserter 112,168 S
+e y_green/row/0/b/20 long-handed-inserter 113,168
+e y_green/row/0/b/21 long-handed-inserter 114,168
+e y_green/row/0/b/22 long-handed-inserter 112,171
+e y_green/row/0/b/23 long-handed-inserter 113,171
+e y_green/row/0/b/24 fast-inserter 114,171 S
+e y_green/row/0/b/25 fast-inserter 116,168 S
+e y_green/row/0/b/26 long-handed-inserter 117,168
+e y_green/row/0/b/27 long-handed-inserter 118,168
+e y_green/row/0/b/28 long-handed-inserter 116,171
+e y_green/row/0/b/29 long-handed-inserter 117,171
+e y_green/row/0/b/30 fast-inserter 118,171 S
+e y_green/row/0/b/31 medium-electric-pole 113,160
+e y_green/row/0/b/32 medium-electric-pole 117,160
+e y_green/row/0/b/33 medium-electric-pole 115,166
+e y_green/row/0/b/34 medium-electric-pole 115,173
+e y_green/row/0/b/35 medium-electric-pole 113,179
+e y_green/row/0/b/36 medium-electric-pole 117,179
+e y_green/row/0/b/37 fast-transport-belt 111,159 E
+e y_green/row/0/b/38 fast-transport-belt 112,159 E
+e y_green/row/0/b/39 fast-transport-belt 113,159 E
+e y_green/row/0/b/40 fast-transport-belt 114,159 E
+e y_green/row/0/b/41 fast-transport-belt 115,159 E
+e y_green/row/0/b/42 fast-transport-belt 116,159 E
+e y_green/row/0/b/43 fast-transport-belt 117,159 E
+e y_green/row/0/b/44 fast-transport-belt 118,159 E
+e y_green/row/0/b/45 fast-transport-belt 119,159 E
+e y_green/row/0/b/46 fast-transport-belt 111,169 E
+e y_green/row/0/b/47 fast-transport-belt 112,169 E
+e y_green/row/0/b/48 fast-transport-belt 113,169 E
+e y_green/row/0/b/49 fast-transport-belt 114,169 E
+e y_green/row/0/b/50 fast-transport-belt 115,169 E
+e y_green/row/0/b/51 fast-transport-belt 116,169 E
+e y_green/row/0/b/52 fast-transport-belt 117,169 E
+e y_green/row/0/b/53 fast-transport-belt 118,169 E
+e y_green/row/0/b/54 fast-transport-belt 119,169 E
+e y_green/row/0/b/55 fast-transport-belt 111,170 W
+e y_green/row/0/b/56 fast-transport-belt 112,170 W
+e y_green/row/0/b/57 fast-transport-belt 113,170 W
+e y_green/row/0/b/58 fast-transport-belt 114,170 W
+e y_green/row/0/b/59 fast-transport-belt 115,170 W
+e y_green/row/0/b/60 fast-transport-belt 116,170 W
+e y_green/row/0/b/61 fast-transport-belt 117,170 W
+e y_green/row/0/b/62 fast-transport-belt 118,170 W
+e y_green/row/0/b/63 fast-transport-belt 119,170 W
+e y_green/row/0/b/64 fast-transport-belt 111,180 E
+e y_green/row/0/b/65 fast-transport-belt 112,180 E
+e y_green/row/0/b/66 fast-transport-belt 113,180 E
+e y_green/row/0/b/67 fast-transport-belt 114,180 E
+e y_green/row/0/b/68 fast-transport-belt 115,180 E
+e y_green/row/0/b/69 fast-transport-belt 116,180 E
+e y_green/row/0/b/70 fast-transport-belt 117,180 E
+e y_green/row/0/b/71 fast-transport-belt 118,180 E
+e y_green/row/0/b/72 fast-transport-belt 119,180 E
+e y_green/row/0/b/73 fast-inserter 121,160
+e y_green/row/0/b/74 fast-inserter 121,179 S
+e y_green/row/0/b/75 fast-inserter 124,160
+e y_green/row/0/b/76 fast-inserter 124,179 S
+e y_green/row/0/b/77 fast-inserter 127,160
+e y_green/row/0/b/78 fast-inserter 127,179 S
+e y_green/row/0/b/79 fast-inserter 121,164
+e y_green/row/0/b/80 fast-inserter 121,175 S
+e y_green/row/0/b/81 fast-inserter 122,164
+e y_green/row/0/b/82 fast-inserter 122,175 S
+e y_green/row/0/b/83 fast-inserter 123,164
+e y_green/row/0/b/84 fast-inserter 123,175 S
+e y_green/row/0/b/85 fast-inserter 125,164
+e y_green/row/0/b/86 fast-inserter 125,175 S
+e y_green/row/0/b/87 fast-inserter 126,164
+e y_green/row/0/b/88 fast-inserter 126,175 S
+e y_green/row/0/b/89 fast-inserter 127,164
+e y_green/row/0/b/90 fast-inserter 127,175 S
+e y_green/row/0/b/91 fast-inserter 121,168 S
+e y_green/row/0/b/92 long-handed-inserter 122,168
+e y_green/row/0/b/93 long-handed-inserter 123,168
+e y_green/row/0/b/94 long-handed-inserter 121,171
+e y_green/row/0/b/95 long-handed-inserter 122,171
+e y_green/row/0/b/96 fast-inserter 123,171 S
+e y_green/row/0/b/97 fast-inserter 125,168 S
+e y_green/row/0/b/98 long-handed-inserter 126,168
+e y_green/row/0/b/99 long-handed-inserter 127,168
+e y_green/row/0/b/100 long-handed-inserter 125,171
+e y_green/row/0/b/101 long-handed-inserter 126,171
+e y_green/row/0/b/102 fast-inserter 127,171 S
+e y_green/row/0/b/103 medium-electric-pole 122,160
+e y_green/row/0/b/104 medium-electric-pole 126,160
+e y_green/row/0/b/105 medium-electric-pole 124,166
+e y_green/row/0/b/106 medium-electric-pole 124,173
+e y_green/row/0/b/107 medium-electric-pole 122,179
+e y_green/row/0/b/108 medium-electric-pole 126,179
+e y_green/row/0/b/109 fast-transport-belt 120,159 E
+e y_green/row/0/b/110 fast-transport-belt 121,159 E
+e y_green/row/0/b/111 fast-transport-belt 122,159 E
+e y_green/row/0/b/112 fast-transport-belt 123,159 E
+e y_green/row/0/b/113 fast-transport-belt 124,159 E
+e y_green/row/0/b/114 fast-transport-belt 125,159 E
+e y_green/row/0/b/115 fast-transport-belt 126,159 E
+e y_green/row/0/b/116 fast-transport-belt 127,159 E
+e y_green/row/0/b/117 fast-transport-belt 128,159 E
+e y_green/row/0/b/118 fast-transport-belt 120,169 E
+e y_green/row/0/b/119 fast-transport-belt 121,169 E
+e y_green/row/0/b/120 fast-transport-belt 122,169 E
+e y_green/row/0/b/121 fast-transport-belt 123,169 E
+e y_green/row/0/b/122 fast-transport-belt 124,169 E
+e y_green/row/0/b/123 fast-transport-belt 125,169 E
+e y_green/row/0/b/124 fast-transport-belt 126,169 E
+e y_green/row/0/b/125 fast-transport-belt 127,169 E
+e y_green/row/0/b/126 fast-transport-belt 128,169 E
+e y_green/row/0/b/127 fast-transport-belt 120,170 W
+e y_green/row/0/b/128 fast-transport-belt 121,170 W
+e y_green/row/0/b/129 fast-transport-belt 122,170 W
+e y_green/row/0/b/130 fast-transport-belt 123,170 W
+e y_green/row/0/b/131 fast-transport-belt 124,170 W
+e y_green/row/0/b/132 fast-transport-belt 125,170 W
+e y_green/row/0/b/133 fast-transport-belt 126,170 W
+e y_green/row/0/b/134 fast-transport-belt 127,170 W
+e y_green/row/0/b/135 fast-transport-belt 128,170 W
+e y_green/row/0/b/136 fast-transport-belt 120,180 E
+e y_green/row/0/b/137 fast-transport-belt 121,180 E
+e y_green/row/0/b/138 fast-transport-belt 122,180 E
+e y_green/row/0/b/139 fast-transport-belt 123,180 E
+e y_green/row/0/b/140 fast-transport-belt 124,180 E
+e y_green/row/0/b/141 fast-transport-belt 125,180 E
+e y_green/row/0/b/142 fast-transport-belt 126,180 E
+e y_green/row/0/b/143 fast-transport-belt 127,180 E
+e y_green/row/0/b/144 fast-transport-belt 128,180 E
+e y_green/row/0/g1/m/m assembling-machine-2 113,166 recipe=electronic-circuit
+e y_green/row/0/g2/m/m assembling-machine-2 117,166 recipe=electronic-circuit
+e y_green/row/0/gb1/m/m assembling-machine-2 122,166 recipe=electronic-circuit
+e y_green/row/0/gb2/m/m assembling-machine-2 126,166 recipe=electronic-circuit
+e y_green/row/0/h1/m/m assembling-machine-2 113,173 recipe=electronic-circuit
+e y_green/row/0/h2/m/m assembling-machine-2 117,173 recipe=electronic-circuit
+e y_green/row/0/hb1/m/m assembling-machine-2 122,173 recipe=electronic-circuit
+e y_green/row/0/hb2/m/m assembling-machine-2 126,173 recipe=electronic-circuit
+e y_green/row/0/t1/m/m assembling-machine-2 112,162 recipe=copper-cable
+e y_green/row/0/t2/m/m assembling-machine-2 115,162 recipe=copper-cable
+e y_green/row/0/t3/m/m assembling-machine-2 118,162 recipe=copper-cable
+e y_green/row/0/tb1/m/m assembling-machine-2 121,162 recipe=copper-cable
+e y_green/row/0/tb2/m/m assembling-machine-2 124,162 recipe=copper-cable
+e y_green/row/0/tb3/m/m assembling-machine-2 127,162 recipe=copper-cable
+e y_green/row/0/u1/m/m assembling-machine-2 112,177 recipe=copper-cable
+e y_green/row/0/u2/m/m assembling-machine-2 115,177 recipe=copper-cable
+e y_green/row/0/u3/m/m assembling-machine-2 118,177 recipe=copper-cable
+e y_green/row/0/ub1/m/m assembling-machine-2 121,177 recipe=copper-cable
+e y_green/row/0/ub2/m/m assembling-machine-2 124,177 recipe=copper-cable
+e y_green/row/0/ub3/m/m assembling-machine-2 127,177 recipe=copper-cable
+e y_hc/row/0/b/1 pipe -10,186
+e y_hc/row/0/b/2 pipe -9,186
+e y_hc/row/0/b/3 pipe -8,186
+e y_hc/row/0/b/4 pipe -7,186
+e y_hc/row/0/b/5 pipe-to-ground -8,187
+e y_hc/row/0/b/6 pipe -10,188
+e y_hc/row/0/b/7 pipe -9,188
+e y_hc/row/0/b/8 pipe -8,188
+e y_hc/row/0/b/9 pipe -7,188
+e y_hc/row/0/b/10 pipe-to-ground -8,189 S
+e y_hc/row/0/b/11 pipe -10,189
+e y_hc/row/0/b/12 pipe -10,193
+e y_hc/row/0/b/13 pipe -9,193
+e y_hc/row/0/b/14 pipe -8,193
+e y_hc/row/0/b/15 pipe -7,193
+e y_hc/row/0/b/16 medium-electric-pole -7,191
+e y_hc/row/0/p/m/m chemical-plant -9,191 recipe=heavy-oil-cracking
+e y_hc/row/1/b/1 pipe -6,186
+e y_hc/row/1/b/2 pipe -5,186
+e y_hc/row/1/b/3 pipe -4,186
+e y_hc/row/1/b/4 pipe -3,186
+e y_hc/row/1/b/5 pipe-to-ground -4,187
+e y_hc/row/1/b/6 pipe -6,188
+e y_hc/row/1/b/7 pipe -5,188
+e y_hc/row/1/b/8 pipe -4,188
+e y_hc/row/1/b/9 pipe -3,188
+e y_hc/row/1/b/10 pipe-to-ground -4,189 S
+e y_hc/row/1/b/11 pipe -6,189
+e y_hc/row/1/b/12 pipe -6,193
+e y_hc/row/1/b/13 pipe -5,193
+e y_hc/row/1/b/14 pipe -4,193
+e y_hc/row/1/b/15 pipe -3,193
+e y_hc/row/1/b/16 medium-electric-pole -3,191
+e y_hc/row/1/p/m/m chemical-plant -5,191 recipe=heavy-oil-cracking
+e y_hc/row/2/b/1 pipe -2,186
+e y_hc/row/2/b/2 pipe -1,186
+e y_hc/row/2/b/3 pipe 0,186
+e y_hc/row/2/b/4 pipe 1,186
+e y_hc/row/2/b/5 pipe-to-ground 0,187
+e y_hc/row/2/b/6 pipe -2,188
+e y_hc/row/2/b/7 pipe -1,188
+e y_hc/row/2/b/8 pipe 0,188
+e y_hc/row/2/b/9 pipe 1,188
+e y_hc/row/2/b/10 pipe-to-ground 0,189 S
+e y_hc/row/2/b/11 pipe -2,189
+e y_hc/row/2/b/12 pipe -2,193
+e y_hc/row/2/b/13 pipe -1,193
+e y_hc/row/2/b/14 pipe 0,193
+e y_hc/row/2/b/15 pipe 1,193
+e y_hc/row/2/b/16 medium-electric-pole 1,191
+e y_hc/row/2/p/m/m chemical-plant -1,191 recipe=heavy-oil-cracking
+e y_hc/row/3/b/1 pipe 2,186
+e y_hc/row/3/b/2 pipe 3,186
+e y_hc/row/3/b/3 pipe 4,186
+e y_hc/row/3/b/4 pipe 5,186
+e y_hc/row/3/b/5 pipe-to-ground 4,187
+e y_hc/row/3/b/6 pipe 2,188
+e y_hc/row/3/b/7 pipe 3,188
+e y_hc/row/3/b/8 pipe 4,188
+e y_hc/row/3/b/9 pipe 5,188
+e y_hc/row/3/b/10 pipe-to-ground 4,189 S
+e y_hc/row/3/b/11 pipe 2,189
+e y_hc/row/3/b/12 pipe 2,193
+e y_hc/row/3/b/13 pipe 3,193
+e y_hc/row/3/b/14 pipe 4,193
+e y_hc/row/3/b/15 pipe 5,193
+e y_hc/row/3/b/16 medium-electric-pole 5,191
+e y_hc/row/3/p/m/m chemical-plant 3,191 recipe=heavy-oil-cracking
+e y_head2/b/1 pipe 58,78
+e y_head2/b/2 pipe 59,78
+e y_head2/b/3 pipe 59,76
+e y_head2/b/4 pipe 59,77
+e y_head2/b/5 pipe 63,76
+e y_head2/b/6 pipe 63,78
+e y_head2/b/7 pipe 63,77
+e y_head2/b/8 pipe 63,75
+e y_head2/b/9 pipe 64,75
+e y_head2/b/10 fast-transport-belt 58,80 E
+e y_head2/b/11 fast-transport-belt 59,80 E
+e y_head2/b/12 fast-transport-belt 60,80 E
+e y_head2/b/13 fast-transport-belt 61,80 E
+e y_head2/b/14 fast-transport-belt 62,80 E
+e y_head2/b/15 fast-transport-belt 63,80 E
+e y_head2/b/16 fast-transport-belt 64,80 E
+e y_head2/b/17 fast-inserter 61,79 S
+e y_head2/b/18 medium-electric-pole 58,76
+e y_head2/b/19 medium-electric-pole 64,79
+e y_head2/b/20 solar-panel 59,84
+e y_head2/b/21 solar-panel 63,84
+e y_head2/b/22 solar-panel 59,87
+e y_head2/b/23 solar-panel 63,87
+e y_head2/b/24 solar-panel 59,90
+e y_head2/b/25 solar-panel 63,90
+e y_head2/b/26 medium-electric-pole 61,84
+e y_head2/b/27 medium-electric-pole 61,89
+e y_head2/p/m/m chemical-plant 61,77 W recipe=acid-neutralisation
+e y_j0/m/m pumpjack 107,-37 W
+e y_j1/m/m pumpjack 112,-42 W
+e y_j2/m/m pumpjack 118,-54 W
+e y_j3/m/m pumpjack 117,-50 W
+e y_j4/m/m pumpjack 106,-53 W
+e y_j5/m/m pumpjack 101,-28 W
+e y_lc/row/0/b/1 pipe 14,186
+e y_lc/row/0/b/2 pipe 15,186
+e y_lc/row/0/b/3 pipe 16,186
+e y_lc/row/0/b/4 pipe 17,186
+e y_lc/row/0/b/5 pipe-to-ground 16,187
+e y_lc/row/0/b/6 pipe 14,188
+e y_lc/row/0/b/7 pipe 15,188
+e y_lc/row/0/b/8 pipe 16,188
+e y_lc/row/0/b/9 pipe 17,188
+e y_lc/row/0/b/10 pipe-to-ground 16,189 S
+e y_lc/row/0/b/11 pipe 14,189
+e y_lc/row/0/b/12 pipe 14,193
+e y_lc/row/0/b/13 pipe 15,193
+e y_lc/row/0/b/14 pipe 16,193
+e y_lc/row/0/b/15 pipe 17,193
+e y_lc/row/0/b/16 medium-electric-pole 17,191
+e y_lc/row/0/p/m/m chemical-plant 15,191 recipe=light-oil-cracking
+e y_lc/row/1/b/1 pipe 18,186
+e y_lc/row/1/b/2 pipe 19,186
+e y_lc/row/1/b/3 pipe 20,186
+e y_lc/row/1/b/4 pipe 21,186
+e y_lc/row/1/b/5 pipe-to-ground 20,187
+e y_lc/row/1/b/6 pipe 18,188
+e y_lc/row/1/b/7 pipe 19,188
+e y_lc/row/1/b/8 pipe 20,188
+e y_lc/row/1/b/9 pipe 21,188
+e y_lc/row/1/b/10 pipe-to-ground 20,189 S
+e y_lc/row/1/b/11 pipe 18,189
+e y_lc/row/1/b/12 pipe 18,193
+e y_lc/row/1/b/13 pipe 19,193
+e y_lc/row/1/b/14 pipe 20,193
+e y_lc/row/1/b/15 pipe 21,193
+e y_lc/row/1/b/16 medium-electric-pole 21,191
+e y_lc/row/1/p/m/m chemical-plant 19,191 recipe=light-oil-cracking
+e y_lds/row/0/e/1 fast-transport-belt 178,114 W
+e y_lds/row/0/e/2 fast-transport-belt 179,114 W
+e y_lds/row/0/e/3 fast-transport-belt 180,114 W
+e y_lds/row/0/e/4 fast-transport-belt 181,114 W
+e y_lds/row/0/e/5 fast-transport-belt 182,114 W
+e y_lds/row/0/e/6 fast-transport-belt 183,114 W
+e y_lds/row/0/e/7 fast-transport-belt 178,115 E
+e y_lds/row/0/e/8 fast-transport-belt 179,115 E
+e y_lds/row/0/e/9 fast-transport-belt 180,115 E
+e y_lds/row/0/e/10 fast-transport-belt 181,115 E
+e y_lds/row/0/e/11 fast-transport-belt 182,115 E
+e y_lds/row/0/e/12 fast-transport-belt 183,115 E
+e y_lds/row/0/e/13 fast-inserter 180,116
+e y_lds/row/0/e/14 long-handed-inserter 181,116 S
+e y_lds/row/0/e/15 long-handed-inserter 182,116 S
+e y_lds/row/0/e/16 pipe 179,122
+e y_lds/row/0/e/17 pipe-to-ground 181,122
+e y_lds/row/0/e/18 pipe 178,123
+e y_lds/row/0/e/19 pipe 179,123
+e y_lds/row/0/e/20 pipe 180,123
+e y_lds/row/0/e/21 pipe 181,123
+e y_lds/row/0/e/22 pipe 182,123
+e y_lds/row/0/e/23 pipe 183,123
+e y_lds/row/0/e/24 pipe-to-ground 181,124 S
+e y_lds/row/0/e/25 pipe 178,125
+e y_lds/row/0/e/26 pipe 179,125
+e y_lds/row/0/e/27 pipe 180,125
+e y_lds/row/0/e/28 pipe 181,125
+e y_lds/row/0/e/29 pipe 182,125
+e y_lds/row/0/e/30 pipe 183,125
+e y_lds/row/0/e/31 medium-electric-pole 183,117
+e y_lds/row/0/f/m/m foundry 180,119 recipe=casting-low-density-structure
+e y_liqa/row/0/b/1 pipe -36,152
+e y_liqa/row/0/b/2 pipe -35,152
+e y_liqa/row/0/b/3 pipe -34,152
+e y_liqa/row/0/b/4 pipe -33,152
+e y_liqa/row/0/b/5 pipe -32,152
+e y_liqa/row/0/b/6 pipe -31,152
+e y_liqa/row/0/b/7 fast-inserter -34,158 S
+e y_liqa/row/0/b/8 fast-inserter -33,158 S
+e y_liqa/row/0/b/9 pipe-to-ground -35,158
+e y_liqa/row/0/b/10 fast-transport-belt -36,159 E
+e y_liqa/row/0/b/11 fast-transport-belt -35,159 E
+e y_liqa/row/0/b/12 fast-transport-belt -34,159 E
+e y_liqa/row/0/b/13 fast-transport-belt -33,159 E
+e y_liqa/row/0/b/14 fast-transport-belt -32,159 E
+e y_liqa/row/0/b/15 fast-transport-belt -31,159 E
+e y_liqa/row/0/b/16 pipe-to-ground -35,160 S
+e y_liqa/row/0/b/17 pipe -36,161
+e y_liqa/row/0/b/18 pipe -35,161
+e y_liqa/row/0/b/19 pipe -34,161
+e y_liqa/row/0/b/20 pipe -33,161
+e y_liqa/row/0/b/21 pipe -32,161
+e y_liqa/row/0/b/22 pipe -31,161
+e y_liqa/row/0/b/23 medium-electric-pole -31,158
+e y_liqa/row/0/r/m/m oil-refinery -34,155 recipe=simple-coal-liquefaction
+e y_liqa/row/1/b/1 pipe -30,152
+e y_liqa/row/1/b/2 pipe -29,152
+e y_liqa/row/1/b/3 pipe -28,152
+e y_liqa/row/1/b/4 pipe -27,152
+e y_liqa/row/1/b/5 pipe -26,152
+e y_liqa/row/1/b/6 pipe -25,152
+e y_liqa/row/1/b/7 fast-inserter -28,158 S
+e y_liqa/row/1/b/8 fast-inserter -27,158 S
+e y_liqa/row/1/b/9 pipe-to-ground -29,158
+e y_liqa/row/1/b/10 fast-transport-belt -30,159 E
+e y_liqa/row/1/b/11 fast-transport-belt -29,159 E
+e y_liqa/row/1/b/12 fast-transport-belt -28,159 E
+e y_liqa/row/1/b/13 fast-transport-belt -27,159 E
+e y_liqa/row/1/b/14 fast-transport-belt -26,159 E
+e y_liqa/row/1/b/15 fast-transport-belt -25,159 E
+e y_liqa/row/1/b/16 pipe-to-ground -29,160 S
+e y_liqa/row/1/b/17 pipe -30,161
+e y_liqa/row/1/b/18 pipe -29,161
+e y_liqa/row/1/b/19 pipe -28,161
+e y_liqa/row/1/b/20 pipe -27,161
+e y_liqa/row/1/b/21 pipe -26,161
+e y_liqa/row/1/b/22 pipe -25,161
+e y_liqa/row/1/b/23 medium-electric-pole -25,158
+e y_liqa/row/1/r/m/m oil-refinery -28,155 recipe=simple-coal-liquefaction
+e y_liqa/row/2/b/1 pipe -24,152
+e y_liqa/row/2/b/2 pipe -23,152
+e y_liqa/row/2/b/3 pipe -22,152
+e y_liqa/row/2/b/4 pipe -21,152
+e y_liqa/row/2/b/5 pipe -20,152
+e y_liqa/row/2/b/6 pipe -19,152
+e y_liqa/row/2/b/7 fast-inserter -22,158 S
+e y_liqa/row/2/b/8 fast-inserter -21,158 S
+e y_liqa/row/2/b/9 pipe-to-ground -23,158
+e y_liqa/row/2/b/10 fast-transport-belt -24,159 E
+e y_liqa/row/2/b/11 fast-transport-belt -23,159 E
+e y_liqa/row/2/b/12 fast-transport-belt -22,159 E
+e y_liqa/row/2/b/13 fast-transport-belt -21,159 E
+e y_liqa/row/2/b/14 fast-transport-belt -20,159 E
+e y_liqa/row/2/b/15 fast-transport-belt -19,159 E
+e y_liqa/row/2/b/16 pipe-to-ground -23,160 S
+e y_liqa/row/2/b/17 pipe -24,161
+e y_liqa/row/2/b/18 pipe -23,161
+e y_liqa/row/2/b/19 pipe -22,161
+e y_liqa/row/2/b/20 pipe -21,161
+e y_liqa/row/2/b/21 pipe -20,161
+e y_liqa/row/2/b/22 pipe -19,161
+e y_liqa/row/2/b/23 medium-electric-pole -19,158
+e y_liqa/row/2/r/m/m oil-refinery -22,155 recipe=simple-coal-liquefaction
+e y_liqa/row/3/b/1 pipe -18,152
+e y_liqa/row/3/b/2 pipe -17,152
+e y_liqa/row/3/b/3 pipe -16,152
+e y_liqa/row/3/b/4 pipe -15,152
+e y_liqa/row/3/b/5 pipe -14,152
+e y_liqa/row/3/b/6 pipe -13,152
+e y_liqa/row/3/b/7 fast-inserter -16,158 S
+e y_liqa/row/3/b/8 fast-inserter -15,158 S
+e y_liqa/row/3/b/9 pipe-to-ground -17,158
+e y_liqa/row/3/b/10 fast-transport-belt -18,159 E
+e y_liqa/row/3/b/11 fast-transport-belt -17,159 E
+e y_liqa/row/3/b/12 fast-transport-belt -16,159 E
+e y_liqa/row/3/b/13 fast-transport-belt -15,159 E
+e y_liqa/row/3/b/14 fast-transport-belt -14,159 E
+e y_liqa/row/3/b/15 fast-transport-belt -13,159 E
+e y_liqa/row/3/b/16 pipe-to-ground -17,160 S
+e y_liqa/row/3/b/17 pipe -18,161
+e y_liqa/row/3/b/18 pipe -17,161
+e y_liqa/row/3/b/19 pipe -16,161
+e y_liqa/row/3/b/20 pipe -15,161
+e y_liqa/row/3/b/21 pipe -14,161
+e y_liqa/row/3/b/22 pipe -13,161
+e y_liqa/row/3/b/23 medium-electric-pole -13,158
+e y_liqa/row/3/r/m/m oil-refinery -16,155 recipe=simple-coal-liquefaction
+e y_liqa/row/4/b/1 pipe -12,152
+e y_liqa/row/4/b/2 pipe -11,152
+e y_liqa/row/4/b/3 pipe -10,152
+e y_liqa/row/4/b/4 pipe -9,152
+e y_liqa/row/4/b/5 pipe -8,152
+e y_liqa/row/4/b/6 pipe -7,152
+e y_liqa/row/4/b/7 fast-inserter -10,158 S
+e y_liqa/row/4/b/8 fast-inserter -9,158 S
+e y_liqa/row/4/b/9 pipe-to-ground -11,158
+e y_liqa/row/4/b/10 fast-transport-belt -12,159 E
+e y_liqa/row/4/b/11 fast-transport-belt -11,159 E
+e y_liqa/row/4/b/12 fast-transport-belt -10,159 E
+e y_liqa/row/4/b/13 fast-transport-belt -9,159 E
+e y_liqa/row/4/b/14 fast-transport-belt -8,159 E
+e y_liqa/row/4/b/15 fast-transport-belt -7,159 E
+e y_liqa/row/4/b/16 pipe-to-ground -11,160 S
+e y_liqa/row/4/b/17 pipe -12,161
+e y_liqa/row/4/b/18 pipe -11,161
+e y_liqa/row/4/b/19 pipe -10,161
+e y_liqa/row/4/b/20 pipe -9,161
+e y_liqa/row/4/b/21 pipe -8,161
+e y_liqa/row/4/b/22 pipe -7,161
+e y_liqa/row/4/b/23 medium-electric-pole -7,158
+e y_liqa/row/4/r/m/m oil-refinery -10,155 recipe=simple-coal-liquefaction
+e y_liqa/row/5/b/1 pipe -6,152
+e y_liqa/row/5/b/2 pipe -5,152
+e y_liqa/row/5/b/3 pipe -4,152
+e y_liqa/row/5/b/4 pipe -3,152
+e y_liqa/row/5/b/5 pipe -2,152
+e y_liqa/row/5/b/6 pipe -1,152
+e y_liqa/row/5/b/7 fast-inserter -4,158 S
+e y_liqa/row/5/b/8 fast-inserter -3,158 S
+e y_liqa/row/5/b/9 pipe-to-ground -5,158
+e y_liqa/row/5/b/10 fast-transport-belt -6,159 E
+e y_liqa/row/5/b/11 fast-transport-belt -5,159 E
+e y_liqa/row/5/b/12 fast-transport-belt -4,159 E
+e y_liqa/row/5/b/13 fast-transport-belt -3,159 E
+e y_liqa/row/5/b/14 fast-transport-belt -2,159 E
+e y_liqa/row/5/b/15 fast-transport-belt -1,159 E
+e y_liqa/row/5/b/16 pipe-to-ground -5,160 S
+e y_liqa/row/5/b/17 pipe -6,161
+e y_liqa/row/5/b/18 pipe -5,161
+e y_liqa/row/5/b/19 pipe -4,161
+e y_liqa/row/5/b/20 pipe -3,161
+e y_liqa/row/5/b/21 pipe -2,161
+e y_liqa/row/5/b/22 pipe -1,161
+e y_liqa/row/5/b/23 medium-electric-pole -1,158
+e y_liqa/row/5/r/m/m oil-refinery -4,155 recipe=simple-coal-liquefaction
+e y_liqa/row/6/b/1 pipe 0,152
+e y_liqa/row/6/b/2 pipe 1,152
+e y_liqa/row/6/b/3 pipe 2,152
+e y_liqa/row/6/b/4 pipe 3,152
+e y_liqa/row/6/b/5 pipe 4,152
+e y_liqa/row/6/b/6 pipe 5,152
+e y_liqa/row/6/b/7 fast-inserter 2,158 S
+e y_liqa/row/6/b/8 fast-inserter 3,158 S
+e y_liqa/row/6/b/9 pipe-to-ground 1,158
+e y_liqa/row/6/b/10 fast-transport-belt 0,159 E
+e y_liqa/row/6/b/11 fast-transport-belt 1,159 E
+e y_liqa/row/6/b/12 fast-transport-belt 2,159 E
+e y_liqa/row/6/b/13 fast-transport-belt 3,159 E
+e y_liqa/row/6/b/14 fast-transport-belt 4,159 E
+e y_liqa/row/6/b/15 fast-transport-belt 5,159 E
+e y_liqa/row/6/b/16 pipe-to-ground 1,160 S
+e y_liqa/row/6/b/17 pipe 0,161
+e y_liqa/row/6/b/18 pipe 1,161
+e y_liqa/row/6/b/19 pipe 2,161
+e y_liqa/row/6/b/20 pipe 3,161
+e y_liqa/row/6/b/21 pipe 4,161
+e y_liqa/row/6/b/22 pipe 5,161
+e y_liqa/row/6/b/23 medium-electric-pole 5,158
+e y_liqa/row/6/r/m/m oil-refinery 2,155 recipe=simple-coal-liquefaction
+e y_liqb/row/0/b/1 pipe 22,155
+e y_liqb/row/0/b/2 pipe 23,155
+e y_liqb/row/0/b/3 pipe 24,155
+e y_liqb/row/0/b/4 pipe 25,155
+e y_liqb/row/0/b/5 pipe 26,155
+e y_liqb/row/0/b/6 pipe 27,155
+e y_liqb/row/0/b/7 fast-inserter 24,161 S
+e y_liqb/row/0/b/8 fast-inserter 25,161 S
+e y_liqb/row/0/b/9 pipe-to-ground 23,161
+e y_liqb/row/0/b/10 fast-transport-belt 22,162 E
+e y_liqb/row/0/b/11 fast-transport-belt 23,162 E
+e y_liqb/row/0/b/12 fast-transport-belt 24,162 E
+e y_liqb/row/0/b/13 fast-transport-belt 25,162 E
+e y_liqb/row/0/b/14 fast-transport-belt 26,162 E
+e y_liqb/row/0/b/15 fast-transport-belt 27,162 E
+e y_liqb/row/0/b/16 pipe-to-ground 23,163 S
+e y_liqb/row/0/b/17 pipe 22,164
+e y_liqb/row/0/b/18 pipe 23,164
+e y_liqb/row/0/b/19 pipe 24,164
+e y_liqb/row/0/b/20 pipe 25,164
+e y_liqb/row/0/b/21 pipe 26,164
+e y_liqb/row/0/b/22 pipe 27,164
+e y_liqb/row/0/b/23 medium-electric-pole 27,161
+e y_liqb/row/0/r/m/m oil-refinery 24,158 recipe=simple-coal-liquefaction
+e y_plas/head/b/1 pipe 13,170
+e y_plas/head/b/2 pipe 14,170
+e y_plas/head/b/3 pipe 15,170
+e y_plas/head/b/4 pipe 16,170
+e y_plas/head/b/5 pipe 13,182
+e y_plas/head/b/6 pipe 14,182
+e y_plas/head/b/7 pipe 15,182
+e y_plas/head/b/8 pipe 16,182
+e y_plas/head/b/9 pipe-to-ground 13,171
+e y_plas/head/b/10 pipe-to-ground 13,181 S
+e y_plas/head/b/11 fast-transport-belt 13,175 W
+e y_plas/head/b/12 fast-transport-belt 14,175 W
+e y_plas/head/b/13 fast-transport-belt 15,175 W
+e y_plas/head/b/14 fast-transport-belt 16,175 W
+e y_plas/head/b/15 fast-transport-belt 16,177 W
+e y_plas/head/b/16 fast-transport-belt 15,177
+e y_plas/head/b/17 fast-underground-belt 15,176 ug=in
+e y_plas/head/b/18 fast-underground-belt 15,174 ug=out
+e y_plas/head/b/19 fast-transport-belt 15,173 W
+e y_plas/head/b/20 fast-transport-belt 14,173 S
+e y_plas/head/b/21 fast-transport-belt 14,174 S
+e y_plas/head/b/22 fast-transport-belt 13,176 E
+e y_plas/head/b/23 fast-underground-belt 14,176 E ug=in
+e y_plas/head/b/24 fast-underground-belt 16,176 E ug=out
+e y_plas/row/0/b/1 pipe 17,170
+e y_plas/row/0/b/2 pipe 18,170
+e y_plas/row/0/b/3 pipe 19,170
+e y_plas/row/0/b/4 pipe 17,182
+e y_plas/row/0/b/5 pipe 18,182
+e y_plas/row/0/b/6 pipe 19,182
+e y_plas/row/0/b/7 fast-transport-belt 17,175 W
+e y_plas/row/0/b/8 fast-transport-belt 17,176 E
+e y_plas/row/0/b/9 fast-transport-belt 17,177 W
+e y_plas/row/0/b/10 fast-transport-belt 18,175 W
+e y_plas/row/0/b/11 fast-transport-belt 18,176 E
+e y_plas/row/0/b/12 fast-transport-belt 18,177 W
+e y_plas/row/0/b/13 fast-transport-belt 19,175 W
+e y_plas/row/0/b/14 fast-transport-belt 19,176 E
+e y_plas/row/0/b/15 fast-transport-belt 19,177 W
+e y_plas/row/0/b/16 long-handed-inserter 17,174 S
+e y_plas/row/0/b/17 fast-inserter 18,174
+e y_plas/row/0/b/18 long-handed-inserter 17,178
+e y_plas/row/0/b/19 fast-inserter 18,178 S
+e y_plas/row/0/b/20 medium-electric-pole 19,174
+e y_plas/row/0/b/21 medium-electric-pole 19,178
+e y_plas/row/0/d/m/m chemical-plant 18,180 S recipe=plastic-bar
+e y_plas/row/0/u/m/m chemical-plant 18,172 recipe=plastic-bar
+e y_proc/row/0/b/1 fast-transport-belt 173,165 E
+e y_proc/row/0/b/2 fast-transport-belt 174,165 E
+e y_proc/row/0/b/3 fast-transport-belt 175,165 E
+e y_proc/row/0/b/4 fast-transport-belt 173,166 E
+e y_proc/row/0/b/5 fast-transport-belt 174,166 E
+e y_proc/row/0/b/6 fast-transport-belt 175,166 E
+e y_proc/row/0/b/7 long-handed-inserter 173,167
+e y_proc/row/0/b/8 fast-inserter 174,167
+e y_proc/row/0/b/9 medium-electric-pole 175,167
+e y_proc/row/0/b/10 long-handed-inserter 173,171
+e y_proc/row/0/b/11 pipe 174,171
+e y_proc/row/0/b/12 medium-electric-pole 175,171
+e y_proc/row/0/b/13 pipe 173,172
+e y_proc/row/0/b/14 pipe 174,172
+e y_proc/row/0/b/15 pipe 175,172
+e y_proc/row/0/b/16 fast-transport-belt 173,173 W
+e y_proc/row/0/b/17 fast-transport-belt 174,173 W
+e y_proc/row/0/b/18 fast-transport-belt 175,173 W
+e y_proc/row/0/m/m/m assembling-machine-2 174,169 S recipe=processing-unit
+e y_proc/row/1/b/1 fast-transport-belt 176,165 E
+e y_proc/row/1/b/2 fast-transport-belt 177,165 E
+e y_proc/row/1/b/3 fast-transport-belt 178,165 E
+e y_proc/row/1/b/4 fast-transport-belt 176,166 E
+e y_proc/row/1/b/5 fast-transport-belt 177,166 E
+e y_proc/row/1/b/6 fast-transport-belt 178,166 E
+e y_proc/row/1/b/7 long-handed-inserter 176,167
+e y_proc/row/1/b/8 fast-inserter 177,167
+e y_proc/row/1/b/9 medium-electric-pole 178,167
+e y_proc/row/1/b/10 long-handed-inserter 176,171
+e y_proc/row/1/b/11 pipe 177,171
+e y_proc/row/1/b/12 medium-electric-pole 178,171
+e y_proc/row/1/b/13 pipe 176,172
+e y_proc/row/1/b/14 pipe 177,172
+e y_proc/row/1/b/15 pipe 178,172
+e y_proc/row/1/b/16 fast-transport-belt 176,173 W
+e y_proc/row/1/b/17 fast-transport-belt 177,173 W
+e y_proc/row/1/b/18 fast-transport-belt 178,173 W
+e y_proc/row/1/m/m/m assembling-machine-2 177,169 S recipe=processing-unit
+e y_proc/row/2/b/1 fast-transport-belt 179,165 E
+e y_proc/row/2/b/2 fast-transport-belt 180,165 E
+e y_proc/row/2/b/3 fast-transport-belt 181,165 E
+e y_proc/row/2/b/4 fast-transport-belt 179,166 E
+e y_proc/row/2/b/5 fast-transport-belt 180,166 E
+e y_proc/row/2/b/6 fast-transport-belt 181,166 E
+e y_proc/row/2/b/7 long-handed-inserter 179,167
+e y_proc/row/2/b/8 fast-inserter 180,167
+e y_proc/row/2/b/9 medium-electric-pole 181,167
+e y_proc/row/2/b/10 long-handed-inserter 179,171
+e y_proc/row/2/b/11 pipe 180,171
+e y_proc/row/2/b/12 medium-electric-pole 181,171
+e y_proc/row/2/b/13 pipe 179,172
+e y_proc/row/2/b/14 pipe 180,172
+e y_proc/row/2/b/15 pipe 181,172
+e y_proc/row/2/b/16 fast-transport-belt 179,173 W
+e y_proc/row/2/b/17 fast-transport-belt 180,173 W
+e y_proc/row/2/b/18 fast-transport-belt 181,173 W
+e y_proc/row/2/m/m/m assembling-machine-2 180,169 S recipe=processing-unit
+e y_proc/row/3/b/1 fast-transport-belt 182,165 E
+e y_proc/row/3/b/2 fast-transport-belt 183,165 E
+e y_proc/row/3/b/3 fast-transport-belt 184,165 E
+e y_proc/row/3/b/4 fast-transport-belt 182,166 E
+e y_proc/row/3/b/5 fast-transport-belt 183,166 E
+e y_proc/row/3/b/6 fast-transport-belt 184,166 E
+e y_proc/row/3/b/7 long-handed-inserter 182,167
+e y_proc/row/3/b/8 fast-inserter 183,167
+e y_proc/row/3/b/9 medium-electric-pole 184,167
+e y_proc/row/3/b/10 long-handed-inserter 182,171
+e y_proc/row/3/b/11 pipe 183,171
+e y_proc/row/3/b/12 medium-electric-pole 184,171
+e y_proc/row/3/b/13 pipe 182,172
+e y_proc/row/3/b/14 pipe 183,172
+e y_proc/row/3/b/15 pipe 184,172
+e y_proc/row/3/b/16 fast-transport-belt 182,173 W
+e y_proc/row/3/b/17 fast-transport-belt 183,173 W
+e y_proc/row/3/b/18 fast-transport-belt 184,173 W
+e y_proc/row/3/m/m/m assembling-machine-2 183,169 S recipe=processing-unit
+e y_red/row/0/a1/m/m assembling-machine-2 179,149 recipe=advanced-circuit
+e y_red/row/0/a2/m/m assembling-machine-2 182,149 recipe=advanced-circuit
+e y_red/row/0/a3/m/m assembling-machine-2 185,149 recipe=advanced-circuit
+e y_red/row/0/a4/m/m assembling-machine-2 188,149 recipe=advanced-circuit
+e y_red/row/0/a5/m/m assembling-machine-2 191,149 recipe=advanced-circuit
+e y_red/row/0/a6/m/m assembling-machine-2 194,149 recipe=advanced-circuit
+e y_red/row/0/a7/m/m assembling-machine-2 197,149 recipe=advanced-circuit
+e y_red/row/0/a8/m/m assembling-machine-2 200,149 recipe=advanced-circuit
+e y_red/row/0/a9/m/m assembling-machine-2 203,149 recipe=advanced-circuit
+e y_red/row/0/a10/m/m assembling-machine-2 206,149 recipe=advanced-circuit
+e y_red/row/0/a11/m/m assembling-machine-2 209,149 recipe=advanced-circuit
+e y_red/row/0/a12/m/m assembling-machine-2 212,149 recipe=advanced-circuit
+e y_red/row/0/b1/m/m assembling-machine-2 179,156 recipe=advanced-circuit
+e y_red/row/0/b2/m/m assembling-machine-2 182,156 recipe=advanced-circuit
+e y_red/row/0/b3/m/m assembling-machine-2 185,156 recipe=advanced-circuit
+e y_red/row/0/b4/m/m assembling-machine-2 188,156 recipe=advanced-circuit
+e y_red/row/0/b5/m/m assembling-machine-2 191,156 recipe=advanced-circuit
+e y_red/row/0/b6/m/m assembling-machine-2 194,156 recipe=advanced-circuit
+e y_red/row/0/b7/m/m assembling-machine-2 197,156 recipe=advanced-circuit
+e y_red/row/0/b8/m/m assembling-machine-2 200,156 recipe=advanced-circuit
+e y_red/row/0/b9/m/m assembling-machine-2 203,156 recipe=advanced-circuit
+e y_red/row/0/b10/m/m assembling-machine-2 206,156 recipe=advanced-circuit
+e y_red/row/0/b11/m/m assembling-machine-2 209,156 recipe=advanced-circuit
+e y_red/row/0/b12/m/m assembling-machine-2 212,156 recipe=advanced-circuit
+e y_red/row/0/c1/m/m assembling-machine-2 174,147 recipe=copper-cable
+e y_red/row/0/c2/m/m assembling-machine-2 174,150 recipe=copper-cable
+e y_red/row/0/c3/m/m assembling-machine-2 174,155 recipe=copper-cable
+e y_red/row/0/c4/m/m assembling-machine-2 174,158 recipe=copper-cable
+e y_red/row/0/l/1 fast-splitter 170,144 E
+e y_red/row/0/l/2 fast-transport-belt 169,143 E
+e y_red/row/0/l/3 fast-transport-belt 169,145 W
+e y_red/row/0/l/4 fast-transport-belt 169,152 E
+e y_red/row/0/l/5 fast-transport-belt 169,153 E
+e y_red/row/0/l/6 fast-transport-belt 169,160 W
+e y_red/row/0/l/7 fast-transport-belt 171,143 E
+e y_red/row/0/l/8 fast-transport-belt 172,143 E
+e y_red/row/0/l/9 fast-transport-belt 173,143 E
+e y_red/row/0/l/10 fast-transport-belt 174,143 E
+e y_red/row/0/l/11 fast-transport-belt 175,143 E
+e y_red/row/0/l/12 fast-transport-belt 176,143 E
+e y_red/row/0/l/13 fast-transport-belt 177,143 E
+e y_red/row/0/l/14 fast-transport-belt 178,143 E
+e y_red/row/0/l/15 fast-transport-belt 179,143 E
+e y_red/row/0/l/16 fast-transport-belt 180,143 E
+e y_red/row/0/l/17 fast-transport-belt 181,143 E
+e y_red/row/0/l/18 fast-transport-belt 182,143 E
+e y_red/row/0/l/19 fast-transport-belt 183,143 E
+e y_red/row/0/l/20 fast-transport-belt 184,143 E
+e y_red/row/0/l/21 fast-transport-belt 185,143 E
+e y_red/row/0/l/22 fast-transport-belt 186,143 E
+e y_red/row/0/l/23 fast-transport-belt 187,143 E
+e y_red/row/0/l/24 fast-transport-belt 188,143 E
+e y_red/row/0/l/25 fast-transport-belt 189,143 E
+e y_red/row/0/l/26 fast-transport-belt 190,143 E
+e y_red/row/0/l/27 fast-transport-belt 191,143 E
+e y_red/row/0/l/28 fast-transport-belt 192,143 E
+e y_red/row/0/l/29 fast-transport-belt 193,143 E
+e y_red/row/0/l/30 fast-transport-belt 194,143 E
+e y_red/row/0/l/31 fast-transport-belt 195,143 E
+e y_red/row/0/l/32 fast-transport-belt 196,143 E
+e y_red/row/0/l/33 fast-transport-belt 197,143 E
+e y_red/row/0/l/34 fast-transport-belt 198,143 E
+e y_red/row/0/l/35 fast-transport-belt 199,143 E
+e y_red/row/0/l/36 fast-transport-belt 200,143 E
+e y_red/row/0/l/37 fast-transport-belt 201,143 E
+e y_red/row/0/l/38 fast-transport-belt 202,143 E
+e y_red/row/0/l/39 fast-transport-belt 203,143 E
+e y_red/row/0/l/40 fast-transport-belt 204,143 E
+e y_red/row/0/l/41 fast-transport-belt 205,143 E
+e y_red/row/0/l/42 fast-transport-belt 206,143 E
+e y_red/row/0/l/43 fast-transport-belt 207,143 E
+e y_red/row/0/l/44 fast-transport-belt 208,143 E
+e y_red/row/0/l/45 fast-transport-belt 209,143 E
+e y_red/row/0/l/46 fast-transport-belt 210,143 E
+e y_red/row/0/l/47 fast-transport-belt 211,143 E
+e y_red/row/0/l/48 fast-transport-belt 212,143 E
+e y_red/row/0/l/49 fast-transport-belt 213,143 E
+e y_red/row/0/l/50 fast-underground-belt 172,145 W ug=in
+e y_red/row/0/l/51 fast-underground-belt 170,145 W ug=out
+e y_red/row/0/l/52 fast-transport-belt 173,145 W
+e y_red/row/0/l/53 fast-transport-belt 174,145 W
+e y_red/row/0/l/54 fast-transport-belt 175,145 W
+e y_red/row/0/l/55 fast-transport-belt 176,145 W
+e y_red/row/0/l/56 fast-transport-belt 177,145 W
+e y_red/row/0/l/57 fast-transport-belt 178,145 W
+e y_red/row/0/l/58 fast-transport-belt 179,145 W
+e y_red/row/0/l/59 fast-transport-belt 180,145 W
+e y_red/row/0/l/60 fast-transport-belt 181,145 W
+e y_red/row/0/l/61 fast-transport-belt 182,145 W
+e y_red/row/0/l/62 fast-transport-belt 183,145 W
+e y_red/row/0/l/63 fast-transport-belt 184,145 W
+e y_red/row/0/l/64 fast-transport-belt 185,145 W
+e y_red/row/0/l/65 fast-transport-belt 186,145 W
+e y_red/row/0/l/66 fast-transport-belt 187,145 W
+e y_red/row/0/l/67 fast-transport-belt 188,145 W
+e y_red/row/0/l/68 fast-transport-belt 189,145 W
+e y_red/row/0/l/69 fast-transport-belt 190,145 W
+e y_red/row/0/l/70 fast-transport-belt 191,145 W
+e y_red/row/0/l/71 fast-transport-belt 192,145 W
+e y_red/row/0/l/72 fast-transport-belt 193,145 W
+e y_red/row/0/l/73 fast-transport-belt 194,145 W
+e y_red/row/0/l/74 fast-transport-belt 195,145 W
+e y_red/row/0/l/75 fast-transport-belt 196,145 W
+e y_red/row/0/l/76 fast-transport-belt 197,145 W
+e y_red/row/0/l/77 fast-transport-belt 198,145 W
+e y_red/row/0/l/78 fast-transport-belt 199,145 W
+e y_red/row/0/l/79 fast-transport-belt 200,145 W
+e y_red/row/0/l/80 fast-transport-belt 201,145 W
+e y_red/row/0/l/81 fast-transport-belt 202,145 W
+e y_red/row/0/l/82 fast-transport-belt 203,145 W
+e y_red/row/0/l/83 fast-transport-belt 204,145 W
+e y_red/row/0/l/84 fast-transport-belt 205,145 W
+e y_red/row/0/l/85 fast-transport-belt 206,145 W
+e y_red/row/0/l/86 fast-transport-belt 207,145 W
+e y_red/row/0/l/87 fast-transport-belt 208,145 W
+e y_red/row/0/l/88 fast-transport-belt 209,145 W
+e y_red/row/0/l/89 fast-transport-belt 210,145 W
+e y_red/row/0/l/90 fast-transport-belt 211,145 W
+e y_red/row/0/l/91 fast-transport-belt 212,145 W
+e y_red/row/0/l/92 fast-transport-belt 213,145 W
+e y_red/row/0/l/93 fast-transport-belt 170,152 E
+e y_red/row/0/l/94 fast-transport-belt 171,152 E
+e y_red/row/0/l/95 fast-transport-belt 172,152 E
+e y_red/row/0/l/96 fast-transport-belt 173,152 E
+e y_red/row/0/l/97 fast-transport-belt 174,152 E
+e y_red/row/0/l/98 fast-transport-belt 175,152 E
+e y_red/row/0/l/99 fast-transport-belt 176,152 E
+e y_red/row/0/l/100 fast-transport-belt 177,152 E
+e y_red/row/0/l/101 fast-transport-belt 178,152 E
+e y_red/row/0/l/102 fast-transport-belt 179,152 E
+e y_red/row/0/l/103 fast-transport-belt 180,152 E
+e y_red/row/0/l/104 fast-transport-belt 181,152 E
+e y_red/row/0/l/105 fast-transport-belt 182,152 E
+e y_red/row/0/l/106 fast-transport-belt 183,152 E
+e y_red/row/0/l/107 fast-transport-belt 184,152 E
+e y_red/row/0/l/108 fast-transport-belt 185,152 E
+e y_red/row/0/l/109 fast-transport-belt 186,152 E
+e y_red/row/0/l/110 fast-transport-belt 187,152 E
+e y_red/row/0/l/111 fast-transport-belt 188,152 E
+e y_red/row/0/l/112 fast-transport-belt 189,152 E
+e y_red/row/0/l/113 fast-transport-belt 190,152 E
+e y_red/row/0/l/114 fast-transport-belt 191,152 E
+e y_red/row/0/l/115 fast-transport-belt 192,152 E
+e y_red/row/0/l/116 fast-transport-belt 193,152 E
+e y_red/row/0/l/117 fast-transport-belt 194,152 E
+e y_red/row/0/l/118 fast-transport-belt 195,152 E
+e y_red/row/0/l/119 fast-transport-belt 196,152 E
+e y_red/row/0/l/120 fast-transport-belt 197,152 E
+e y_red/row/0/l/121 fast-transport-belt 198,152 E
+e y_red/row/0/l/122 fast-transport-belt 199,152 E
+e y_red/row/0/l/123 fast-transport-belt 200,152 E
+e y_red/row/0/l/124 fast-transport-belt 201,152 E
+e y_red/row/0/l/125 fast-transport-belt 202,152 E
+e y_red/row/0/l/126 fast-transport-belt 203,152 E
+e y_red/row/0/l/127 fast-transport-belt 204,152 E
+e y_red/row/0/l/128 fast-transport-belt 205,152 E
+e y_red/row/0/l/129 fast-transport-belt 206,152 E
+e y_red/row/0/l/130 fast-transport-belt 207,152 E
+e y_red/row/0/l/131 fast-transport-belt 208,152 E
+e y_red/row/0/l/132 fast-transport-belt 209,152 E
+e y_red/row/0/l/133 fast-transport-belt 210,152 E
+e y_red/row/0/l/134 fast-transport-belt 211,152 E
+e y_red/row/0/l/135 fast-transport-belt 212,152 E
+e y_red/row/0/l/136 fast-transport-belt 213,152 E
+e y_red/row/0/l/137 fast-transport-belt 170,153 E
+e y_red/row/0/l/138 fast-transport-belt 171,153 E
+e y_red/row/0/l/139 fast-transport-belt 172,153 E
+e y_red/row/0/l/140 fast-transport-belt 173,153 E
+e y_red/row/0/l/141 fast-transport-belt 174,153 E
+e y_red/row/0/l/142 fast-transport-belt 175,153 E
+e y_red/row/0/l/143 fast-transport-belt 176,153 E
+e y_red/row/0/l/144 fast-transport-belt 177,153 E
+e y_red/row/0/l/145 fast-transport-belt 178,153 E
+e y_red/row/0/l/146 fast-transport-belt 179,153 E
+e y_red/row/0/l/147 fast-transport-belt 180,153 E
+e y_red/row/0/l/148 fast-transport-belt 181,153 E
+e y_red/row/0/l/149 fast-transport-belt 182,153 E
+e y_red/row/0/l/150 fast-transport-belt 183,153 E
+e y_red/row/0/l/151 fast-transport-belt 184,153 E
+e y_red/row/0/l/152 fast-transport-belt 185,153 E
+e y_red/row/0/l/153 fast-transport-belt 186,153 E
+e y_red/row/0/l/154 fast-transport-belt 187,153 E
+e y_red/row/0/l/155 fast-transport-belt 188,153 E
+e y_red/row/0/l/156 fast-transport-belt 189,153 E
+e y_red/row/0/l/157 fast-transport-belt 190,153 E
+e y_red/row/0/l/158 fast-transport-belt 191,153 E
+e y_red/row/0/l/159 fast-transport-belt 192,153 E
+e y_red/row/0/l/160 fast-transport-belt 193,153 E
+e y_red/row/0/l/161 fast-transport-belt 194,153 E
+e y_red/row/0/l/162 fast-transport-belt 195,153 E
+e y_red/row/0/l/163 fast-transport-belt 196,153 E
+e y_red/row/0/l/164 fast-transport-belt 197,153 E
+e y_red/row/0/l/165 fast-transport-belt 198,153 E
+e y_red/row/0/l/166 fast-transport-belt 199,153 E
+e y_red/row/0/l/167 fast-transport-belt 200,153 E
+e y_red/row/0/l/168 fast-transport-belt 201,153 E
+e y_red/row/0/l/169 fast-transport-belt 202,153 E
+e y_red/row/0/l/170 fast-transport-belt 203,153 E
+e y_red/row/0/l/171 fast-transport-belt 204,153 E
+e y_red/row/0/l/172 fast-transport-belt 205,153 E
+e y_red/row/0/l/173 fast-transport-belt 206,153 E
+e y_red/row/0/l/174 fast-transport-belt 207,153 E
+e y_red/row/0/l/175 fast-transport-belt 208,153 E
+e y_red/row/0/l/176 fast-transport-belt 209,153 E
+e y_red/row/0/l/177 fast-transport-belt 210,153 E
+e y_red/row/0/l/178 fast-transport-belt 211,153 E
+e y_red/row/0/l/179 fast-transport-belt 212,153 E
+e y_red/row/0/l/180 fast-transport-belt 213,153 E
+e y_red/row/0/l/181 fast-transport-belt 170,160 W
+e y_red/row/0/l/182 fast-transport-belt 171,160 W
+e y_red/row/0/l/183 fast-transport-belt 172,160 W
+e y_red/row/0/l/184 fast-transport-belt 173,160 W
+e y_red/row/0/l/185 fast-transport-belt 174,160 W
+e y_red/row/0/l/186 fast-transport-belt 175,160 W
+e y_red/row/0/l/187 fast-transport-belt 176,160 W
+e y_red/row/0/l/188 fast-transport-belt 177,160 W
+e y_red/row/0/l/189 fast-transport-belt 178,160 W
+e y_red/row/0/l/190 fast-transport-belt 179,160 W
+e y_red/row/0/l/191 fast-transport-belt 180,160 W
+e y_red/row/0/l/192 fast-transport-belt 181,160 W
+e y_red/row/0/l/193 fast-transport-belt 182,160 W
+e y_red/row/0/l/194 fast-transport-belt 183,160 W
+e y_red/row/0/l/195 fast-transport-belt 184,160 W
+e y_red/row/0/l/196 fast-transport-belt 185,160 W
+e y_red/row/0/l/197 fast-transport-belt 186,160 W
+e y_red/row/0/l/198 fast-transport-belt 187,160 W
+e y_red/row/0/l/199 fast-transport-belt 188,160 W
+e y_red/row/0/l/200 fast-transport-belt 189,160 W
+e y_red/row/0/l/201 fast-transport-belt 190,160 W
+e y_red/row/0/l/202 fast-transport-belt 191,160 W
+e y_red/row/0/l/203 fast-transport-belt 192,160 W
+e y_red/row/0/l/204 fast-transport-belt 193,160 W
+e y_red/row/0/l/205 fast-transport-belt 194,160 W
+e y_red/row/0/l/206 fast-transport-belt 195,160 W
+e y_red/row/0/l/207 fast-transport-belt 196,160 W
+e y_red/row/0/l/208 fast-transport-belt 197,160 W
+e y_red/row/0/l/209 fast-transport-belt 198,160 W
+e y_red/row/0/l/210 fast-transport-belt 199,160 W
+e y_red/row/0/l/211 fast-transport-belt 200,160 W
+e y_red/row/0/l/212 fast-transport-belt 201,160 W
+e y_red/row/0/l/213 fast-transport-belt 202,160 W
+e y_red/row/0/l/214 fast-transport-belt 203,160 W
+e y_red/row/0/l/215 fast-transport-belt 204,160 W
+e y_red/row/0/l/216 fast-transport-belt 205,160 W
+e y_red/row/0/l/217 fast-transport-belt 206,160 W
+e y_red/row/0/l/218 fast-transport-belt 207,160 W
+e y_red/row/0/l/219 fast-transport-belt 208,160 W
+e y_red/row/0/l/220 fast-transport-belt 209,160 W
+e y_red/row/0/l/221 fast-transport-belt 210,160 W
+e y_red/row/0/l/222 fast-transport-belt 211,160 W
+e y_red/row/0/l/223 fast-transport-belt 212,160 W
+e y_red/row/0/l/224 fast-transport-belt 213,160 W
+e y_red/row/0/l/225 fast-transport-belt 171,144 S
+e y_red/row/0/l/226 fast-transport-belt 171,145 S
+e y_red/row/0/l/227 fast-transport-belt 171,146 S
+e y_red/row/0/l/228 fast-transport-belt 171,147 S
+e y_red/row/0/l/229 fast-transport-belt 171,148 S
+e y_red/row/0/l/230 fast-transport-belt 171,149 S
+e y_red/row/0/l/231 fast-transport-belt 171,150 S
+e y_red/row/0/l/232 fast-underground-belt 171,151 S ug=in
+e y_red/row/0/l/233 fast-underground-belt 171,154 S ug=out
+e y_red/row/0/l/234 fast-transport-belt 171,155 S
+e y_red/row/0/l/235 fast-transport-belt 171,156 S
+e y_red/row/0/l/236 fast-transport-belt 171,157 S
+e y_red/row/0/l/237 fast-transport-belt 171,158 S
+e y_red/row/0/l/238 fast-transport-belt 177,147
+e y_red/row/0/l/239 fast-transport-belt 177,148
+e y_red/row/0/l/240 fast-transport-belt 177,149
+e y_red/row/0/l/241 fast-transport-belt 177,150
+e y_red/row/0/l/242 fast-transport-belt 177,146 E
+e y_red/row/0/l/243 fast-transport-belt 177,155 S
+e y_red/row/0/l/244 fast-transport-belt 177,156 S
+e y_red/row/0/l/245 fast-transport-belt 177,157 S
+e y_red/row/0/l/246 fast-transport-belt 177,158 S
+e y_red/row/0/l/247 fast-transport-belt 177,159 E
+e y_red/row/0/l/248 fast-transport-belt 178,146 E
+e y_red/row/0/l/249 fast-transport-belt 178,159 E
+e y_red/row/0/l/250 fast-transport-belt 179,146 E
+e y_red/row/0/l/251 fast-transport-belt 179,159 E
+e y_red/row/0/l/252 fast-transport-belt 180,146 E
+e y_red/row/0/l/253 fast-transport-belt 180,159 E
+e y_red/row/0/l/254 fast-transport-belt 181,146 E
+e y_red/row/0/l/255 fast-transport-belt 181,159 E
+e y_red/row/0/l/256 fast-transport-belt 182,146 E
+e y_red/row/0/l/257 fast-transport-belt 182,159 E
+e y_red/row/0/l/258 fast-transport-belt 183,146 E
+e y_red/row/0/l/259 fast-transport-belt 183,159 E
+e y_red/row/0/l/260 fast-transport-belt 184,146 E
+e y_red/row/0/l/261 fast-transport-belt 184,159 E
+e y_red/row/0/l/262 fast-transport-belt 185,146 E
+e y_red/row/0/l/263 fast-transport-belt 185,159 E
+e y_red/row/0/l/264 fast-transport-belt 186,146 E
+e y_red/row/0/l/265 fast-transport-belt 186,159 E
+e y_red/row/0/l/266 fast-transport-belt 187,146 E
+e y_red/row/0/l/267 fast-transport-belt 187,159 E
+e y_red/row/0/l/268 fast-transport-belt 188,146 E
+e y_red/row/0/l/269 fast-transport-belt 188,159 E
+e y_red/row/0/l/270 fast-transport-belt 189,146 E
+e y_red/row/0/l/271 fast-transport-belt 189,159 E
+e y_red/row/0/l/272 fast-transport-belt 190,146 E
+e y_red/row/0/l/273 fast-transport-belt 190,159 E
+e y_red/row/0/l/274 fast-transport-belt 191,146 E
+e y_red/row/0/l/275 fast-transport-belt 191,159 E
+e y_red/row/0/l/276 fast-transport-belt 192,146 E
+e y_red/row/0/l/277 fast-transport-belt 192,159 E
+e y_red/row/0/l/278 fast-transport-belt 193,146 E
+e y_red/row/0/l/279 fast-transport-belt 193,159 E
+e y_red/row/0/l/280 fast-transport-belt 194,146 E
+e y_red/row/0/l/281 fast-transport-belt 194,159 E
+e y_red/row/0/l/282 fast-transport-belt 195,146 E
+e y_red/row/0/l/283 fast-transport-belt 195,159 E
+e y_red/row/0/l/284 fast-transport-belt 196,146 E
+e y_red/row/0/l/285 fast-transport-belt 196,159 E
+e y_red/row/0/l/286 fast-transport-belt 197,146 E
+e y_red/row/0/l/287 fast-transport-belt 197,159 E
+e y_red/row/0/l/288 fast-transport-belt 198,146 E
+e y_red/row/0/l/289 fast-transport-belt 198,159 E
+e y_red/row/0/l/290 fast-transport-belt 199,146 E
+e y_red/row/0/l/291 fast-transport-belt 199,159 E
+e y_red/row/0/l/292 fast-transport-belt 200,146 E
+e y_red/row/0/l/293 fast-transport-belt 200,159 E
+e y_red/row/0/l/294 fast-transport-belt 201,146 E
+e y_red/row/0/l/295 fast-transport-belt 201,159 E
+e y_red/row/0/l/296 fast-transport-belt 202,146 E
+e y_red/row/0/l/297 fast-transport-belt 202,159 E
+e y_red/row/0/l/298 fast-transport-belt 203,146 E
+e y_red/row/0/l/299 fast-transport-belt 203,159 E
+e y_red/row/0/l/300 fast-transport-belt 204,146 E
+e y_red/row/0/l/301 fast-transport-belt 204,159 E
+e y_red/row/0/l/302 fast-transport-belt 205,146 E
+e y_red/row/0/l/303 fast-transport-belt 205,159 E
+e y_red/row/0/l/304 fast-transport-belt 206,146 E
+e y_red/row/0/l/305 fast-transport-belt 206,159 E
+e y_red/row/0/l/306 fast-transport-belt 207,146 E
+e y_red/row/0/l/307 fast-transport-belt 207,159 E
+e y_red/row/0/l/308 fast-transport-belt 208,146 E
+e y_red/row/0/l/309 fast-transport-belt 208,159 E
+e y_red/row/0/l/310 fast-transport-belt 209,146 E
+e y_red/row/0/l/311 fast-transport-belt 209,159 E
+e y_red/row/0/l/312 fast-transport-belt 210,146 E
+e y_red/row/0/l/313 fast-transport-belt 210,159 E
+e y_red/row/0/l/314 fast-transport-belt 211,146 E
+e y_red/row/0/l/315 fast-transport-belt 211,159 E
+e y_red/row/0/l/316 fast-inserter 172,147 W
+e y_red/row/0/l/317 fast-inserter 172,150 W
+e y_red/row/0/l/318 fast-inserter 172,155 W
+e y_red/row/0/l/319 fast-inserter 172,158 W
+e y_red/row/0/l/320 fast-inserter 176,147 W
+e y_red/row/0/l/321 fast-inserter 176,148 W
+e y_red/row/0/l/322 fast-inserter 176,149 W
+e y_red/row/0/l/323 fast-inserter 176,150 W
+e y_red/row/0/l/324 fast-inserter 176,155 W
+e y_red/row/0/l/325 fast-inserter 176,156 W
+e y_red/row/0/l/326 fast-inserter 176,157 W
+e y_red/row/0/l/327 fast-inserter 176,158 W
+e y_red/row/0/l/328 medium-electric-pole 172,148
+e y_red/row/0/l/329 medium-electric-pole 176,146
+e y_red/row/0/l/330 medium-electric-pole 176,151
+e y_red/row/0/l/331 medium-electric-pole 172,156
+e y_red/row/0/l/332 medium-electric-pole 176,154
+e y_red/row/0/l/333 medium-electric-pole 176,159
+e y_red/row/0/l/334 fast-inserter 178,147
+e y_red/row/0/l/335 long-handed-inserter 180,147 S
+e y_red/row/0/l/336 fast-inserter 178,151 S
+e y_red/row/0/l/337 long-handed-inserter 179,151 S
+e y_red/row/0/l/338 fast-inserter 178,154
+e y_red/row/0/l/339 long-handed-inserter 179,154
+e y_red/row/0/l/340 fast-inserter 178,158 S
+e y_red/row/0/l/341 long-handed-inserter 180,158
+e y_red/row/0/l/342 fast-inserter 181,147
+e y_red/row/0/l/343 long-handed-inserter 183,147 S
+e y_red/row/0/l/344 fast-inserter 181,151 S
+e y_red/row/0/l/345 long-handed-inserter 182,151 S
+e y_red/row/0/l/346 fast-inserter 181,154
+e y_red/row/0/l/347 long-handed-inserter 182,154
+e y_red/row/0/l/348 fast-inserter 181,158 S
+e y_red/row/0/l/349 long-handed-inserter 183,158
+e y_red/row/0/l/350 fast-inserter 184,147
+e y_red/row/0/l/351 long-handed-inserter 186,147 S
+e y_red/row/0/l/352 fast-inserter 184,151 S
+e y_red/row/0/l/353 long-handed-inserter 185,151 S
+e y_red/row/0/l/354 fast-inserter 184,154
+e y_red/row/0/l/355 long-handed-inserter 185,154
+e y_red/row/0/l/356 fast-inserter 184,158 S
+e y_red/row/0/l/357 long-handed-inserter 186,158
+e y_red/row/0/l/358 fast-inserter 187,147
+e y_red/row/0/l/359 long-handed-inserter 189,147 S
+e y_red/row/0/l/360 fast-inserter 187,151 S
+e y_red/row/0/l/361 long-handed-inserter 188,151 S
+e y_red/row/0/l/362 fast-inserter 187,154
+e y_red/row/0/l/363 long-handed-inserter 188,154
+e y_red/row/0/l/364 fast-inserter 187,158 S
+e y_red/row/0/l/365 long-handed-inserter 189,158
+e y_red/row/0/l/366 fast-inserter 190,147
+e y_red/row/0/l/367 long-handed-inserter 192,147 S
+e y_red/row/0/l/368 fast-inserter 190,151 S
+e y_red/row/0/l/369 long-handed-inserter 191,151 S
+e y_red/row/0/l/370 fast-inserter 190,154
+e y_red/row/0/l/371 long-handed-inserter 191,154
+e y_red/row/0/l/372 fast-inserter 190,158 S
+e y_red/row/0/l/373 long-handed-inserter 192,158
+e y_red/row/0/l/374 fast-inserter 193,147
+e y_red/row/0/l/375 long-handed-inserter 195,147 S
+e y_red/row/0/l/376 fast-inserter 193,151 S
+e y_red/row/0/l/377 long-handed-inserter 194,151 S
+e y_red/row/0/l/378 fast-inserter 193,154
+e y_red/row/0/l/379 long-handed-inserter 194,154
+e y_red/row/0/l/380 fast-inserter 193,158 S
+e y_red/row/0/l/381 long-handed-inserter 195,158
+e y_red/row/0/l/382 fast-inserter 196,147
+e y_red/row/0/l/383 long-handed-inserter 198,147 S
+e y_red/row/0/l/384 fast-inserter 196,151 S
+e y_red/row/0/l/385 long-handed-inserter 197,151 S
+e y_red/row/0/l/386 fast-inserter 196,154
+e y_red/row/0/l/387 long-handed-inserter 197,154
+e y_red/row/0/l/388 fast-inserter 196,158 S
+e y_red/row/0/l/389 long-handed-inserter 198,158
+e y_red/row/0/l/390 fast-inserter 199,147
+e y_red/row/0/l/391 long-handed-inserter 201,147 S
+e y_red/row/0/l/392 fast-inserter 199,151 S
+e y_red/row/0/l/393 long-handed-inserter 200,151 S
+e y_red/row/0/l/394 fast-inserter 199,154
+e y_red/row/0/l/395 long-handed-inserter 200,154
+e y_red/row/0/l/396 fast-inserter 199,158 S
+e y_red/row/0/l/397 long-handed-inserter 201,158
+e y_red/row/0/l/398 fast-inserter 202,147
+e y_red/row/0/l/399 long-handed-inserter 204,147 S
+e y_red/row/0/l/400 fast-inserter 202,151 S
+e y_red/row/0/l/401 long-handed-inserter 203,151 S
+e y_red/row/0/l/402 fast-inserter 202,154
+e y_red/row/0/l/403 long-handed-inserter 203,154
+e y_red/row/0/l/404 fast-inserter 202,158 S
+e y_red/row/0/l/405 long-handed-inserter 204,158
+e y_red/row/0/l/406 fast-inserter 205,147
+e y_red/row/0/l/407 long-handed-inserter 207,147 S
+e y_red/row/0/l/408 fast-inserter 205,151 S
+e y_red/row/0/l/409 long-handed-inserter 206,151 S
+e y_red/row/0/l/410 fast-inserter 205,154
+e y_red/row/0/l/411 long-handed-inserter 206,154
+e y_red/row/0/l/412 fast-inserter 205,158 S
+e y_red/row/0/l/413 long-handed-inserter 207,158
+e y_red/row/0/l/414 fast-inserter 208,147
+e y_red/row/0/l/415 long-handed-inserter 210,147 S
+e y_red/row/0/l/416 fast-inserter 208,151 S
+e y_red/row/0/l/417 long-handed-inserter 209,151 S
+e y_red/row/0/l/418 fast-inserter 208,154
+e y_red/row/0/l/419 long-handed-inserter 209,154
+e y_red/row/0/l/420 fast-inserter 208,158 S
+e y_red/row/0/l/421 long-handed-inserter 210,158
+e y_red/row/0/l/422 fast-inserter 211,147
+e y_red/row/0/l/423 long-handed-inserter 213,147 S
+e y_red/row/0/l/424 fast-inserter 211,151 S
+e y_red/row/0/l/425 long-handed-inserter 212,151 S
+e y_red/row/0/l/426 fast-inserter 211,154
+e y_red/row/0/l/427 long-handed-inserter 212,154
+e y_red/row/0/l/428 fast-inserter 211,158 S
+e y_red/row/0/l/429 long-handed-inserter 213,158
+e y_red/row/0/l/430 medium-electric-pole 179,147
+e y_red/row/0/l/431 medium-electric-pole 179,158
+e y_red/row/0/l/432 medium-electric-pole 185,147
+e y_red/row/0/l/433 medium-electric-pole 185,158
+e y_red/row/0/l/434 medium-electric-pole 191,147
+e y_red/row/0/l/435 medium-electric-pole 191,158
+e y_red/row/0/l/436 medium-electric-pole 197,147
+e y_red/row/0/l/437 medium-electric-pole 197,158
+e y_red/row/0/l/438 medium-electric-pole 203,147
+e y_red/row/0/l/439 medium-electric-pole 203,158
+e y_red/row/0/l/440 medium-electric-pole 209,147
+e y_red/row/0/l/441 medium-electric-pole 209,158
+e y_red/row/0/l/442 medium-electric-pole 212,147
+e y_red/row/0/l/443 medium-electric-pole 212,158
+e y_red/row/0/l/444 medium-electric-pole 180,151
+e y_red/row/0/l/445 medium-electric-pole 186,151
+e y_red/row/0/l/446 medium-electric-pole 192,151
+e y_red/row/0/l/447 medium-electric-pole 198,151
+e y_red/row/0/l/448 medium-electric-pole 204,151
+e y_red/row/0/l/449 medium-electric-pole 210,151
+e y_silos/0/b/1 fast-transport-belt 101,185 E
+e y_silos/0/b/2 fast-transport-belt 102,185 E
+e y_silos/0/b/3 fast-transport-belt 103,185 E
+e y_silos/0/b/4 fast-transport-belt 104,185 E
+e y_silos/0/b/5 fast-transport-belt 105,185 E
+e y_silos/0/b/6 fast-transport-belt 106,185 E
+e y_silos/0/b/7 fast-transport-belt 107,185 E
+e y_silos/0/b/8 fast-transport-belt 108,185 E
+e y_silos/0/b/9 fast-transport-belt 109,185 E
+e y_silos/0/b/10 fast-transport-belt 110,185 E
+e y_silos/0/b/11 fast-transport-belt 101,186 E
+e y_silos/0/b/12 fast-transport-belt 102,186 E
+e y_silos/0/b/13 fast-transport-belt 103,186 E
+e y_silos/0/b/14 fast-transport-belt 104,186 E
+e y_silos/0/b/15 fast-transport-belt 105,186 E
+e y_silos/0/b/16 fast-transport-belt 106,186 E
+e y_silos/0/b/17 fast-transport-belt 107,186 E
+e y_silos/0/b/18 fast-transport-belt 108,186 E
+e y_silos/0/b/19 fast-transport-belt 109,186 E
+e y_silos/0/b/20 fast-transport-belt 110,186 E
+e y_silos/0/b/21 long-handed-inserter 103,187
+e y_silos/0/b/22 fast-inserter 105,187
+e y_silos/0/b/23 medium-electric-pole 101,187
+e y_silos/0/b/24 medium-electric-pole 109,187
+e y_silos/0/b/25 medium-electric-pole 106,198
+e y_silos/0/b/26 storage-chest 107,198
+e y_silos/0/b/27 storage-chest 108,198
+e y_silos/0/b/28 storage-chest 109,198
+e y_silos/0/r/1 roboport 103,199
+e y_silos/0/s/m/m rocket-silo 105,192 launch_to_orbit_automatically=true use_transitional_requests=true
+e y_turb/0/a/m/m steam-turbine 66,78
+e y_turb/0/b/1 pipe 65,75
+e y_turb/0/b/2 pipe 66,75
+e y_turb/0/b/3 pipe 67,75
+e y_turb/0/b/4 pipe 68,75
+e y_turb/0/b/5 medium-electric-pole 68,78
+e y_turb/0/b/6 medium-electric-pole 68,84
+e y_turb/0/b/7 medium-electric-pole 68,90
+e y_turb/0/c/m/m steam-turbine 66,83
+e y_turb/0/d/m/m steam-turbine 66,88
+e y_turb/0/e/m/m steam-turbine 66,93
+e y_turb/1/a/m/m steam-turbine 70,78
+e y_turb/1/b/1 pipe 69,75
+e y_turb/1/b/2 pipe 70,75
+e y_turb/1/b/3 pipe 71,75
+e y_turb/1/b/4 pipe 72,75
+e y_turb/1/b/5 medium-electric-pole 72,78
+e y_turb/1/b/6 medium-electric-pole 72,84
+e y_turb/1/b/7 medium-electric-pole 72,90
+e y_turb/1/c/m/m steam-turbine 70,83
+e y_turb/1/d/m/m steam-turbine 70,88
+e y_turb/1/e/m/m steam-turbine 70,93
+e y_turb/2/a/m/m steam-turbine 74,78
+e y_turb/2/b/1 pipe 73,75
+e y_turb/2/b/2 pipe 74,75
+e y_turb/2/b/3 pipe 75,75
+e y_turb/2/b/4 pipe 76,75
+e y_turb/2/b/5 medium-electric-pole 76,78
+e y_turb/2/b/6 medium-electric-pole 76,84
+e y_turb/2/b/7 medium-electric-pole 76,90
+e y_turb/2/c/m/m steam-turbine 74,83
+e y_turb/2/d/m/m steam-turbine 74,88
+e y_turb/2/e/m/m steam-turbine 74,93
+e y_turb/3/a/m/m steam-turbine 78,78
+e y_turb/3/b/1 pipe 77,75
+e y_turb/3/b/2 pipe 78,75
+e y_turb/3/b/3 pipe 79,75
+e y_turb/3/b/4 pipe 80,75
+e y_turb/3/b/5 medium-electric-pole 80,78
+e y_turb/3/b/6 medium-electric-pole 80,84
+e y_turb/3/b/7 medium-electric-pole 80,90
+e y_turb/3/c/m/m steam-turbine 78,83
+e y_turb/3/d/m/m steam-turbine 78,88
+e y_turb/3/e/m/m steam-turbine 78,93
+e y_voida/row/0/b/1 fast-transport-belt 171,40
+e y_voida/row/0/b/2 fast-transport-belt 171,39
+e y_voida/row/0/b/3 fast-transport-belt 171,38
+e y_voida/row/0/b/4 fast-transport-belt 171,37
+e y_voida/row/0/b/5 fast-inserter 172,39 W
+e y_voida/row/0/b/6 fast-inserter 172,38 W
+e y_voida/row/0/b/7 fast-inserter 172,37 W
+e y_voida/row/0/b/8 medium-electric-pole 172,40 W
+e y_voidb/row/0/b/1 fast-transport-belt 173,48
+e y_voidb/row/0/b/2 fast-transport-belt 173,47
+e y_voidb/row/0/b/3 fast-transport-belt 173,46
+e y_voidb/row/0/b/4 fast-transport-belt 173,45
+e y_voidb/row/0/b/5 fast-inserter 174,47 W
+e y_voidb/row/0/b/6 fast-inserter 174,46 W
+e y_voidb/row/0/b/7 fast-inserter 174,45 W
+e y_voidb/row/0/b/8 medium-electric-pole 174,48 W
+e y_voidc/row/0/b/1 fast-transport-belt 169,32
+e y_voidc/row/0/b/2 fast-transport-belt 169,31
+e y_voidc/row/0/b/3 fast-transport-belt 169,30
+e y_voidc/row/0/b/4 fast-transport-belt 169,29
+e y_voidc/row/0/b/5 fast-inserter 170,31 W
+e y_voidc/row/0/b/6 fast-inserter 170,30 W
+e y_voidc/row/0/b/7 fast-inserter 170,29 W
+e y_voidc/row/0/b/8 medium-electric-pole 170,32 W
+e y_~ac/g0 pipe-to-ground 57,77 S net=ac
+e y_~ac/g1 pipe-to-ground 57,70 net=ac
+e y_~ac/g2 pipe-to-ground 57,69 S net=ac
+e y_~ac/g3 pipe-to-ground 57,60 net=ac
+e y_~ac/g4 pipe-to-ground 56,59 E net=ac
+e y_~ac/g5 pipe-to-ground 46,59 W net=ac
+e y_~ac/g6 pipe-to-ground 45,59 E net=ac
+e y_~ac/g7 pipe-to-ground 35,59 W net=ac
+e y_~ac/g8 pipe-to-ground 34,59 E net=ac
+e y_~ac/g9 pipe-to-ground 24,59 W net=ac
+e y_~ac/g10 pipe-to-ground 20,163 S net=ac
+e y_~ac/g11 pipe-to-ground 20,153 net=ac
+e y_~ac/g12 pipe-to-ground 20,152 S net=ac
+e y_~ac/g13 pipe-to-ground 20,142 net=ac
+e y_~ac/g14 pipe-to-ground 18,135 S net=ac
+e y_~ac/g15 pipe-to-ground 18,125 net=ac
+e y_~ac/g16 pipe-to-ground 18,124 S net=ac
+e y_~ac/g17 pipe-to-ground 18,115 net=ac
+e y_~ac/g18 pipe-to-ground 18,114 S net=ac
+e y_~ac/g19 pipe-to-ground 18,106 net=ac
+e y_~ac/g20 pipe-to-ground 18,105 S net=ac
+e y_~ac/g21 pipe-to-ground 18,95 net=ac
+e y_~ac/g22 pipe-to-ground 18,94 S net=ac
+e y_~ac/g23 pipe-to-ground 18,84 net=ac
+e y_~ac/g24 pipe-to-ground 18,83 S net=ac
+e y_~ac/g25 pipe-to-ground 18,73 net=ac
+e y_~ac/g26 pipe-to-ground 18,72 S net=ac
+e y_~ac/g27 pipe-to-ground 18,62 net=ac
+e y_~ac/g28 pipe-to-ground -36,164 W net=ac
+e y_~ac/g29 pipe-to-ground -26,164 E net=ac
+e y_~ac/g30 pipe-to-ground -25,164 W net=ac
+e y_~ac/g31 pipe-to-ground -15,164 E net=ac
+e y_~ac/g32 pipe-to-ground -14,164 W net=ac
+e y_~ac/g33 pipe-to-ground -4,164 E net=ac
+e y_~ac/g34 pipe-to-ground -3,164 W net=ac
+e y_~ac/g35 pipe-to-ground 7,164 E net=ac
+e y_~ac/g36 pipe-to-ground 9,164 W net=ac
+e y_~ac/g37 pipe-to-ground 19,164 E net=ac
+e y_~ac/g38 pipe-to-ground 99,-28 net=ac
+e y_~ac/g39 pipe-to-ground 99,-18 S net=ac
+e y_~ac/g40 pipe-to-ground 99,-17 net=ac
+e y_~ac/g41 pipe-to-ground 99,-7 S net=ac
+e y_~ac/g42 pipe-to-ground 99,-6 net=ac
+e y_~ac/g43 pipe-to-ground 99,4 S net=ac
+e y_~ac/g44 pipe-to-ground 99,5 net=ac
+e y_~ac/g45 pipe-to-ground 99,15 S net=ac
+e y_~ac/g46 pipe-to-ground 99,16 net=ac
+e y_~ac/g47 pipe-to-ground 99,26 S net=ac
+e y_~ac/g48 pipe-to-ground 99,27 net=ac
+e y_~ac/g49 pipe-to-ground 99,37 S net=ac
+e y_~ac/g50 pipe-to-ground 99,38 net=ac
+e y_~ac/g51 pipe-to-ground 99,48 S net=ac
+e y_~ac/g52 pipe-to-ground 99,49 net=ac
+e y_~ac/g53 pipe-to-ground 99,58 S net=ac
+e y_~ac/g54 pipe-to-ground 98,59 E net=ac
+e y_~ac/g55 pipe-to-ground 88,59 W net=ac
+e y_~ac/g56 pipe-to-ground 87,59 E net=ac
+e y_~ac/g57 pipe-to-ground 78,59 W net=ac
+e y_~ac/g58 pipe-to-ground 77,59 E net=ac
+e y_~ac/g59 pipe-to-ground 67,59 W net=ac
+e y_~ac/g60 pipe-to-ground 66,59 E net=ac
+e y_~ac/g61 pipe-to-ground 58,59 W net=ac
+e y_~ac/g62 pipe-to-ground 99,-37 net=ac
+e y_~ac/g63 pipe-to-ground 99,-30 S net=ac
+e y_~ac/g64 pipe-to-ground 109,-50 net=ac
+e y_~ac/g65 pipe-to-ground 109,-44 S net=ac
+e y_~ac/g66 pipe-to-ground 105,-55 W net=ac
+e y_~ac/g67 pipe-to-ground 114,-55 E net=ac
+e y_~ac/g68 pipe-to-ground 171,171 E net=ac
+e y_~ac/g69 pipe-to-ground 161,171 W net=ac
+e y_~ac/g70 pipe-to-ground 160,171 E net=ac
+e y_~ac/g71 pipe-to-ground 150,171 W net=ac
+e y_~ac/g72 pipe-to-ground 149,171 E net=ac
+e y_~ac/g73 pipe-to-ground 140,171 W net=ac
+e y_~ac/g74 pipe-to-ground 139,171 E net=ac
+e y_~ac/g75 pipe-to-ground 130,171 W net=ac
+e y_~ac/g76 pipe-to-ground 129,171 E net=ac
+e y_~ac/g77 pipe-to-ground 120,171 W net=ac
+e y_~ac/g78 pipe-to-ground 119,171 E net=ac
+e y_~ac/g79 pipe-to-ground 111,171 W net=ac
+e y_~ac/g80 pipe-to-ground 110,171 E net=ac
+e y_~ac/g81 pipe-to-ground 100,171 W net=ac
+e y_~ac/g82 pipe-to-ground 99,171 E net=ac
+e y_~ac/g83 pipe-to-ground 89,171 W net=ac
+e y_~ac/g84 pipe-to-ground 88,171 E net=ac
+e y_~ac/g85 pipe-to-ground 78,171 W net=ac
+e y_~ac/g86 pipe-to-ground 74,171 E net=ac
+e y_~ac/g87 pipe-to-ground 64,171 W net=ac
+e y_~ac/g88 pipe-to-ground 63,171 E net=ac
+e y_~ac/g89 pipe-to-ground 53,171 W net=ac
+e y_~ac/g90 pipe-to-ground 52,171 E net=ac
+e y_~ac/g91 pipe-to-ground 42,171 W net=ac
+e y_~ac/g92 pipe-to-ground 41,171 E net=ac
+e y_~ac/g93 pipe-to-ground 31,171 W net=ac
+e y_~ac/g94 pipe-to-ground 30,171 E net=ac
+e y_~ac/g95 pipe-to-ground 21,171 W net=ac
+e y_~ac/g96 pipe-to-ground 20,171 E net=ac
+e y_~ac/g97 pipe-to-ground 10,171 W net=ac
+e y_~ac/g98 pipe-to-ground 8,170 S net=ac
+e y_~ac/g99 pipe-to-ground 8,165 net=ac
+e y_~ac/p0 pipe 57,78 S net=ac
+e y_~ac/p1 pipe 57,59 S net=ac
+e y_~ac/p2 pipe 23,59 S net=ac
+e y_~ac/p3 pipe 22,59 S net=ac
+e y_~ac/p4 pipe 21,59 S net=ac
+e y_~ac/p5 pipe 20,59 S net=ac
+e y_~ac/p6 pipe 21,164 S net=ac
+e y_~ac/p7 pipe 20,164 S net=ac
+e y_~ac/p8 pipe 20,141 S net=ac
+e y_~ac/p9 pipe 20,140 S net=ac
+e y_~ac/p10 pipe 20,139 S net=ac
+e y_~ac/p11 pipe 20,138 S net=ac
+e y_~ac/p12 pipe 20,137 S net=ac
+e y_~ac/p13 pipe 20,136 S net=ac
+e y_~ac/p14 pipe 19,136 S net=ac
+e y_~ac/p15 pipe 18,136 S net=ac
+e y_~ac/p16 pipe 18,61 S net=ac
+e y_~ac/p17 pipe 18,60 S net=ac
+e y_~ac/p18 pipe 19,60 S net=ac
+e y_~ac/p19 pipe 20,60 S net=ac
+e y_~ac/p20 pipe -37,161 S net=ac
+e y_~ac/p21 pipe -37,162 S net=ac
+e y_~ac/p22 pipe -37,163 S net=ac
+e y_~ac/p23 pipe -37,164 S net=ac
+e y_~ac/p24 pipe 8,164 S net=ac
+e y_~ac/p25 pipe 99,-29 S net=ac
+e y_~ac/p26 pipe 99,59 S net=ac
+e y_~ac/p27 pipe 105,-38 S net=ac
+e y_~ac/p28 pipe 104,-38 S net=ac
+e y_~ac/p29 pipe 103,-38 S net=ac
+e y_~ac/p30 pipe 102,-38 S net=ac
+e y_~ac/p31 pipe 101,-38 S net=ac
+e y_~ac/p32 pipe 100,-38 S net=ac
+e y_~ac/p33 pipe 99,-38 S net=ac
+e y_~ac/p34 pipe 110,-43 S net=ac
+e y_~ac/p35 pipe 109,-43 S net=ac
+e y_~ac/p36 pipe 108,-43 S net=ac
+e y_~ac/p37 pipe 107,-43 S net=ac
+e y_~ac/p38 pipe 106,-43 S net=ac
+e y_~ac/p39 pipe 106,-42 S net=ac
+e y_~ac/p40 pipe 106,-41 S net=ac
+e y_~ac/p41 pipe 106,-40 S net=ac
+e y_~ac/p42 pipe 106,-39 S net=ac
+e y_~ac/p43 pipe 105,-39 S net=ac
+e y_~ac/p44 pipe 115,-51 S net=ac
+e y_~ac/p45 pipe 114,-51 S net=ac
+e y_~ac/p46 pipe 113,-51 S net=ac
+e y_~ac/p47 pipe 112,-51 S net=ac
+e y_~ac/p48 pipe 111,-51 S net=ac
+e y_~ac/p49 pipe 110,-51 S net=ac
+e y_~ac/p50 pipe 109,-51 S net=ac
+e y_~ac/p51 pipe 116,-55 S net=ac
+e y_~ac/p52 pipe 115,-55 S net=ac
+e y_~ac/p53 pipe 115,-54 S net=ac
+e y_~ac/p54 pipe 115,-53 S net=ac
+e y_~ac/p55 pipe 115,-52 S net=ac
+e y_~ac/p56 pipe 104,-54 S net=ac
+e y_~ac/p57 pipe 104,-55 S net=ac
+e y_~ac/p58 pipe 172,172 S net=ac
+e y_~ac/p59 pipe 172,171 S net=ac
+e y_~ac/p60 pipe 77,171 S net=ac
+e y_~ac/p61 pipe 76,171 S net=ac
+e y_~ac/p62 pipe 75,171 S net=ac
+e y_~ac/p63 pipe 9,171 S net=ac
+e y_~ac/p64 pipe 8,171 S net=ac
+e y_~c1/b0 fast-transport-belt 149,113 W net=c1
+e y_~c1/b1 fast-transport-belt 148,113 W net=c1
+e y_~c1/b2 fast-transport-belt 147,113 W net=c1
+e y_~c1/b3 fast-transport-belt 146,113 W net=c1
+e y_~c1/b4 fast-transport-belt 145,113 W net=c1
+e y_~c1/b5 fast-transport-belt 144,113 W net=c1
+e y_~c1/b6 fast-transport-belt 137,113 W net=c1
+e y_~c1/b7 fast-transport-belt 136,113 W net=c1
+e y_~c1/b8 fast-transport-belt 135,113 W net=c1
+e y_~c1/b9 fast-transport-belt 134,113 W net=c1
+e y_~c1/b10 fast-transport-belt 127,113 W net=c1
+e y_~c1/b11 fast-transport-belt 126,113 S net=c1
+e y_~c1/b12 fast-transport-belt 126,114 S net=c1
+e y_~c1/b13 fast-transport-belt 126,115 S net=c1
+e y_~c1/b14 fast-transport-belt 126,116 S net=c1
+e y_~c1/b15 fast-transport-belt 126,117 S net=c1
+e y_~c1/b16 fast-transport-belt 126,124 S net=c1
+e y_~c1/b17 fast-transport-belt 126,125 S net=c1
+e y_~c1/b18 fast-transport-belt 126,126 S net=c1
+e y_~c1/b19 fast-transport-belt 126,127 S net=c1
+e y_~c1/b20 fast-transport-belt 126,128 S net=c1
+e y_~c1/b21 fast-transport-belt 126,129 S net=c1
+e y_~c1/b22 fast-transport-belt 126,130 S net=c1
+e y_~c1/b23 fast-transport-belt 126,131 S net=c1
+e y_~c1/b24 fast-transport-belt 126,132 S net=c1
+e y_~c1/b25 fast-transport-belt 126,133 S net=c1
+e y_~c1/b26 fast-transport-belt 126,134 S net=c1
+e y_~c1/b27 fast-transport-belt 126,135 S net=c1
+e y_~c1/b28 fast-transport-belt 126,136 S net=c1
+e y_~c1/b29 fast-transport-belt 126,137 S net=c1
+e y_~c1/b30 fast-transport-belt 126,138 S net=c1
+e y_~c1/b31 fast-transport-belt 126,139 S net=c1
+e y_~c1/b32 fast-transport-belt 126,140 S net=c1
+e y_~c1/b33 fast-transport-belt 126,141 S net=c1
+e y_~c1/b34 fast-transport-belt 126,142 S net=c1
+e y_~c1/b35 fast-transport-belt 126,143 S net=c1
+e y_~c1/b36 fast-transport-belt 126,144 S net=c1
+e y_~c1/b37 fast-transport-belt 126,145 S net=c1
+e y_~c1/b38 fast-transport-belt 126,146 S net=c1
+e y_~c1/b39 fast-transport-belt 126,147 S net=c1
+e y_~c1/b40 fast-transport-belt 126,148 S net=c1
+e y_~c1/b41 fast-transport-belt 126,149 S net=c1
+e y_~c1/b42 fast-transport-belt 126,150 S net=c1
+e y_~c1/b43 fast-transport-belt 126,151 S net=c1
+e y_~c1/b44 fast-transport-belt 126,158 W net=c1
+e y_~c1/b45 fast-transport-belt 125,158 W net=c1
+e y_~c1/b46 fast-transport-belt 124,158 W net=c1
+e y_~c1/b47 fast-transport-belt 123,158 W net=c1
+e y_~c1/b48 fast-transport-belt 122,158 W net=c1
+e y_~c1/b49 fast-transport-belt 121,158 W net=c1
+e y_~c1/b50 fast-transport-belt 120,158 W net=c1
+e y_~c1/b51 fast-transport-belt 119,158 W net=c1
+e y_~c1/b52 fast-transport-belt 118,158 W net=c1
+e y_~c1/b53 fast-transport-belt 117,158 W net=c1
+e y_~c1/b54 fast-transport-belt 116,158 W net=c1
+e y_~c1/b55 fast-transport-belt 115,158 W net=c1
+e y_~c1/b56 fast-transport-belt 114,158 W net=c1
+e y_~c1/b57 fast-transport-belt 113,158 W net=c1
+e y_~c1/b58 fast-transport-belt 112,158 W net=c1
+e y_~c1/b59 fast-transport-belt 110,158 S net=c1
+e y_~c1/b60 fast-transport-belt 110,159 E net=c1
+e y_~c1/b61 fast-transport-belt 110,157 W net=c1
+e y_~c1/b62 fast-transport-belt 109,157 S net=c1
+e y_~c1/b63 fast-transport-belt 109,158 S net=c1
+e y_~c1/b64 fast-transport-belt 109,159 S net=c1
+e y_~c1/b65 fast-transport-belt 109,160 S net=c1
+e y_~c1/b66 fast-transport-belt 109,161 S net=c1
+e y_~c1/b67 fast-transport-belt 109,162 S net=c1
+e y_~c1/b68 fast-transport-belt 109,163 S net=c1
+e y_~c1/b69 fast-transport-belt 109,164 S net=c1
+e y_~c1/b70 fast-transport-belt 109,165 S net=c1
+e y_~c1/b71 fast-transport-belt 109,166 S net=c1
+e y_~c1/b72 fast-transport-belt 109,167 S net=c1
+e y_~c1/b73 fast-transport-belt 109,168 S net=c1
+e y_~c1/b74 fast-transport-belt 109,169 S net=c1
+e y_~c1/b75 fast-transport-belt 109,170 S net=c1
+e y_~c1/b76 fast-transport-belt 109,171 S net=c1
+e y_~c1/b77 fast-transport-belt 109,172 S net=c1
+e y_~c1/b78 fast-transport-belt 109,173 S net=c1
+e y_~c1/b79 fast-transport-belt 109,174 S net=c1
+e y_~c1/b80 fast-transport-belt 109,175 S net=c1
+e y_~c1/b81 fast-transport-belt 109,176 S net=c1
+e y_~c1/b82 fast-transport-belt 109,177 S net=c1
+e y_~c1/b83 fast-transport-belt 109,178 S net=c1
+e y_~c1/b84 fast-transport-belt 109,179 S net=c1
+e y_~c1/b85 fast-transport-belt 109,180 E net=c1
+e y_~c1/b86 fast-transport-belt 110,180 E net=c1
+e y_~c1/s0 fast-splitter 111,157 W net=c1
+e y_~c1/u0 fast-underground-belt 143,113 W net=c1 ug=in
+e y_~c1/u1 fast-underground-belt 138,113 W net=c1 ug=out
+e y_~c1/u2 fast-underground-belt 133,113 W net=c1 ug=in
+e y_~c1/u3 fast-underground-belt 128,113 W net=c1 ug=out
+e y_~c1/u4 fast-underground-belt 126,118 S net=c1 ug=in
+e y_~c1/u5 fast-underground-belt 126,123 S net=c1 ug=out
+e y_~c1/u6 fast-underground-belt 126,152 S net=c1 ug=in
+e y_~c1/u7 fast-underground-belt 126,157 S net=c1 ug=out
+e y_~c3/b0 fast-transport-belt 164,124 S net=c3
+e y_~c3/b1 fast-transport-belt 164,125 S net=c3
+e y_~c3/b2 fast-transport-belt 164,126 S net=c3
+e y_~c3/b3 fast-transport-belt 164,127 S net=c3
+e y_~c3/b4 fast-transport-belt 164,128 S net=c3
+e y_~c3/b5 fast-transport-belt 164,129 S net=c3
+e y_~c3/b6 fast-transport-belt 164,136 E net=c3
+e y_~c3/b7 fast-transport-belt 165,136 E net=c3
+e y_~c3/b8 fast-transport-belt 166,136 E net=c3
+e y_~c3/b9 fast-transport-belt 167,136 E net=c3
+e y_~c3/b10 fast-transport-belt 168,136 S net=c3
+e y_~c3/b11 fast-transport-belt 168,143 E net=c3
+e y_~c3/u0 fast-underground-belt 164,130 S net=c3 ug=in
+e y_~c3/u1 fast-underground-belt 164,135 S net=c3 ug=out
+e y_~c3/u2 fast-underground-belt 168,137 S net=c3 ug=in
+e y_~c3/u3 fast-underground-belt 168,142 S net=c3 ug=out
+e y_~ca/b0 fast-transport-belt 164,81 W net=ca host=co
+e y_~ca/b1 fast-transport-belt 163,81 W net=ca host=co
+e y_~ca/b2 fast-transport-belt 162,81 net=ca host=co
+e y_~ca/b3 fast-transport-belt 162,80 net=ca host=co
+e y_~ca/b4 fast-transport-belt 162,79 net=ca host=co
+e y_~ca/b5 fast-transport-belt 162,78 net=ca host=co
+e y_~ca/b6 fast-transport-belt 162,77 net=ca host=co
+e y_~ca/b7 fast-transport-belt 162,76 net=ca host=co
+e y_~ca/b8 fast-transport-belt 162,75 W net=ca host=co
+e y_~ca/b9 fast-transport-belt 161,75 W net=ca host=co
+e y_~ca/b10 fast-transport-belt 160,75 W net=ca host=co
+e y_~ca/b11 fast-transport-belt 159,75 W net=ca host=co
+e y_~ca/b12 fast-transport-belt 158,75 W net=ca host=co
+e y_~ca/b13 fast-transport-belt 157,75 W net=ca host=co
+e y_~ca/b14 fast-transport-belt 156,75 W net=ca host=co
+e y_~ca/b15 fast-transport-belt 155,75 W net=ca host=co
+e y_~ca/b16 fast-transport-belt 148,75 W net=ca host=co
+e y_~ca/b17 fast-transport-belt 146,75 S net=ca host=co
+e y_~ca/b18 fast-transport-belt 146,76 W net=ca host=co
+e y_~ca/b19 fast-transport-belt 139,76 W net=ca host=co
+e y_~ca/b20 fast-transport-belt 138,76 W net=ca host=co
+e y_~ca/b21 fast-transport-belt 137,76 W net=ca host=co
+e y_~ca/b22 fast-transport-belt 136,76 W net=ca host=co
+e y_~ca/b23 fast-transport-belt 135,76 W net=ca host=co
+e y_~ca/b24 fast-transport-belt 134,76 W net=ca host=co
+e y_~ca/b25 fast-transport-belt 133,76 W net=ca host=co
+e y_~ca/b26 fast-transport-belt 132,76 W net=ca host=co
+e y_~ca/b27 fast-transport-belt 131,76 W net=ca host=co
+e y_~ca/b28 fast-transport-belt 130,76 W net=ca host=co
+e y_~ca/b29 fast-transport-belt 129,76 W net=ca host=co
+e y_~ca/b30 fast-transport-belt 128,76 W net=ca host=co
+e y_~ca/b31 fast-transport-belt 127,76 W net=ca host=co
+e y_~ca/b32 fast-transport-belt 126,76 W net=ca host=co
+e y_~ca/b33 fast-transport-belt 125,76 W net=ca host=co
+e y_~ca/b34 fast-transport-belt 123,76 net=ca host=co
+e y_~ca/b35 fast-transport-belt 123,75 net=ca host=co
+e y_~ca/b36 fast-transport-belt 123,74 net=ca host=co
+e y_~ca/b37 fast-transport-belt 123,73 net=ca host=co
+e y_~ca/b38 fast-transport-belt 123,72 W net=ca host=co
+e y_~ca/b39 fast-transport-belt 122,72 W net=ca host=co
+e y_~ca/b40 fast-transport-belt 121,72 W net=ca host=co
+e y_~ca/b41 fast-transport-belt 120,72 W net=ca host=co
+e y_~ca/b42 fast-transport-belt 119,72 W net=ca host=co
+e y_~ca/b43 fast-transport-belt 112,72 S net=ca host=co
+e y_~ca/b44 fast-transport-belt 112,73 E net=ca host=co
+e y_~ca/b45 fast-transport-belt 113,73 E net=ca host=co
+e y_~ca/b46 fast-transport-belt 123,77 W net=ca host=co
+e y_~ca/b47 fast-transport-belt 122,77 net=ca host=co
+e y_~ca/b48 fast-transport-belt 122,76 net=ca host=co
+e y_~ca/b49 fast-transport-belt 122,75 net=ca host=co
+e y_~ca/b50 fast-transport-belt 122,74 W net=ca host=co
+e y_~ca/b51 fast-transport-belt 109,74 W net=ca host=co
+e y_~ca/b52 fast-transport-belt 108,74 W net=ca host=co
+e y_~ca/b53 fast-transport-belt 107,74 W net=ca host=co
+e y_~ca/b54 fast-transport-belt 106,74 W net=ca host=co
+e y_~ca/b55 fast-transport-belt 105,74 W net=ca host=co
+e y_~ca/b56 fast-transport-belt 104,74 W net=ca host=co
+e y_~ca/b57 fast-transport-belt 103,74 W net=ca host=co
+e y_~ca/b58 fast-transport-belt 102,74 W net=ca host=co
+e y_~ca/b59 fast-transport-belt 101,74 W net=ca host=co
+e y_~ca/b60 fast-transport-belt 100,74 W net=ca host=co
+e y_~ca/b61 fast-transport-belt 99,74 W net=ca host=co
+e y_~ca/b62 fast-transport-belt 98,74 W net=ca host=co
+e y_~ca/b63 fast-transport-belt 97,74 W net=ca host=co
+e y_~ca/b64 fast-transport-belt 96,74 W net=ca host=co
+e y_~ca/b65 fast-transport-belt 95,74 W net=ca host=co
+e y_~ca/b66 fast-transport-belt 94,74 W net=ca host=co
+e y_~ca/b67 fast-transport-belt 93,74 W net=ca host=co
+e y_~ca/b68 fast-transport-belt 92,74 W net=ca host=co
+e y_~ca/b69 fast-transport-belt 91,74 W net=ca host=co
+e y_~ca/b70 fast-transport-belt 90,74 W net=ca host=co
+e y_~ca/b71 fast-transport-belt 89,74 W net=ca host=co
+e y_~ca/b72 fast-transport-belt 88,74 W net=ca host=co
+e y_~ca/b73 fast-transport-belt 87,74 W net=ca host=co
+e y_~ca/b74 fast-transport-belt 86,74 W net=ca host=co
+e y_~ca/b75 fast-transport-belt 85,74 W net=ca host=co
+e y_~ca/b76 fast-transport-belt 84,74 W net=ca host=co
+e y_~ca/b77 fast-transport-belt 83,74 W net=ca host=co
+e y_~ca/b78 fast-transport-belt 82,74 W net=ca host=co
+e y_~ca/b79 fast-transport-belt 81,74 W net=ca host=co
+e y_~ca/b80 fast-transport-belt 80,74 W net=ca host=co
+e y_~ca/b81 fast-transport-belt 79,74 W net=ca host=co
+e y_~ca/b82 fast-transport-belt 78,74 W net=ca host=co
+e y_~ca/b83 fast-transport-belt 77,74 W net=ca host=co
+e y_~ca/b84 fast-transport-belt 76,74 W net=ca host=co
+e y_~ca/b85 fast-transport-belt 75,74 W net=ca host=co
+e y_~ca/b86 fast-transport-belt 74,74 W net=ca host=co
+e y_~ca/b87 fast-transport-belt 73,74 W net=ca host=co
+e y_~ca/b88 fast-transport-belt 72,74 W net=ca host=co
+e y_~ca/b89 fast-transport-belt 71,74 W net=ca host=co
+e y_~ca/b90 fast-transport-belt 70,74 W net=ca host=co
+e y_~ca/b91 fast-transport-belt 69,74 W net=ca host=co
+e y_~ca/b92 fast-transport-belt 68,74 W net=ca host=co
+e y_~ca/b93 fast-transport-belt 67,74 W net=ca host=co
+e y_~ca/b94 fast-transport-belt 66,74 W net=ca host=co
+e y_~ca/b95 fast-transport-belt 65,74 W net=ca host=co
+e y_~ca/b96 fast-transport-belt 64,74 W net=ca host=co
+e y_~ca/b97 fast-transport-belt 63,74 W net=ca host=co
+e y_~ca/b98 fast-transport-belt 62,74 W net=ca host=co
+e y_~ca/b99 fast-transport-belt 61,74 W net=ca host=co
+e y_~ca/b100 fast-transport-belt 60,74 W net=ca host=co
+e y_~ca/b101 fast-transport-belt 59,74 W net=ca host=co
+e y_~ca/b102 fast-transport-belt 57,74 S net=ca host=co
+e y_~ca/b103 fast-transport-belt 57,80 E net=ca host=co
+e y_~ca/b104 fast-transport-belt 57,73 W net=ca host=co
+e y_~ca/b105 fast-transport-belt 56,73 S net=ca host=co
+e y_~ca/b106 fast-transport-belt 56,74 S net=ca host=co
+e y_~ca/b107 fast-transport-belt 56,75 S net=ca host=co
+e y_~ca/b108 fast-transport-belt 56,76 S net=ca host=co
+e y_~ca/b109 fast-transport-belt 56,77 S net=ca host=co
+e y_~ca/b110 fast-transport-belt 56,78 S net=ca host=co
+e y_~ca/b111 fast-transport-belt 56,79 S net=ca host=co
+e y_~ca/b112 fast-transport-belt 56,80 S net=ca host=co
+e y_~ca/b113 fast-transport-belt 56,81 S net=ca host=co
+e y_~ca/b114 fast-transport-belt 56,82 S net=ca host=co
+e y_~ca/b115 fast-transport-belt 56,83 S net=ca host=co
+e y_~ca/b116 fast-transport-belt 56,84 S net=ca host=co
+e y_~ca/b117 fast-transport-belt 56,85 S net=ca host=co
+e y_~ca/b118 fast-transport-belt 56,86 S net=ca host=co
+e y_~ca/b119 fast-transport-belt 56,87 S net=ca host=co
+e y_~ca/b120 fast-transport-belt 56,88 S net=ca host=co
+e y_~ca/b121 fast-transport-belt 56,89 S net=ca host=co
+e y_~ca/b122 fast-transport-belt 56,90 S net=ca host=co
+e y_~ca/b123 fast-transport-belt 56,91 S net=ca host=co
+e y_~ca/b124 fast-transport-belt 56,92 S net=ca host=co
+e y_~ca/b125 fast-transport-belt 56,93 S net=ca host=co
+e y_~ca/b126 fast-transport-belt 56,94 S net=ca host=co
+e y_~ca/b127 fast-transport-belt 56,95 S net=ca host=co
+e y_~ca/b128 fast-transport-belt 56,96 S net=ca host=co
+e y_~ca/b129 fast-transport-belt 56,97 S net=ca host=co
+e y_~ca/b130 fast-transport-belt 56,98 S net=ca host=co
+e y_~ca/b131 fast-transport-belt 56,99 S net=ca host=co
+e y_~ca/b132 fast-transport-belt 56,100 S net=ca host=co
+e y_~ca/b133 fast-transport-belt 56,101 S net=ca host=co
+e y_~ca/b134 fast-transport-belt 56,102 S net=ca host=co
+e y_~ca/b135 fast-transport-belt 56,103 S net=ca host=co
+e y_~ca/b136 fast-transport-belt 56,104 S net=ca host=co
+e y_~ca/b137 fast-transport-belt 56,105 S net=ca host=co
+e y_~ca/b138 fast-transport-belt 56,106 S net=ca host=co
+e y_~ca/b139 fast-transport-belt 56,107 S net=ca host=co
+e y_~ca/b140 fast-transport-belt 56,108 S net=ca host=co
+e y_~ca/b141 fast-transport-belt 56,109 S net=ca host=co
+e y_~ca/b142 fast-transport-belt 56,110 S net=ca host=co
+e y_~ca/b143 fast-transport-belt 56,111 S net=ca host=co
+e y_~ca/b144 fast-transport-belt 56,112 S net=ca host=co
+e y_~ca/b145 fast-transport-belt 56,113 S net=ca host=co
+e y_~ca/b146 fast-transport-belt 56,114 S net=ca host=co
+e y_~ca/b147 fast-transport-belt 56,115 S net=ca host=co
+e y_~ca/b148 fast-transport-belt 56,116 S net=ca host=co
+e y_~ca/b149 fast-transport-belt 56,117 S net=ca host=co
+e y_~ca/b150 fast-transport-belt 56,118 S net=ca host=co
+e y_~ca/b151 fast-transport-belt 56,119 S net=ca host=co
+e y_~ca/b152 fast-transport-belt 56,126 S net=ca host=co
+e y_~ca/b153 fast-transport-belt 56,127 S net=ca host=co
+e y_~ca/b154 fast-transport-belt 56,128 S net=ca host=co
+e y_~ca/b155 fast-transport-belt 56,129 S net=ca host=co
+e y_~ca/b156 fast-transport-belt 56,130 S net=ca host=co
+e y_~ca/b157 fast-transport-belt 56,131 S net=ca host=co
+e y_~ca/b158 fast-transport-belt 56,132 S net=ca host=co
+e y_~ca/b159 fast-transport-belt 56,133 S net=ca host=co
+e y_~ca/b160 fast-transport-belt 56,134 S net=ca host=co
+e y_~ca/b161 fast-transport-belt 56,135 S net=ca host=co
+e y_~ca/b162 fast-transport-belt 56,136 S net=ca host=co
+e y_~ca/b163 fast-transport-belt 56,137 S net=ca host=co
+e y_~ca/b164 fast-transport-belt 56,138 S net=ca host=co
+e y_~ca/b165 fast-transport-belt 56,139 S net=ca host=co
+e y_~ca/b166 fast-transport-belt 56,140 S net=ca host=co
+e y_~ca/b167 fast-transport-belt 56,141 S net=ca host=co
+e y_~ca/b168 fast-transport-belt 56,142 S net=ca host=co
+e y_~ca/b169 fast-transport-belt 56,143 S net=ca host=co
+e y_~ca/b170 fast-transport-belt 56,144 S net=ca host=co
+e y_~ca/b171 fast-transport-belt 56,145 S net=ca host=co
+e y_~ca/b172 fast-transport-belt 56,146 S net=ca host=co
+e y_~ca/b173 fast-transport-belt 56,147 S net=ca host=co
+e y_~ca/b174 fast-transport-belt 56,148 S net=ca host=co
+e y_~ca/b175 fast-transport-belt 56,149 S net=ca host=co
+e y_~ca/b176 fast-transport-belt 56,150 S net=ca host=co
+e y_~ca/b177 fast-transport-belt 56,151 S net=ca host=co
+e y_~ca/b178 fast-transport-belt 56,152 S net=ca host=co
+e y_~ca/b179 fast-transport-belt 56,159 S net=ca host=co
+e y_~ca/b180 fast-transport-belt 56,160 S net=ca host=co
+e y_~ca/b181 fast-transport-belt 56,161 S net=ca host=co
+e y_~ca/b182 fast-transport-belt 56,162 S net=ca host=co
+e y_~ca/b183 fast-transport-belt 56,163 W net=ca host=co
+e y_~ca/b184 fast-transport-belt 55,163 W net=ca host=co
+e y_~ca/b185 fast-transport-belt 54,163 W net=ca host=co
+e y_~ca/b186 fast-transport-belt 53,163 W net=ca host=co
+e y_~ca/b187 fast-transport-belt 52,163 W net=ca host=co
+e y_~ca/b188 fast-transport-belt 51,163 W net=ca host=co
+e y_~ca/b189 fast-transport-belt 50,163 W net=ca host=co
+e y_~ca/b190 fast-transport-belt 49,163 W net=ca host=co
+e y_~ca/b191 fast-transport-belt 48,163 W net=ca host=co
+e y_~ca/b192 fast-transport-belt 47,163 W net=ca host=co
+e y_~ca/b193 fast-transport-belt 46,163 W net=ca host=co
+e y_~ca/b194 fast-transport-belt 45,163 W net=ca host=co
+e y_~ca/b195 fast-transport-belt 44,163 W net=ca host=co
+e y_~ca/b196 fast-transport-belt 43,163 W net=ca host=co
+e y_~ca/b197 fast-transport-belt 42,163 W net=ca host=co
+e y_~ca/b198 fast-transport-belt 41,163 W net=ca host=co
+e y_~ca/b199 fast-transport-belt 40,163 W net=ca host=co
+e y_~ca/b200 fast-transport-belt 39,163 W net=ca host=co
+e y_~ca/b201 fast-transport-belt 38,163 W net=ca host=co
+e y_~ca/b202 fast-transport-belt 37,163 W net=ca host=co
+e y_~ca/b203 fast-transport-belt 36,163 W net=ca host=co
+e y_~ca/b204 fast-transport-belt 35,163 W net=ca host=co
+e y_~ca/b205 fast-transport-belt 34,163 W net=ca host=co
+e y_~ca/b206 fast-transport-belt 33,163 W net=ca host=co
+e y_~ca/b207 fast-transport-belt 32,163 W net=ca host=co
+e y_~ca/b208 fast-transport-belt 31,163 W net=ca host=co
+e y_~ca/b209 fast-transport-belt 30,163 W net=ca host=co
+e y_~ca/b210 fast-transport-belt 28,163 W net=ca host=co
+e y_~ca/b211 fast-transport-belt 21,163 net=ca host=co
+e y_~ca/b212 fast-transport-belt 28,164 S net=ca host=co
+e y_~ca/b213 fast-transport-belt 28,165 W net=ca host=co
+e y_~ca/b214 fast-transport-belt 27,165 W net=ca host=co
+e y_~ca/b215 fast-transport-belt 26,165 W net=ca host=co
+e y_~ca/b216 fast-transport-belt 25,165 W net=ca host=co
+e y_~ca/b217 fast-transport-belt 24,165 W net=ca host=co
+e y_~ca/b218 fast-transport-belt 23,165 W net=ca host=co
+e y_~ca/b219 fast-transport-belt 22,165 W net=ca host=co
+e y_~ca/b220 fast-transport-belt 21,165 W net=ca host=co
+e y_~ca/b221 fast-transport-belt 20,165 W net=ca host=co
+e y_~ca/b222 fast-transport-belt 19,165 W net=ca host=co
+e y_~ca/b223 fast-transport-belt 18,165 W net=ca host=co
+e y_~ca/b224 fast-transport-belt 17,165 W net=ca host=co
+e y_~ca/b225 fast-transport-belt 16,165 W net=ca host=co
+e y_~ca/b226 fast-transport-belt 15,165 W net=ca host=co
+e y_~ca/b227 fast-transport-belt 14,165 W net=ca host=co
+e y_~ca/b228 fast-transport-belt 13,165 W net=ca host=co
+e y_~ca/b229 fast-transport-belt 6,165 W net=ca host=co
+e y_~ca/b230 fast-transport-belt 5,165 W net=ca host=co
+e y_~ca/b231 fast-transport-belt 4,165 W net=ca host=co
+e y_~ca/b232 fast-transport-belt 3,165 W net=ca host=co
+e y_~ca/b233 fast-transport-belt 2,165 W net=ca host=co
+e y_~ca/b234 fast-transport-belt 1,165 W net=ca host=co
+e y_~ca/b235 fast-transport-belt 0,165 W net=ca host=co
+e y_~ca/b236 fast-transport-belt -1,165 W net=ca host=co
+e y_~ca/b237 fast-transport-belt -2,165 W net=ca host=co
+e y_~ca/b238 fast-transport-belt -3,165 W net=ca host=co
+e y_~ca/b239 fast-transport-belt -4,165 W net=ca host=co
+e y_~ca/b240 fast-transport-belt -5,165 W net=ca host=co
+e y_~ca/b241 fast-transport-belt -6,165 W net=ca host=co
+e y_~ca/b242 fast-transport-belt -7,165 W net=ca host=co
+e y_~ca/b243 fast-transport-belt -8,165 W net=ca host=co
+e y_~ca/b244 fast-transport-belt -9,165 W net=ca host=co
+e y_~ca/b245 fast-transport-belt -10,165 W net=ca host=co
+e y_~ca/b246 fast-transport-belt -11,165 W net=ca host=co
+e y_~ca/b247 fast-transport-belt -12,165 W net=ca host=co
+e y_~ca/b248 fast-transport-belt -13,165 W net=ca host=co
+e y_~ca/b249 fast-transport-belt -14,165 W net=ca host=co
+e y_~ca/b250 fast-transport-belt -15,165 W net=ca host=co
+e y_~ca/b251 fast-transport-belt -16,165 W net=ca host=co
+e y_~ca/b252 fast-transport-belt -17,165 W net=ca host=co
+e y_~ca/b253 fast-transport-belt -18,165 W net=ca host=co
+e y_~ca/b254 fast-transport-belt -19,165 W net=ca host=co
+e y_~ca/b255 fast-transport-belt -20,165 W net=ca host=co
+e y_~ca/b256 fast-transport-belt -21,165 W net=ca host=co
+e y_~ca/b257 fast-transport-belt -22,165 W net=ca host=co
+e y_~ca/b258 fast-transport-belt -23,165 W net=ca host=co
+e y_~ca/b259 fast-transport-belt -24,165 W net=ca host=co
+e y_~ca/b260 fast-transport-belt -25,165 W net=ca host=co
+e y_~ca/b261 fast-transport-belt -26,165 W net=ca host=co
+e y_~ca/b262 fast-transport-belt -27,165 W net=ca host=co
+e y_~ca/b263 fast-transport-belt -28,165 W net=ca host=co
+e y_~ca/b264 fast-transport-belt -29,165 W net=ca host=co
+e y_~ca/b265 fast-transport-belt -30,165 W net=ca host=co
+e y_~ca/b266 fast-transport-belt -31,165 W net=ca host=co
+e y_~ca/b267 fast-transport-belt -32,165 W net=ca host=co
+e y_~ca/b268 fast-transport-belt -33,165 W net=ca host=co
+e y_~ca/b269 fast-transport-belt -34,165 W net=ca host=co
+e y_~ca/b270 fast-transport-belt -35,165 W net=ca host=co
+e y_~ca/b271 fast-transport-belt -36,165 W net=ca host=co
+e y_~ca/b272 fast-transport-belt -37,165 W net=ca host=co
+e y_~ca/b273 fast-transport-belt -38,165 net=ca host=co
+e y_~ca/b274 fast-transport-belt -38,164 net=ca host=co
+e y_~ca/b275 fast-transport-belt -38,163 net=ca host=co
+e y_~ca/b276 fast-transport-belt -38,162 net=ca host=co
+e y_~ca/b277 fast-transport-belt -38,161 net=ca host=co
+e y_~ca/b278 fast-transport-belt -38,160 net=ca host=co
+e y_~ca/b279 fast-transport-belt 146,74 W net=ca host=co
+e y_~ca/b280 fast-transport-belt 145,74 net=ca host=co
+e y_~ca/b281 fast-transport-belt 145,73 net=ca host=co
+e y_~ca/b282 fast-transport-belt 145,72 net=ca host=co
+e y_~ca/b283 fast-transport-belt 145,71 net=ca host=co
+e y_~ca/b284 fast-transport-belt 145,70 net=ca host=co
+e y_~ca/b285 fast-transport-belt 145,69 net=ca host=co
+e y_~ca/b286 fast-transport-belt 145,68 net=ca host=co
+e y_~ca/b287 fast-transport-belt 145,67 net=ca host=co
+e y_~ca/b288 fast-transport-belt 145,66 net=ca host=co
+e y_~ca/b289 fast-transport-belt 145,65 net=ca host=co
+e y_~ca/b290 fast-transport-belt 145,64 net=ca host=co
+e y_~ca/b291 fast-transport-belt 145,63 net=ca host=co
+e y_~ca/b292 fast-transport-belt 145,62 W net=ca host=co
+e y_~ca/b293 fast-transport-belt 144,62 W net=ca host=co
+e y_~ca/b294 fast-transport-belt 143,62 W net=ca host=co
+e y_~ca/b295 fast-transport-belt 142,62 W net=ca host=co
+e y_~ca/b296 fast-transport-belt 141,62 W net=ca host=co
+e y_~ca/b297 fast-transport-belt 140,62 W net=ca host=co
+e y_~ca/b298 fast-transport-belt 139,62 net=ca host=co
+e y_~ca/b299 fast-transport-belt 139,61 net=ca host=co
+e y_~ca/b300 fast-transport-belt 139,60 net=ca host=co
+e y_~ca/b301 fast-transport-belt 139,59 net=ca host=co
+e y_~ca/b302 fast-transport-belt 139,58 net=ca host=co
+e y_~ca/b303 fast-transport-belt 139,57 net=ca host=co
+e y_~ca/b304 fast-transport-belt 139,56 net=ca host=co
+e y_~ca/b305 fast-transport-belt 139,55 net=ca host=co
+e y_~ca/b306 fast-transport-belt 139,54 net=ca host=co
+e y_~ca/b307 fast-transport-belt 139,41 net=ca host=co
+e y_~ca/b308 fast-transport-belt 139,40 net=ca host=co
+e y_~ca/b309 fast-transport-belt 139,39 net=ca host=co
+e y_~ca/b310 fast-transport-belt 139,38 net=ca host=co
+e y_~ca/b311 fast-transport-belt 139,37 net=ca host=co
+e y_~ca/b312 fast-transport-belt 139,36 E net=ca host=co
+e y_~ca/s0 fast-splitter 147,74 W net=ca host=co
+e y_~ca/s1 fast-splitter 124,76 W net=ca host=co
+e y_~ca/s2 fast-splitter 58,73 W net=ca host=co
+e y_~ca/s3 fast-splitter 29,163 W net=ca host=co
+e y_~ca/u0 fast-underground-belt 154,75 W net=ca ug=in host=co
+e y_~ca/u1 fast-underground-belt 149,75 W net=ca ug=out host=co
+e y_~ca/u2 fast-underground-belt 145,76 W net=ca ug=in host=co
+e y_~ca/u3 fast-underground-belt 140,76 W net=ca ug=out host=co
+e y_~ca/u4 fast-underground-belt 118,72 W net=ca ug=in host=co
+e y_~ca/u5 fast-underground-belt 113,72 W net=ca ug=out host=co
+e y_~ca/u6 fast-underground-belt 121,74 W net=ca ug=in host=co
+e y_~ca/u7 fast-underground-belt 116,74 W net=ca ug=out host=co
+e y_~ca/u8 fast-underground-belt 115,74 W net=ca ug=in host=co
+e y_~ca/u9 fast-underground-belt 110,74 W net=ca ug=out host=co
+e y_~ca/u10 fast-underground-belt 57,75 S net=ca ug=in host=co
+e y_~ca/u11 fast-underground-belt 57,79 S net=ca ug=out host=co
+e y_~ca/u12 fast-underground-belt 56,120 S net=ca ug=in host=co
+e y_~ca/u13 fast-underground-belt 56,125 S net=ca ug=out host=co
+e y_~ca/u14 fast-underground-belt 56,153 S net=ca ug=in host=co
+e y_~ca/u15 fast-underground-belt 56,158 S net=ca ug=out host=co
+e y_~ca/u16 fast-underground-belt 27,163 W net=ca ug=in host=co
+e y_~ca/u17 fast-underground-belt 22,163 W net=ca ug=out host=co
+e y_~ca/u18 fast-underground-belt 12,165 W net=ca ug=in host=co
+e y_~ca/u19 fast-underground-belt 7,165 W net=ca ug=out host=co
+e y_~ca/u20 fast-underground-belt 139,53 net=ca ug=in host=co
+e y_~ca/u21 fast-underground-belt 139,48 net=ca ug=out host=co
+e y_~ca/u22 fast-underground-belt 139,47 net=ca ug=in host=co
+e y_~ca/u23 fast-underground-belt 139,42 net=ca ug=out host=co
+e y_~ca/z0 fast-transport-belt 111,73 E net=ca host=co
+e y_~ca/z1 fast-transport-belt 29,165 W net=ca host=co
+e y_~cf/b0 fast-transport-belt 171,81 S net=cf
+e y_~cf/b1 fast-transport-belt 171,82 S net=cf
+e y_~cf/b2 fast-transport-belt 171,83 S net=cf
+e y_~cf/b3 fast-transport-belt 171,84 S net=cf
+e y_~cf/b4 fast-transport-belt 171,85 S net=cf
+e y_~cf/b5 fast-transport-belt 171,86 S net=cf
+e y_~cf/b6 fast-transport-belt 171,87 S net=cf
+e y_~cf/b7 fast-transport-belt 171,88 S net=cf
+e y_~cf/b8 fast-transport-belt 171,95 S net=cf
+e y_~cf/b9 fast-transport-belt 171,96 S net=cf
+e y_~cf/b10 fast-transport-belt 171,97 S net=cf
+e y_~cf/b11 fast-transport-belt 171,98 S net=cf
+e y_~cf/b12 fast-transport-belt 171,99 S net=cf
+e y_~cf/b13 fast-transport-belt 171,100 S net=cf
+e y_~cf/b14 fast-transport-belt 171,101 S net=cf
+e y_~cf/b15 fast-transport-belt 171,102 S net=cf
+e y_~cf/b16 fast-transport-belt 171,103 S net=cf
+e y_~cf/b17 fast-transport-belt 171,104 S net=cf
+e y_~cf/b18 fast-transport-belt 171,105 S net=cf
+e y_~cf/b19 fast-transport-belt 171,106 S net=cf
+e y_~cf/b20 fast-transport-belt 171,107 S net=cf
+e y_~cf/b21 fast-transport-belt 171,108 S net=cf
+e y_~cf/b22 fast-transport-belt 171,109 S net=cf
+e y_~cf/b23 fast-transport-belt 171,110 S net=cf
+e y_~cf/b24 fast-transport-belt 171,111 S net=cf
+e y_~cf/b25 fast-transport-belt 171,112 S net=cf
+e y_~cf/b26 fast-transport-belt 171,113 W net=cf
+e y_~cf/b27 fast-transport-belt 170,113 W net=cf
+e y_~cf/b28 fast-transport-belt 169,113 W net=cf
+e y_~cf/b29 fast-transport-belt 168,113 S net=cf
+e y_~cf/b30 fast-transport-belt 168,114 S net=cf
+e y_~cf/b31 fast-transport-belt 168,115 S net=cf
+e y_~cf/b32 fast-transport-belt 168,116 S net=cf
+e y_~cf/b33 fast-transport-belt 168,117 S net=cf
+e y_~cf/b34 fast-transport-belt 168,118 S net=cf
+e y_~cf/b35 fast-transport-belt 168,119 S net=cf
+e y_~cf/b36 fast-transport-belt 168,120 S net=cf
+e y_~cf/b37 fast-transport-belt 168,121 S net=cf
+e y_~cf/b38 fast-transport-belt 168,122 S net=cf
+e y_~cf/b39 fast-transport-belt 168,123 W net=cf
+e y_~cf/b40 fast-transport-belt 167,123 W net=cf
+e y_~cf/b41 fast-transport-belt 166,123 W net=cf
+e y_~cf/b42 fast-transport-belt 165,123 W net=cf
+e y_~cf/b43 fast-transport-belt 164,123 W net=cf
+e y_~cf/b44 fast-transport-belt 163,123 W net=cf
+e y_~cf/b45 fast-transport-belt 162,123 S net=cf
+e y_~cf/b46 fast-transport-belt 162,124 S net=cf
+e y_~cf/b47 fast-transport-belt 162,125 S net=cf
+e y_~cf/b48 fast-transport-belt 162,126 S net=cf
+e y_~cf/b49 fast-transport-belt 162,127 S net=cf
+e y_~cf/b50 fast-transport-belt 162,128 S net=cf
+e y_~cf/b51 fast-transport-belt 162,129 S net=cf
+e y_~cf/b52 fast-transport-belt 162,130 S net=cf
+e y_~cf/b53 fast-transport-belt 162,131 S net=cf
+e y_~cf/b54 fast-transport-belt 162,132 S net=cf
+e y_~cf/b55 fast-transport-belt 162,133 S net=cf
+e y_~cf/b56 fast-transport-belt 162,140 S net=cf
+e y_~cf/b57 fast-transport-belt 162,141 S net=cf
+e y_~cf/b58 fast-transport-belt 162,142 S net=cf
+e y_~cf/b59 fast-transport-belt 162,143 S net=cf
+e y_~cf/b60 fast-transport-belt 162,144 S net=cf
+e y_~cf/b61 fast-transport-belt 162,145 S net=cf
+e y_~cf/b62 fast-transport-belt 162,146 S net=cf
+e y_~cf/b63 fast-transport-belt 162,147 S net=cf
+e y_~cf/b64 fast-transport-belt 162,148 S net=cf
+e y_~cf/b65 fast-transport-belt 162,149 S net=cf
+e y_~cf/b66 fast-transport-belt 162,150 S net=cf
+e y_~cf/b67 fast-transport-belt 162,157 S net=cf
+e y_~cf/b68 fast-transport-belt 162,158 S net=cf
+e y_~cf/b69 fast-transport-belt 162,159 S net=cf
+e y_~cf/b70 fast-transport-belt 162,160 S net=cf
+e y_~cf/b71 fast-transport-belt 162,161 S net=cf
+e y_~cf/b72 fast-transport-belt 162,168 S net=cf
+e y_~cf/b73 fast-transport-belt 162,169 S net=cf
+e y_~cf/b74 fast-transport-belt 162,170 S net=cf
+e y_~cf/b75 fast-transport-belt 162,177 S net=cf
+e y_~cf/b76 fast-transport-belt 162,178 S net=cf
+e y_~cf/b77 fast-transport-belt 162,179 S net=cf
+e y_~cf/b78 fast-transport-belt 162,180 S net=cf
+e y_~cf/b79 fast-transport-belt 162,181 S net=cf
+e y_~cf/b80 fast-transport-belt 162,182 S net=cf
+e y_~cf/b81 fast-transport-belt 162,183 S net=cf
+e y_~cf/b82 fast-transport-belt 162,184 W net=cf
+e y_~cf/b83 fast-transport-belt 161,184 W net=cf
+e y_~cf/b84 fast-transport-belt 160,184 W net=cf
+e y_~cf/b85 fast-transport-belt 159,184 W net=cf
+e y_~cf/b86 fast-transport-belt 158,184 W net=cf
+e y_~cf/b87 fast-transport-belt 157,184 W net=cf
+e y_~cf/b88 fast-transport-belt 156,184 W net=cf
+e y_~cf/b89 fast-transport-belt 155,184 S net=cf
+e y_~cf/b90 fast-transport-belt 155,185 S net=cf
+e y_~cf/b91 fast-transport-belt 155,186 S net=cf
+e y_~cf/b92 fast-transport-belt 155,187 S net=cf
+e y_~cf/b93 fast-transport-belt 155,188 S net=cf
+e y_~cf/b94 fast-transport-belt 155,189 S net=cf
+e y_~cf/b95 fast-transport-belt 155,190 S net=cf
+e y_~cf/b96 fast-transport-belt 155,191 S net=cf
+e y_~cf/b97 fast-transport-belt 155,192 S net=cf
+e y_~cf/b98 fast-transport-belt 155,193 S net=cf
+e y_~cf/b99 fast-transport-belt 155,194 S net=cf
+e y_~cf/b100 fast-transport-belt 155,195 S net=cf
+e y_~cf/b101 fast-transport-belt 155,196 S net=cf
+e y_~cf/b102 fast-transport-belt 155,197 S net=cf
+e y_~cf/b103 fast-transport-belt 155,198 S net=cf
+e y_~cf/b104 fast-transport-belt 155,199 S net=cf
+e y_~cf/b105 fast-transport-belt 155,200 S net=cf
+e y_~cf/b106 fast-transport-belt 155,201 S net=cf
+e y_~cf/b107 fast-transport-belt 155,202 S net=cf
+e y_~cf/b108 fast-transport-belt 155,203 S net=cf
+e y_~cf/b109 fast-transport-belt 155,204 S net=cf
+e y_~cf/b110 fast-transport-belt 155,205 S net=cf
+e y_~cf/b111 fast-transport-belt 155,206 S net=cf
+e y_~cf/b112 fast-transport-belt 155,207 S net=cf
+e y_~cf/b113 fast-transport-belt 155,208 W net=cf
+e y_~cf/b114 fast-transport-belt 154,208 W net=cf
+e y_~cf/b115 fast-transport-belt 152,208 W net=cf
+e y_~cf/b116 fast-transport-belt 152,209 W net=cf
+e y_~cf/b117 fast-transport-belt 151,209 W net=cf
+e y_~cf/b118 fast-transport-belt 150,209 W net=cf
+e y_~cf/b119 fast-transport-belt 149,209 W net=cf
+e y_~cf/b120 fast-transport-belt 148,209 W net=cf
+e y_~cf/i0 fast-inserter 154,204 E net=cf
+e y_~cf/i1 fast-inserter 154,209 net=cf
+e y_~cf/i2 fast-inserter 151,208 E net=cf
+e y_~cf/i3 fast-inserter 147,209 E net=cf
+e y_~cf/s0 fast-splitter 153,208 W net=cf
+e y_~cf/u0 fast-underground-belt 171,89 S net=cf ug=in
+e y_~cf/u1 fast-underground-belt 171,94 S net=cf ug=out
+e y_~cf/u2 fast-underground-belt 162,134 S net=cf ug=in
+e y_~cf/u3 fast-underground-belt 162,139 S net=cf ug=out
+e y_~cf/u4 fast-underground-belt 162,151 S net=cf ug=in
+e y_~cf/u5 fast-underground-belt 162,156 S net=cf ug=out
+e y_~cf/u6 fast-underground-belt 162,162 S net=cf ug=in
+e y_~cf/u7 fast-underground-belt 162,167 S net=cf ug=out
+e y_~cf/u8 fast-underground-belt 162,171 S net=cf ug=in
+e y_~cf/u9 fast-underground-belt 162,176 S net=cf ug=out
+e y_~co/b0 fast-transport-belt -28,147 E net=co
+e y_~co/b1 fast-transport-belt -27,147 E net=co
+e y_~co/b2 fast-transport-belt -26,147 E net=co
+e y_~co/b3 fast-transport-belt -25,147 E net=co
+e y_~co/b4 fast-transport-belt -24,147 E net=co
+e y_~co/b5 fast-transport-belt -23,147 E net=co
+e y_~co/b6 fast-transport-belt -22,147 E net=co
+e y_~co/b7 fast-transport-belt -21,147 E net=co
+e y_~co/b8 fast-transport-belt -20,147 E net=co
+e y_~co/b9 fast-transport-belt -19,147 E net=co
+e y_~co/b10 fast-transport-belt -18,147 E net=co
+e y_~co/b11 fast-transport-belt -17,147 E net=co
+e y_~co/b12 fast-transport-belt -16,147 E net=co
+e y_~co/b13 fast-transport-belt -15,147 E net=co
+e y_~co/b14 fast-transport-belt -14,147 E net=co
+e y_~co/b15 fast-transport-belt -13,147 E net=co
+e y_~co/b16 fast-transport-belt -12,147 E net=co
+e y_~co/b17 fast-transport-belt -11,147 E net=co
+e y_~co/b18 fast-transport-belt -10,147 E net=co
+e y_~co/b19 fast-transport-belt -9,147 E net=co
+e y_~co/b20 fast-transport-belt -8,147 E net=co
+e y_~co/b21 fast-transport-belt -7,147 E net=co
+e y_~co/b22 fast-transport-belt -6,147 E net=co
+e y_~co/b23 fast-transport-belt -5,147 E net=co
+e y_~co/b24 fast-transport-belt -4,147 E net=co
+e y_~co/b25 fast-transport-belt -3,147 E net=co
+e y_~co/b26 fast-transport-belt -2,147 E net=co
+e y_~co/b27 fast-transport-belt -1,147 E net=co
+e y_~co/b28 fast-transport-belt 0,147 E net=co
+e y_~co/b29 fast-transport-belt 1,147 E net=co
+e y_~co/b30 fast-transport-belt 2,147 E net=co
+e y_~co/b31 fast-transport-belt 3,147 E net=co
+e y_~co/b32 fast-transport-belt 4,147 E net=co
+e y_~co/b33 fast-transport-belt 5,147 E net=co
+e y_~co/b34 fast-transport-belt 6,147 E net=co
+e y_~co/b35 fast-transport-belt 7,147 E net=co
+e y_~co/b36 fast-transport-belt 8,147 E net=co
+e y_~co/b37 fast-transport-belt 9,147 E net=co
+e y_~co/b38 fast-transport-belt 10,147 E net=co
+e y_~co/b39 fast-transport-belt 11,147 E net=co
+e y_~co/b40 fast-transport-belt 12,147 E net=co
+e y_~co/b41 fast-transport-belt 13,147 E net=co
+e y_~co/b42 fast-transport-belt 14,147 E net=co
+e y_~co/b43 fast-transport-belt 15,147 E net=co
+e y_~co/b44 fast-transport-belt 16,147 E net=co
+e y_~co/b45 fast-transport-belt 17,147 E net=co
+e y_~co/b46 fast-transport-belt 18,147 E net=co
+e y_~co/b47 fast-transport-belt 19,147 S net=co
+e y_~co/b48 fast-transport-belt 19,154 S net=co
+e y_~co/b49 fast-transport-belt 19,155 S net=co
+e y_~co/b50 fast-transport-belt 19,156 S net=co
+e y_~co/b51 fast-transport-belt 19,157 S net=co
+e y_~co/b52 fast-transport-belt 19,158 S net=co
+e y_~co/b53 fast-transport-belt 19,159 S net=co
+e y_~co/b54 fast-transport-belt 19,160 S net=co
+e y_~co/b55 fast-transport-belt 19,162 E net=co
+e y_~co/b56 fast-transport-belt 20,162 E net=co
+e y_~co/b57 fast-transport-belt 21,162 E net=co|ca
+e y_~co/b58 fast-transport-belt 18,162 S net=co
+e y_~co/b59 fast-transport-belt 18,163 S net=co
+e y_~co/b60 fast-transport-belt 18,164 W net=co
+e y_~co/b61 fast-transport-belt 17,164 W net=co
+e y_~co/b62 fast-transport-belt 16,164 W net=co
+e y_~co/b63 fast-transport-belt 15,164 W net=co
+e y_~co/b64 fast-transport-belt 14,164 W net=co
+e y_~co/b65 fast-transport-belt 13,164 W net=co
+e y_~co/b66 fast-transport-belt 12,164 W net=co
+e y_~co/b67 fast-transport-belt 11,164 S net=co
+e y_~co/b68 fast-transport-belt 11,165 S net=co
+e y_~co/b69 fast-transport-belt 11,172 S net=co
+e y_~co/b70 fast-transport-belt 11,173 S net=co
+e y_~co/b71 fast-transport-belt 11,174 S net=co
+e y_~co/b72 fast-transport-belt 11,175 S net=co
+e y_~co/b73 fast-transport-belt 11,176 E net=co
+e y_~co/b74 fast-transport-belt 12,176 E net=co
+e y_~co/b75 fast-transport-belt -43,96 net=co
+e y_~co/b76 fast-transport-belt -43,95 net=co
+e y_~co/b77 fast-transport-belt -43,94 net=co
+e y_~co/b78 fast-transport-belt -43,87 W net=co
+e y_~co/b79 fast-transport-belt -44,87 W net=co
+e y_~co/b80 fast-transport-belt -45,87 W net=co
+e y_~co/b81 fast-transport-belt -46,87 W net=co
+e y_~co/b82 fast-transport-belt -47,87 W net=co
+e y_~co/b83 fast-transport-belt -48,87 W net=co
+e y_~co/b84 fast-transport-belt -49,87 W net=co
+e y_~co/b85 fast-transport-belt -50,87 W net=co
+e y_~co/b86 fast-transport-belt -51,87 W net=co
+e y_~co/b87 fast-transport-belt -52,87 W net=co
+e y_~co/b88 fast-transport-belt -53,87 W net=co
+e y_~co/b89 fast-transport-belt -54,87 W net=co
+e y_~co/b90 fast-transport-belt -55,87 W net=co
+e y_~co/b91 fast-transport-belt -56,87 W net=co
+e y_~co/b92 fast-transport-belt -57,87 W net=co
+e y_~co/b93 fast-transport-belt -58,87 W net=co
+e y_~co/b94 fast-transport-belt -59,87 S net=co
+e y_~co/b95 fast-transport-belt -59,89 S net=co
+e y_~co/b96 fast-transport-belt -59,90 E net=co
+e y_~co/b97 fast-transport-belt -58,90 E net=co
+e y_~co/b98 fast-transport-belt -57,90 E net=co
+e y_~co/b99 fast-transport-belt -56,90 E net=co
+e y_~co/b100 fast-transport-belt -55,90 E net=co
+e y_~co/b101 fast-transport-belt -54,90 E net=co
+e y_~co/b102 fast-transport-belt -53,90 E net=co
+e y_~co/b103 fast-transport-belt -52,90 E net=co
+e y_~co/b104 fast-transport-belt -51,90 E net=co
+e y_~co/b105 fast-transport-belt -50,90 E net=co
+e y_~co/b106 fast-transport-belt -49,90 E net=co
+e y_~co/b107 fast-transport-belt -48,90 E net=co
+e y_~co/b108 fast-transport-belt -47,90 E net=co
+e y_~co/b109 fast-transport-belt -46,90 E net=co
+e y_~co/b110 fast-transport-belt -45,90 E net=co
+e y_~co/b111 fast-transport-belt -44,90 S net=co
+e y_~co/b112 fast-transport-belt -44,91 S net=co
+e y_~co/b113 fast-transport-belt -44,92 S net=co
+e y_~co/b114 fast-transport-belt -44,93 S net=co
+e y_~co/b115 fast-transport-belt -44,94 S net=co
+e y_~co/b116 fast-transport-belt -44,95 S net=co
+e y_~co/b117 fast-transport-belt -44,96 S net=co
+e y_~co/b118 fast-transport-belt -44,97 S net=co
+e y_~co/b119 fast-transport-belt -44,98 S net=co
+e y_~co/b120 fast-transport-belt -44,99 S net=co
+e y_~co/b121 fast-transport-belt -44,100 S net=co
+e y_~co/b122 fast-transport-belt -44,101 S net=co
+e y_~co/b123 fast-transport-belt -44,102 S net=co
+e y_~co/b124 fast-transport-belt -44,109 S net=co
+e y_~co/b125 fast-transport-belt -44,110 S net=co
+e y_~co/b126 fast-transport-belt -44,111 S net=co
+e y_~co/b127 fast-transport-belt -44,112 S net=co
+e y_~co/b128 fast-transport-belt -44,113 S net=co
+e y_~co/b129 fast-transport-belt -44,114 S net=co
+e y_~co/b130 fast-transport-belt -44,115 S net=co
+e y_~co/b131 fast-transport-belt -44,116 S net=co
+e y_~co/b132 fast-transport-belt -44,117 S net=co
+e y_~co/b133 fast-transport-belt -44,118 S net=co
+e y_~co/b134 fast-transport-belt -44,119 S net=co
+e y_~co/b135 fast-transport-belt -44,120 S net=co
+e y_~co/b136 fast-transport-belt -44,121 S net=co
+e y_~co/b137 fast-transport-belt -44,122 S net=co
+e y_~co/b138 fast-transport-belt -44,123 S net=co
+e y_~co/b139 fast-transport-belt -44,124 S net=co
+e y_~co/b140 fast-transport-belt -44,125 S net=co
+e y_~co/b141 fast-transport-belt -44,126 S net=co
+e y_~co/b142 fast-transport-belt -44,127 S net=co
+e y_~co/b143 fast-transport-belt -44,128 S net=co
+e y_~co/b144 fast-transport-belt -44,129 S net=co
+e y_~co/b145 fast-transport-belt -44,130 S net=co
+e y_~co/b146 fast-transport-belt -44,131 S net=co
+e y_~co/b147 fast-transport-belt -44,132 S net=co
+e y_~co/b148 fast-transport-belt -44,133 S net=co
+e y_~co/b149 fast-transport-belt -44,134 S net=co
+e y_~co/b150 fast-transport-belt -44,135 S net=co
+e y_~co/b151 fast-transport-belt -44,136 S net=co
+e y_~co/b152 fast-transport-belt -44,137 S net=co
+e y_~co/b153 fast-transport-belt -44,138 S net=co
+e y_~co/b154 fast-transport-belt -44,139 S net=co
+e y_~co/b155 fast-transport-belt -44,140 S net=co
+e y_~co/b156 fast-transport-belt -44,141 S net=co
+e y_~co/b157 fast-transport-belt -44,142 S net=co
+e y_~co/b158 fast-transport-belt -44,143 S net=co
+e y_~co/b159 fast-transport-belt -44,144 S net=co
+e y_~co/b160 fast-transport-belt -44,145 S net=co
+e y_~co/b161 fast-transport-belt -44,146 S net=co
+e y_~co/b162 fast-transport-belt -44,147 S net=co
+e y_~co/b163 fast-transport-belt -44,148 S net=co
+e y_~co/b164 fast-transport-belt -44,149 S net=co
+e y_~co/b165 fast-transport-belt -44,150 S net=co
+e y_~co/b166 fast-transport-belt -44,151 S net=co
+e y_~co/b167 fast-transport-belt -44,152 S net=co
+e y_~co/b168 fast-transport-belt -44,153 S net=co
+e y_~co/b169 fast-transport-belt -44,154 S net=co
+e y_~co/b170 fast-transport-belt -44,155 S net=co
+e y_~co/b171 fast-transport-belt -44,156 S net=co
+e y_~co/b172 fast-transport-belt -44,157 S net=co
+e y_~co/b173 fast-transport-belt -44,158 S net=co
+e y_~co/b174 fast-transport-belt -44,159 E net=co
+e y_~co/b175 fast-transport-belt -43,159 E net=co
+e y_~co/b176 fast-transport-belt -42,159 E net=co
+e y_~co/b177 fast-transport-belt -41,159 E net=co
+e y_~co/b178 fast-transport-belt -40,159 E net=co
+e y_~co/b179 fast-transport-belt -39,159 E net=co
+e y_~co/b180 fast-transport-belt -38,159 E net=co|ca
+e y_~co/b181 fast-transport-belt -37,159 E net=co|ca
+e y_~co/b182 fast-transport-belt -58,89 E net=co
+e y_~co/b183 fast-transport-belt -57,89 E net=co
+e y_~co/b184 fast-transport-belt -56,89 E net=co
+e y_~co/b185 fast-transport-belt -55,89 E net=co
+e y_~co/b186 fast-transport-belt -54,89 E net=co
+e y_~co/b187 fast-transport-belt -53,89 E net=co
+e y_~co/b188 fast-transport-belt -52,89 E net=co
+e y_~co/b189 fast-transport-belt -51,89 E net=co
+e y_~co/b190 fast-transport-belt -50,89 E net=co
+e y_~co/b191 fast-transport-belt -49,89 E net=co
+e y_~co/b192 fast-transport-belt -48,89 E net=co
+e y_~co/b193 fast-transport-belt -47,89 E net=co
+e y_~co/b194 fast-transport-belt -46,89 E net=co
+e y_~co/b195 fast-transport-belt -45,89 E net=co
+e y_~co/b196 fast-transport-belt -44,89 E net=co
+e y_~co/b197 fast-transport-belt -43,89 E net=co
+e y_~co/b198 fast-transport-belt -42,89 E net=co
+e y_~co/b199 fast-transport-belt -41,89 E net=co
+e y_~co/b200 fast-transport-belt -40,89 E net=co
+e y_~co/b201 fast-transport-belt -39,89 E net=co
+e y_~co/b202 fast-transport-belt -38,89 E net=co
+e y_~co/b203 fast-transport-belt -37,89 E net=co
+e y_~co/b204 fast-transport-belt -36,89 E net=co
+e y_~co/b205 fast-transport-belt -35,89 E net=co
+e y_~co/b206 fast-transport-belt -34,89 E net=co
+e y_~co/b207 fast-transport-belt -33,89 E net=co
+e y_~co/b208 fast-transport-belt -32,89 E net=co
+e y_~co/b209 fast-transport-belt -31,89 E net=co
+e y_~co/b210 fast-transport-belt -30,89 E net=co
+e y_~co/b211 fast-transport-belt -29,89 E net=co
+e y_~co/b212 fast-transport-belt -28,89 S net=co
+e y_~co/b213 fast-transport-belt -28,90 S net=co
+e y_~co/b214 fast-transport-belt -28,91 S net=co
+e y_~co/b215 fast-transport-belt -28,92 S net=co
+e y_~co/b216 fast-transport-belt -28,93 S net=co
+e y_~co/b217 fast-transport-belt -28,94 S net=co
+e y_~co/b218 fast-transport-belt -28,95 S net=co
+e y_~co/b219 fast-transport-belt -28,96 S net=co
+e y_~co/b220 fast-transport-belt -28,97 S net=co
+e y_~co/b221 fast-transport-belt -28,98 S net=co
+e y_~co/b222 fast-transport-belt -28,99 S net=co
+e y_~co/b223 fast-transport-belt -28,100 S net=co
+e y_~co/b224 fast-transport-belt -28,101 S net=co
+e y_~co/b225 fast-transport-belt -28,102 S net=co
+e y_~co/b226 fast-transport-belt -28,109 S net=co
+e y_~co/b227 fast-transport-belt -28,110 S net=co
+e y_~co/b228 fast-transport-belt -28,111 S net=co
+e y_~co/b229 fast-transport-belt -28,112 S net=co
+e y_~co/b230 fast-transport-belt -28,113 S net=co
+e y_~co/b231 fast-transport-belt -28,114 S net=co
+e y_~co/b232 fast-transport-belt -28,115 S net=co
+e y_~co/b233 fast-transport-belt -28,116 S net=co
+e y_~co/b234 fast-transport-belt -28,117 S net=co
+e y_~co/b235 fast-transport-belt -28,118 S net=co
+e y_~co/b236 fast-transport-belt -28,119 S net=co
+e y_~co/b237 fast-transport-belt -28,120 S net=co
+e y_~co/b238 fast-transport-belt -28,121 S net=co
+e y_~co/b239 fast-transport-belt -28,122 S net=co
+e y_~co/b240 fast-transport-belt -28,123 S net=co
+e y_~co/b241 fast-transport-belt -28,124 S net=co
+e y_~co/b242 fast-transport-belt -28,125 S net=co
+e y_~co/b243 fast-transport-belt -28,126 S net=co
+e y_~co/b244 fast-transport-belt -28,127 S net=co
+e y_~co/b245 fast-transport-belt -28,128 S net=co
+e y_~co/b246 fast-transport-belt -28,129 S net=co
+e y_~co/b247 fast-transport-belt -28,130 S net=co
+e y_~co/b248 fast-transport-belt -28,131 S net=co
+e y_~co/b249 fast-transport-belt -28,132 S net=co
+e y_~co/b250 fast-transport-belt -28,133 S net=co
+e y_~co/b251 fast-transport-belt -28,134 S net=co
+e y_~co/b252 fast-transport-belt -28,135 S net=co
+e y_~co/b253 fast-transport-belt -28,136 S net=co
+e y_~co/b254 fast-transport-belt -28,137 S net=co
+e y_~co/b255 fast-transport-belt -28,138 S net=co
+e y_~co/b256 fast-transport-belt -28,139 S net=co
+e y_~co/b257 fast-transport-belt -28,140 S net=co
+e y_~co/b258 fast-transport-belt -28,141 S net=co
+e y_~co/b259 fast-transport-belt -28,142 S net=co
+e y_~co/b260 fast-transport-belt -28,143 S net=co
+e y_~co/b261 fast-transport-belt -28,144 S net=co
+e y_~co/b262 fast-transport-belt -28,145 S net=co
+e y_~co/b263 fast-transport-belt -28,146 S net=co
+e y_~co/b264 fast-transport-belt -59,70 S net=co
+e y_~co/b265 fast-transport-belt -59,71 S net=co
+e y_~co/b266 fast-transport-belt -59,72 S net=co
+e y_~co/b267 fast-transport-belt -59,73 S net=co
+e y_~co/b268 fast-transport-belt -59,74 S net=co
+e y_~co/b269 fast-transport-belt -59,75 S net=co
+e y_~co/b270 fast-transport-belt -59,76 S net=co
+e y_~co/b271 fast-transport-belt -59,83 S net=co
+e y_~co/b272 fast-transport-belt -59,84 S net=co
+e y_~co/b273 fast-transport-belt -59,85 S net=co
+e y_~co/b274 fast-transport-belt -59,86 S net=co
+e y_~co/s0 fast-splitter 18,161 S net=co
+e y_~co/s1 fast-splitter -59,88 S net=co
+e y_~co/u0 fast-underground-belt 19,148 S net=co ug=in
+e y_~co/u1 fast-underground-belt 19,153 S net=co ug=out
+e y_~co/u2 fast-underground-belt 11,166 S net=co ug=in
+e y_~co/u3 fast-underground-belt 11,171 S net=co ug=out
+e y_~co/u4 fast-underground-belt -43,93 net=co ug=in
+e y_~co/u5 fast-underground-belt -43,88 net=co ug=out
+e y_~co/u6 fast-underground-belt -44,103 S net=co ug=in
+e y_~co/u7 fast-underground-belt -44,108 S net=co ug=out
+e y_~co/u8 fast-underground-belt -28,103 S net=co ug=in
+e y_~co/u9 fast-underground-belt -28,108 S net=co ug=out
+e y_~co/u10 fast-underground-belt -59,77 S net=co ug=in
+e y_~co/u11 fast-underground-belt -59,82 S net=co ug=out
+e y_~co/z0 fast-transport-belt -29,147 E net=co
+e y_~co/z1 fast-transport-belt -60,90 E net=co
+e y_~f2/b0 fast-transport-belt 63,218 W net=f2
+e y_~f2/b1 fast-transport-belt 62,218 W net=f2
+e y_~f2/b2 fast-transport-belt 61,218 W net=f2
+e y_~f2/b3 fast-transport-belt 60,218 W net=f2
+e y_~f2/b4 fast-transport-belt 59,218 W net=f2
+e y_~f2/b5 fast-transport-belt 58,218 W net=f2
+e y_~f2/b6 fast-transport-belt 57,218 W net=f2
+e y_~f2/b7 fast-transport-belt 56,218 W net=f2
+e y_~f2/b8 fast-transport-belt 55,218 W net=f2
+e y_~f2/b9 fast-transport-belt 54,218 W net=f2
+e y_~f2/b10 fast-transport-belt 53,218 W net=f2
+e y_~f2/b11 fast-transport-belt 52,218 W net=f2
+e y_~f2/b12 fast-transport-belt 51,218 W net=f2
+e y_~f2/b13 fast-transport-belt 50,218 net=f2
+e y_~f2/b14 fast-transport-belt 50,217 net=f2
+e y_~f2/b15 fast-transport-belt 50,216 net=f2
+e y_~f2/b16 fast-transport-belt 50,209 net=f2
+e y_~f2/b17 fast-transport-belt 50,208 net=f2
+e y_~f2/b18 fast-transport-belt 50,207 net=f2
+e y_~f2/b19 fast-transport-belt 50,206 net=f2
+e y_~f2/b20 fast-transport-belt 50,205 net=f2
+e y_~f2/b21 fast-transport-belt 50,204 net=f2
+e y_~f2/b22 fast-transport-belt 50,203 net=f2
+e y_~f2/b23 fast-transport-belt 50,202 net=f2
+e y_~f2/b24 fast-transport-belt 50,201 net=f2
+e y_~f2/b25 fast-transport-belt 50,200 net=f2
+e y_~f2/b26 fast-transport-belt 50,193 net=f2
+e y_~f2/b27 fast-transport-belt 50,192 net=f2
+e y_~f2/b28 fast-transport-belt 50,191 net=f2
+e y_~f2/b29 fast-transport-belt 50,190 net=f2
+e y_~f2/b30 fast-transport-belt 50,189 net=f2
+e y_~f2/b31 fast-transport-belt 50,188 E net=f2
+e y_~f2/b32 fast-transport-belt 51,188 E net=f2
+e y_~f2/b33 fast-transport-belt 52,188 E net=f2
+e y_~f2/b34 fast-transport-belt 53,188 E net=f2
+e y_~f2/b35 fast-transport-belt 54,188 E net=f2
+e y_~f2/b36 fast-transport-belt 55,188 E net=f2
+e y_~f2/b37 fast-transport-belt 56,188 E net=f2
+e y_~f2/b38 fast-transport-belt 57,188 E net=f2
+e y_~f2/b39 fast-transport-belt 58,188 E net=f2
+e y_~f2/b40 fast-transport-belt 65,188 E net=f2
+e y_~f2/b41 fast-transport-belt 66,188 E net=f2
+e y_~f2/b42 fast-transport-belt 67,188 E net=f2
+e y_~f2/b43 fast-transport-belt 74,188 E net=f2
+e y_~f2/b44 fast-transport-belt 75,188 E net=f2
+e y_~f2/b45 fast-transport-belt 76,188 E net=f2
+e y_~f2/b46 fast-transport-belt 77,188 E net=f2
+e y_~f2/b47 fast-transport-belt 78,188 E net=f2
+e y_~f2/b48 fast-transport-belt 79,188 E net=f2
+e y_~f2/b49 fast-transport-belt 80,188 E net=f2
+e y_~f2/b50 fast-transport-belt 81,188 E net=f2
+e y_~f2/b51 fast-transport-belt 82,188 E net=f2
+e y_~f2/b52 fast-transport-belt 83,188 E net=f2
+e y_~f2/b53 fast-transport-belt 84,188 E net=f2
+e y_~f2/b54 fast-transport-belt 85,188 E net=f2
+e y_~f2/b55 fast-transport-belt 86,188 E net=f2
+e y_~f2/b56 fast-transport-belt 87,188 E net=f2
+e y_~f2/b57 fast-transport-belt 88,188 E net=f2
+e y_~f2/b58 fast-transport-belt 89,188 E net=f2
+e y_~f2/b59 fast-transport-belt 90,188 E net=f2
+e y_~f2/b60 fast-transport-belt 91,188 net=f2
+e y_~f2/b61 fast-transport-belt 91,187 net=f2
+e y_~f2/b62 fast-transport-belt 91,186 E net=f2
+e y_~f2/b63 fast-transport-belt 92,186 E net=f2
+e y_~f2/b64 fast-transport-belt 99,186 E net=f2
+e y_~f2/b65 fast-transport-belt 100,186 E net=f2
+e y_~f2/b66 fast-transport-belt 29,187 S net=f2
+e y_~f2/b67 fast-transport-belt 29,188 E net=f2
+e y_~f2/b68 fast-transport-belt 30,188 E net=f2
+e y_~f2/b69 fast-transport-belt 37,188 E net=f2
+e y_~f2/b70 fast-transport-belt 44,188 E net=f2
+e y_~f2/b71 fast-transport-belt 45,188 E net=f2
+e y_~f2/b72 fast-transport-belt 46,188 E net=f2
+e y_~f2/b73 fast-transport-belt 47,188 E net=f2
+e y_~f2/b74 fast-transport-belt 48,188 E net=f2
+e y_~f2/b75 fast-transport-belt 49,188 E net=f2
+e y_~f2/u0 fast-underground-belt 50,215 net=f2 ug=in
+e y_~f2/u1 fast-underground-belt 50,210 net=f2 ug=out
+e y_~f2/u2 fast-underground-belt 50,199 net=f2 ug=in
+e y_~f2/u3 fast-underground-belt 50,194 net=f2 ug=out
+e y_~f2/u4 fast-underground-belt 59,188 E net=f2 ug=in
+e y_~f2/u5 fast-underground-belt 64,188 E net=f2 ug=out
+e y_~f2/u6 fast-underground-belt 68,188 E net=f2 ug=in
+e y_~f2/u7 fast-underground-belt 73,188 E net=f2 ug=out
+e y_~f2/u8 fast-underground-belt 93,186 E net=f2 ug=in
+e y_~f2/u9 fast-underground-belt 98,186 E net=f2 ug=out
+e y_~f2/u10 fast-underground-belt 31,188 E net=f2 ug=in
+e y_~f2/u11 fast-underground-belt 36,188 E net=f2 ug=out
+e y_~f2/u12 fast-underground-belt 38,188 E net=f2 ug=in
+e y_~f2/u13 fast-underground-belt 43,188 E net=f2 ug=out
+e y_~fe1/b0 fast-transport-belt 113,106 W net=fe1
+e y_~fe1/b1 fast-transport-belt 112,106 S net=fe1
+e y_~fe1/b2 fast-transport-belt 112,107 S net=fe1
+e y_~fe1/b3 fast-transport-belt 112,108 S net=fe1
+e y_~fe1/b4 fast-transport-belt 112,109 S net=fe1
+e y_~fe1/b5 fast-transport-belt 112,110 S net=fe1
+e y_~fe1/b6 fast-transport-belt 112,111 S net=fe1
+e y_~fe1/b7 fast-transport-belt 112,112 S net=fe1
+e y_~fe1/b8 fast-transport-belt 112,113 S net=fe1
+e y_~fe1/b9 fast-transport-belt 112,114 S net=fe1
+e y_~fe1/b10 fast-transport-belt 112,115 S net=fe1
+e y_~fe1/b11 fast-transport-belt 112,116 S net=fe1
+e y_~fe1/b12 fast-transport-belt 112,117 S net=fe1
+e y_~fe1/b13 fast-transport-belt 112,118 S net=fe1
+e y_~fe1/b14 fast-transport-belt 112,119 S net=fe1
+e y_~fe1/b15 fast-transport-belt 112,120 S net=fe1
+e y_~fe1/b16 fast-transport-belt 112,121 S net=fe1
+e y_~fe1/b17 fast-transport-belt 112,122 S net=fe1
+e y_~fe1/b18 fast-transport-belt 112,123 S net=fe1
+e y_~fe1/b19 fast-transport-belt 112,124 S net=fe1
+e y_~fe1/b20 fast-transport-belt 112,125 S net=fe1
+e y_~fe1/b21 fast-transport-belt 112,126 S net=fe1
+e y_~fe1/b22 fast-transport-belt 112,127 S net=fe1
+e y_~fe1/b23 fast-transport-belt 112,128 S net=fe1
+e y_~fe1/b24 fast-transport-belt 112,129 S net=fe1
+e y_~fe1/b25 fast-transport-belt 112,130 S net=fe1
+e y_~fe1/b26 fast-transport-belt 112,131 S net=fe1
+e y_~fe1/b27 fast-transport-belt 112,138 S net=fe1
+e y_~fe1/b28 fast-transport-belt 112,139 S net=fe1
+e y_~fe1/b29 fast-transport-belt 112,140 S net=fe1
+e y_~fe1/b30 fast-transport-belt 112,141 S net=fe1
+e y_~fe1/b31 fast-transport-belt 112,142 S net=fe1
+e y_~fe1/b32 fast-transport-belt 112,143 S net=fe1
+e y_~fe1/b33 fast-transport-belt 112,144 S net=fe1
+e y_~fe1/b34 fast-transport-belt 112,145 S net=fe1
+e y_~fe1/b35 fast-transport-belt 112,146 S net=fe1
+e y_~fe1/b36 fast-transport-belt 112,147 S net=fe1
+e y_~fe1/b37 fast-transport-belt 112,154 S net=fe1
+e y_~fe1/b38 fast-transport-belt 112,155 W net=fe1
+e y_~fe1/b39 fast-transport-belt 111,155 W net=fe1
+e y_~fe1/b40 fast-transport-belt 110,155 S net=fe1
+e y_~fe1/b41 fast-transport-belt 110,162 S net=fe1
+e y_~fe1/b42 fast-transport-belt 110,163 S net=fe1
+e y_~fe1/b43 fast-transport-belt 110,164 S net=fe1
+e y_~fe1/b44 fast-transport-belt 110,165 S net=fe1
+e y_~fe1/b45 fast-transport-belt 110,166 S net=fe1
+e y_~fe1/b46 fast-transport-belt 110,167 S net=fe1
+e y_~fe1/b47 fast-transport-belt 110,168 S net=fe1
+e y_~fe1/b48 fast-transport-belt 110,169 E net=fe1
+e y_~fe1/u0 fast-underground-belt 112,132 S net=fe1 ug=in
+e y_~fe1/u1 fast-underground-belt 112,137 S net=fe1 ug=out
+e y_~fe1/u2 fast-underground-belt 112,148 S net=fe1 ug=in
+e y_~fe1/u3 fast-underground-belt 112,153 S net=fe1 ug=out
+e y_~fe1/u4 fast-underground-belt 110,156 S net=fe1 ug=in
+e y_~fe1/u5 fast-underground-belt 110,161 S net=fe1 ug=out
+e y_~gc/b0 fast-transport-belt 107,170 net=gc
+e y_~gc/b1 fast-transport-belt 107,169 net=gc
+e y_~gc/b2 fast-transport-belt 107,168 net=gc
+e y_~gc/b3 fast-transport-belt 107,167 net=gc
+e y_~gc/b4 fast-transport-belt 107,166 net=gc
+e y_~gc/b5 fast-transport-belt 107,165 net=gc
+e y_~gc/b6 fast-transport-belt 107,164 net=gc
+e y_~gc/b7 fast-transport-belt 107,163 net=gc
+e y_~gc/b8 fast-transport-belt 107,162 net=gc
+e y_~gc/b9 fast-transport-belt 107,161 net=gc
+e y_~gc/b10 fast-transport-belt 107,160 net=gc
+e y_~gc/b11 fast-transport-belt 107,159 net=gc
+e y_~gc/b12 fast-transport-belt 107,158 net=gc
+e y_~gc/b13 fast-transport-belt 107,157 net=gc
+e y_~gc/b14 fast-transport-belt 107,156 net=gc
+e y_~gc/b15 fast-transport-belt 107,155 net=gc
+e y_~gc/b16 fast-transport-belt 107,154 net=gc
+e y_~gc/b17 fast-transport-belt 107,153 net=gc
+e y_~gc/b18 fast-transport-belt 107,152 E net=gc
+e y_~gc/b19 fast-transport-belt 108,152 E net=gc
+e y_~gc/b20 fast-transport-belt 109,152 E net=gc
+e y_~gc/b21 fast-transport-belt 110,152 E net=gc
+e y_~gc/b22 fast-transport-belt 111,152 E net=gc
+e y_~gc/b23 fast-transport-belt 112,152 E net=gc
+e y_~gc/b24 fast-transport-belt 113,152 E net=gc
+e y_~gc/b25 fast-transport-belt 114,152 E net=gc
+e y_~gc/b26 fast-transport-belt 121,152 E net=gc
+e y_~gc/b27 fast-transport-belt 122,152 E net=gc
+e y_~gc/b28 fast-transport-belt 123,152 E net=gc
+e y_~gc/b29 fast-transport-belt 124,152 E net=gc
+e y_~gc/b30 fast-transport-belt 131,152 E net=gc
+e y_~gc/b31 fast-transport-belt 132,152 E net=gc
+e y_~gc/b32 fast-transport-belt 133,152 E net=gc
+e y_~gc/b33 fast-transport-belt 134,152 E net=gc
+e y_~gc/b34 fast-transport-belt 135,152 E net=gc
+e y_~gc/b35 fast-transport-belt 136,152 E net=gc
+e y_~gc/b36 fast-transport-belt 137,152 E net=gc
+e y_~gc/b37 fast-transport-belt 138,152 E net=gc
+e y_~gc/b38 fast-transport-belt 139,152 E net=gc
+e y_~gc/b39 fast-transport-belt 140,152 E net=gc
+e y_~gc/b40 fast-transport-belt 141,152 E net=gc
+e y_~gc/b41 fast-transport-belt 142,152 E net=gc
+e y_~gc/b42 fast-transport-belt 143,152 E net=gc
+e y_~gc/b43 fast-transport-belt 144,152 E net=gc
+e y_~gc/b44 fast-transport-belt 145,152 E net=gc
+e y_~gc/b45 fast-transport-belt 146,152 E net=gc
+e y_~gc/b46 fast-transport-belt 147,152 E net=gc
+e y_~gc/b47 fast-transport-belt 148,152 E net=gc
+e y_~gc/b48 fast-transport-belt 149,152 E net=gc
+e y_~gc/b49 fast-transport-belt 150,152 E net=gc
+e y_~gc/b50 fast-transport-belt 151,152 E net=gc
+e y_~gc/b51 fast-transport-belt 152,152 E net=gc
+e y_~gc/b52 fast-transport-belt 153,152 E net=gc
+e y_~gc/b53 fast-transport-belt 154,152 E net=gc
+e y_~gc/b54 fast-transport-belt 155,152 E net=gc
+e y_~gc/b55 fast-transport-belt 156,152 E net=gc
+e y_~gc/b56 fast-transport-belt 157,152 E net=gc
+e y_~gc/b57 fast-transport-belt 158,152 E net=gc
+e y_~gc/b58 fast-transport-belt 159,152 E net=gc
+e y_~gc/b59 fast-transport-belt 160,152 E net=gc
+e y_~gc/b60 fast-transport-belt 161,152 E net=gc
+e y_~gc/b61 fast-transport-belt 162,152 E net=gc
+e y_~gc/b62 fast-transport-belt 163,152 E net=gc
+e y_~gc/b63 fast-transport-belt 164,152 E net=gc
+e y_~gc/b64 fast-transport-belt 165,152 E net=gc
+e y_~gc/b65 fast-transport-belt 167,152 E net=gc
+e y_~gc/b66 fast-transport-belt 168,152 E net=gc
+e y_~gc/b67 fast-transport-belt 167,153 S net=gc
+e y_~gc/b68 fast-transport-belt 167,154 S net=gc
+e y_~gc/b69 fast-transport-belt 167,155 S net=gc
+e y_~gc/b70 fast-transport-belt 167,156 S net=gc
+e y_~gc/b71 fast-transport-belt 167,157 S net=gc
+e y_~gc/b72 fast-transport-belt 167,158 S net=gc
+e y_~gc/b73 fast-transport-belt 167,159 S net=gc
+e y_~gc/b74 fast-transport-belt 167,160 S net=gc
+e y_~gc/b75 fast-transport-belt 167,161 S net=gc
+e y_~gc/b76 fast-transport-belt 167,162 S net=gc
+e y_~gc/b77 fast-transport-belt 167,163 S net=gc
+e y_~gc/b78 fast-transport-belt 167,164 S net=gc
+e y_~gc/b79 fast-transport-belt 167,165 S net=gc
+e y_~gc/b80 fast-transport-belt 167,166 E net=gc
+e y_~gc/b81 fast-transport-belt 168,166 E net=gc
+e y_~gc/b82 fast-transport-belt 169,166 E net=gc
+e y_~gc/b83 fast-transport-belt 170,166 E net=gc
+e y_~gc/b84 fast-transport-belt 171,166 E net=gc
+e y_~gc/b85 fast-transport-belt 172,166 E net=gc
+e y_~gc/s0 fast-splitter 166,153 E net=gc
+e y_~gc/u0 fast-underground-belt 110,170 W net=gc ug=in
+e y_~gc/u1 fast-underground-belt 108,170 W net=gc ug=out
+e y_~gc/u2 fast-underground-belt 115,152 E net=gc ug=in
+e y_~gc/u3 fast-underground-belt 120,152 E net=gc ug=out
+e y_~gc/u4 fast-underground-belt 125,152 E net=gc ug=in
+e y_~gc/u5 fast-underground-belt 130,152 E net=gc ug=out
+e y_~gs/g0 pipe-to-ground 11,170 net=gs
+e y_~gs/g1 pipe-to-ground 11,180 S net=gs
+e y_~gs/g2 pipe-to-ground 11,181 net=gs
+e y_~gs/g3 pipe-to-ground 11,191 S net=gs
+e y_~gs/p0 pipe 12,170 S net=gs
+e y_~gs/p1 pipe 12,169 S net=gs
+e y_~gs/p2 pipe 11,169 S net=gs
+e y_~gs/p3 pipe 11,192 S net=gs
+e y_~gs/p4 pipe 12,192 S net=gs
+e y_~gs/p5 pipe 13,192 S net=gs
+e y_~gs/p6 pipe 13,193 S net=gs
+e y_~hv/g0 pipe-to-ground -11,185 S net=hv
+e y_~hv/g1 pipe-to-ground -11,176 net=hv
+e y_~hv/g2 pipe-to-ground -12,175 E net=hv
+e y_~hv/g3 pipe-to-ground -22,175 W net=hv
+e y_~hv/g4 pipe-to-ground -23,175 E net=hv
+e y_~hv/g5 pipe-to-ground -33,175 W net=hv
+e y_~hv/g6 pipe-to-ground -37,174 S net=hv
+e y_~hv/g7 pipe-to-ground -37,167 net=hv
+e y_~hv/g8 pipe-to-ground -37,166 S net=hv
+e y_~hv/g9 pipe-to-ground -37,156 net=hv
+e y_~hv/g10 pipe-to-ground 20,155 E net=hv
+e y_~hv/g11 pipe-to-ground 11,155 W net=hv
+e y_~hv/g12 pipe-to-ground 10,156 net=hv
+e y_~hv/g13 pipe-to-ground 10,166 S net=hv
+e y_~hv/g14 pipe-to-ground 10,167 net=hv
+e y_~hv/g15 pipe-to-ground 10,174 S net=hv
+e y_~hv/g16 pipe-to-ground 9,175 E net=hv
+e y_~hv/g17 pipe-to-ground 0,175 W net=hv
+e y_~hv/g18 pipe-to-ground -1,175 E net=hv
+e y_~hv/g19 pipe-to-ground -10,175 W net=hv
+e y_~hv/p0 pipe -11,186 S net=hv
+e y_~hv/p1 pipe -11,175 S net=hv
+e y_~hv/p2 pipe -34,175 S net=hv
+e y_~hv/p3 pipe -35,175 S net=hv
+e y_~hv/p4 pipe -36,175 S net=hv
+e y_~hv/p5 pipe -37,175 S net=hv
+e y_~hv/p6 pipe -37,155 S net=hv
+e y_~hv/p7 pipe -37,154 S net=hv
+e y_~hv/p8 pipe -37,153 S net=hv
+e y_~hv/p9 pipe -37,152 S net=hv
+e y_~hv/p10 pipe 21,155 S net=hv
+e y_~hv/p11 pipe 10,155 S net=hv
+e y_~hv/p12 pipe 10,175 S net=hv
+e y_~lt/g0 pipe-to-ground 12,187 net=lt
+e y_~lt/g1 pipe-to-ground 12,194 S net=lt
+e y_~lt/g2 pipe-to-ground 11,195 E net=lt
+e y_~lt/g3 pipe-to-ground 1,195 W net=lt
+e y_~lt/g4 pipe-to-ground 0,195 E net=lt
+e y_~lt/g5 pipe-to-ground -10,195 W net=lt
+e y_~lt/g6 pipe-to-ground 24,185 E net=lt
+e y_~lt/g7 pipe-to-ground 14,185 W net=lt
+e y_~lt/g8 pipe-to-ground 49,198 E net=lt
+e y_~lt/g9 pipe-to-ground 39,198 W net=lt
+e y_~lt/g10 pipe-to-ground 38,198 E net=lt
+e y_~lt/g11 pipe-to-ground 28,198 W net=lt
+e y_~lt/g12 pipe-to-ground 26,197 S net=lt
+e y_~lt/g13 pipe-to-ground 26,187 net=lt
+e y_~lt/g14 pipe-to-ground 62,211 E net=lt
+e y_~lt/g15 pipe-to-ground 55,211 W net=lt
+e y_~lt/g16 pipe-to-ground 54,210 S net=lt
+e y_~lt/g17 pipe-to-ground 54,201 net=lt
+e y_~lt/g18 pipe-to-ground 54,200 S net=lt
+e y_~lt/g19 pipe-to-ground 54,196 net=lt
+e y_~lt/p0 pipe 13,186 S net=lt
+e y_~lt/p1 pipe 12,186 S net=lt
+e y_~lt/p2 pipe 12,195 S net=lt
+e y_~lt/p3 pipe -11,195 S net=lt
+e y_~lt/p4 pipe -11,194 S net=lt
+e y_~lt/p5 pipe -11,193 S net=lt
+e y_~lt/p6 pipe 29,180 S net=lt
+e y_~lt/p7 pipe 28,180 S net=lt
+e y_~lt/p8 pipe 27,180 S net=lt
+e y_~lt/p9 pipe 26,180 S net=lt
+e y_~lt/p10 pipe 25,180 S net=lt
+e y_~lt/p11 pipe 25,181 S net=lt
+e y_~lt/p12 pipe 25,182 S net=lt
+e y_~lt/p13 pipe 25,183 S net=lt
+e y_~lt/p14 pipe 25,184 S net=lt
+e y_~lt/p15 pipe 25,185 S net=lt
+e y_~lt/p16 pipe 13,185 S net=lt
+e y_~lt/p17 pipe 50,198 S net=lt
+e y_~lt/p18 pipe 27,198 S net=lt
+e y_~lt/p19 pipe 26,198 S net=lt
+e y_~lt/p20 pipe 26,186 S net=lt
+e y_~lt/p21 pipe 26,185 S net=lt
+e y_~lt/p22 pipe 63,211 S net=lt
+e y_~lt/p23 pipe 54,211 S net=lt
+e y_~lt/p24 pipe 54,195 S net=lt
+e y_~lt/p25 pipe 53,195 S net=lt
+e y_~lt/p26 pipe 52,195 S net=lt
+e y_~lt/p27 pipe 51,195 S net=lt
+e y_~lt/p28 pipe 50,195 S net=lt
+e y_~lt/p29 pipe 50,196 S net=lt
+e y_~lt/p30 pipe 50,197 S net=lt
+e y_~lv/g0 pipe-to-ground 112,71 E net=lv
+e y_~lv/g1 pipe-to-ground 102,71 W net=lv
+e y_~lv/g2 pipe-to-ground 101,71 E net=lv
+e y_~lv/g3 pipe-to-ground 91,71 W net=lv
+e y_~lv/g4 pipe-to-ground 90,71 E net=lv
+e y_~lv/g5 pipe-to-ground 80,71 W net=lv
+e y_~lv/g6 pipe-to-ground 79,71 E net=lv
+e y_~lv/g7 pipe-to-ground 69,71 W net=lv
+e y_~lv/g8 pipe-to-ground 68,71 E net=lv
+e y_~lv/g9 pipe-to-ground 59,71 W net=lv
+e y_~lv/g10 pipe-to-ground 58,71 E net=lv
+e y_~lv/g11 pipe-to-ground 48,71 W net=lv
+e y_~lv/g12 pipe-to-ground 47,71 E net=lv
+e y_~lv/g13 pipe-to-ground 37,71 W net=lv
+e y_~lv/g14 pipe-to-ground 36,71 E net=lv
+e y_~lv/g15 pipe-to-ground 26,71 W net=lv
+e y_~lv/g16 pipe-to-ground 25,71 E net=lv
+e y_~lv/g17 pipe-to-ground 15,71 W net=lv
+e y_~lv/g18 pipe-to-ground 14,71 E net=lv
+e y_~lv/g19 pipe-to-ground 4,71 W net=lv
+e y_~lv/g20 pipe-to-ground 3,71 E net=lv
+e y_~lv/g21 pipe-to-ground -7,71 W net=lv
+e y_~lv/g22 pipe-to-ground -8,72 net=lv
+e y_~lv/g23 pipe-to-ground -8,82 S net=lv
+e y_~lv/g24 pipe-to-ground -9,83 E net=lv
+e y_~lv/g25 pipe-to-ground -19,83 W net=lv
+e y_~lv/g26 pipe-to-ground -20,83 E net=lv
+e y_~lv/g27 pipe-to-ground -30,83 W net=lv
+e y_~lv/g28 pipe-to-ground -31,83 E net=lv
+e y_~lv/g29 pipe-to-ground -41,83 W net=lv
+e y_~lv/g30 pipe-to-ground -42,83 E net=lv
+e y_~lv/g31 pipe-to-ground -52,83 W net=lv
+e y_~lv/g32 pipe-to-ground -53,84 net=lv
+e y_~lv/g33 pipe-to-ground -53,94 S net=lv
+e y_~lv/g34 pipe-to-ground -54,97 E net=lv
+e y_~lv/g35 pipe-to-ground -64,97 W net=lv
+e y_~lv/g36 pipe-to-ground -65,97 E net=lv
+e y_~lv/g37 pipe-to-ground -75,97 W net=lv
+e y_~lv/g38 pipe-to-ground -76,97 E net=lv
+e y_~lv/g39 pipe-to-ground -83,97 W net=lv
+e y_~lv/g40 pipe-to-ground 138,34 E net=lv
+e y_~lv/g41 pipe-to-ground 128,34 W net=lv
+e y_~lv/g42 pipe-to-ground 127,35 net=lv
+e y_~lv/g43 pipe-to-ground 127,45 S net=lv
+e y_~lv/g44 pipe-to-ground 127,46 net=lv
+e y_~lv/g45 pipe-to-ground 127,56 S net=lv
+e y_~lv/g46 pipe-to-ground 127,58 net=lv
+e y_~lv/g47 pipe-to-ground 127,68 S net=lv
+e y_~lv/g48 pipe-to-ground 124,70 E net=lv
+e y_~lv/g49 pipe-to-ground 114,70 W net=lv
+e y_~lv/p0 pipe 113,71 S net=lv
+e y_~lv/p1 pipe -8,71 S net=lv
+e y_~lv/p2 pipe -8,83 S net=lv
+e y_~lv/p3 pipe -53,83 S net=lv
+e y_~lv/p4 pipe -53,95 S net=lv
+e y_~lv/p5 pipe -53,96 S net=lv
+e y_~lv/p6 pipe -53,97 S net=lv
+e y_~lv/p7 pipe -84,97 S net=lv
+e y_~lv/p8 pipe -84,96 S net=lv
+e y_~lv/p9 pipe 139,34 S net=lv
+e y_~lv/p10 pipe 127,34 S net=lv
+e y_~lv/p11 pipe 127,57 S net=lv
+e y_~lv/p12 pipe 127,69 S net=lv
+e y_~lv/p13 pipe 127,70 S net=lv
+e y_~lv/p14 pipe 126,70 S net=lv
+e y_~lv/p15 pipe 125,70 S net=lv
+e y_~lv/p16 pipe 113,70 S net=lv
+e y_~mc/g0 pipe-to-ground 148,120 E net=mc
+e y_~mc/g1 pipe-to-ground 138,120 W net=mc
+e y_~mc/g2 pipe-to-ground 137,121 net=mc
+e y_~mc/g3 pipe-to-ground 137,131 S net=mc
+e y_~mc/g4 pipe-to-ground 137,134 net=mc
+e y_~mc/g5 pipe-to-ground 137,144 S net=mc
+e y_~mc/g6 pipe-to-ground 135,145 E net=mc
+e y_~mc/g7 pipe-to-ground 125,145 W net=mc
+e y_~mc/g8 pipe-to-ground 124,145 E net=mc
+e y_~mc/g9 pipe-to-ground 114,145 W net=mc
+e y_~mc/g10 pipe-to-ground 113,145 E net=mc
+e y_~mc/g11 pipe-to-ground 103,145 W net=mc
+e y_~mc/g12 pipe-to-ground 102,145 E net=mc
+e y_~mc/g13 pipe-to-ground 92,145 W net=mc
+e y_~mc/g14 pipe-to-ground 91,145 E net=mc
+e y_~mc/g15 pipe-to-ground 81,145 W net=mc
+e y_~mc/g16 pipe-to-ground 80,145 E net=mc
+e y_~mc/g17 pipe-to-ground 70,145 W net=mc
+e y_~mc/g18 pipe-to-ground 69,145 E net=mc
+e y_~mc/g19 pipe-to-ground 59,145 W net=mc
+e y_~mc/g20 pipe-to-ground 58,145 E net=mc
+e y_~mc/g21 pipe-to-ground 48,145 W net=mc
+e y_~mc/g22 pipe-to-ground 46,145 E net=mc
+e y_~mc/g23 pipe-to-ground 36,145 W net=mc
+e y_~mc/g24 pipe-to-ground 35,145 E net=mc
+e y_~mc/g25 pipe-to-ground 25,145 W net=mc
+e y_~mc/g26 pipe-to-ground 24,145 E net=mc
+e y_~mc/g27 pipe-to-ground 14,145 W net=mc
+e y_~mc/g28 pipe-to-ground 13,145 E net=mc
+e y_~mc/g29 pipe-to-ground 3,145 W net=mc
+e y_~mc/g30 pipe-to-ground 1,146 E net=mc
+e y_~mc/g31 pipe-to-ground -9,146 W net=mc
+e y_~mc/g32 pipe-to-ground -10,146 E net=mc
+e y_~mc/g33 pipe-to-ground -20,146 W net=mc
+e y_~mc/g34 pipe-to-ground 163,131 E net=mc
+e y_~mc/g35 pipe-to-ground 153,131 W net=mc
+e y_~mc/g36 pipe-to-ground 149,130 S net=mc
+e y_~mc/g37 pipe-to-ground 149,121 net=mc
+e y_~mc/g38 pipe-to-ground 177,126 net=mc
+e y_~mc/g39 pipe-to-ground 177,131 S net=mc
+e y_~mc/g40 pipe-to-ground 177,133 E net=mc
+e y_~mc/g41 pipe-to-ground 167,133 W net=mc
+e y_~mc/g42 pipe-to-ground 137,47 net=mc
+e y_~mc/g43 pipe-to-ground 137,57 S net=mc
+e y_~mc/g44 pipe-to-ground 137,58 net=mc
+e y_~mc/g45 pipe-to-ground 137,68 S net=mc
+e y_~mc/g46 pipe-to-ground 137,69 net=mc
+e y_~mc/g47 pipe-to-ground 137,79 S net=mc
+e y_~mc/g48 pipe-to-ground 137,80 net=mc
+e y_~mc/g49 pipe-to-ground 137,87 S net=mc
+e y_~mc/g50 pipe-to-ground 137,88 net=mc
+e y_~mc/g51 pipe-to-ground 137,97 S net=mc
+e y_~mc/g52 pipe-to-ground 137,98 net=mc
+e y_~mc/g53 pipe-to-ground 137,108 S net=mc
+e y_~mc/g54 pipe-to-ground 137,109 net=mc
+e y_~mc/g55 pipe-to-ground 137,119 S net=mc
+e y_~mc/p0 pipe 149,120 S net=mc
+e y_~mc/p1 pipe 137,120 S net=mc
+e y_~mc/p2 pipe 137,132 S net=mc
+e y_~mc/p3 pipe 137,133 S net=mc
+e y_~mc/p4 pipe 137,145 S net=mc
+e y_~mc/p5 pipe 136,145 S net=mc
+e y_~mc/p6 pipe 47,145 S net=mc
+e y_~mc/p7 pipe 2,145 S net=mc
+e y_~mc/p8 pipe 2,146 S net=mc
+e y_~mc/p9 pipe -21,146 S net=mc
+e y_~mc/p10 pipe 164,131 S net=mc
+e y_~mc/p11 pipe 152,131 S net=mc
+e y_~mc/p12 pipe 151,131 S net=mc
+e y_~mc/p13 pipe 150,131 S net=mc
+e y_~mc/p14 pipe 149,131 S net=mc
+e y_~mc/p15 pipe 177,125 S net=mc
+e y_~mc/p16 pipe 177,132 S net=mc
+e y_~mc/p17 pipe 178,132 S net=mc
+e y_~mc/p18 pipe 178,133 S net=mc
+e y_~mc/p19 pipe 166,133 S net=mc
+e y_~mc/p20 pipe 165,133 S net=mc
+e y_~mc/p21 pipe 164,133 S net=mc
+e y_~mc/p22 pipe 164,132 S net=mc
+e y_~mc/p23 pipe 139,46 S net=mc
+e y_~mc/p24 pipe 138,46 S net=mc
+e y_~mc/p25 pipe 137,46 S net=mc
+e y_~mi/g0 pipe-to-ground 113,118 E net=mi
+e y_~mi/g1 pipe-to-ground 103,118 W net=mi
+e y_~mi/g2 pipe-to-ground 102,118 E net=mi
+e y_~mi/g3 pipe-to-ground 92,118 W net=mi
+e y_~mi/g4 pipe-to-ground 91,118 E net=mi
+e y_~mi/g5 pipe-to-ground 81,118 W net=mi
+e y_~mi/g6 pipe-to-ground 80,118 E net=mi
+e y_~mi/g7 pipe-to-ground 70,118 W net=mi
+e y_~mi/g8 pipe-to-ground 69,118 E net=mi
+e y_~mi/g9 pipe-to-ground 59,118 W net=mi
+e y_~mi/g10 pipe-to-ground 58,118 E net=mi
+e y_~mi/g11 pipe-to-ground 48,118 W net=mi
+e y_~mi/g12 pipe-to-ground 47,118 E net=mi
+e y_~mi/g13 pipe-to-ground 41,118 W net=mi
+e y_~mi/g14 pipe-to-ground 40,119 net=mi
+e y_~mi/g15 pipe-to-ground 40,128 S net=mi
+e y_~mi/g16 pipe-to-ground 113,84 net=mi
+e y_~mi/g17 pipe-to-ground 113,94 S net=mi
+e y_~mi/g18 pipe-to-ground 113,95 net=mi
+e y_~mi/g19 pipe-to-ground 113,104 S net=mi
+e y_~mi/g20 pipe-to-ground 113,105 net=mi
+e y_~mi/g21 pipe-to-ground 113,112 S net=mi
+e y_~mi/g22 pipe-to-ground 177,122 S net=mi
+e y_~mi/g23 pipe-to-ground 177,113 net=mi
+e y_~mi/g24 pipe-to-ground 176,112 E net=mi
+e y_~mi/g25 pipe-to-ground 166,112 W net=mi
+e y_~mi/g26 pipe-to-ground 165,112 E net=mi
+e y_~mi/g27 pipe-to-ground 155,112 W net=mi
+e y_~mi/g28 pipe-to-ground 150,112 E net=mi
+e y_~mi/g29 pipe-to-ground 140,112 W net=mi
+e y_~mi/g30 pipe-to-ground 138,115 E net=mi
+e y_~mi/g31 pipe-to-ground 128,115 W net=mi
+e y_~mi/g32 pipe-to-ground 127,115 E net=mi
+e y_~mi/g33 pipe-to-ground 117,115 W net=mi
+e y_~mi/p0 pipe 113,113 S net=mi
+e y_~mi/p1 pipe 113,114 S net=mi
+e y_~mi/p2 pipe 113,115 S net=mi
+e y_~mi/p3 pipe 113,116 S net=mi
+e y_~mi/p4 pipe 113,117 S net=mi
+e y_~mi/p5 pipe 114,117 S net=mi
+e y_~mi/p6 pipe 114,118 S net=mi
+e y_~mi/p7 pipe 40,118 S net=mi
+e y_~mi/p8 pipe 40,129 S net=mi
+e y_~mi/p9 pipe 113,83 S net=mi
+e y_~mi/p10 pipe 177,123 S net=mi
+e y_~mi/p11 pipe 177,112 S net=mi
+e y_~mi/p12 pipe 154,112 S net=mi
+e y_~mi/p13 pipe 153,112 S net=mi
+e y_~mi/p14 pipe 152,112 S net=mi
+e y_~mi/p15 pipe 151,112 S net=mi
+e y_~mi/p16 pipe 139,112 S net=mi
+e y_~mi/p17 pipe 139,113 S net=mi
+e y_~mi/p18 pipe 139,114 S net=mi
+e y_~mi/p19 pipe 139,115 S net=mi
+e y_~mi/p20 pipe 116,115 S net=mi
+e y_~mi/p21 pipe 115,115 S net=mi
+e y_~mi/p22 pipe 114,115 S net=mi
+e y_~pl/b0 fast-transport-belt 12,175 net=pl
+e y_~pl/b1 fast-transport-belt 12,174 net=pl
+e y_~pl/b2 fast-transport-belt 12,167 E net=pl
+e y_~pl/b3 fast-transport-belt 13,167 E net=pl
+e y_~pl/b4 fast-transport-belt 14,167 E net=pl
+e y_~pl/b5 fast-transport-belt 15,167 E net=pl
+e y_~pl/b6 fast-transport-belt 16,167 E net=pl
+e y_~pl/b7 fast-transport-belt 17,167 E net=pl
+e y_~pl/b8 fast-transport-belt 18,167 E net=pl
+e y_~pl/b9 fast-transport-belt 19,167 E net=pl
+e y_~pl/b10 fast-transport-belt 20,167 E net=pl
+e y_~pl/b11 fast-transport-belt 21,167 E net=pl
+e y_~pl/b12 fast-transport-belt 22,167 E net=pl
+e y_~pl/b13 fast-transport-belt 23,167 E net=pl
+e y_~pl/b14 fast-transport-belt 24,167 E net=pl
+e y_~pl/b15 fast-transport-belt 25,167 E net=pl
+e y_~pl/b16 fast-transport-belt 26,167 E net=pl
+e y_~pl/b17 fast-transport-belt 27,167 E net=pl
+e y_~pl/b18 fast-transport-belt 28,167 E net=pl
+e y_~pl/b19 fast-transport-belt 29,167 E net=pl
+e y_~pl/b20 fast-transport-belt 30,167 E net=pl
+e y_~pl/b21 fast-transport-belt 31,167 E net=pl
+e y_~pl/b22 fast-transport-belt 32,167 E net=pl
+e y_~pl/b23 fast-transport-belt 33,167 E net=pl
+e y_~pl/b24 fast-transport-belt 34,167 E net=pl
+e y_~pl/b25 fast-transport-belt 35,167 E net=pl
+e y_~pl/b26 fast-transport-belt 36,167 E net=pl
+e y_~pl/b27 fast-transport-belt 37,167 E net=pl
+e y_~pl/b28 fast-transport-belt 38,167 E net=pl
+e y_~pl/b29 fast-transport-belt 39,167 E net=pl
+e y_~pl/b30 fast-transport-belt 40,167 E net=pl
+e y_~pl/b31 fast-transport-belt 41,167 E net=pl
+e y_~pl/b32 fast-transport-belt 42,167 E net=pl
+e y_~pl/b33 fast-transport-belt 43,167 E net=pl
+e y_~pl/b34 fast-transport-belt 44,167 E net=pl
+e y_~pl/b35 fast-transport-belt 45,167 E net=pl
+e y_~pl/b36 fast-transport-belt 46,167 E net=pl
+e y_~pl/b37 fast-transport-belt 47,167 E net=pl
+e y_~pl/b38 fast-transport-belt 48,167 E net=pl
+e y_~pl/b39 fast-transport-belt 49,167 E net=pl
+e y_~pl/b40 fast-transport-belt 50,167 E net=pl
+e y_~pl/b41 fast-transport-belt 51,167 E net=pl
+e y_~pl/b42 fast-transport-belt 52,167 E net=pl
+e y_~pl/b43 fast-transport-belt 53,167 E net=pl
+e y_~pl/b44 fast-transport-belt 54,167 E net=pl
+e y_~pl/b45 fast-transport-belt 55,167 E net=pl
+e y_~pl/b46 fast-transport-belt 56,167 E net=pl
+e y_~pl/b47 fast-transport-belt 57,167 E net=pl
+e y_~pl/b48 fast-transport-belt 58,167 E net=pl
+e y_~pl/b49 fast-transport-belt 59,167 E net=pl
+e y_~pl/b50 fast-transport-belt 60,167 E net=pl
+e y_~pl/b51 fast-transport-belt 61,167 E net=pl
+e y_~pl/b52 fast-transport-belt 62,167 E net=pl
+e y_~pl/b53 fast-transport-belt 63,167 E net=pl
+e y_~pl/b54 fast-transport-belt 64,167 E net=pl
+e y_~pl/b55 fast-transport-belt 65,167 E net=pl
+e y_~pl/b56 fast-transport-belt 66,167 E net=pl
+e y_~pl/b57 fast-transport-belt 67,167 E net=pl
+e y_~pl/b58 fast-transport-belt 74,167 E net=pl
+e y_~pl/b59 fast-transport-belt 75,167 E net=pl
+e y_~pl/b60 fast-transport-belt 76,167 E net=pl
+e y_~pl/b61 fast-transport-belt 77,167 E net=pl
+e y_~pl/b62 fast-transport-belt 78,167 E net=pl
+e y_~pl/b63 fast-transport-belt 79,167 E net=pl
+e y_~pl/b64 fast-transport-belt 80,167 E net=pl
+e y_~pl/b65 fast-transport-belt 81,167 E net=pl
+e y_~pl/b66 fast-transport-belt 82,167 E net=pl
+e y_~pl/b67 fast-transport-belt 83,167 E net=pl
+e y_~pl/b68 fast-transport-belt 84,167 E net=pl
+e y_~pl/b69 fast-transport-belt 85,167 E net=pl
+e y_~pl/b70 fast-transport-belt 86,167 E net=pl
+e y_~pl/b71 fast-transport-belt 87,167 E net=pl
+e y_~pl/b72 fast-transport-belt 88,167 E net=pl
+e y_~pl/b73 fast-transport-belt 89,167 E net=pl
+e y_~pl/b74 fast-transport-belt 90,167 E net=pl
+e y_~pl/b75 fast-transport-belt 91,167 E net=pl
+e y_~pl/b76 fast-transport-belt 92,167 E net=pl
+e y_~pl/b77 fast-transport-belt 93,167 E net=pl
+e y_~pl/b78 fast-transport-belt 94,167 E net=pl
+e y_~pl/b79 fast-transport-belt 95,167 E net=pl
+e y_~pl/b80 fast-transport-belt 96,167 E net=pl
+e y_~pl/b81 fast-transport-belt 97,167 E net=pl
+e y_~pl/b82 fast-transport-belt 98,167 E net=pl
+e y_~pl/b83 fast-transport-belt 99,167 E net=pl
+e y_~pl/b84 fast-transport-belt 100,167 E net=pl
+e y_~pl/b85 fast-transport-belt 101,167 E net=pl
+e y_~pl/b86 fast-transport-belt 102,167 E net=pl
+e y_~pl/b87 fast-transport-belt 103,167 E net=pl
+e y_~pl/b88 fast-transport-belt 104,167 E net=pl
+e y_~pl/b89 fast-transport-belt 105,167 net=pl
+e y_~pl/b90 fast-transport-belt 105,166 net=pl
+e y_~pl/b91 fast-transport-belt 105,165 net=pl
+e y_~pl/b92 fast-transport-belt 105,164 net=pl
+e y_~pl/b93 fast-transport-belt 105,163 net=pl
+e y_~pl/b94 fast-transport-belt 105,162 net=pl
+e y_~pl/b95 fast-transport-belt 105,161 net=pl
+e y_~pl/b96 fast-transport-belt 105,160 net=pl
+e y_~pl/b97 fast-transport-belt 105,159 net=pl
+e y_~pl/b98 fast-transport-belt 105,158 net=pl
+e y_~pl/b99 fast-transport-belt 105,157 net=pl
+e y_~pl/b100 fast-transport-belt 105,156 E net=pl
+e y_~pl/b101 fast-transport-belt 112,156 E net=pl
+e y_~pl/b102 fast-transport-belt 113,156 E net=pl
+e y_~pl/b103 fast-transport-belt 114,156 E net=pl
+e y_~pl/b104 fast-transport-belt 115,156 E net=pl
+e y_~pl/b105 fast-transport-belt 116,156 E net=pl
+e y_~pl/b106 fast-transport-belt 117,156 E net=pl
+e y_~pl/b107 fast-transport-belt 118,156 E net=pl
+e y_~pl/b108 fast-transport-belt 119,156 E net=pl
+e y_~pl/b109 fast-transport-belt 120,156 E net=pl
+e y_~pl/b110 fast-transport-belt 121,156 E net=pl
+e y_~pl/b111 fast-transport-belt 122,156 E net=pl
+e y_~pl/b112 fast-transport-belt 123,156 E net=pl
+e y_~pl/b113 fast-transport-belt 124,156 E net=pl
+e y_~pl/b114 fast-transport-belt 125,156 E net=pl
+e y_~pl/b115 fast-transport-belt 126,156 E net=pl
+e y_~pl/b116 fast-transport-belt 127,156 E net=pl
+e y_~pl/b117 fast-transport-belt 128,156 E net=pl
+e y_~pl/b118 fast-transport-belt 129,156 E net=pl
+e y_~pl/b119 fast-transport-belt 130,156 E net=pl
+e y_~pl/b120 fast-transport-belt 137,156 E net=pl
+e y_~pl/b121 fast-transport-belt 138,156 E net=pl
+e y_~pl/b122 fast-transport-belt 139,156 E net=pl
+e y_~pl/b123 fast-transport-belt 140,156 net=pl
+e y_~pl/b124 fast-transport-belt 140,155 net=pl
+e y_~pl/b125 fast-transport-belt 140,154 net=pl
+e y_~pl/b126 fast-transport-belt 140,153 E net=pl
+e y_~pl/b127 fast-transport-belt 141,153 E net=pl
+e y_~pl/b128 fast-transport-belt 142,153 E net=pl
+e y_~pl/b129 fast-transport-belt 143,153 E net=pl
+e y_~pl/b130 fast-transport-belt 144,153 E net=pl
+e y_~pl/b131 fast-transport-belt 145,153 E net=pl
+e y_~pl/b132 fast-transport-belt 146,153 E net=pl
+e y_~pl/b133 fast-transport-belt 147,153 E net=pl
+e y_~pl/b134 fast-transport-belt 148,153 E net=pl
+e y_~pl/b135 fast-transport-belt 149,153 E net=pl
+e y_~pl/b136 fast-transport-belt 150,153 E net=pl
+e y_~pl/b137 fast-transport-belt 151,153 E net=pl
+e y_~pl/b138 fast-transport-belt 152,153 E net=pl
+e y_~pl/b139 fast-transport-belt 153,153 E net=pl
+e y_~pl/b140 fast-transport-belt 154,153 E net=pl
+e y_~pl/b141 fast-transport-belt 155,153 E net=pl
+e y_~pl/b142 fast-transport-belt 156,153 E net=pl
+e y_~pl/b143 fast-transport-belt 157,153 E net=pl
+e y_~pl/b144 fast-transport-belt 158,153 E net=pl
+e y_~pl/b145 fast-transport-belt 159,153 E net=pl
+e y_~pl/b146 fast-transport-belt 160,153 E net=pl
+e y_~pl/b147 fast-transport-belt 161,153 E net=pl
+e y_~pl/b148 fast-transport-belt 163,154 E net=pl
+e y_~pl/b149 fast-transport-belt 164,154 E net=pl
+e y_~pl/b150 fast-transport-belt 165,154 net=pl
+e y_~pl/b151 fast-transport-belt 165,147 net=pl
+e y_~pl/b152 fast-transport-belt 165,146 net=pl
+e y_~pl/b153 fast-transport-belt 165,145 net=pl
+e y_~pl/b154 fast-transport-belt 165,144 net=pl
+e y_~pl/b155 fast-transport-belt 165,143 net=pl
+e y_~pl/b156 fast-transport-belt 165,142 net=pl
+e y_~pl/b157 fast-transport-belt 165,141 net=pl
+e y_~pl/b158 fast-transport-belt 165,140 net=pl
+e y_~pl/b159 fast-transport-belt 165,139 E net=pl
+e y_~pl/b160 fast-transport-belt 166,139 E net=pl
+e y_~pl/b161 fast-transport-belt 167,139 E net=pl
+e y_~pl/b162 fast-transport-belt 168,139 E net=pl
+e y_~pl/b163 fast-transport-belt 169,139 E net=pl
+e y_~pl/b164 fast-transport-belt 170,139 E net=pl
+e y_~pl/b165 fast-transport-belt 171,139 E net=pl
+e y_~pl/b166 fast-transport-belt 172,139 E net=pl
+e y_~pl/b167 fast-transport-belt 173,139 E net=pl
+e y_~pl/b168 fast-transport-belt 174,139 E net=pl
+e y_~pl/b169 fast-transport-belt 175,139 E net=pl
+e y_~pl/b170 fast-transport-belt 176,139 net=pl
+e y_~pl/b171 fast-transport-belt 176,138 net=pl
+e y_~pl/b172 fast-transport-belt 176,137 net=pl
+e y_~pl/b173 fast-transport-belt 176,136 net=pl
+e y_~pl/b174 fast-transport-belt 176,135 net=pl
+e y_~pl/b175 fast-transport-belt 176,134 net=pl
+e y_~pl/b176 fast-transport-belt 176,133 net=pl
+e y_~pl/b177 fast-transport-belt 176,132 net=pl
+e y_~pl/b178 fast-transport-belt 176,131 net=pl
+e y_~pl/b179 fast-transport-belt 176,130 net=pl
+e y_~pl/b180 fast-transport-belt 176,129 net=pl
+e y_~pl/b181 fast-transport-belt 176,128 net=pl
+e y_~pl/b182 fast-transport-belt 176,127 net=pl
+e y_~pl/b183 fast-transport-belt 176,126 net=pl
+e y_~pl/b184 fast-transport-belt 176,125 net=pl
+e y_~pl/b185 fast-transport-belt 176,124 net=pl
+e y_~pl/b186 fast-transport-belt 176,123 net=pl
+e y_~pl/b187 fast-transport-belt 176,122 net=pl
+e y_~pl/b188 fast-transport-belt 176,121 net=pl
+e y_~pl/b189 fast-transport-belt 176,120 net=pl
+e y_~pl/b190 fast-transport-belt 176,119 net=pl
+e y_~pl/b191 fast-transport-belt 176,118 net=pl
+e y_~pl/b192 fast-transport-belt 176,117 net=pl
+e y_~pl/b193 fast-transport-belt 176,116 net=pl
+e y_~pl/b194 fast-transport-belt 176,115 E net=pl
+e y_~pl/b195 fast-transport-belt 177,115 E net=pl
+e y_~pl/s0 fast-splitter 162,154 E net=pl
+e y_~pl/u0 fast-underground-belt 12,173 net=pl ug=in
+e y_~pl/u1 fast-underground-belt 12,168 net=pl ug=out
+e y_~pl/u2 fast-underground-belt 68,167 E net=pl ug=in
+e y_~pl/u3 fast-underground-belt 73,167 E net=pl ug=out
+e y_~pl/u4 fast-underground-belt 106,156 E net=pl ug=in
+e y_~pl/u5 fast-underground-belt 111,156 E net=pl ug=out
+e y_~pl/u6 fast-underground-belt 131,156 E net=pl ug=in
+e y_~pl/u7 fast-underground-belt 136,156 E net=pl ug=out
+e y_~pl/u8 fast-underground-belt 163,153 E net=pl ug=in
+e y_~pl/u9 fast-underground-belt 168,153 E net=pl ug=out
+e y_~pl/u10 fast-underground-belt 165,153 net=pl ug=in
+e y_~pl/u11 fast-underground-belt 165,148 net=pl ug=out
+e y_~pu|l2/b0 fast-transport-belt 170,172 W net=pu|l2
+e y_~pu|l2/b1 fast-transport-belt 169,172 W net=pu|l2
+e y_~pu|l2/b2 fast-transport-belt 168,172 W net=pu|l2
+e y_~pu|l2/b3 fast-transport-belt 167,172 W net=pu|l2
+e y_~pu|l2/b4 fast-transport-belt 166,172 W net=pu|l2
+e y_~pu|l2/b5 fast-transport-belt 165,172 W net=pu|l2
+e y_~pu|l2/b6 fast-transport-belt 164,172 W net=pu|l2
+e y_~pu|l2/b7 fast-transport-belt 163,172 W net=pu|l2
+e y_~pu|l2/b8 fast-transport-belt 162,172 W net=pu|l2
+e y_~pu|l2/b9 fast-transport-belt 161,172 W net=pu|l2
+e y_~pu|l2/b10 fast-transport-belt 160,172 W net=pu|l2
+e y_~pu|l2/b11 fast-transport-belt 159,172 W net=pu|l2
+e y_~pu|l2/b12 fast-transport-belt 158,172 W net=pu|l2
+e y_~pu|l2/b13 fast-transport-belt 157,172 W net=pu|l2
+e y_~pu|l2/b14 fast-transport-belt 156,172 W net=pu|l2
+e y_~pu|l2/b15 fast-transport-belt 155,172 W net=pu|l2
+e y_~pu|l2/b16 fast-transport-belt 154,172 W net=pu|l2
+e y_~pu|l2/b17 fast-transport-belt 153,172 W net=pu|l2
+e y_~pu|l2/b18 fast-transport-belt 152,172 W net=pu|l2
+e y_~pu|l2/b19 fast-transport-belt 151,172 W net=pu|l2
+e y_~pu|l2/b20 fast-transport-belt 150,172 W net=pu|l2
+e y_~pu|l2/b21 fast-transport-belt 149,172 W net=pu|l2
+e y_~pu|l2/b22 fast-transport-belt 148,172 S net=pu|l2
+e y_~pu|l2/b23 fast-transport-belt 148,173 S net=pu|l2
+e y_~pu|l2/b24 fast-transport-belt 148,174 S net=pu|l2
+e y_~pu|l2/b25 fast-transport-belt 148,175 S net=pu|l2
+e y_~pu|l2/b26 fast-transport-belt 148,176 S net=pu|l2
+e y_~pu|l2/b27 fast-transport-belt 148,177 S net=pu|l2
+e y_~pu|l2/b28 fast-transport-belt 148,178 S net=pu|l2
+e y_~pu|l2/b29 fast-transport-belt 148,179 S net=pu|l2
+e y_~pu|l2/b30 fast-transport-belt 148,180 S net=pu|l2
+e y_~pu|l2/b31 fast-transport-belt 148,181 S net=pu|l2
+e y_~pu|l2/b32 fast-transport-belt 148,182 S net=pu|l2
+e y_~pu|l2/b33 fast-transport-belt 148,183 S net=pu|l2
+e y_~pu|l2/b34 fast-transport-belt 148,184 W net=pu|l2
+e y_~pu|l2/b35 fast-transport-belt 147,184 W net=pu|l2
+e y_~pu|l2/b36 fast-transport-belt 146,184 W net=pu|l2
+e y_~pu|l2/b37 fast-transport-belt 145,184 W net=pu|l2
+e y_~pu|l2/b38 fast-transport-belt 144,184 W net=pu|l2
+e y_~pu|l2/b39 fast-transport-belt 137,184 W net=pu|l2
+e y_~pu|l2/b40 fast-transport-belt 136,184 W net=pu|l2
+e y_~pu|l2/b41 fast-transport-belt 135,184 W net=pu|l2
+e y_~pu|l2/b42 fast-transport-belt 134,184 W net=pu|l2
+e y_~pu|l2/b43 fast-transport-belt 133,184 W net=pu|l2
+e y_~pu|l2/b44 fast-transport-belt 132,184 W net=pu|l2
+e y_~pu|l2/b45 fast-transport-belt 131,184 W net=pu|l2
+e y_~pu|l2/b46 fast-transport-belt 130,184 W net=pu|l2
+e y_~pu|l2/b47 fast-transport-belt 129,184 W net=pu|l2
+e y_~pu|l2/b48 fast-transport-belt 128,184 W net=pu|l2
+e y_~pu|l2/b49 fast-transport-belt 127,184 W net=pu|l2
+e y_~pu|l2/b50 fast-transport-belt 126,184 W net=pu|l2
+e y_~pu|l2/b51 fast-transport-belt 125,184 W net=pu|l2
+e y_~pu|l2/b52 fast-transport-belt 124,184 W net=pu|l2
+e y_~pu|l2/b53 fast-transport-belt 123,184 W net=pu|l2
+e y_~pu|l2/b54 fast-transport-belt 122,184 W net=pu|l2
+e y_~pu|l2/b55 fast-transport-belt 121,184 W net=pu|l2
+e y_~pu|l2/b56 fast-transport-belt 120,184 W net=pu|l2
+e y_~pu|l2/b57 fast-transport-belt 119,184 W net=pu|l2
+e y_~pu|l2/b58 fast-transport-belt 118,184 W net=pu|l2
+e y_~pu|l2/b59 fast-transport-belt 117,184 W net=pu|l2
+e y_~pu|l2/b60 fast-transport-belt 116,184 W net=pu|l2
+e y_~pu|l2/b61 fast-transport-belt 115,184 W net=pu|l2
+e y_~pu|l2/b62 fast-transport-belt 114,184 W net=pu|l2
+e y_~pu|l2/b63 fast-transport-belt 113,184 W net=pu|l2
+e y_~pu|l2/b64 fast-transport-belt 112,184 W net=pu|l2
+e y_~pu|l2/b65 fast-transport-belt 111,184 W net=pu|l2
+e y_~pu|l2/b66 fast-transport-belt 110,184 W net=pu|l2
+e y_~pu|l2/b67 fast-transport-belt 109,184 W net=pu|l2
+e y_~pu|l2/b68 fast-transport-belt 108,184 W net=pu|l2
+e y_~pu|l2/b69 fast-transport-belt 107,184 W net=pu|l2
+e y_~pu|l2/b70 fast-transport-belt 106,184 W net=pu|l2
+e y_~pu|l2/b71 fast-transport-belt 105,184 W net=pu|l2
+e y_~pu|l2/b72 fast-transport-belt 104,184 W net=pu|l2
+e y_~pu|l2/b73 fast-transport-belt 103,184 W net=pu|l2
+e y_~pu|l2/b74 fast-transport-belt 102,184 W net=pu|l2
+e y_~pu|l2/b75 fast-transport-belt 101,184 W net=pu|l2
+e y_~pu|l2/b76 fast-transport-belt 100,184 S net=pu|l2
+e y_~pu|l2/b77 fast-transport-belt 100,185 E net=pu|l2
+e y_~pu|l2/lb0 fast-transport-belt 172,173 W net=pu
+e y_~pu|l2/lb1 fast-transport-belt 171,173 W net=pu
+e y_~pu|l2/lb2 fast-transport-belt 170,173 net=pu
+e y_~pu|l2/rb0 fast-transport-belt 177,114 W net=l2
+e y_~pu|l2/rb1 fast-transport-belt 176,114 W net=l2
+e y_~pu|l2/rb2 fast-transport-belt 175,114 W net=l2
+e y_~pu|l2/rb3 fast-transport-belt 174,114 W net=l2
+e y_~pu|l2/rb4 fast-transport-belt 173,114 W net=l2
+e y_~pu|l2/rb5 fast-transport-belt 172,114 W net=l2
+e y_~pu|l2/rb6 fast-transport-belt 171,114 S net=l2
+e y_~pu|l2/rb7 fast-transport-belt 171,115 S net=l2
+e y_~pu|l2/rb8 fast-transport-belt 171,116 S net=l2
+e y_~pu|l2/rb9 fast-transport-belt 171,117 S net=l2
+e y_~pu|l2/rb10 fast-transport-belt 171,118 S net=l2
+e y_~pu|l2/rb11 fast-transport-belt 171,119 S net=l2
+e y_~pu|l2/rb12 fast-transport-belt 171,120 S net=l2
+e y_~pu|l2/rb13 fast-transport-belt 171,121 S net=l2
+e y_~pu|l2/rb14 fast-transport-belt 171,122 S net=l2
+e y_~pu|l2/rb15 fast-transport-belt 171,123 S net=l2
+e y_~pu|l2/rb16 fast-transport-belt 171,124 S net=l2
+e y_~pu|l2/rb17 fast-transport-belt 171,125 S net=l2
+e y_~pu|l2/rb18 fast-transport-belt 171,126 S net=l2
+e y_~pu|l2/rb19 fast-transport-belt 171,127 S net=l2
+e y_~pu|l2/rb20 fast-transport-belt 171,128 S net=l2
+e y_~pu|l2/rb21 fast-transport-belt 171,129 S net=l2
+e y_~pu|l2/rb22 fast-transport-belt 171,130 S net=l2
+e y_~pu|l2/rb23 fast-transport-belt 171,131 S net=l2
+e y_~pu|l2/rb24 fast-transport-belt 171,132 S net=l2
+e y_~pu|l2/rb25 fast-transport-belt 171,133 S net=l2
+e y_~pu|l2/rb26 fast-transport-belt 171,134 S net=l2
+e y_~pu|l2/rb27 fast-transport-belt 171,141 W net=l2
+e y_~pu|l2/rb28 fast-transport-belt 170,141 S net=l2
+e y_~pu|l2/rb29 fast-transport-belt 170,148 S net=l2
+e y_~pu|l2/rb30 fast-transport-belt 170,149 S net=l2
+e y_~pu|l2/rb31 fast-transport-belt 170,150 S net=l2
+e y_~pu|l2/rb32 fast-transport-belt 170,157 S net=l2
+e y_~pu|l2/rb33 fast-transport-belt 170,158 S net=l2
+e y_~pu|l2/rb34 fast-transport-belt 170,171 S net=l2
+e y_~pu|l2/ru0 fast-underground-belt 171,135 S net=l2 ug=in
+e y_~pu|l2/ru1 fast-underground-belt 171,140 S net=l2 ug=out
+e y_~pu|l2/ru2 fast-underground-belt 170,142 S net=l2 ug=in
+e y_~pu|l2/ru3 fast-underground-belt 170,147 S net=l2 ug=out
+e y_~pu|l2/ru4 fast-underground-belt 170,151 S net=l2 ug=in
+e y_~pu|l2/ru5 fast-underground-belt 170,156 S net=l2 ug=out
+e y_~pu|l2/ru6 fast-underground-belt 170,159 S net=l2 ug=in
+e y_~pu|l2/ru7 fast-underground-belt 170,164 S net=l2 ug=out
+e y_~pu|l2/ru8 fast-underground-belt 170,165 S net=l2 ug=in
+e y_~pu|l2/ru9 fast-underground-belt 170,170 S net=l2 ug=out
+e y_~pu|l2/u0 fast-underground-belt 143,184 W net=pu|l2 ug=in
+e y_~pu|l2/u1 fast-underground-belt 138,184 W net=pu|l2 ug=out
+e y_~rc/b0 fast-transport-belt 168,160 S net=rc
+e y_~rc/b1 fast-transport-belt 168,161 E net=rc
+e y_~rc/b2 fast-transport-belt 169,161 S net=rc
+e y_~rc/b3 fast-transport-belt 169,162 S net=rc
+e y_~rc/b4 fast-transport-belt 169,163 E net=rc
+e y_~rc/b5 fast-transport-belt 170,163 E net=rc
+e y_~rc/b6 fast-transport-belt 171,163 E net=rc
+e y_~rc/b7 fast-transport-belt 172,163 S net=rc
+e y_~rc/b8 fast-transport-belt 172,164 S net=rc
+e y_~rc/b9 fast-transport-belt 172,165 E net=rc
+e y_~rc/b10 fast-transport-belt 168,145 S net=rc
+e y_~rc/b11 fast-transport-belt 168,146 S net=rc
+e y_~rc/b12 fast-transport-belt 168,147 S net=rc
+e y_~rc/b13 fast-transport-belt 168,148 S net=rc
+e y_~rc/b14 fast-transport-belt 168,149 S net=rc
+e y_~rc/b15 fast-transport-belt 168,150 S net=rc
+e y_~rc/b16 fast-transport-belt 168,163 E net=rc
+e y_~rc/u0 fast-underground-belt 168,151 S net=rc ug=in
+e y_~rc/u1 fast-underground-belt 168,156 S net=rc ug=out
+e y_~rc/u2 fast-underground-belt 168,157 S net=rc ug=in
+e y_~rc/u3 fast-underground-belt 168,162 S net=rc ug=out
+e y_~sa/b0 fast-transport-belt 139,44 S net=sa
+e y_~sa/b1 fast-transport-belt 139,45 E net=sa
+e y_~sa/b2 fast-transport-belt 140,45 E net=sa
+e y_~sa/b3 fast-transport-belt 141,45 E net=sa
+e y_~sa/b4 fast-transport-belt 142,45 E net=sa
+e y_~sa/b5 fast-transport-belt 143,45 E net=sa
+e y_~sa/b6 fast-transport-belt 144,45 E net=sa
+e y_~sa/b7 fast-transport-belt 151,45 E net=sa
+e y_~sa/b8 fast-transport-belt 152,45 E net=sa
+e y_~sa/b9 fast-transport-belt 159,45 E net=sa
+e y_~sa/b10 fast-transport-belt 160,45 E net=sa
+e y_~sa/b11 fast-transport-belt 161,45 E net=sa
+e y_~sa/b12 fast-transport-belt 162,45 E net=sa
+e y_~sa/b13 fast-transport-belt 163,45 E net=sa
+e y_~sa/b14 fast-transport-belt 164,45 E net=sa
+e y_~sa/b15 fast-transport-belt 165,45 E net=sa
+e y_~sa/b16 fast-transport-belt 166,45 E net=sa
+e y_~sa/b17 fast-transport-belt 167,45 E net=sa
+e y_~sa/b18 fast-transport-belt 168,45 E net=sa
+e y_~sa/b19 fast-transport-belt 169,45 E net=sa
+e y_~sa/b20 fast-transport-belt 171,45 net=sa
+e y_~sa/b21 fast-transport-belt 171,44 net=sa
+e y_~sa/b22 fast-transport-belt 171,43 net=sa
+e y_~sa/b23 fast-transport-belt 171,42 net=sa
+e y_~sa/b24 fast-transport-belt 171,41 net=sa
+e y_~sa/b25 fast-transport-belt 171,46 E net=sa
+e y_~sa/b26 fast-transport-belt 172,46 S net=sa
+e y_~sa/b27 fast-transport-belt 172,47 S net=sa
+e y_~sa/b28 fast-transport-belt 172,48 S net=sa
+e y_~sa/b29 fast-transport-belt 172,49 E net=sa
+e y_~sa/b30 fast-transport-belt 173,49 net=sa
+e y_~sa/s0 fast-splitter 170,46 E net=sa
+e y_~sa/u0 fast-underground-belt 145,45 E net=sa ug=in
+e y_~sa/u1 fast-underground-belt 150,45 E net=sa ug=out
+e y_~sa/u2 fast-underground-belt 153,45 E net=sa ug=in
+e y_~sa/u3 fast-underground-belt 158,45 E net=sa ug=out
+e y_~sb/b0 fast-transport-belt 113,81 net=sb
+e y_~sb/b1 fast-transport-belt 113,80 net=sb
+e y_~sb/b2 fast-transport-belt 113,79 net=sb
+e y_~sb/b3 fast-transport-belt 113,78 net=sb
+e y_~sb/b4 fast-transport-belt 113,77 net=sb
+e y_~sb/b5 fast-transport-belt 113,76 net=sb
+e y_~sb/b6 fast-transport-belt 113,75 net=sb
+e y_~sb/b7 fast-transport-belt 113,62 net=sb
+e y_~sb/b8 fast-transport-belt 113,61 net=sb
+e y_~sb/b9 fast-transport-belt 113,60 net=sb
+e y_~sb/b10 fast-transport-belt 113,59 net=sb
+e y_~sb/b11 fast-transport-belt 113,58 net=sb
+e y_~sb/b12 fast-transport-belt 113,57 net=sb
+e y_~sb/b13 fast-transport-belt 113,56 net=sb
+e y_~sb/b14 fast-transport-belt 113,55 net=sb
+e y_~sb/b15 fast-transport-belt 113,54 net=sb
+e y_~sb/b16 fast-transport-belt 113,53 net=sb
+e y_~sb/b17 fast-transport-belt 113,52 net=sb
+e y_~sb/b18 fast-transport-belt 113,45 net=sb
+e y_~sb/b19 fast-transport-belt 113,44 net=sb
+e y_~sb/b20 fast-transport-belt 113,43 net=sb
+e y_~sb/b21 fast-transport-belt 113,42 net=sb
+e y_~sb/b22 fast-transport-belt 113,41 net=sb
+e y_~sb/b23 fast-transport-belt 113,40 net=sb
+e y_~sb/b24 fast-transport-belt 113,39 net=sb
+e y_~sb/b25 fast-transport-belt 113,38 net=sb
+e y_~sb/b26 fast-transport-belt 113,37 net=sb
+e y_~sb/b27 fast-transport-belt 113,36 net=sb
+e y_~sb/b28 fast-transport-belt 113,35 net=sb
+e y_~sb/b29 fast-transport-belt 113,34 net=sb
+e y_~sb/b30 fast-transport-belt 113,33 E net=sb
+e y_~sb/b31 fast-transport-belt 114,33 E net=sb
+e y_~sb/b32 fast-transport-belt 115,33 E net=sb
+e y_~sb/b33 fast-transport-belt 116,33 E net=sb
+e y_~sb/b34 fast-transport-belt 117,33 E net=sb
+e y_~sb/b35 fast-transport-belt 118,33 E net=sb
+e y_~sb/b36 fast-transport-belt 119,33 E net=sb
+e y_~sb/b37 fast-transport-belt 120,33 E net=sb
+e y_~sb/b38 fast-transport-belt 121,33 E net=sb
+e y_~sb/b39 fast-transport-belt 122,33 E net=sb
+e y_~sb/b40 fast-transport-belt 123,33 E net=sb
+e y_~sb/b41 fast-transport-belt 124,33 E net=sb
+e y_~sb/b42 fast-transport-belt 125,33 E net=sb
+e y_~sb/b43 fast-transport-belt 126,33 E net=sb
+e y_~sb/b44 fast-transport-belt 127,33 E net=sb
+e y_~sb/b45 fast-transport-belt 128,33 E net=sb
+e y_~sb/b46 fast-transport-belt 129,33 E net=sb
+e y_~sb/b47 fast-transport-belt 130,33 E net=sb
+e y_~sb/b48 fast-transport-belt 131,33 E net=sb
+e y_~sb/b49 fast-transport-belt 132,33 E net=sb
+e y_~sb/b50 fast-transport-belt 133,33 E net=sb
+e y_~sb/b51 fast-transport-belt 134,33 E net=sb
+e y_~sb/b52 fast-transport-belt 135,33 E net=sb
+e y_~sb/b53 fast-transport-belt 136,33 E net=sb
+e y_~sb/b54 fast-transport-belt 137,33 E net=sb
+e y_~sb/b55 fast-transport-belt 138,33 E net=sb
+e y_~sb/b56 fast-transport-belt 139,33 E net=sb
+e y_~sb/b57 fast-transport-belt 140,33 E net=sb
+e y_~sb/b58 fast-transport-belt 141,33 E net=sb
+e y_~sb/b59 fast-transport-belt 142,33 E net=sb
+e y_~sb/b60 fast-transport-belt 143,33 E net=sb
+e y_~sb/b61 fast-transport-belt 144,33 E net=sb
+e y_~sb/b62 fast-transport-belt 145,33 E net=sb
+e y_~sb/b63 fast-transport-belt 146,33 E net=sb
+e y_~sb/b64 fast-transport-belt 147,33 E net=sb
+e y_~sb/b65 fast-transport-belt 148,33 E net=sb
+e y_~sb/b66 fast-transport-belt 149,33 E net=sb
+e y_~sb/b67 fast-transport-belt 150,33 E net=sb
+e y_~sb/b68 fast-transport-belt 151,33 E net=sb
+e y_~sb/b69 fast-transport-belt 152,33 E net=sb
+e y_~sb/b70 fast-transport-belt 153,33 E net=sb
+e y_~sb/b71 fast-transport-belt 154,33 E net=sb
+e y_~sb/b72 fast-transport-belt 155,33 E net=sb
+e y_~sb/b73 fast-transport-belt 156,33 E net=sb
+e y_~sb/b74 fast-transport-belt 157,33 E net=sb
+e y_~sb/b75 fast-transport-belt 158,33 E net=sb
+e y_~sb/b76 fast-transport-belt 159,33 E net=sb
+e y_~sb/b77 fast-transport-belt 160,33 E net=sb
+e y_~sb/b78 fast-transport-belt 161,33 E net=sb
+e y_~sb/b79 fast-transport-belt 162,33 E net=sb
+e y_~sb/b80 fast-transport-belt 163,33 E net=sb
+e y_~sb/b81 fast-transport-belt 164,33 E net=sb
+e y_~sb/b82 fast-transport-belt 165,33 E net=sb
+e y_~sb/b83 fast-transport-belt 166,33 E net=sb
+e y_~sb/b84 fast-transport-belt 167,33 E net=sb
+e y_~sb/b85 fast-transport-belt 168,33 E net=sb
+e y_~sb/b86 fast-transport-belt 169,33 net=sb
+e y_~sb/u0 fast-underground-belt 113,74 net=sb ug=in
+e y_~sb/u1 fast-underground-belt 113,69 net=sb ug=out
+e y_~sb/u2 fast-underground-belt 113,68 net=sb ug=in
+e y_~sb/u3 fast-underground-belt 113,63 net=sb ug=out
+e y_~sb/u4 fast-underground-belt 113,51 net=sb ug=in
+e y_~sb/u5 fast-underground-belt 113,46 net=sb ug=out
+e y_~st/g0 pipe-to-ground 24,170 W net=st
+e y_~st/g1 pipe-to-ground 34,170 E net=st
+e y_~st/g2 pipe-to-ground 35,170 W net=st
+e y_~st/g3 pipe-to-ground 45,170 E net=st
+e y_~st/g4 pipe-to-ground 46,170 W net=st
+e y_~st/g5 pipe-to-ground 56,170 E net=st
+e y_~st/g6 pipe-to-ground 60,170 W net=st
+e y_~st/g7 pipe-to-ground 70,170 E net=st
+e y_~st/g8 pipe-to-ground 71,170 W net=st
+e y_~st/g9 pipe-to-ground 80,170 E net=st
+e y_~st/g10 pipe-to-ground 81,169 S net=st
+e y_~st/g11 pipe-to-ground 81,159 net=st
+e y_~st/g12 pipe-to-ground 81,158 S net=st
+e y_~st/g13 pipe-to-ground 81,148 net=st
+e y_~st/g14 pipe-to-ground 81,147 S net=st
+e y_~st/g15 pipe-to-ground 81,137 net=st
+e y_~st/g16 pipe-to-ground 81,136 S net=st
+e y_~st/g17 pipe-to-ground 81,127 net=st
+e y_~st/g18 pipe-to-ground 81,126 S net=st
+e y_~st/g19 pipe-to-ground 81,116 net=st
+e y_~st/g20 pipe-to-ground 81,115 S net=st
+e y_~st/g21 pipe-to-ground 81,105 net=st
+e y_~st/g22 pipe-to-ground 81,104 S net=st
+e y_~st/g23 pipe-to-ground 81,94 net=st
+e y_~st/g24 pipe-to-ground 81,93 S net=st
+e y_~st/g25 pipe-to-ground 81,83 net=st
+e y_~st/g26 pipe-to-ground 81,82 S net=st
+e y_~st/g27 pipe-to-ground 81,76 net=st
+e y_~st/p0 pipe 23,171 S net=st
+e y_~st/p1 pipe 23,170 S net=st
+e y_~st/p2 pipe 57,170 S net=st
+e y_~st/p3 pipe 58,170 S net=st
+e y_~st/p4 pipe 59,170 S net=st
+e y_~st/p5 pipe 81,170 S net=st
+e y_~st/p6 pipe 81,75 S net=st
+e y_~wa/g0 pipe-to-ground 13,188 E net=wa
+e y_~wa/g1 pipe-to-ground 11,188 W net=wa
+e y_~wa/g2 pipe-to-ground 11,187 W net=wa
+e y_~wa/g3 pipe-to-ground 21,187 E net=wa
+e y_~wa/g4 pipe-to-ground 23,186 S net=wa
+e y_~wa/g5 pipe-to-ground 23,176 net=wa
+e y_~wa/g6 pipe-to-ground -12,184 W net=wa
+e y_~wa/g7 pipe-to-ground -2,184 E net=wa
+e y_~wa/g8 pipe-to-ground -1,184 W net=wa
+e y_~wa/g9 pipe-to-ground 6,184 E net=wa
+e y_~wa/p0 pipe 10,188 S net=wa
+e y_~wa/p1 pipe 10,187 S net=wa
+e y_~wa/p2 pipe 22,187 S net=wa
+e y_~wa/p3 pipe 23,187 S net=wa
+e y_~wa/p4 pipe 23,175 S net=wa
+e y_~wa/p5 pipe -11,188 S net=wa
+e y_~wa/p6 pipe -12,188 S net=wa
+e y_~wa/p7 pipe -13,188 S net=wa
+e y_~wa/p8 pipe -13,187 S net=wa
+e y_~wa/p9 pipe -13,186 S net=wa
+e y_~wa/p10 pipe -13,185 S net=wa
+e y_~wa/p11 pipe -13,184 S net=wa
+e y_~wa/p12 pipe 7,184 S net=wa
+e y_~wa/p13 pipe 7,185 S net=wa
+e y_~wa/p14 pipe 7,186 S net=wa
+e y_~wa/p15 pipe 7,187 S net=wa
+e y_~wa/p16 pipe 8,187 S net=wa
+e y_~wa/p17 pipe 9,187 S net=wa
+e +robots/y_rp0 roboport 151,204
+e +robots/y_rp1 roboport 163,111
+e +robots/y_rp2 roboport 7,174
+e +robots/y_rp3 roboport 106,-48
+e +robots/y_rp4 roboport 97,117
+e +robots/y_rp5 roboport 100,174
+e +power/y_B3960 big-electric-pole 160,111
+e +power/y_B3961 big-electric-pole 154,97
+e +power/y_B3962 big-electric-pole 97,114
+e +power/y_B3963 big-electric-pole 77,116
+e +power/y_B3964 big-electric-pole 4,174
+e +power/y_B3965 big-electric-pole 24,148
+e +power/y_B3966 big-electric-pole 4,172
+e +power/y_B3967 big-electric-pole 103,-48
+e +power/y_B3968 big-electric-pole 80,-30
+e +power/y_B3969 big-electric-pole 100,177
+e +power/y_B3970 big-electric-pole 100,144
+e +power/y_B3971 big-electric-pole 103,175
+e +power/y_B3972 big-electric-pole 148,204
+e +power/y_B3973 big-electric-pole 129,193
+e +power/y_P3974 medium-electric-pole 148,210
+e +power/y_P3975 medium-electric-pole 121,-50
+e +power/y_P3976 medium-electric-pole 118,187
+e +power/y_P3977 medium-electric-pole 108,187
+e +power/y_P3978 medium-electric-pole 156,201
+e +power/y_P3979 medium-electric-pole 156,208
+e +power/y_P3980 medium-electric-pole 105,-24
+e +power/y_P3981 medium-electric-pole 108,-33
+e +power/y_P3982 medium-electric-pole 117,-58
+e +power/y_P3983 medium-electric-pole 170,117
+e +power/y_P3984 medium-electric-pole 175,113
+e +power/y_P3985 medium-electric-pole 30,165
+e +power/y_P3986 medium-electric-pole 110,190
+e +power/y_P3987 medium-electric-pole 120,190
+e +power/y_P3988 medium-electric-pole -44,69
+e +power/y_P3989 medium-electric-pole -37,86
+e +power/y_P3990 medium-electric-pole 124,66
+e +power/y_P3991 medium-electric-pole 112,103
+e +power/y_P3992 medium-electric-pole 108,95
+e +power/y_P3993 medium-electric-pole 13,183
+e +power/y_P3994 medium-electric-pole 33,176
+e +power/y_P3995 medium-electric-pole 67,207
+e +power/y_P3996 medium-electric-pole 161,32
+e +power/y_P3997 medium-electric-pole 5,187
+e +power/y_P3998 medium-electric-pole 155,106
+e +power/y_P3999 medium-electric-pole 9,150
+e +power/y_P4000 medium-electric-pole 51,71
+e +power/y_P4001 medium-electric-pole 166,142
+e +power/y_M4002 medium-electric-pole 107,-33
+e +power/y_M4003 medium-electric-pole 116,-58
+e +power/y_M4004 medium-electric-pole 120,-50
+e +power/y_M4005 medium-electric-pole -44,70
+e +power/y_M4006 medium-electric-pole 124,65
+e +power/y_M4007 medium-electric-pole 122,73
+e +power/y_M4008 medium-electric-pole 170,86
+e +power/y_M4009 medium-electric-pole -37,94
+e +power/y_M4010 medium-electric-pole 105,-25
+e +power/y_M4011 medium-electric-pole 136,44
+e +power/y_M4012 medium-electric-pole 168,32
+e +power/y_M4013 medium-electric-pole 4,145
+e +power/y_M4014 medium-electric-pole 5,157
+e +power/y_M4015 medium-electric-pole 46,77
+e +power/y_M4016 medium-electric-pole 161,100
+e +power/y_M4017 medium-electric-pole 155,114
+e +power/y_M4018 medium-electric-pole 183,116
+e +power/y_M4019 medium-electric-pole 170,125
+e +power/y_M4020 medium-electric-pole 167,134
+e +power/y_M4021 medium-electric-pole 111,87
+e +power/y_M4022 medium-electric-pole 111,103
+e +power/y_M4023 medium-electric-pole 15,156
+e +power/y_M4024 medium-electric-pole 22,161
+e +power/y_M4025 medium-electric-pole 17,190
+e +power/y_M4026 medium-electric-pole 6,187
+e +power/y_M4027 medium-electric-pole 33,184
+e +power/y_M4028 medium-electric-pole 47,192
+e +power/y_M4029 medium-electric-pole 52,199
+e +power/y_M4030 medium-electric-pole 67,215
+e +power/y_M4031 medium-electric-pole 83,211
+e +power/y_M4032 medium-electric-pole 90,206
+e +power/y_M4033 medium-electric-pole 97,201
+e +power/y_M4034 medium-electric-pole 105,198
+e +power/y_M4035 medium-electric-pole 110,191
+e +power/y_M4036 medium-electric-pole 115,198
+e +power/y_M4037 medium-electric-pole 124,201
+e +power/y_M4038 medium-electric-pole 132,204
+e +power/y_M4039 medium-electric-pole 140,207
+e x_fast-inserter_0 fast-inserter 32,79 W
+e x_passive-provider-chest_1 passive-provider-chest 33,79 bar=12
+e x_fast-inserter_2 fast-inserter -22,82 E
+e x_passive-provider-chest_3 passive-provider-chest -23,82 bar=11
+e x_fast-inserter_4 fast-inserter 148,185 N
+e x_passive-provider-chest_5 passive-provider-chest 148,186 bar=2
+e x_requester-chest_6 requester-chest 92,198 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"concrete","quality":"normal","comparator":"=","count":1000},{"index":2,"name":"steel-plate","quality":"normal","comparator":"=","count":1000},{"index":3,"name":"processing-unit","quality":"normal","comparator":"=","count":200},{"index":4,"name":"electric-engine-unit","quality":"normal","comparator":"=","count":200},{"index":5,"name":"pipe","quality":"normal","comparator":"=","count":100}]}]}'
+e x_fast-inserter_7 fast-inserter 93,198 W
+e x_assembling-machine-2_8 assembling-machine-2 95,198 recipe=rocket-silo
+e x_fast-inserter_9 fast-inserter 97,198 W
+e x_passive-provider-chest_10 passive-provider-chest 98,198 bar=1
+e x_medium-electric-pole_11 medium-electric-pole -22,81
+e x_medium-electric-pole_12 medium-electric-pole 147,185
+e x_medium-electric-pole_13 medium-electric-pole 152,194
+e x_medium-electric-pole_14 medium-electric-pole 148,187
+e x_medium-electric-pole_15 medium-electric-pole 93,197
+w 0 copper +power/b8 +power/y_B3968
+w 0 copper +power/p42_pw_ +power/y_M4006
+w 0 copper +power/p61_pw_ +power/y_M4003
+w 0 copper +power/s1_473 +power/y_B3961
+w 0 copper +power/s2_242 +power/y_M4008
+w 0 copper +power/s2_242 +power/y_M4016
+w 0 copper +power/s2_457 +power/y_M4011
+w 0 copper +power/w_B2082 +power/y_B3963
+w 0 copper +power/w_B2082 +power/y_B3965
+w 0 copper +power/w_M2114 +power/w_M2115
+w 0 copper +power/w_M2114 +power/y_M4005
+w 0 copper +power/w_M2115 +power/y_P3989
+w 0 copper +power/w_P2089 +power/y_M4002
+w 0 copper +power/y_B3961 +power/y_B3960
+w 0 copper +power/y_B3962 +power/y_B3970
+w 0 copper +power/y_B3963 +power/y_B3962
+w 0 copper +power/y_B3965 +power/y_B3966
+w 0 copper +power/y_B3966 +power/y_B3964
+w 0 copper +power/y_B3968 +power/y_B3967
+w 0 copper +power/y_B3970 +power/y_B3971
+w 0 copper +power/y_B3971 +power/y_B3969
+w 0 copper +power/y_B3971 +power/y_B3973
+w 0 copper +power/y_B3973 +power/y_B3972
+w 0 copper +power/y_M4002 +power/y_M4010
+w 0 copper +power/y_M4002 +power/y_P3981
+w 0 copper +power/y_M4003 +power/y_P3982
+w 0 copper +power/y_M4004 +power/y_P3975
+w 0 copper +power/y_M4005 +power/y_P3988
+w 0 copper +power/y_M4006 +power/y_M4007
+w 0 copper +power/y_M4006 +power/y_P3990
+w 0 copper +power/y_M4007 y_fe2/row/0/b/47
+w 0 copper +power/y_M4008 y_calc2/row/0/b/7
+w 0 copper +power/y_M4009 y_coalz/row/0/b/7
+w 0 copper +power/y_M4010 +power/y_P3980
+w 0 copper +power/y_M4011 y_cu2/row/0/b/48
+w 0 copper +power/y_M4012 y_voidc/row/0/b/8
+w 0 copper +power/y_M4013 +power/y_P3999
+w 0 copper +power/y_M4014 y_liqa/row/6/b/23
+w 0 copper +power/y_M4015 +power/y_P4000
+w 0 copper +power/y_M4016 +power/y_P3998
+w 0 copper +power/y_M4017 y_cua/row/0/b/16
+w 0 copper +power/y_M4018 y_lds/row/0/e/31
+w 0 copper +power/y_M4019 y_cur/row/0/b/16
+w 0 copper +power/y_M4020 +power/y_P4001
+w 0 copper +power/y_M4021 +power/y_P3992
+w 0 copper +power/y_M4022 +power/y_P3991
+w 0 copper +power/y_M4023 +power/y_M4024
+w 0 copper +power/y_M4024 y_liqb/row/0/b/23
+w 0 copper +power/y_M4025 y_lc/row/0/b/16
+w 0 copper +power/y_M4026 +power/y_P3997
+w 0 copper +power/y_M4027 y_fuel/row/0/b/22
+w 0 copper +power/y_M4028 +power/y_M4029
+w 0 copper +power/y_M4029 y_fuelb/row/0/b/22
+w 0 copper +power/y_M4031 +power/y_M4032
+w 0 copper +power/y_M4032 +power/y_M4033
+w 0 copper +power/y_M4033 +power/y_M4034
+w 0 copper +power/y_M4034 +power/y_M4035
+w 0 copper +power/y_M4034 y_silos/0/b/25
+w 0 copper +power/y_M4035 +power/y_M4036
+w 0 copper +power/y_M4035 +power/y_P3986
+w 0 copper +power/y_M4037 +power/y_M4038
+w 0 copper +power/y_M4038 +power/y_M4039
+w 0 copper +power/y_M4039 +power/y_P3974
+w 0 copper +power/y_P3974 +power/y_P3979
+w 0 copper +power/y_P3979 +power/y_P3978
+w 0 copper +power/y_P3982 +power/y_M4004
+w 0 copper +power/y_P3983 +power/y_M4019
+w 0 copper +power/y_P3983 +power/y_P3984
+w 0 copper +power/y_P3984 +power/y_M4018
+w 0 copper +power/y_P3985 y_cond2/row/0/b/9
+w 0 copper +power/y_P3986 y_silos/0/b/24
+w 0 copper +power/y_P3988 y_coaly/row/1/b/7
+w 0 copper +power/y_P3989 +power/y_M4009
+w 0 copper +power/y_P3991 y_fe/row/0/b/16
+w 0 copper +power/y_P3992 +power/y_M4022
+w 0 copper +power/y_P3993 +power/y_M4025
+w 0 copper +power/y_P3993 +power/y_M4026
+w 0 copper +power/y_P3994 +power/y_M4027
+w 0 copper +power/y_P3995 +power/y_M4030
+w 0 copper +power/y_P3996 +power/y_M4012
+w 0 copper +power/y_P3997 y_hc/row/3/b/16
+w 0 copper +power/y_P3998 +power/y_M4017
+w 0 copper +power/y_P3999 +power/y_M4014
+w 0 copper +power/y_P3999 +power/y_M4023
+w 0 copper +power/y_P4000 y_head2/b/18
+w 0 copper +power/y_P4001 y_red/row/0/l/328
+w 0 copper w_cub/row/2/b/16 +power/y_M4013
+w 0 copper w_ref/row/0/e/22 +power/y_M4015
+w 0 copper y_calc2/row/0/b/7 y_calc3/row/0/b/7
+w 0 copper y_coaly/row/0/b/7 y_coaly/row/1/b/7
+w 0 copper y_coalz/row/0/b/7 y_coalz/row/1/b/7
+w 0 copper y_cond2/row/0/b/9 +power/y_P3994
+w 0 copper y_cond2/row/0/b/9 y_plas/row/0/b/20
+w 0 copper y_cu2/row/0/b/47 y_cu2/row/0/b/48
+w 0 copper y_cu2/row/0/b/47 y_cu2/row/1/b/48
+w 0 copper y_cu2/row/1/b/47 +power/y_P3996
+w 0 copper y_cu2/row/1/b/47 y_cu2/row/1/b/48
+w 0 copper y_cua/row/0/b/16 y_cua/row/1/b/16
+w 0 copper y_cua/row/1/b/16 y_cua/row/2/b/16
+w 0 copper y_cua/row/2/b/16 +power/y_P3983
+w 0 copper y_cur/row/0/b/16 +power/y_M4020
+w 0 copper y_fe/row/0/b/16 y_fe/row/1/b/16
+w 0 copper y_fe2/row/0/b/47 y_fe2/row/0/b/48
+w 0 copper y_fe2/row/0/b/48 +power/y_M4021
+w 0 copper y_fuel/row/0/b/22 y_fuel/row/0/b/24
+w 0 copper y_fuel/row/0/b/24 y_fuel/row/0/b/28
+w 0 copper y_fuel/row/0/b/28 +power/y_M4028
+w 0 copper y_fuelb/row/0/b/22 y_fuelb/row/0/b/24
+w 0 copper y_fuelb/row/0/b/24 y_fuelb/row/0/b/28
+w 0 copper y_fuelb/row/0/b/28 +power/y_P3995
+w 0 copper y_green/row/0/b/103 y_green/row/0/b/104
+w 0 copper y_green/row/0/b/103 y_green/row/0/b/105
+w 0 copper y_green/row/0/b/106 y_green/row/0/b/108
+w 0 copper y_green/row/0/b/107 y_green/row/0/b/108
+w 0 copper y_green/row/0/b/31 y_green/row/0/b/32
+w 0 copper y_green/row/0/b/31 y_green/row/0/b/33
+w 0 copper y_green/row/0/b/32 y_green/row/0/b/103
+w 0 copper y_green/row/0/b/33 y_green/row/0/b/34
+w 0 copper y_green/row/0/b/34 y_green/row/0/b/36
+w 0 copper y_green/row/0/b/35 y_green/row/0/b/36
+w 0 copper y_green/row/0/b/36 y_green/row/0/b/107
+w 0 copper y_hc/row/0/b/16 y_hc/row/1/b/16
+w 0 copper y_hc/row/1/b/16 y_hc/row/2/b/16
+w 0 copper y_hc/row/2/b/16 y_hc/row/3/b/16
+w 0 copper y_head2/b/18 y_head2/b/19
+w 0 copper y_head2/b/19 y_head2/b/26
+w 0 copper y_head2/b/19 y_turb/0/b/5
+w 0 copper y_head2/b/26 y_head2/b/27
+w 0 copper y_lc/row/0/b/16 y_lc/row/1/b/16
+w 0 copper y_liqa/row/0/b/23 y_liqa/row/1/b/23
+w 0 copper y_liqa/row/1/b/23 y_liqa/row/2/b/23
+w 0 copper y_liqa/row/2/b/23 y_liqa/row/3/b/23
+w 0 copper y_liqa/row/3/b/23 y_liqa/row/4/b/23
+w 0 copper y_liqa/row/4/b/23 y_liqa/row/5/b/23
+w 0 copper y_liqa/row/5/b/23 y_liqa/row/6/b/23
+w 0 copper y_liqb/row/0/b/23 +power/y_P3985
+w 0 copper y_plas/row/0/b/20 y_plas/row/0/b/21
+w 0 copper y_plas/row/0/b/21 +power/y_P3993
+w 0 copper y_proc/row/0/b/12 y_proc/row/1/b/12
+w 0 copper y_proc/row/0/b/9 y_proc/row/0/b/12
+w 0 copper y_proc/row/0/b/9 y_proc/row/1/b/9
+w 0 copper y_proc/row/0/b/9 y_red/row/0/l/333
+w 0 copper y_proc/row/1/b/12 y_proc/row/2/b/12
+w 0 copper y_proc/row/1/b/9 y_proc/row/2/b/9
+w 0 copper y_proc/row/2/b/12 y_proc/row/3/b/12
+w 0 copper y_proc/row/2/b/9 y_proc/row/3/b/9
+w 0 copper y_red/row/0/l/328 y_red/row/0/l/329
+w 0 copper y_red/row/0/l/329 y_red/row/0/l/430
+w 0 copper y_red/row/0/l/330 y_red/row/0/l/332
+w 0 copper y_red/row/0/l/330 y_red/row/0/l/444
+w 0 copper y_red/row/0/l/331 y_red/row/0/l/332
+w 0 copper y_red/row/0/l/331 y_red/row/0/l/333
+w 0 copper y_red/row/0/l/333 y_red/row/0/l/431
+w 0 copper y_red/row/0/l/430 y_red/row/0/l/432
+w 0 copper y_red/row/0/l/430 y_red/row/0/l/444
+w 0 copper y_red/row/0/l/431 y_red/row/0/l/433
+w 0 copper y_red/row/0/l/432 y_red/row/0/l/434
+w 0 copper y_red/row/0/l/432 y_red/row/0/l/445
+w 0 copper y_red/row/0/l/433 y_red/row/0/l/435
+w 0 copper y_red/row/0/l/434 y_red/row/0/l/436
+w 0 copper y_red/row/0/l/434 y_red/row/0/l/446
+w 0 copper y_red/row/0/l/435 y_red/row/0/l/437
+w 0 copper y_red/row/0/l/436 y_red/row/0/l/438
+w 0 copper y_red/row/0/l/436 y_red/row/0/l/447
+w 0 copper y_red/row/0/l/437 y_red/row/0/l/439
+w 0 copper y_red/row/0/l/438 y_red/row/0/l/440
+w 0 copper y_red/row/0/l/438 y_red/row/0/l/448
+w 0 copper y_red/row/0/l/439 y_red/row/0/l/441
+w 0 copper y_red/row/0/l/440 y_red/row/0/l/442
+w 0 copper y_red/row/0/l/440 y_red/row/0/l/449
+w 0 copper y_red/row/0/l/441 y_red/row/0/l/443
+w 0 copper y_silos/0/b/23 y_silos/0/b/24
+w 0 copper y_silos/0/b/24 +power/y_P3977
+w 0 copper y_turb/0/b/5 y_turb/0/b/6
+w 0 copper y_turb/0/b/5 y_turb/1/b/5
+w 0 copper y_turb/0/b/6 y_turb/0/b/7
+w 0 copper y_turb/0/b/6 y_turb/1/b/6
+w 0 copper y_turb/0/b/7 y_turb/1/b/7
+w 0 copper y_turb/1/b/5 y_turb/2/b/5
+w 0 copper y_turb/1/b/6 y_turb/2/b/6
+w 0 copper y_turb/1/b/7 y_turb/2/b/7
+w 0 copper y_turb/2/b/5 y_turb/3/b/5
+w 0 copper y_turb/2/b/6 y_turb/3/b/6
+w 0 copper y_turb/2/b/7 y_turb/3/b/7
+w 0 copper y_voida/row/0/b/8 y_voidb/row/0/b/8
+w 0 copper y_voida/row/0/b/8 y_voidc/row/0/b/8
+w fuel/row/0/gw red y_fuel/row/0/gp/m/m y_fuel/row/0/lp/m/m
+w fuel/row/0/gw red y_fuel/row/0/lp/m/m y_fuel/row/0/tk/m/m
+w fuelb/row/0/gw red y_fuelb/row/0/gp/m/m y_fuelb/row/0/lp/m/m
+w fuelb/row/0/gw red y_fuelb/row/0/lp/m/m y_fuelb/row/0/tk/m/m
+w 0 copper +power/s2_232 x_medium-electric-pole_11
+w 0 copper +power/y_P3978 x_medium-electric-pole_13
+w 0 copper x_medium-electric-pole_13 x_medium-electric-pole_14
+w 0 copper x_medium-electric-pole_14 x_medium-electric-pole_12
+w 0 copper +power/y_M4033 x_medium-electric-pole_15
+w 0 copper +power/y_B3972 +power/y_P3974
+w 0 copper +power/y_B3973 +power/y_P3987
+w 0 copper +power/y_P3987 +power/y_P3976
+w 0 copper +power/y_P3976 y_green/row/0/b/36
+w 0 copper +power/y_P3976 +power/y_P3986

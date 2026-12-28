@@ -1,0 +1,117 @@
+# The edge ship: the Aquilo ship with railguns laid on it at Aquilo, for the way to the solar system edge.
+# Written by keystone/bench/edge_gen.py: change it there. Compiled by edge_make.py, flown by edge_bench.py.
+# Cells: x 0..33, y from the bow. rows 0..4 five railguns, the collectors between them; row 6 their rounds, from the
+# hub. From row 7 on the Aquilo ship (blocks/aquilo_ship.fk), three rows further down.
+import Melt, Cast, ChemOut, ChemIn, ChemInOut, Thruster from "aqship_parts.fk"
+import HeatExchanger, SteamTurbine, Tank, Pump from "power.fk"
+
+# the end of a chunk lane: what reaches it waits on the last two tiles, and a hand throws it into space once the lane holds more
+module Overboard<chunk, limit> buffer box (0, 0) (2, 1) {
+  b = Literal<file="ents/edge_overboard.ent"> @(0, 0)
+  set over: circuit_enabled = true
+  set over: circuit_condition = {first_signal: {type: item, name: $chunk}, comparator: ">", constant: $limit}
+  wire lim red: lane -> over
+  port fill: in all @cells (0, 0)
+  port read: wire lane.circuit
+}
+
+module EdgeShip box (-1, -1) (34, 149) {
+  b = Literal<file="ents/edge_deck.ent"> @(0, 0)
+  om = Overboard<chunk=metallic-asteroid-chunk, limit=12> @(7, 34)
+  oc = Overboard<chunk=carbonic-asteroid-chunk, limit=20> @(13, 34)
+  oo = Overboard<chunk=oxide-asteroid-chunk, limit=20> @(21, 34)
+  melt = Melt<recipe=iron-ore-melting> @(15, 41, rot 2)
+  fo_8_51 = Cast<recipe=casting-iron> @(8, 54)
+  fo_13_51 = Cast<recipe=casting-iron> @(13, 54)
+  fo_18_51 = Cast<recipe=casting-iron> @(18, 54)
+  fo_23_51 = Cast<recipe=casting-iron> @(23, 54)
+  ch_17_79 = ChemIn<recipe=coal-synthesis> @(17, 82)
+  ch_9_79 = ChemIn<recipe=explosives> @(9, 82)
+  ch_13_79 = ChemIn<recipe=explosives> @(13, 82)
+  fuelp = ChemInOut<recipe=advanced-thruster-fuel> @(19, 91)
+  oxp = ChemInOut<recipe=advanced-thruster-oxidizer> @(23, 91)
+  ch_9_98 = ChemOut<recipe=ice-melting> @(9, 101)
+  ch_13_98 = ChemOut<recipe=ice-melting> @(13, 101)
+  hx13 = HeatExchanger @(13, 127, rot 2)
+  tb13 = SteamTurbine @(13, 131, rot 2)
+  hx17 = HeatExchanger @(17, 127, rot 2)
+  tb17 = SteamTurbine @(17, 131, rot 2)
+  tfuel = Tank<fluid=thruster-fuel> @(22, 136)
+  tox = Tank<fluid=thruster-oxidizer> @(28, 136)
+  pfuel = Pump<fluid=thruster-fuel> @(20, 137, rot 2)
+  pfuel2 = Pump<fluid=thruster-fuel> @(19, 137, rot 2)
+  pox = Pump<fluid=thruster-oxidizer> @(29, 139, rot 2)
+  pox2 = Pump<fluid=thruster-oxidizer> @(28, 139, rot 2)
+  th10 = Thruster @(10, 147)
+  th17 = Thruster @(17, 147)
+  th24 = Thruster @(24, 147)
+  hx10 = HeatExchanger @(10, 127, rot 2)
+  tb10 = SteamTurbine @(10, 131, rot 2)
+  hx20 = HeatExchanger @(20, 127, rot 2)
+  tb20 = SteamTurbine @(20, 131, rot 2)
+  port c0: in metallic-asteroid-chunk, carbonic-asteroid-chunk, oxide-asteroid-chunk @cells (6, 3)
+  port c1: in metallic-asteroid-chunk, carbonic-asteroid-chunk, oxide-asteroid-chunk @cells (13, 3)
+  port c2: in metallic-asteroid-chunk, carbonic-asteroid-chunk, oxide-asteroid-chunk @cells (20, 3)
+  port c3: in metallic-asteroid-chunk, carbonic-asteroid-chunk, oxide-asteroid-chunk @cells (27, 3)
+  port c4: in metallic-asteroid-chunk, carbonic-asteroid-chunk, oxide-asteroid-chunk @cells (3, 27)
+  port c5: in metallic-asteroid-chunk, carbonic-asteroid-chunk, oxide-asteroid-chunk @cells (3, 41)
+  port c6: in metallic-asteroid-chunk, carbonic-asteroid-chunk, oxide-asteroid-chunk @cells (30, 27)
+  port c7: in metallic-asteroid-chunk, carbonic-asteroid-chunk, oxide-asteroid-chunk @cells (30, 41)
+  port c8: in metallic-asteroid-chunk, carbonic-asteroid-chunk, oxide-asteroid-chunk @cells (27, 31)
+  port ore0: in iron-ore @cells (12, 23)
+  port ore_0: out iron-ore @cells (12, 41)
+  port ore_1: out iron-ore @cells (24, 95)
+  port calcite0: in calcite @cells (27, 24)
+  port calcite_0: out calcite @cells (15, 37)
+  port calcite_1: out calcite @cells (19, 94)
+  port ice0: in ice @cells (26, 23)
+  port ice_0: out ice @cells (10, 98)
+  port carbon0: in carbon, sulfur @cells (18, 23)
+  port carbon1: in carbon, sulfur @cells (19, 24)
+  port carbon_0: out carbon, sulfur @cells (8, 85)
+  port carbon_1: out carbon, sulfur @cells (20, 95)
+  port cell0: in uranium-fuel-cell @cells (12, 116)
+  port cell_0: out uranium-fuel-cell @cells (11, 121)
+  port used0: in depleted-uranium-fuel-cell @cells (19, 121)
+  port used_0: out depleted-uranium-fuel-cell @cells (14, 116)
+  port coal0: in coal @cells (18, 86)
+  port coal_0: out coal @cells (9, 86)
+  port plate0: in iron-plate @cells (23, 50)
+  port plate_0: out iron-plate @cells (7, 68)
+  port mag0: in firearm-magazine @cells (9, 64)
+  port mag_0: out firearm-magazine @cells (31, 83)
+  port mag_1: out firearm-magazine @cells (5, 12)
+  port rkt0: in rocket @cells (22, 74)
+  port rkt_0: out rocket @cells (32, 71)
+  port expl0: in explosives @cells (10, 79)
+  port expl_0: out explosives @cells (9, 67)
+  port raw0: in railgun-ammo @cells (12, 105)
+  port raw_0: out railgun-ammo @cells (31, 6)
+  net chunks limited "the lanes end in overboard hands": c0, c1, c2, c3, c4, c5, c6, c7, c8 -> om.fill, oc.fill, oo.fill
+  net ore: ore0 -> ore_0, ore_1
+  net calcite: calcite0 -> calcite_0, calcite_1
+  net ice: ice0 -> ice_0
+  net carbon limited "carbon and sulfur keep a lane each": carbon0, carbon1 -> carbon_0, carbon_1
+  net cell: cell0 -> cell_0
+  net used: used0 -> used_0
+  net coal: coal0 -> coal_0
+  net plate: plate0 -> plate_0
+  net mag: mag0 -> mag_0, mag_1
+  net rkt: rkt0 -> rkt_0
+  net expl: expl0 -> expl_0
+  net rounds: raw0 -> raw_0
+  wire heat red: reactor -> dec.in
+  wire go red: dec.out -> feed
+  wire dump green: cread -> cdump, sdump
+  net molten: melt.out1 -> fo_8_51.in1, fo_13_51.in1, fo_18_51.in1, fo_23_51.in1
+  net water: ch_9_98.out1, ch_13_98.out1 -> ch_9_79.in1, ch_13_79.in1, ch_17_79.in1, fuelp.in1, oxp.in1, hx13.water, hx17.water, hx10.water, hx20.water
+  net steam13: hx13.steam -> tb13.steam
+  net steam17: hx17.steam -> tb17.steam
+  net fuel: fuelp.out1 -> tfuel.fill, pfuel.back, pfuel2.back rate=18/s
+  net ox: oxp.out1 -> tox.fill, pox.back, pox2.back rate=18/s
+  net engfuel: pfuel.front, pfuel2.front -> th10.fuel, th17.fuel, th24.fuel
+  net engox: pox.front, pox2.front -> th10.ox, th17.ox, th24.ox
+  net steam10: hx10.steam -> tb10.steam
+  net steam20: hx20.steam -> tb20.steam
+}
+s = EdgeShip @(0, 0)

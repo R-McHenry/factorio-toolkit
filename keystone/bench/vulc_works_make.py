@@ -11,7 +11,7 @@ cat = Catalog.load()
 g = read_terrain(os.path.join(ROOT, "keystone", "fields", "vulc_base.ground"))
 rocks = {c for v in g.rocks.values() for c in v}
 g = __import__("dataclasses").replace(g, rocks={})
-hard = set(g.blocking()) | g.cliffs | {(x, y) for x in range(141, 144) for y in range(68, 80)}
+hard = set(g.blocking()) | g.cliffs
 L = open(os.path.join(H, "vulc_terr.txt")).read().split("\n")
 terr = {tuple(map(int, p.split(",")[:2])): int(p.split(",")[2]) for p in L[0].split(";")}
 alive = {(cx * 32 + i, cy * 32 + j) for (cx, cy), n in terr.items() if n != 3 for i in range(32) for j in range(32)}

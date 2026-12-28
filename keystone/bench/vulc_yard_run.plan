@@ -12,14 +12,14 @@ on drain repeat 30m when time >= 150m do game --file vulc_yard_drain.lua
   paste ../../.game/mod/vulc_works.fkp @0,0 on vulcanus
   paste ../../.game/mod/vulc_yard.fkp @0,0 on vulcanus
   at +90s
-  carry logistic-robot 60 in @-90,24 on vulcanus
-  carry logistic-robot 60 in @0,56 on vulcanus
-  carry logistic-robot 60 in @-46,96 on vulcanus
-  carry logistic-robot 60 in @46,96 on vulcanus
-  carry logistic-robot 60 in @103,199 on vulcanus
-  carry logistic-robot 60 in @113,199 on vulcanus
-  carry logistic-robot 60 in @151,204 on vulcanus
-  carry logistic-robot 60 in @163,111 on vulcanus
+  carry logistic-robot 50 in @-90,24 on vulcanus
+  carry logistic-robot 50 in @0,56 on vulcanus
+  carry logistic-robot 50 in @-46,96 on vulcanus
+  carry logistic-robot 50 in @46,96 on vulcanus
+  carry logistic-robot 50 in @103,199 on vulcanus
+  carry logistic-robot 50 in @113,199 on vulcanus
+  carry logistic-robot 50 in @151,204 on vulcanus
+  carry logistic-robot 50 in @163,111 on vulcanus
   at 300m
   save vyard
 ]

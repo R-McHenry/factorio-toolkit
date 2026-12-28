@@ -1,0 +1,140 @@
+fkp 3 vulc_build_s3
+area box -512,-320,255,223
+cover +power
+cover +robots
+e y_fuelc/row/0/a1/m/m assembling-machine-2 75,214 recipe=rocket-fuel
+e y_fuelc/row/0/a2/m/m assembling-machine-2 78,214 recipe=rocket-fuel
+e y_fuelc/row/0/b/1 pipe 64,211
+e y_fuelc/row/0/b/2 pipe 65,211
+e y_fuelc/row/0/b/3 pipe 66,211
+e y_fuelc/row/0/b/4 pipe 67,211
+e y_fuelc/row/0/b/5 pipe 68,211
+e y_fuelc/row/0/b/6 pipe 69,211
+e y_fuelc/row/0/b/7 pipe 70,211
+e y_fuelc/row/0/b/8 pipe 71,211
+e y_fuelc/row/0/b/9 pipe 72,211
+e y_fuelc/row/0/b/10 pipe 73,211
+e y_fuelc/row/0/b/11 pipe 74,211
+e y_fuelc/row/0/b/12 pipe 75,211
+e y_fuelc/row/0/b/13 pipe 76,211
+e y_fuelc/row/0/b/14 pipe 77,211
+e y_fuelc/row/0/b/15 pipe 78,211
+e y_fuelc/row/0/b/16 pipe 79,211
+e y_fuelc/row/0/b/17 pipe 68,212
+e y_fuelc/row/0/b/18 pipe 75,212
+e y_fuelc/row/0/b/19 pipe 78,212
+e y_fuelc/row/0/b/20 fast-inserter 65,216
+e y_fuelc/row/0/b/21 pipe-to-ground 66,216
+e y_fuelc/row/0/b/22 medium-electric-pole 67,216
+e y_fuelc/row/0/b/23 fast-inserter 69,216
+e y_fuelc/row/0/b/24 medium-electric-pole 72,216
+e y_fuelc/row/0/b/25 pipe-to-ground 73,216
+e y_fuelc/row/0/b/26 long-handed-inserter 74,216
+e y_fuelc/row/0/b/27 fast-inserter 75,216 S
+e y_fuelc/row/0/b/28 medium-electric-pole 76,216
+e y_fuelc/row/0/b/29 long-handed-inserter 77,216
+e y_fuelc/row/0/b/30 fast-inserter 78,216 S
+e y_fuelc/row/0/b/31 fast-transport-belt 65,217 E
+e y_fuelc/row/0/b/32 fast-transport-belt 66,217 E
+e y_fuelc/row/0/b/33 fast-transport-belt 67,217 E
+e y_fuelc/row/0/b/34 fast-transport-belt 68,217 E
+e y_fuelc/row/0/b/35 fast-transport-belt 69,217 E
+e y_fuelc/row/0/b/36 fast-transport-belt 70,217 E
+e y_fuelc/row/0/b/37 fast-transport-belt 71,217 E
+e y_fuelc/row/0/b/38 fast-transport-belt 72,217 E
+e y_fuelc/row/0/b/39 fast-transport-belt 73,217 E
+e y_fuelc/row/0/b/40 fast-transport-belt 74,217 E
+e y_fuelc/row/0/b/41 fast-transport-belt 75,217 E
+e y_fuelc/row/0/b/42 fast-transport-belt 76,217 E
+e y_fuelc/row/0/b/43 fast-transport-belt 77,217 E
+e y_fuelc/row/0/b/44 fast-transport-belt 78,217 E
+e y_fuelc/row/0/b/45 fast-transport-belt 64,218 W
+e y_fuelc/row/0/b/46 fast-transport-belt 65,218 W
+e y_fuelc/row/0/b/47 fast-transport-belt 66,218 W
+e y_fuelc/row/0/b/48 fast-transport-belt 67,218 W
+e y_fuelc/row/0/b/49 fast-transport-belt 68,218 W
+e y_fuelc/row/0/b/50 fast-transport-belt 69,218 W
+e y_fuelc/row/0/b/51 fast-transport-belt 70,218 W
+e y_fuelc/row/0/b/52 fast-transport-belt 71,218 W
+e y_fuelc/row/0/b/53 fast-transport-belt 72,218 W
+e y_fuelc/row/0/b/54 fast-transport-belt 73,218 W
+e y_fuelc/row/0/b/55 fast-transport-belt 74,218 W
+e y_fuelc/row/0/b/56 fast-transport-belt 75,218 W
+e y_fuelc/row/0/b/57 fast-transport-belt 76,218 W
+e y_fuelc/row/0/b/58 fast-transport-belt 77,218 W
+e y_fuelc/row/0/b/59 fast-transport-belt 78,218 W
+e y_fuelc/row/0/b/60 fast-transport-belt 79,218 W
+e y_fuelc/row/0/b/61 pipe-to-ground 66,219 S
+e y_fuelc/row/0/b/62 pipe-to-ground 73,219 S
+e y_fuelc/row/0/b/63 pipe 64,220
+e y_fuelc/row/0/b/64 pipe 65,220
+e y_fuelc/row/0/b/65 pipe 66,220
+e y_fuelc/row/0/b/66 pipe 67,220
+e y_fuelc/row/0/b/67 pipe 68,220
+e y_fuelc/row/0/b/68 pipe 69,220
+e y_fuelc/row/0/b/69 pipe 70,220
+e y_fuelc/row/0/b/70 pipe 71,220
+e y_fuelc/row/0/b/71 pipe 72,220
+e y_fuelc/row/0/b/72 pipe 73,220
+e y_fuelc/row/0/b/73 pipe 74,220
+e y_fuelc/row/0/b/74 pipe 75,220
+e y_fuelc/row/0/b/75 pipe 76,220
+e y_fuelc/row/0/b/76 pipe 77,220
+e y_fuelc/row/0/b/77 pipe 78,220
+e y_fuelc/row/0/b/78 pipe 79,220
+e y_fuelc/row/0/gp/m/m chemical-plant 65,214 S recipe=solid-fuel-from-petroleum-gas circuit_condition='{"comparator":">=","constant":30000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}' circuit_enabled=true
+e y_fuelc/row/0/lp/m/m chemical-plant 69,214 recipe=solid-fuel-from-light-oil circuit_condition='{"comparator":"<","constant":30000,"first_signal":{"name":"petroleum-gas","type":"fluid"}}' circuit_enabled=true
+e y_fuelc/row/0/tk/m/m storage-tank 72,214
+e y_green/row/0/b/36 medium-electric-pole 117,179
+e y_silos/0/b/24 medium-electric-pole 109,187
+e y_silos/1/b/1 fast-transport-belt 111,185 E
+e y_silos/1/b/2 fast-transport-belt 112,185 E
+e y_silos/1/b/3 fast-transport-belt 113,185 E
+e y_silos/1/b/4 fast-transport-belt 114,185 E
+e y_silos/1/b/5 fast-transport-belt 115,185 E
+e y_silos/1/b/6 fast-transport-belt 116,185 E
+e y_silos/1/b/7 fast-transport-belt 117,185 E
+e y_silos/1/b/8 fast-transport-belt 118,185 E
+e y_silos/1/b/9 fast-transport-belt 119,185 E
+e y_silos/1/b/10 fast-transport-belt 120,185 E
+e y_silos/1/b/11 fast-transport-belt 111,186 E
+e y_silos/1/b/12 fast-transport-belt 112,186 E
+e y_silos/1/b/13 fast-transport-belt 113,186 E
+e y_silos/1/b/14 fast-transport-belt 114,186 E
+e y_silos/1/b/15 fast-transport-belt 115,186 E
+e y_silos/1/b/16 fast-transport-belt 116,186 E
+e y_silos/1/b/17 fast-transport-belt 117,186 E
+e y_silos/1/b/18 fast-transport-belt 118,186 E
+e y_silos/1/b/19 fast-transport-belt 119,186 E
+e y_silos/1/b/20 fast-transport-belt 120,186 E
+e y_silos/1/b/21 long-handed-inserter 113,187
+e y_silos/1/b/22 fast-inserter 115,187
+e y_silos/1/b/23 medium-electric-pole 111,187
+e y_silos/1/b/24 medium-electric-pole 119,187
+e y_silos/1/b/25 medium-electric-pole 116,198
+e y_silos/1/b/26 storage-chest 117,198
+e y_silos/1/b/27 storage-chest 118,198
+e y_silos/1/b/28 storage-chest 119,198
+e y_silos/1/r/1 roboport 113,199
+e y_silos/1/s/m/m rocket-silo 115,192 launch_to_orbit_automatically=true use_transitional_requests=true
+e +power/y_P3976 medium-electric-pole 118,187
+e +power/y_P3987 medium-electric-pole 120,190
+e +power/y_M4030 medium-electric-pole 67,215
+e +power/y_M4031 medium-electric-pole 83,211
+e +power/y_M4036 medium-electric-pole 115,198
+e +power/y_M4037 medium-electric-pole 124,201
+w 0 copper +power/y_M4030 y_fuelc/row/0/b/22
+w 0 copper +power/y_M4036 y_silos/1/b/25
+w 0 copper y_fuelc/row/0/b/22 y_fuelc/row/0/b/24
+w 0 copper y_fuelc/row/0/b/24 y_fuelc/row/0/b/28
+w 0 copper y_fuelc/row/0/b/28 +power/y_M4031
+w 0 copper y_green/row/0/b/36 y_silos/1/b/24
+w 0 copper y_silos/0/b/24 y_silos/1/b/23
+w 0 copper y_silos/1/b/23 y_silos/1/b/24
+w 0 copper y_silos/1/b/24 +power/y_P3976
+w 0 copper y_silos/1/b/24 +power/y_P3987
+w 0 copper y_silos/1/b/25 +power/y_M4037
+w fuelc/row/0/gw red y_fuelc/row/0/gp/m/m y_fuelc/row/0/lp/m/m
+w fuelc/row/0/gw red y_fuelc/row/0/lp/m/m y_fuelc/row/0/tk/m/m
+w 0 copper +power/y_P3987 +power/y_P3976
+w 0 copper +power/y_P3976 y_green/row/0/b/36

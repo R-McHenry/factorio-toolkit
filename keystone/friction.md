@@ -8,3 +8,5 @@
 - (vulcanus) A paste over ground not yet generated is refused whole; the spider walked there first.
 - (gleba) `ratio("agricultural-science-pack", 1)` leaves out the biochamber's own +50 % and goes round by iron bacteria for spoilage, with rows that make no sense.
 - (ships) A paste over a standing platform clears settings the file does not hold (belt reading, pump conditions, turret targets), and lays a second tile ghost where one stands. `fk` has no paste of bare foundation.
+- Copper wires, robots: a layout pasted as ghosts over standing poles got fewer wires than the same layout pasted built; roboports stayed dead (Vulcanus yard; `bench/vulc_build_wires.txt`). A minimal case is being made.
+- A crater's cells are taken up to one cell too wide (it stands at any fraction of a cell): `check_ground` flags belts at (-274..-268,13) that stand in the game. Safe side; to be exact its cells would be measured at fractions of a cell.

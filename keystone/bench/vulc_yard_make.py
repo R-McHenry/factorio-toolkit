@@ -11,11 +11,7 @@ cat = Catalog.load()
 g = read_terrain(os.path.join(ROOT, "keystone", "fields", "vulc_base.ground"))
 rocks = {c for v in g.rocks.values() for c in v}
 g = __import__("dataclasses").replace(g, rocks={})
-hard = set(g.blocking()) | g.cliffs | {(x, y) for x in range(141, 144) for y in range(68, 80)}
-# crater cliffs, which the terrain reading does not have (read from the game once: the game refuses what lies on one)
-for l_ in open(os.path.join(H, "vulc_yard_cliffs.txt")).read().split():
-    _, a_, b_, c_, d_ = l_.split(",")
-    hard |= {(x, y) for x in range(int(a_), int(c_) + 1) for y in range(int(b_), int(d_) + 1)}
+hard = set(g.blocking()) | g.cliffs
 L = open(os.path.join(H, "vulc_terr.txt")).read().split("\n")
 terr = {tuple(map(int, p.split(",")[:2])): int(p.split(",")[2]) for p in L[0].split(";")}
 alive = {(cx * 32 + i, cy * 32 + j) for (cx, cy), n in terr.items() if n != 3 for i in range(32) for j in range(32)}

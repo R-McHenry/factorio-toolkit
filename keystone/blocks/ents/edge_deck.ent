@@ -1,0 +1,2014 @@
+# the edge ship's deck, drawn by keystone/bench/edge_gen.py: see keystone/blocks/edge_ship.fk
+asteroid-collector 6,0 N
+inserter 6,2 N
+asteroid-collector 13,0 N
+inserter 13,2 N
+asteroid-collector 20,0 N
+inserter 20,2 N
+asteroid-collector 27,0 N
+inserter 27,2 N
+asteroid-collector 0,27 W
+inserter 2,27 W
+asteroid-collector 33,27 E
+inserter 31,27 E
+asteroid-collector 0,41 W
+inserter 2,41 W
+asteroid-collector 33,41 E
+inserter 31,41 E
+bg0: gun-turret 6,10
+fast-inserter 6,8 N
+fast-inserter 6,11 S
+bg1: gun-turret 8,10
+fast-inserter 8,8 N
+fast-inserter 8,11 S
+bg2: gun-turret 10,10
+fast-inserter 10,8 N
+fast-inserter 10,11 S
+bg3: gun-turret 12,10
+fast-inserter 12,8 N
+fast-inserter 12,11 S
+bg4: gun-turret 14,10
+fast-inserter 14,8 N
+fast-inserter 14,11 S
+bg5: gun-turret 16,10
+fast-inserter 16,8 N
+fast-inserter 16,11 S
+bg6: gun-turret 18,10
+fast-inserter 18,8 N
+fast-inserter 18,11 S
+bg7: gun-turret 20,10
+fast-inserter 20,8 N
+fast-inserter 20,11 S
+bg8: gun-turret 22,10
+fast-inserter 22,8 N
+fast-inserter 22,11 S
+bg9: gun-turret 24,10
+fast-inserter 24,8 N
+fast-inserter 24,11 S
+bg10: gun-turret 26,10
+fast-inserter 26,8 N
+fast-inserter 26,11 S
+bg11: gun-turret 28,10
+fast-inserter 28,8 N
+fast-inserter 28,11 S
+br0: rocket-turret 6,14
+fast-inserter 6,16 S
+br1: rocket-turret 9,14
+fast-inserter 9,16 S
+br2: rocket-turret 12,14
+fast-inserter 12,16 S
+br3: rocket-turret 15,14
+fast-inserter 15,16 S
+br4: rocket-turret 18,14
+fast-inserter 18,16 S
+br5: rocket-turret 21,14
+fast-inserter 21,16 S
+br6: rocket-turret 24,14
+fast-inserter 24,16 S
+br7: rocket-turret 27,14
+fast-inserter 27,16 S
+wg22: gun-turret 5,25
+fast-inserter 3,25 W
+wg36: gun-turret 5,39
+fast-inserter 3,39 W
+wg58: gun-turret 5,61
+fast-inserter 3,61 W
+eg36: gun-turret 29,39
+fast-inserter 30,39 E
+eg58: gun-turret 29,61
+fast-inserter 30,61 E
+eg80: gun-turret 29,83
+fast-inserter 30,83 E
+wr30: rocket-turret 5,33
+long-handed-inserter 3,33 W
+er30: rocket-turret 28,33
+long-handed-inserter 30,33 E
+wr68: rocket-turret 5,71
+long-handed-inserter 3,71 W
+er68: rocket-turret 28,71
+long-handed-inserter 30,71 E
+crusher 10,24 recipe=metallic-asteroid-crushing items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 8,23 W filter=metallic-asteroid-chunk
+inserter 8,25 E filter=metallic-asteroid-chunk
+bulk-inserter 11,23 W filter=iron-ore
+bulk-inserter 11,24 W filter=iron-ore
+crusher 10,28 recipe=metallic-asteroid-crushing items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 8,27 W filter=metallic-asteroid-chunk
+inserter 8,29 E filter=metallic-asteroid-chunk
+bulk-inserter 11,27 W filter=iron-ore
+bulk-inserter 11,28 W filter=iron-ore
+crusher 16,24 recipe=advanced-carbonic-asteroid-crushing items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 14,23 W filter=carbonic-asteroid-chunk
+inserter 14,25 E filter=carbonic-asteroid-chunk
+fast-inserter 17,23 W filter=carbon
+long-handed-inserter 17,24 W filter=sulfur
+crusher 16,28 recipe=advanced-carbonic-asteroid-crushing items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 14,27 W filter=carbonic-asteroid-chunk
+inserter 14,29 E filter=carbonic-asteroid-chunk
+fast-inserter 17,27 W filter=carbon
+long-handed-inserter 17,28 W filter=sulfur
+crusher 16,32 recipe=advanced-carbonic-asteroid-crushing items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 14,31 W filter=carbonic-asteroid-chunk
+inserter 14,33 E filter=carbonic-asteroid-chunk
+fast-inserter 17,31 W filter=carbon
+long-handed-inserter 17,32 W filter=sulfur
+crusher 24,24 recipe=advanced-oxide-asteroid-crushing items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 22,23 W filter=oxide-asteroid-chunk
+inserter 22,25 E filter=oxide-asteroid-chunk
+inserter 25,23 W filter=ice
+long-handed-inserter 25,24 W filter=calcite
+crusher 24,28 recipe=oxide-asteroid-crushing items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 22,27 W filter=oxide-asteroid-chunk
+inserter 22,29 E filter=oxide-asteroid-chunk
+bulk-inserter 25,27 W filter=ice
+inserter 25,28 W filter=ice
+crusher 24,32 recipe=oxide-asteroid-reprocessing items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+repro: inserter 22,31 W filter=oxide-asteroid-chunk
+long-handed-inserter 25,31 W
+bulk-inserter 12,41 W
+inserter 15,38 N
+bulk-inserter 8,51 S
+bulk-inserter 13,51 S
+bulk-inserter 18,51 S
+bulk-inserter 23,51 S
+assembling-machine-2 9,61 recipe=firearm-magazine items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+bulk-inserter 9,59 N
+inserter 9,63 N
+assembling-machine-2 13,61 recipe=firearm-magazine items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+bulk-inserter 13,59 N
+inserter 13,63 N
+assembling-machine-2 17,61 recipe=firearm-magazine items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+bulk-inserter 17,59 N
+inserter 17,63 N
+assembling-machine-2 21,61 recipe=firearm-magazine items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+bulk-inserter 21,59 N
+inserter 21,63 N
+assembling-machine-2 8,71 recipe=rocket items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 7,69 N
+long-handed-inserter 9,69 N
+inserter 8,73 N
+assembling-machine-2 11,71 recipe=rocket items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 10,69 N
+long-handed-inserter 12,69 N
+inserter 11,73 N
+assembling-machine-2 14,71 recipe=rocket items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 13,69 N
+long-handed-inserter 15,69 N
+inserter 14,73 N
+assembling-machine-2 17,71 recipe=rocket items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 16,69 N
+long-handed-inserter 18,69 N
+inserter 17,73 N
+assembling-machine-2 20,71 recipe=rocket items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+inserter 19,69 N
+long-handed-inserter 21,69 N
+inserter 20,73 N
+fast-inserter 10,80 S
+inserter 8,84 S filter=sulfur
+long-handed-inserter 9,84 S filter=coal
+fast-inserter 14,80 S
+inserter 12,84 S filter=sulfur
+long-handed-inserter 13,84 S filter=coal
+bulk-inserter 16,84 S filter=carbon
+inserter 17,84 S filter=sulfur
+long-handed-inserter 18,84 N
+inserter 19,93 S filter=calcite
+long-handed-inserter 20,93 S filter=carbon
+inserter 23,93 S filter=calcite
+long-handed-inserter 24,93 S filter=iron-ore
+inserter 10,99 N
+inserter 14,99 N
+space-platform-hub 13,111
+cargo-bay 19,109
+cargo-bay 19,113
+cargo-bay 23,109
+cargo-bay 23,113
+cargo-bay 7,109
+reactor: nuclear-reactor 15,121 control_behavior='{"read_temperature":true,"temperature_signal":{"type":"virtual","name":"signal-T"},"read_fuel":true}'
+heat-pipe 13,124
+heat-pipe 13,125
+heat-pipe 13,126
+heat-pipe 14,126
+heat-pipe 15,126
+heat-pipe 16,126
+heat-pipe 17,124
+heat-pipe 17,125
+heat-pipe 17,126
+feed: inserter 12,121 W override_stack_size=1 control_behavior='{"circuit_enabled":true,"circuit_condition":{"first_signal":{"type":"virtual","name":"signal-F"},"comparator":">","constant":0}}'
+dec: decider-combinator 10,120 S control_behavior='{"decider_conditions":{"conditions":[{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":600},{"first_signal":{"type":"item","name":"uranium-fuel-cell"},"comparator":"=","constant":0,"compare_type":"and"}],"outputs":[{"signal":{"type":"virtual","name":"signal-F"},"copy_count_from_input":false}]}}'
+inserter 18,121 W
+inserter 12,115 N filter=uranium-fuel-cell
+inserter 14,115 S
+cdump: fast-inserter 24,84 S filter=carbon control_behavior='{"circuit_enabled":true,"circuit_condition":{"first_signal":{"type":"item","name":"carbon"},"comparator":">","constant":100}}'
+sdump: fast-inserter 21,46 W filter=sulfur control_behavior='{"circuit_enabled":true,"circuit_condition":{"first_signal":{"type":"item","name":"sulfur"},"comparator":">","constant":100}}'
+fast-transport-belt 27,3 W
+fast-underground-belt 26,3 W ug=in
+fast-underground-belt 22,3 W ug=out
+fast-transport-belt 21,3 W
+fast-transport-belt 20,3 W
+fast-underground-belt 19,3 W ug=in
+fast-underground-belt 15,3 W ug=out
+fast-transport-belt 14,3 W
+fast-transport-belt 13,3 W
+fast-underground-belt 12,3 W ug=in
+fast-underground-belt 8,3 W ug=out
+fast-transport-belt 7,3 W
+fast-transport-belt 6,3 W
+fast-transport-belt 5,3 W
+fast-transport-belt 4,3 S
+fast-transport-belt 4,7 S
+fast-transport-belt 4,8 S
+fast-transport-belt 4,9 S
+fast-transport-belt 4,10 S
+fast-transport-belt 4,11 S
+fast-transport-belt 4,12 S
+fast-transport-belt 4,13 S
+fast-transport-belt 4,14 S
+fast-transport-belt 4,15 S
+fast-transport-belt 4,16 S
+fast-transport-belt 4,17 S
+fast-transport-belt 4,18 S
+fast-transport-belt 30,41 N
+fast-underground-belt 30,40 N ug=in
+fast-underground-belt 30,38 N ug=out
+fast-transport-belt 30,37 N
+fast-transport-belt 30,36 N
+fast-transport-belt 30,35 N
+fast-underground-belt 30,34 N ug=in
+fast-underground-belt 30,32 N ug=out
+fast-transport-belt 30,31 N
+fast-transport-belt 30,30 N
+fast-transport-belt 30,29 N
+fast-transport-belt 30,28 N
+fast-transport-belt 30,27 N
+fast-transport-belt 30,26 N
+fast-transport-belt 30,25 N
+fast-transport-belt 30,24 N
+fast-transport-belt 30,23 N
+fast-transport-belt 30,22 N
+fast-transport-belt 30,21 N
+fast-transport-belt 30,20 N
+fast-transport-belt 30,19 N
+fast-transport-belt 30,18 W
+fast-transport-belt 29,18 W
+fast-transport-belt 28,18 W
+fast-transport-belt 27,18 W
+fast-transport-belt 26,18 W
+fast-transport-belt 25,18 W
+fast-transport-belt 24,18 W
+fast-transport-belt 23,18 W
+fast-transport-belt 22,18 W
+fast-transport-belt 21,18 W
+fast-transport-belt 20,18 W
+fast-transport-belt 19,18 W
+fast-transport-belt 18,18 W
+fast-transport-belt 17,18 W
+fast-transport-belt 16,18 W
+fast-transport-belt 15,18 W
+fast-transport-belt 14,18 W
+fast-transport-belt 13,18 W
+fast-transport-belt 12,18 W
+fast-transport-belt 11,18 W
+fast-transport-belt 10,18 W
+fast-transport-belt 9,18 W
+fast-transport-belt 8,18 W
+fast-transport-belt 7,18 W
+fast-transport-belt 6,18 W
+fast-transport-belt 5,18 W
+fast-transport-belt 3,41 N
+fast-underground-belt 3,40 N ug=in
+fast-underground-belt 3,38 N ug=out
+fast-transport-belt 3,37 N
+fast-transport-belt 3,36 N
+fast-transport-belt 3,35 N
+fast-underground-belt 3,34 N ug=in
+fast-underground-belt 3,32 N ug=out
+fast-transport-belt 3,31 N
+fast-transport-belt 3,30 N
+fast-transport-belt 3,29 N
+fast-transport-belt 3,28 N
+fast-transport-belt 3,27 N
+fast-underground-belt 3,26 N ug=in
+fast-underground-belt 3,24 N ug=out
+fast-transport-belt 3,23 N
+fast-transport-belt 3,22 N
+fast-transport-belt 3,21 N
+fast-transport-belt 3,20 N
+fast-transport-belt 3,19 E
+fast-transport-belt 4,19 E
+fast-transport-belt 5,19 E
+sm: splitter 6,20 E filter=metallic-asteroid-chunk output_priority=right
+fast-transport-belt 7,19 E
+fast-transport-belt 8,19 E
+fast-transport-belt 9,19 E
+fast-transport-belt 10,19 E
+fast-transport-belt 11,19 E
+sc: splitter 12,20 E filter=carbonic-asteroid-chunk output_priority=right
+fast-transport-belt 13,19 E
+fast-transport-belt 14,19 E
+fast-transport-belt 15,19 E
+fast-transport-belt 16,19 E
+fast-transport-belt 17,19 E
+fast-transport-belt 18,19 E
+fast-transport-belt 19,19 E
+fast-transport-belt 20,19 E
+fast-transport-belt 21,19 S
+fast-transport-belt 21,20 S
+fast-transport-belt 21,21 S
+fast-transport-belt 21,22 S
+fast-transport-belt 21,23 S
+fast-transport-belt 21,24 S
+fast-transport-belt 21,25 S
+fast-transport-belt 21,26 S
+fast-transport-belt 21,27 S
+fast-transport-belt 21,28 S
+fast-transport-belt 21,29 S
+fast-transport-belt 21,30 S
+fast-transport-belt 21,31 S
+fast-transport-belt 21,32 S
+fast-transport-belt 21,33 S
+fast-transport-belt 7,20 S
+fast-transport-belt 7,21 S
+fast-transport-belt 7,22 S
+fast-transport-belt 7,23 S
+fast-transport-belt 7,24 S
+fast-transport-belt 7,25 S
+fast-transport-belt 7,26 S
+fast-transport-belt 7,27 S
+fast-transport-belt 7,28 S
+fast-transport-belt 7,29 S
+fast-transport-belt 7,30 S
+fast-transport-belt 7,31 S
+fast-transport-belt 7,32 S
+fast-transport-belt 7,33 S
+fast-transport-belt 13,20 S
+fast-transport-belt 13,21 S
+fast-transport-belt 13,22 S
+fast-transport-belt 13,23 S
+fast-transport-belt 13,24 S
+fast-transport-belt 13,25 S
+fast-transport-belt 13,26 S
+fast-transport-belt 13,27 S
+fast-transport-belt 13,28 S
+fast-transport-belt 13,29 S
+fast-transport-belt 13,30 S
+fast-transport-belt 13,31 S
+fast-transport-belt 13,32 S
+fast-transport-belt 13,33 S
+fast-transport-belt 19,24 S
+fast-transport-belt 19,25 S
+fast-transport-belt 19,26 S
+fast-transport-belt 19,27 S
+fast-transport-belt 19,28 S
+fast-transport-belt 19,29 S
+fast-transport-belt 19,30 S
+fast-transport-belt 19,31 S
+fast-transport-belt 19,32 S
+fast-transport-belt 19,33 E
+fast-transport-belt 20,33 S
+fast-transport-belt 20,34 S
+fast-transport-belt 20,35 S
+fast-transport-belt 20,36 S
+fast-transport-belt 20,37 S
+fast-transport-belt 20,38 S
+sread: fast-transport-belt 20,39 S control_behavior='{"circuit_read_hand_contents":true,"circuit_contents_read_mode":2}'
+fast-transport-belt 20,40 S
+fast-transport-belt 20,41 S
+fast-transport-belt 20,42 S
+fast-transport-belt 20,43 S
+fast-transport-belt 20,44 S
+fast-transport-belt 20,45 S
+fast-transport-belt 20,46 S
+fast-transport-belt 20,47 S
+fast-transport-belt 20,48 E
+fast-transport-belt 21,48 E
+fast-transport-belt 22,48 E
+fast-transport-belt 23,48 E
+fast-transport-belt 24,48 E
+fast-transport-belt 25,48 E
+fast-transport-belt 26,48 E
+fast-transport-belt 27,48 E
+fast-transport-belt 28,48 E
+fast-transport-belt 29,48 E
+fast-transport-belt 12,23 S
+fast-transport-belt 12,24 S
+fast-transport-belt 12,25 S
+fast-transport-belt 12,26 S
+fast-transport-belt 12,27 S
+fast-transport-belt 12,28 S
+fast-transport-belt 12,29 S
+fast-transport-belt 12,30 S
+fast-transport-belt 12,31 S
+fast-transport-belt 12,32 S
+fast-transport-belt 12,33 S
+fast-transport-belt 12,34 S
+fast-transport-belt 12,35 S
+fast-transport-belt 12,36 S
+fast-transport-belt 12,37 W
+fast-transport-belt 11,37 S
+fast-transport-belt 11,38 S
+fast-transport-belt 11,39 S
+fast-transport-belt 11,40 S
+fast-transport-belt 11,41 S
+fast-transport-belt 11,42 S
+fast-transport-belt 11,43 E
+fast-transport-belt 12,43 S
+fast-transport-belt 12,44 S
+fast-transport-belt 12,45 E
+fast-transport-belt 13,45 E
+fast-transport-belt 14,45 E
+fast-transport-belt 15,45 E
+fast-transport-belt 16,45 E
+fast-transport-belt 17,45 E
+fast-transport-belt 18,45 E
+fast-underground-belt 19,45 E ug=in
+fast-underground-belt 21,45 E ug=out
+fast-transport-belt 22,45 E
+fast-transport-belt 23,45 E
+fast-transport-belt 24,45 E
+fast-transport-belt 25,45 S
+fast-transport-belt 25,46 S
+fast-underground-belt 25,47 S ug=in
+fast-underground-belt 25,49 S ug=out
+fast-transport-belt 25,50 S
+fast-underground-belt 25,51 S ug=in
+fast-underground-belt 25,57 S ug=out
+fast-transport-belt 25,58 S
+fast-transport-belt 25,59 S
+fast-transport-belt 25,60 S
+fast-transport-belt 25,61 S
+fast-transport-belt 25,62 S
+fast-transport-belt 25,63 S
+fast-transport-belt 25,64 S
+fast-transport-belt 25,65 S
+fast-transport-belt 25,66 S
+fast-transport-belt 25,67 S
+fast-transport-belt 25,68 S
+fast-transport-belt 25,69 S
+fast-transport-belt 25,70 S
+fast-transport-belt 25,71 S
+fast-transport-belt 25,72 S
+fast-transport-belt 25,73 S
+fast-transport-belt 25,74 S
+fast-transport-belt 25,75 S
+fast-transport-belt 25,76 S
+fast-transport-belt 25,77 S
+fast-transport-belt 25,78 S
+fast-transport-belt 25,79 S
+fast-transport-belt 25,80 S
+fast-transport-belt 25,81 S
+fast-transport-belt 25,82 S
+fast-transport-belt 25,83 S
+fast-transport-belt 25,84 S
+fast-transport-belt 25,85 S
+fast-transport-belt 25,86 S
+fast-transport-belt 25,87 S
+fast-transport-belt 25,88 S
+fast-transport-belt 25,89 S
+fast-transport-belt 25,90 S
+fast-transport-belt 25,91 S
+fast-transport-belt 25,92 S
+fast-transport-belt 25,93 S
+fast-transport-belt 25,94 S
+fast-transport-belt 25,95 W
+fast-transport-belt 24,95 W
+fast-transport-belt 27,24 E
+fast-transport-belt 28,24 S
+fast-transport-belt 28,25 S
+fast-transport-belt 28,26 S
+fast-transport-belt 28,27 S
+fast-transport-belt 28,28 S
+fast-transport-belt 28,29 S
+fast-transport-belt 28,30 S
+fast-underground-belt 28,31 S ug=in
+fast-underground-belt 28,35 S ug=out
+scal: splitter 27,36 S
+fast-transport-belt 27,37 W
+fast-transport-belt 26,37 W
+fast-transport-belt 25,37 W
+fast-transport-belt 24,37 W
+fast-transport-belt 23,37 W
+fast-transport-belt 22,37 W
+fast-underground-belt 21,37 W ug=in
+fast-underground-belt 19,37 W ug=out
+fast-transport-belt 18,37 W
+fast-transport-belt 17,37 W
+fast-transport-belt 16,37 W
+fast-transport-belt 15,37 W
+fast-underground-belt 28,37 S ug=in
+fast-underground-belt 28,40 S ug=out
+fast-transport-belt 28,41 S
+fast-transport-belt 28,42 S
+fast-transport-belt 28,43 S
+fast-transport-belt 28,44 S
+fast-transport-belt 28,45 S
+fast-transport-belt 28,46 S
+fast-underground-belt 28,47 S ug=in
+fast-underground-belt 28,49 S ug=out
+fast-transport-belt 28,50 S
+fast-transport-belt 28,51 S
+fast-transport-belt 28,52 S
+fast-transport-belt 28,53 S
+fast-transport-belt 28,54 S
+fast-transport-belt 28,55 S
+fast-transport-belt 28,56 S
+fast-transport-belt 28,57 S
+fast-transport-belt 28,58 S
+fast-underground-belt 28,59 S ug=in
+fast-underground-belt 28,62 S ug=out
+fast-transport-belt 28,63 S
+fast-transport-belt 28,64 S
+fast-transport-belt 28,65 S
+fast-transport-belt 28,66 S
+fast-transport-belt 28,67 S
+fast-transport-belt 28,68 S
+fast-underground-belt 28,69 S ug=in
+fast-underground-belt 28,73 S ug=out
+fast-transport-belt 28,74 S
+fast-transport-belt 28,75 S
+fast-transport-belt 28,76 S
+fast-transport-belt 28,77 S
+fast-transport-belt 28,78 S
+fast-transport-belt 28,79 S
+fast-transport-belt 28,80 S
+fast-underground-belt 28,81 S ug=in
+fast-underground-belt 28,84 S ug=out
+fast-transport-belt 28,85 S
+fast-transport-belt 28,86 S
+fast-transport-belt 28,87 S
+fast-transport-belt 28,88 S
+fast-transport-belt 28,89 S
+fast-transport-belt 28,90 S
+fast-transport-belt 28,91 S
+fast-transport-belt 28,92 S
+fast-transport-belt 28,93 S
+fast-transport-belt 28,94 W
+fast-transport-belt 27,94 W
+fast-underground-belt 26,94 W ug=in
+fast-underground-belt 24,94 W ug=out
+fast-transport-belt 23,94 W
+fast-transport-belt 22,94 W
+fast-transport-belt 21,94 W
+fast-transport-belt 20,94 W
+fast-transport-belt 19,94 W
+fast-transport-belt 18,23 S
+fast-transport-belt 18,24 S
+fast-transport-belt 18,25 S
+fast-transport-belt 18,26 S
+fast-transport-belt 18,27 S
+fast-transport-belt 18,28 S
+fast-transport-belt 18,29 S
+fast-transport-belt 18,30 S
+fast-transport-belt 18,31 S
+fast-transport-belt 18,32 S
+fast-transport-belt 18,33 S
+fast-transport-belt 18,34 S
+fast-transport-belt 18,35 S
+fast-underground-belt 18,36 S ug=in
+fast-underground-belt 18,38 S ug=out
+fast-transport-belt 18,39 S
+fast-transport-belt 18,40 S
+fast-transport-belt 18,41 S
+fast-transport-belt 18,42 S
+fast-transport-belt 18,43 S
+fast-underground-belt 18,44 S ug=in
+fast-underground-belt 18,46 S ug=out
+fast-transport-belt 18,47 E
+fast-underground-belt 19,47 E ug=in
+fast-underground-belt 21,47 E ug=out
+fast-transport-belt 22,47 E
+fast-transport-belt 23,47 E
+fast-underground-belt 24,47 E ug=in
+fast-underground-belt 26,47 E ug=out
+fast-underground-belt 27,47 E ug=in
+fast-underground-belt 29,47 E ug=out
+fast-transport-belt 30,47 S
+fast-transport-belt 30,48 S
+fast-transport-belt 30,49 S
+fast-transport-belt 30,50 S
+fast-transport-belt 30,51 S
+fast-transport-belt 30,52 S
+fast-transport-belt 30,53 S
+fast-transport-belt 30,54 S
+fast-transport-belt 30,55 S
+fast-transport-belt 30,56 S
+fast-transport-belt 30,57 S
+fast-transport-belt 30,58 S
+fast-transport-belt 30,59 S
+fast-underground-belt 30,60 S ug=in
+fast-underground-belt 30,62 S ug=out
+fast-transport-belt 30,63 S
+fast-transport-belt 30,64 S
+fast-transport-belt 30,65 S
+fast-transport-belt 30,66 S
+fast-transport-belt 30,67 S
+fast-transport-belt 30,68 S
+fast-transport-belt 30,69 S
+fast-underground-belt 30,70 S ug=in
+fast-underground-belt 30,72 S ug=out
+cread: fast-transport-belt 30,73 S control_behavior='{"circuit_read_hand_contents":true,"circuit_contents_read_mode":2}'
+fast-transport-belt 30,74 S
+fast-transport-belt 30,75 S
+fast-transport-belt 30,76 S
+fast-transport-belt 30,77 S
+fast-transport-belt 30,78 S
+fast-transport-belt 30,79 S
+fast-transport-belt 30,80 S
+fast-transport-belt 30,81 S
+fast-underground-belt 30,82 S ug=in
+fast-underground-belt 30,84 S ug=out
+fast-transport-belt 30,85 W
+fast-underground-belt 29,85 W ug=in
+fast-underground-belt 27,85 W ug=out
+fast-underground-belt 26,85 W ug=in
+fast-underground-belt 24,85 W ug=out
+fast-transport-belt 26,23 S
+fast-transport-belt 26,24 S
+fast-transport-belt 26,25 S
+fast-transport-belt 26,26 S
+fast-transport-belt 26,27 S
+fast-transport-belt 26,28 S
+fast-transport-belt 26,29 S
+fast-transport-belt 26,30 S
+fast-transport-belt 26,31 S
+fast-transport-belt 26,32 S
+fast-transport-belt 26,33 S
+fast-transport-belt 26,34 S
+fast-transport-belt 26,35 S
+fast-underground-belt 26,36 S ug=in
+fast-underground-belt 26,38 S ug=out
+fast-transport-belt 26,39 S
+fast-transport-belt 26,40 S
+fast-transport-belt 26,41 S
+fast-transport-belt 26,42 S
+fast-transport-belt 26,43 S
+fast-transport-belt 26,44 S
+fast-transport-belt 26,45 S
+fast-underground-belt 26,46 S ug=in
+fast-underground-belt 26,49 S ug=out
+fast-transport-belt 26,50 S
+fast-transport-belt 26,51 S
+fast-transport-belt 26,52 S
+fast-transport-belt 26,53 S
+fast-transport-belt 26,54 S
+fast-transport-belt 26,55 S
+fast-transport-belt 26,56 S
+fast-transport-belt 26,57 S
+fast-transport-belt 26,58 S
+fast-transport-belt 26,59 S
+fast-transport-belt 26,60 S
+fast-transport-belt 26,61 S
+fast-transport-belt 26,62 S
+fast-transport-belt 26,63 S
+fast-transport-belt 26,64 S
+fast-transport-belt 26,65 S
+fast-transport-belt 26,66 S
+fast-transport-belt 26,67 S
+fast-transport-belt 26,68 S
+fast-transport-belt 26,69 S
+fast-transport-belt 26,70 S
+fast-transport-belt 26,71 S
+fast-transport-belt 26,72 S
+fast-transport-belt 26,73 S
+fast-transport-belt 26,74 S
+fast-transport-belt 26,75 S
+fast-transport-belt 26,76 S
+fast-transport-belt 26,77 S
+fast-transport-belt 26,78 S
+fast-transport-belt 26,79 S
+fast-transport-belt 26,80 S
+fast-transport-belt 26,81 S
+fast-transport-belt 26,82 S
+fast-transport-belt 26,83 S
+fast-underground-belt 26,84 S ug=in
+fast-underground-belt 26,86 S ug=out
+fast-transport-belt 26,87 S
+fast-transport-belt 26,88 S
+fast-transport-belt 26,89 S
+fast-transport-belt 26,90 S
+fast-transport-belt 26,91 S
+fast-transport-belt 26,92 S
+fast-underground-belt 26,93 S ug=in
+fast-underground-belt 26,95 S ug=out
+fast-transport-belt 26,96 S
+fast-transport-belt 26,97 S
+fast-transport-belt 26,98 W
+fast-transport-belt 25,98 W
+fast-transport-belt 24,98 W
+fast-transport-belt 23,98 W
+fast-transport-belt 22,98 W
+fast-transport-belt 21,98 W
+fast-transport-belt 20,98 W
+fast-transport-belt 19,98 W
+fast-transport-belt 18,98 W
+fast-transport-belt 17,98 W
+fast-transport-belt 16,98 W
+fast-transport-belt 15,98 W
+fast-transport-belt 14,98 W
+fast-transport-belt 13,98 W
+fast-transport-belt 12,98 W
+fast-transport-belt 11,98 W
+fast-transport-belt 10,98 W
+scarbon: splitter 23,85 W
+fast-transport-belt 22,85 W
+fast-transport-belt 21,85 W
+fast-transport-belt 20,85 W
+fast-transport-belt 19,85 W
+fast-transport-belt 18,85 W
+fast-transport-belt 17,85 W
+fast-transport-belt 16,85 W
+fast-transport-belt 15,85 W
+fast-transport-belt 14,85 W
+fast-transport-belt 13,85 W
+fast-transport-belt 12,85 W
+fast-transport-belt 11,85 W
+fast-transport-belt 10,85 W
+fast-transport-belt 9,85 W
+fast-transport-belt 8,85 W
+fast-transport-belt 22,86 W
+fast-transport-belt 21,86 S
+fast-transport-belt 21,87 S
+fast-transport-belt 21,88 S
+fast-transport-belt 21,89 S
+fast-transport-belt 21,90 S
+fast-transport-belt 21,91 S
+fast-transport-belt 21,92 S
+fast-underground-belt 21,93 S ug=in
+fast-underground-belt 21,95 S ug=out
+fast-transport-belt 21,96 W
+fast-transport-belt 20,96 N
+fast-transport-belt 20,95 W
+fast-transport-belt 18,86 W
+fast-transport-belt 17,86 W
+fast-transport-belt 16,86 W
+fast-transport-belt 15,86 W
+fast-transport-belt 14,86 W
+fast-transport-belt 13,86 W
+fast-transport-belt 12,86 W
+fast-transport-belt 11,86 W
+fast-transport-belt 10,86 W
+fast-transport-belt 9,86 W
+fast-transport-belt 27,31 N
+fast-transport-belt 27,30 N
+fast-transport-belt 27,29 N
+fast-transport-belt 27,28 N
+fast-transport-belt 27,27 N
+fast-transport-belt 27,26 N
+fast-underground-belt 27,25 N ug=in
+fast-underground-belt 27,23 N ug=out
+fast-transport-belt 27,22 N
+fast-transport-belt 27,21 N
+fast-transport-belt 27,20 N
+fast-transport-belt 27,19 N
+fast-transport-belt 22,74 W
+fast-transport-belt 21,74 W
+fast-transport-belt 20,74 W
+fast-transport-belt 19,74 W
+fast-transport-belt 18,74 W
+fast-transport-belt 17,74 W
+fast-transport-belt 16,74 W
+fast-transport-belt 15,74 W
+fast-transport-belt 14,74 W
+fast-transport-belt 13,74 W
+fast-transport-belt 12,74 W
+fast-transport-belt 11,74 W
+fast-transport-belt 10,74 W
+fast-transport-belt 9,74 W
+fast-transport-belt 8,74 W
+fast-transport-belt 7,74 W
+fast-transport-belt 6,74 W
+fast-transport-belt 5,74 W
+fast-transport-belt 4,74 W
+fast-transport-belt 3,74 W
+fast-transport-belt 2,74 W
+fast-transport-belt 1,74 N
+fast-transport-belt 1,73 N
+fast-transport-belt 1,72 N
+fast-transport-belt 1,71 N
+fast-transport-belt 1,70 N
+fast-transport-belt 1,69 N
+fast-transport-belt 1,68 N
+fast-transport-belt 1,67 N
+fast-transport-belt 1,66 N
+fast-transport-belt 1,65 N
+fast-transport-belt 1,64 N
+fast-transport-belt 1,63 N
+fast-transport-belt 1,62 N
+fast-transport-belt 1,61 N
+fast-transport-belt 1,60 N
+fast-transport-belt 1,59 N
+fast-transport-belt 1,58 N
+fast-transport-belt 1,57 N
+fast-transport-belt 1,56 N
+fast-transport-belt 1,55 N
+fast-transport-belt 1,54 N
+fast-transport-belt 1,53 N
+fast-transport-belt 1,52 N
+fast-transport-belt 1,51 N
+fast-transport-belt 1,50 N
+fast-transport-belt 1,49 N
+fast-transport-belt 1,48 N
+fast-transport-belt 1,47 N
+fast-transport-belt 1,46 N
+fast-transport-belt 1,45 N
+fast-transport-belt 1,44 N
+fast-underground-belt 1,43 N ug=in
+fast-underground-belt 1,39 N ug=out
+fast-transport-belt 1,38 N
+fast-transport-belt 1,37 N
+fast-transport-belt 1,36 N
+fast-transport-belt 1,35 N
+fast-transport-belt 1,34 N
+fast-transport-belt 1,33 N
+fast-transport-belt 1,32 N
+fast-transport-belt 1,31 N
+fast-transport-belt 1,30 N
+fast-underground-belt 1,29 N ug=in
+fast-underground-belt 1,25 N ug=out
+fast-transport-belt 1,24 N
+fast-transport-belt 1,23 N
+fast-transport-belt 1,22 N
+fast-transport-belt 1,21 N
+fast-transport-belt 1,20 N
+fast-transport-belt 1,19 N
+fast-transport-belt 1,18 N
+fast-transport-belt 1,17 E
+fast-transport-belt 2,17 E
+fast-underground-belt 3,17 E ug=in
+fast-underground-belt 5,17 E ug=out
+fast-transport-belt 6,17 E
+fast-transport-belt 7,17 E
+fast-transport-belt 8,17 E
+fast-transport-belt 9,17 E
+fast-transport-belt 10,17 E
+fast-transport-belt 11,17 E
+fast-transport-belt 12,17 E
+fast-transport-belt 13,17 E
+fast-transport-belt 14,17 E
+fast-transport-belt 15,17 E
+fast-transport-belt 16,17 E
+fast-transport-belt 17,17 E
+fast-transport-belt 18,17 E
+fast-transport-belt 19,17 E
+fast-transport-belt 20,17 E
+fast-transport-belt 21,17 E
+fast-transport-belt 22,17 E
+fast-transport-belt 23,17 E
+fast-transport-belt 24,17 E
+fast-transport-belt 25,17 E
+fast-transport-belt 26,17 E
+fast-transport-belt 27,17 E
+fast-underground-belt 28,17 E ug=in
+fast-underground-belt 30,17 E ug=out
+fast-transport-belt 31,17 E
+fast-transport-belt 32,17 S
+fast-transport-belt 32,18 S
+fast-transport-belt 32,19 S
+fast-transport-belt 32,20 S
+fast-transport-belt 32,21 S
+fast-transport-belt 32,22 S
+fast-transport-belt 32,23 S
+fast-transport-belt 32,24 S
+fast-underground-belt 32,25 S ug=in
+fast-underground-belt 32,29 S ug=out
+fast-transport-belt 32,30 S
+fast-transport-belt 32,31 S
+fast-transport-belt 32,32 S
+fast-transport-belt 32,33 S
+fast-transport-belt 32,34 S
+fast-transport-belt 32,35 S
+fast-transport-belt 32,36 S
+fast-transport-belt 32,37 S
+fast-transport-belt 32,38 S
+fast-underground-belt 32,39 S ug=in
+fast-underground-belt 32,43 S ug=out
+fast-transport-belt 32,44 S
+fast-transport-belt 32,45 S
+fast-transport-belt 32,46 S
+fast-transport-belt 32,47 S
+fast-transport-belt 32,48 S
+fast-transport-belt 32,49 S
+fast-transport-belt 32,50 S
+fast-transport-belt 32,51 S
+fast-transport-belt 32,52 S
+fast-transport-belt 32,53 S
+fast-transport-belt 32,54 S
+fast-transport-belt 32,55 S
+fast-transport-belt 32,56 S
+fast-transport-belt 32,57 S
+fast-transport-belt 32,58 S
+fast-transport-belt 32,59 S
+fast-transport-belt 32,60 S
+fast-transport-belt 32,61 S
+fast-transport-belt 32,62 S
+fast-transport-belt 32,63 S
+fast-transport-belt 32,64 S
+fast-transport-belt 32,65 S
+fast-transport-belt 32,66 S
+fast-transport-belt 32,67 S
+fast-transport-belt 32,68 S
+fast-transport-belt 32,69 S
+fast-transport-belt 32,70 S
+fast-transport-belt 32,71 S
+fast-transport-belt 9,64 E
+fast-transport-belt 10,64 E
+fast-transport-belt 11,64 E
+fast-transport-belt 12,64 E
+fast-transport-belt 13,64 E
+fast-transport-belt 14,64 E
+fast-transport-belt 15,64 E
+fast-transport-belt 16,64 E
+fast-transport-belt 17,64 E
+fast-transport-belt 18,64 E
+fast-transport-belt 19,64 E
+fast-transport-belt 20,64 E
+fast-transport-belt 21,64 E
+fast-transport-belt 22,64 S
+fast-transport-belt 22,65 W
+fast-transport-belt 21,65 W
+fast-transport-belt 20,65 W
+fast-transport-belt 19,65 W
+fast-transport-belt 18,65 W
+fast-transport-belt 17,65 W
+fast-transport-belt 16,65 W
+fast-transport-belt 15,65 W
+fast-transport-belt 14,65 W
+fast-transport-belt 13,65 W
+fast-transport-belt 12,65 W
+fast-transport-belt 11,65 W
+fast-transport-belt 10,65 W
+fast-transport-belt 9,65 W
+fast-transport-belt 8,65 W
+fast-transport-belt 7,65 W
+fast-transport-belt 6,65 W
+fast-transport-belt 5,65 W
+fast-transport-belt 4,65 W
+fast-transport-belt 3,65 W
+fast-transport-belt 2,65 N
+fast-transport-belt 2,64 N
+fast-transport-belt 2,63 N
+fast-transport-belt 2,62 N
+fast-transport-belt 2,61 N
+fast-transport-belt 2,60 N
+fast-transport-belt 2,59 N
+fast-transport-belt 2,58 N
+fast-transport-belt 2,57 N
+fast-transport-belt 2,56 N
+fast-transport-belt 2,55 N
+fast-transport-belt 2,54 N
+fast-transport-belt 2,53 N
+fast-transport-belt 2,52 N
+fast-transport-belt 2,51 N
+fast-transport-belt 2,50 N
+fast-transport-belt 2,49 N
+fast-transport-belt 2,48 N
+fast-transport-belt 2,47 N
+fast-transport-belt 2,46 N
+fast-transport-belt 2,45 N
+fast-transport-belt 2,44 N
+fast-transport-belt 2,43 N
+fast-underground-belt 2,42 N ug=in
+fast-underground-belt 2,40 N ug=out
+fast-transport-belt 2,39 N
+fast-transport-belt 2,38 N
+fast-transport-belt 2,37 N
+fast-transport-belt 2,36 N
+fast-transport-belt 2,35 N
+fast-transport-belt 2,34 N
+fast-transport-belt 2,33 N
+fast-transport-belt 2,32 N
+fast-transport-belt 2,31 N
+fast-transport-belt 2,30 N
+fast-transport-belt 2,29 N
+fast-underground-belt 2,28 N ug=in
+fast-underground-belt 2,26 N ug=out
+fast-transport-belt 2,25 N
+fast-transport-belt 2,24 N
+fast-transport-belt 2,23 N
+fast-transport-belt 2,22 N
+fast-transport-belt 2,21 N
+fast-transport-belt 2,20 N
+fast-transport-belt 2,19 N
+fast-underground-belt 2,18 N ug=in
+fast-underground-belt 2,14 N ug=out
+fast-transport-belt 2,13 N
+fast-transport-belt 2,12 N
+fast-transport-belt 2,11 N
+fast-transport-belt 2,10 N
+fast-transport-belt 2,9 N
+fast-transport-belt 2,8 N
+fast-transport-belt 2,7 E
+fast-underground-belt 3,7 E ug=in
+fast-underground-belt 5,7 E ug=out
+fast-transport-belt 6,7 E
+fast-transport-belt 7,7 E
+fast-transport-belt 8,7 E
+fast-transport-belt 9,7 E
+fast-transport-belt 10,7 E
+fast-transport-belt 11,7 E
+fast-transport-belt 12,7 E
+fast-transport-belt 13,7 E
+fast-transport-belt 14,7 E
+fast-transport-belt 15,7 E
+fast-transport-belt 16,7 E
+fast-transport-belt 17,7 E
+fast-transport-belt 18,7 E
+fast-transport-belt 19,7 E
+fast-transport-belt 20,7 E
+fast-transport-belt 21,7 E
+fast-transport-belt 22,7 E
+fast-transport-belt 23,7 E
+fast-transport-belt 24,7 E
+fast-transport-belt 25,7 E
+fast-transport-belt 26,7 E
+fast-transport-belt 27,7 E
+fast-transport-belt 28,7 E
+fast-transport-belt 29,7 E
+fast-transport-belt 30,7 E
+fast-transport-belt 31,7 S
+fast-transport-belt 31,8 S
+fast-transport-belt 31,9 S
+fast-transport-belt 31,10 S
+smag: splitter 30,11 S
+fast-transport-belt 30,12 W
+fast-transport-belt 29,12 W
+fast-transport-belt 28,12 W
+fast-transport-belt 27,12 W
+fast-transport-belt 26,12 W
+fast-transport-belt 25,12 W
+fast-transport-belt 24,12 W
+fast-transport-belt 23,12 W
+fast-transport-belt 22,12 W
+fast-transport-belt 21,12 W
+fast-transport-belt 20,12 W
+fast-transport-belt 19,12 W
+fast-transport-belt 18,12 W
+fast-transport-belt 17,12 W
+fast-transport-belt 16,12 W
+fast-transport-belt 15,12 W
+fast-transport-belt 14,12 W
+fast-transport-belt 13,12 W
+fast-transport-belt 12,12 W
+fast-transport-belt 11,12 W
+fast-transport-belt 10,12 W
+fast-transport-belt 9,12 W
+fast-transport-belt 8,12 W
+fast-transport-belt 7,12 W
+fast-transport-belt 6,12 W
+fast-transport-belt 5,12 N
+fast-transport-belt 31,12 S
+fast-transport-belt 31,13 S
+fast-transport-belt 31,14 S
+fast-transport-belt 31,15 S
+fast-underground-belt 31,16 S ug=in
+fast-underground-belt 31,18 S ug=out
+fast-transport-belt 31,19 S
+fast-transport-belt 31,20 S
+fast-transport-belt 31,21 S
+fast-transport-belt 31,22 S
+fast-transport-belt 31,23 S
+fast-transport-belt 31,24 S
+fast-transport-belt 31,25 S
+fast-underground-belt 31,26 S ug=in
+fast-underground-belt 31,28 S ug=out
+fast-transport-belt 31,29 S
+fast-transport-belt 31,30 S
+fast-transport-belt 31,31 S
+fast-transport-belt 31,32 S
+fast-transport-belt 31,33 S
+fast-transport-belt 31,34 S
+fast-transport-belt 31,35 S
+fast-transport-belt 31,36 S
+fast-transport-belt 31,37 S
+fast-transport-belt 31,38 S
+fast-transport-belt 31,39 S
+fast-underground-belt 31,40 S ug=in
+fast-underground-belt 31,42 S ug=out
+fast-transport-belt 31,43 S
+fast-transport-belt 31,44 S
+fast-transport-belt 31,45 S
+fast-transport-belt 31,46 S
+fast-transport-belt 31,47 S
+fast-transport-belt 31,48 S
+fast-transport-belt 31,49 S
+fast-transport-belt 31,50 S
+fast-transport-belt 31,51 S
+fast-transport-belt 31,52 S
+fast-transport-belt 31,53 S
+fast-transport-belt 31,54 S
+fast-transport-belt 31,55 S
+fast-transport-belt 31,56 S
+fast-transport-belt 31,57 S
+fast-transport-belt 31,58 S
+fast-transport-belt 31,59 S
+fast-transport-belt 31,60 S
+fast-transport-belt 31,61 S
+fast-transport-belt 31,62 S
+fast-transport-belt 31,63 S
+fast-transport-belt 31,64 S
+fast-transport-belt 31,65 S
+fast-transport-belt 31,66 S
+fast-transport-belt 31,67 S
+fast-transport-belt 31,68 S
+fast-transport-belt 31,69 S
+fast-transport-belt 31,70 S
+fast-transport-belt 31,71 S
+fast-transport-belt 31,72 S
+fast-transport-belt 31,73 S
+fast-transport-belt 31,74 S
+fast-transport-belt 31,75 S
+fast-transport-belt 31,76 S
+fast-transport-belt 31,77 S
+fast-transport-belt 31,78 S
+fast-transport-belt 31,79 S
+fast-transport-belt 31,80 S
+fast-transport-belt 31,81 S
+fast-transport-belt 31,82 S
+fast-transport-belt 31,83 S
+fast-transport-belt 10,79 E
+fast-transport-belt 11,79 E
+fast-transport-belt 12,79 E
+fast-transport-belt 13,79 E
+fast-transport-belt 14,79 E
+fast-transport-belt 15,79 E
+fast-transport-belt 16,79 E
+fast-transport-belt 17,79 E
+fast-transport-belt 18,79 E
+fast-transport-belt 19,79 E
+fast-transport-belt 20,79 E
+fast-transport-belt 21,79 E
+fast-transport-belt 22,79 N
+fast-transport-belt 22,78 N
+fast-transport-belt 22,77 N
+fast-transport-belt 22,76 N
+fast-underground-belt 22,75 N ug=in
+fast-underground-belt 22,73 N ug=out
+fast-transport-belt 22,72 N
+fast-transport-belt 22,71 N
+fast-transport-belt 22,70 N
+fast-transport-belt 22,69 N
+fast-transport-belt 22,68 N
+fast-transport-belt 22,67 W
+fast-transport-belt 21,67 W
+fast-transport-belt 20,67 W
+fast-transport-belt 19,67 W
+fast-transport-belt 18,67 W
+fast-transport-belt 17,67 W
+fast-transport-belt 16,67 W
+fast-transport-belt 15,67 W
+fast-transport-belt 14,67 W
+fast-transport-belt 13,67 W
+fast-transport-belt 12,67 W
+fast-transport-belt 11,67 W
+fast-transport-belt 10,67 W
+fast-transport-belt 9,67 W
+fast-transport-belt 23,50 W
+fast-transport-belt 22,50 W
+fast-transport-belt 21,50 W
+fast-transport-belt 20,50 W
+fast-transport-belt 19,50 W
+fast-transport-belt 18,50 W
+fast-transport-belt 17,50 W
+fast-transport-belt 16,50 W
+fast-transport-belt 15,50 W
+fast-transport-belt 14,50 W
+fast-transport-belt 13,50 W
+fast-transport-belt 12,50 W
+fast-transport-belt 11,50 W
+fast-transport-belt 10,50 W
+fast-transport-belt 9,50 W
+fast-transport-belt 8,50 W
+fast-transport-belt 7,50 W
+fast-transport-belt 6,50 W
+fast-transport-belt 5,50 W
+fast-transport-belt 4,50 W
+fast-transport-belt 3,50 S
+fast-transport-belt 3,51 S
+fast-transport-belt 3,52 S
+fast-transport-belt 3,53 S
+fast-transport-belt 3,54 S
+fast-transport-belt 3,55 S
+fast-transport-belt 3,56 S
+fast-transport-belt 3,57 S
+fast-transport-belt 3,58 E
+fast-transport-belt 4,58 E
+fast-transport-belt 5,58 E
+fast-transport-belt 6,58 E
+fast-transport-belt 7,58 E
+fast-transport-belt 8,58 E
+fast-transport-belt 9,58 E
+fast-transport-belt 10,58 E
+fast-transport-belt 11,58 E
+fast-transport-belt 12,58 E
+fast-transport-belt 13,58 E
+fast-transport-belt 14,58 E
+fast-transport-belt 15,58 E
+fast-transport-belt 16,58 E
+fast-transport-belt 17,58 E
+fast-transport-belt 18,58 E
+fast-transport-belt 19,58 E
+fast-transport-belt 20,58 E
+fast-transport-belt 21,58 E
+fast-transport-belt 22,58 E
+fast-transport-belt 23,58 E
+fast-transport-belt 24,58 S
+fast-transport-belt 24,59 S
+fast-transport-belt 24,60 S
+fast-transport-belt 24,61 S
+fast-transport-belt 24,62 S
+fast-transport-belt 24,63 S
+fast-transport-belt 24,64 S
+fast-transport-belt 24,65 S
+fast-transport-belt 24,66 S
+fast-transport-belt 24,67 S
+fast-transport-belt 24,68 W
+fast-underground-belt 23,68 W ug=in
+fast-underground-belt 21,68 W ug=out
+fast-transport-belt 20,68 W
+fast-transport-belt 19,68 W
+fast-transport-belt 18,68 W
+fast-transport-belt 17,68 W
+fast-transport-belt 16,68 W
+fast-transport-belt 15,68 W
+fast-transport-belt 14,68 W
+fast-transport-belt 13,68 W
+fast-transport-belt 12,68 W
+fast-transport-belt 11,68 W
+fast-transport-belt 10,68 W
+fast-transport-belt 9,68 W
+fast-transport-belt 8,68 W
+fast-transport-belt 7,68 W
+fast-transport-belt 12,116 W
+fast-transport-belt 11,116 S
+fast-transport-belt 11,117 S
+fast-transport-belt 11,118 S
+fast-transport-belt 11,119 S
+fast-transport-belt 11,120 S
+fast-transport-belt 11,121 S
+fast-transport-belt 19,121 N
+fast-transport-belt 19,120 N
+fast-transport-belt 19,119 N
+fast-transport-belt 19,118 N
+fast-transport-belt 19,117 N
+fast-transport-belt 19,116 W
+fast-transport-belt 18,116 W
+fast-transport-belt 17,116 W
+fast-transport-belt 16,116 W
+fast-transport-belt 15,116 W
+fast-transport-belt 14,116 W
+pipe 16,44
+pipe 15,44
+pipe 14,44
+pipe-to-ground 13,44 E
+pipe-to-ground 11,44 W
+pipe 10,44
+pipe 9,44
+pipe 8,44
+pipe 7,44
+pipe 6,44
+pipe 5,44
+pipe 4,44
+pipe 4,45
+pipe 4,46
+pipe 4,47
+pipe 4,48
+pipe-to-ground 4,49 N
+pipe-to-ground 4,51 S
+pipe 4,52
+pipe 4,53
+pipe 4,54
+pipe 4,55
+pipe 4,56
+pipe 4,57
+pipe 5,57
+pipe 6,57
+pipe 7,57
+pipe 8,57
+pipe 9,57
+pipe 10,57
+pipe 11,57
+pipe 12,57
+pipe 13,57
+pipe 14,57
+pipe 15,57
+pipe 16,57
+pipe 17,57
+pipe 18,57
+pipe 19,57
+pipe 20,57
+pipe 21,57
+pipe 22,57
+pipe 8,103
+pipe 9,103
+pipe 10,103
+pipe 11,103
+pipe 12,103
+pipe 7,103
+pipe 7,102
+pipe 7,101
+pipe 7,100
+pipe 7,99
+pipe 7,98
+pipe 7,97
+pipe 7,96
+pipe 7,95
+pipe 7,94
+pipe 7,93
+pipe 7,92
+pipe 7,91
+pipe 7,90
+pipe 7,89
+pipe 7,88
+pipe 7,87
+pipe 7,86
+pipe 7,85
+pipe 7,84
+pipe 7,83
+pipe 7,82
+pipe 7,81
+pipe 7,80
+pipe 8,80
+pipe-to-ground 9,80 W
+pipe-to-ground 11,80 E
+pipe 12,80
+pipe-to-ground 13,80 W
+pipe-to-ground 15,80 E
+pipe 16,80
+pipe 8,89
+pipe 9,89
+pipe 10,89
+pipe 11,89
+pipe 12,89
+pipe 13,89
+pipe 14,89
+pipe 15,89
+pipe 16,89
+pipe 17,89
+pipe 18,89
+pipe 19,89
+pipe-to-ground 20,89 W
+pipe-to-ground 22,89 E
+pipe 23,89
+pipe 24,89
+pipe 7,104
+pipe 7,105
+pipe-to-ground 7,106 N
+pipe-to-ground 7,111 S
+pipe 7,112
+pipe 7,113
+pipe 7,114
+pipe 7,115
+pipe 7,116
+pipe 7,117
+pipe 7,118
+pipe 7,119
+pipe 7,120
+pipe 7,121
+pipe 7,122
+pipe 7,123
+pipe 7,124
+pipe 7,125
+pipe 7,126
+pipe 7,127
+pipe 7,128
+pipe 7,129
+pipe 7,130
+pipe 7,131
+pipe 7,132
+pipe 7,133
+pipe 7,134
+pipe 7,135
+pipe 8,135
+pipe 9,135
+pipe 10,135
+pipe 11,135
+pipe 12,135
+pipe 13,135
+pipe 14,135
+pipe 15,135
+pipe 15,134
+pipe 15,133
+pipe 15,132
+pipe 15,131
+pipe 15,130
+pipe 15,129
+pipe 15,128
+pipe 15,127
+pipe 18,93
+pipe 18,94
+pipe 18,95
+pipe 18,96
+pipe-to-ground 18,97 N
+pipe-to-ground 18,99 S
+pipe 18,100
+pipe 18,101
+pipe 18,102
+pipe 18,103
+pipe 18,104
+pipe 19,104
+pipe 20,104
+pipe 21,104
+pipe 22,104
+pipe 23,104
+pipe 24,104
+pipe 24,105
+pipe-to-ground 24,106 N
+pipe-to-ground 24,115 S
+pipe 24,116
+pipe 24,117
+pipe 24,118
+pipe 24,119
+pipe 24,120
+pipe 24,121
+pipe 24,122
+pipe 24,123
+pipe 24,124
+pipe 24,125
+pipe 24,126
+pipe 24,127
+pipe 24,128
+pipe 24,129
+pipe 24,130
+pipe 24,131
+pipe 24,132
+pipe 24,133
+pipe 24,134
+pipe 24,135
+pipe 24,136
+pipe 24,137
+pipe-to-ground 22,93 N
+pipe-to-ground 22,95 S
+pipe 22,96
+pipe-to-ground 22,97 N
+pipe-to-ground 22,99 S
+pipe 22,100
+pipe 22,101
+pipe 22,102
+pipe-to-ground 22,103 N
+pipe-to-ground 22,105 S
+pipe 22,106
+pipe-to-ground 23,106 W
+pipe-to-ground 25,106 E
+pipe 26,106
+pipe 27,106
+pipe 28,106
+pipe 28,107
+pipe 28,108
+pipe 28,109
+pipe 28,110
+pipe 28,111
+pipe 28,112
+pipe 28,113
+pipe 28,114
+pipe 28,115
+pipe 28,116
+pipe 28,117
+pipe 28,118
+pipe 28,119
+pipe 28,120
+pipe 28,121
+pipe 28,122
+pipe 28,123
+pipe 28,124
+pipe 28,125
+pipe 28,126
+pipe 28,127
+pipe 28,128
+pipe 28,129
+pipe 28,130
+pipe 28,131
+pipe 28,132
+pipe 28,133
+pipe 28,134
+pipe 27,134
+pipe 19,135
+pipe 20,135
+pipe 19,136
+pipe 20,136
+pipe 19,139
+pipe 19,140
+pipe 20,139
+pipe 20,140
+pipe 7,141
+pipe 8,141
+pipe 9,141
+pipe 10,141
+pipe 11,141
+pipe 12,141
+pipe 13,141
+pipe 14,141
+pipe 15,141
+pipe 16,141
+pipe 17,141
+pipe 18,141
+pipe 19,141
+pipe 20,141
+pipe 21,141
+pipe 28,138
+pipe 29,138
+pipe 28,141
+pipe 28,142
+pipe 29,141
+pipe 29,142
+pipe 29,143
+pipe 28,143
+pipe 27,143
+pipe 26,143
+pipe 25,143
+pipe 24,143
+pipe 23,143
+pipe 22,143
+pipe 21,143
+pipe 20,143
+pipe 19,143
+pipe 18,143
+pipe 17,143
+pipe 16,143
+pipe 15,143
+pipe 14,143
+pipe 13,143
+pipe 12,143
+pipe-to-ground 7,142 N
+pipe-to-ground 7,144 S
+pipe 7,145
+pipe-to-ground 14,142 N
+pipe-to-ground 14,144 S
+pipe 14,145
+pipe-to-ground 21,142 N
+pipe-to-ground 21,144 S
+pipe 21,145
+pipe 12,144
+pipe 12,145
+pipe 19,144
+pipe 19,145
+pipe 26,144
+pipe 26,145
+fast-transport-belt 4,4 S
+fast-transport-belt 4,5 S
+fast-transport-belt 4,6 S
+rail2: railgun-turret 2,2 N
+rh2: fast-inserter 2,5 S filter=railgun-ammo
+rail10: railgun-turret 10,2 N
+rh10: fast-inserter 10,5 S filter=railgun-ammo
+rail17: railgun-turret 17,2 N
+rh17: fast-inserter 17,5 S filter=railgun-ammo
+rail24: railgun-turret 24,2 N
+rh24: fast-inserter 24,5 S filter=railgun-ammo
+rail31: railgun-turret 31,2 N
+rh31: fast-inserter 31,5 S filter=railgun-ammo
+fg6: gun-turret 6,5
+fast-inserter 6,6 S
+fg8: gun-turret 8,5
+fast-inserter 7,6 S
+fg13: gun-turret 13,5
+fast-inserter 13,6 S
+fg15: gun-turret 15,5
+fast-inserter 14,6 S
+fg20: gun-turret 20,5
+fast-inserter 20,6 S
+fg22: gun-turret 22,5
+fast-inserter 21,6 S
+fg27: gun-turret 27,5
+fast-inserter 27,6 S
+fg29: gun-turret 29,5
+fast-inserter 28,6 S
+fast-transport-belt 9,6 E
+fast-transport-belt 10,6 E
+fast-transport-belt 11,6 E
+fast-underground-belt 12,6 E ug=in
+fast-underground-belt 15,6 E ug=out
+fast-transport-belt 16,6 E
+fast-transport-belt 17,6 E
+fast-transport-belt 18,6 E
+fast-underground-belt 19,6 E ug=in
+fast-underground-belt 22,6 E ug=out
+fast-transport-belt 23,6 E
+fast-transport-belt 24,6 E
+fast-transport-belt 25,6 E
+fast-underground-belt 26,6 E ug=in
+fast-underground-belt 29,6 E ug=out
+fast-transport-belt 30,6 E
+fast-transport-belt 31,6 E
+fast-underground-belt 8,6 E ug=out
+fast-underground-belt 3,6 E ug=in
+fast-transport-belt 2,6 E
+rounds_out: fast-inserter 12,106 S filter=railgun-ammo
+fast-transport-belt 12,105 N
+cargo-bay 4,113
+heat-pipe 10,126
+heat-pipe 11,126
+heat-pipe 12,126
+heat-pipe 18,126
+heat-pipe 19,126
+heat-pipe 20,126
+stone-wall 0,1
+stone-wall 33,1
+stone-wall 0,2
+stone-wall 33,2
+stone-wall 0,3
+stone-wall 33,3
+stone-wall 0,4
+stone-wall 33,4
+stone-wall 0,5
+stone-wall 33,5
+stone-wall 0,6
+stone-wall 33,6
+stone-wall 0,7
+stone-wall 33,7
+stone-wall 0,8
+stone-wall 33,8
+stone-wall 0,9
+stone-wall 33,9
+stone-wall 0,10
+stone-wall 33,10
+stone-wall 0,11
+stone-wall 33,11
+stone-wall 0,12
+stone-wall 33,12
+stone-wall 0,13
+stone-wall 33,13
+stone-wall 0,14
+stone-wall 33,14
+stone-wall 0,15
+stone-wall 33,15
+stone-wall 0,16
+stone-wall 33,16
+stone-wall 0,17
+stone-wall 33,17
+stone-wall 0,18
+stone-wall 33,18
+stone-wall 0,19
+stone-wall 33,19
+stone-wall 0,20
+stone-wall 33,20
+stone-wall 0,21
+stone-wall 33,21
+stone-wall 0,22
+stone-wall 33,22
+stone-wall 0,23
+stone-wall 33,23
+stone-wall 0,24
+stone-wall 33,24
+stone-wall 0,25
+stone-wall 33,25
+stone-wall 0,29
+stone-wall 33,29
+stone-wall 0,30
+stone-wall 33,30
+stone-wall 0,31
+stone-wall 33,31
+stone-wall 0,32
+stone-wall 33,32
+stone-wall 0,33
+stone-wall 33,33
+stone-wall 0,34
+stone-wall 33,34
+stone-wall 0,35
+stone-wall 33,35
+stone-wall 0,36
+stone-wall 33,36
+stone-wall 0,37
+stone-wall 33,37
+stone-wall 0,38
+stone-wall 33,38
+stone-wall 0,39
+stone-wall 33,39
+stone-wall 0,43
+stone-wall 33,43
+stone-wall 0,44
+stone-wall 33,44
+stone-wall 0,45
+stone-wall 33,45
+stone-wall 0,46
+stone-wall 33,46
+stone-wall 0,47
+stone-wall 33,47
+stone-wall 0,48
+stone-wall 33,48
+stone-wall 0,49
+stone-wall 33,49
+stone-wall 0,50
+stone-wall 33,50
+stone-wall 0,51
+stone-wall 33,51
+stone-wall 0,52
+stone-wall 33,52
+stone-wall 0,53
+stone-wall 33,53
+stone-wall 0,54
+stone-wall 33,54
+stone-wall 0,55
+stone-wall 33,55
+stone-wall 0,56
+stone-wall 33,56
+stone-wall 0,57
+stone-wall 33,57
+stone-wall 0,58
+stone-wall 33,58
+stone-wall 0,59
+stone-wall 33,59
+stone-wall 0,60
+stone-wall 33,60
+stone-wall 0,61
+stone-wall 33,61
+stone-wall 0,62
+stone-wall 33,62
+stone-wall 0,63
+stone-wall 33,63
+stone-wall 0,64
+stone-wall 33,64
+stone-wall 0,65
+stone-wall 33,65
+stone-wall 0,66
+stone-wall 33,66
+stone-wall 0,67
+stone-wall 33,67
+stone-wall 0,68
+stone-wall 33,68
+stone-wall 0,69
+stone-wall 33,69
+stone-wall 0,70
+stone-wall 33,70
+stone-wall 0,71
+stone-wall 33,71
+stone-wall 0,72
+stone-wall 33,72
+stone-wall 0,73
+stone-wall 33,73
+stone-wall 0,74
+stone-wall 33,74
+stone-wall 0,75
+stone-wall 33,75
+stone-wall 0,76
+stone-wall 33,76
+stone-wall 0,77
+stone-wall 33,77
+stone-wall 0,78
+stone-wall 33,78
+stone-wall 0,79
+stone-wall 33,79
+stone-wall 0,80
+stone-wall 33,80
+stone-wall 0,81
+stone-wall 33,81
+stone-wall 0,82
+stone-wall 33,82
+stone-wall 0,83
+stone-wall 33,83
+stone-wall 0,84
+stone-wall 33,84
+stone-wall 0,85
+stone-wall 33,85
+stone-wall 0,86
+stone-wall 33,86
+stone-wall 0,87
+stone-wall 33,87
+stone-wall 0,88
+stone-wall 33,88
+stone-wall 0,89
+stone-wall 33,89
+stone-wall 0,90
+stone-wall 33,90
+stone-wall 0,91
+stone-wall 33,91
+stone-wall 0,92
+stone-wall 33,92
+stone-wall 0,93
+stone-wall 33,93
+stone-wall 0,94
+stone-wall 33,94
+stone-wall 0,95
+stone-wall 33,95
+stone-wall 0,96
+stone-wall 33,96
+stone-wall 0,97
+stone-wall 33,97
+stone-wall 0,98
+stone-wall 33,98
+stone-wall 0,99
+stone-wall 33,99
+stone-wall 0,100
+stone-wall 33,100
+stone-wall 0,101
+stone-wall 33,101
+stone-wall 0,102
+stone-wall 33,102
+stone-wall 0,103
+stone-wall 33,103
+stone-wall 0,104
+stone-wall 33,104
+stone-wall 0,105
+stone-wall 33,105
+stone-wall 0,106
+stone-wall 33,106
+stone-wall 0,107
+stone-wall 33,107
+stone-wall 0,108
+stone-wall 33,108
+stone-wall 0,109
+stone-wall 33,109
+stone-wall 0,110
+stone-wall 33,110
+stone-wall 0,111
+stone-wall 33,111
+stone-wall 0,112
+stone-wall 33,112
+stone-wall 0,113
+stone-wall 33,113
+stone-wall 0,114
+stone-wall 33,114
+stone-wall 0,115
+stone-wall 33,115
+stone-wall 0,116
+stone-wall 33,116
+stone-wall 0,117
+stone-wall 33,117
+stone-wall 0,118
+stone-wall 33,118
+stone-wall 0,119
+stone-wall 33,119
+stone-wall 0,120
+stone-wall 33,120
+stone-wall 0,121
+stone-wall 33,121
+stone-wall 0,122
+stone-wall 33,122
+stone-wall 0,123
+stone-wall 33,123
+stone-wall 0,124
+stone-wall 33,124
+stone-wall 0,125
+stone-wall 33,125
+stone-wall 0,126
+stone-wall 33,126
+stone-wall 0,127
+stone-wall 33,127
+stone-wall 0,128
+stone-wall 33,128
+stone-wall 0,129
+stone-wall 33,129
+stone-wall 0,130
+stone-wall 33,130
+stone-wall 0,131
+stone-wall 33,131
+stone-wall 0,132
+stone-wall 33,132
+stone-wall 0,133
+stone-wall 33,133
+stone-wall 0,134
+stone-wall 33,134
+stone-wall 0,135
+stone-wall 33,135
+stone-wall 0,136
+stone-wall 33,136
+stone-wall 0,137
+stone-wall 33,137
+stone-wall 0,138
+stone-wall 33,138
+stone-wall 0,139
+stone-wall 33,139
+stone-wall 0,140
+stone-wall 33,140
+stone-wall 0,141
+stone-wall 33,141
+stone-wall 0,142
+stone-wall 33,142
+stone-wall 0,143
+stone-wall 33,143
+stone-wall 0,144
+stone-wall 33,144
+stone-wall 0,145
+stone-wall 33,145
+stone-wall 0,146
+stone-wall 33,146
+stone-wall 0,147
+stone-wall 33,147
+stone-wall 0,148
+stone-wall 33,148
+stone-wall 0,149
+stone-wall 33,149
+solar-panel 2,117
+solar-panel 5,117
+solar-panel 9,117
+solar-panel 21,117
+solar-panel 26,117
+solar-panel 30,117
+solar-panel 2,121
+solar-panel 5,121
+solar-panel 21,121
+solar-panel 26,121
+solar-panel 30,121
+solar-panel 2,125
+solar-panel 5,125
+solar-panel 22,125
+solar-panel 26,125
+solar-panel 30,125
+solar-panel 2,129
+solar-panel 5,129
+solar-panel 26,129
+solar-panel 30,129
+solar-panel 2,133
+solar-panel 5,133
+solar-panel 30,133
+solar-panel 2,137
+solar-panel 5,137
+solar-panel 8,137
+solar-panel 11,137
+solar-panel 14,137
+solar-panel 17,137
+solar-panel 31,137
+solar-panel 2,141
+solar-panel 5,141
+solar-panel 23,141
+solar-panel 26,141
+solar-panel 31,141
+solar-panel 2,145
+fast-transport-belt 12,104 E
+fast-transport-belt 13,104 E
+fast-transport-belt 14,104 E
+fast-transport-belt 15,104 E
+fast-transport-belt 16,104 N
+fast-transport-belt 16,103 N
+fast-transport-belt 16,102 N
+fast-transport-belt 16,101 N
+fast-transport-belt 16,100 N
+fast-transport-belt 16,99 E
+fast-underground-belt 17,99 E ug=in
+fast-underground-belt 23,99 E ug=out
+fast-transport-belt 24,99 E
+fast-transport-belt 25,99 E
+fast-transport-belt 26,99 E
+fast-transport-belt 27,99 E
+fast-transport-belt 28,99 E
+fast-transport-belt 29,99 N
+fast-transport-belt 29,98 N
+fast-transport-belt 29,97 N
+fast-transport-belt 29,96 N
+fast-transport-belt 29,95 N
+fast-transport-belt 29,94 N
+fast-transport-belt 29,93 N
+fast-transport-belt 29,92 N
+fast-transport-belt 29,91 N
+fast-transport-belt 29,90 N
+fast-transport-belt 29,89 N
+fast-transport-belt 29,88 N
+fast-transport-belt 29,87 N
+fast-underground-belt 29,86 N ug=in
+fast-underground-belt 29,80 N ug=out
+fast-transport-belt 29,79 N
+fast-transport-belt 29,78 N
+fast-transport-belt 29,77 N
+fast-transport-belt 29,76 N
+fast-transport-belt 29,75 N
+fast-transport-belt 29,74 N
+fast-underground-belt 29,73 N ug=in
+fast-underground-belt 29,67 N ug=out
+fast-transport-belt 29,66 N
+fast-transport-belt 29,65 N
+fast-transport-belt 29,64 N
+fast-transport-belt 29,63 N
+fast-underground-belt 29,62 N ug=in
+fast-underground-belt 29,56 N ug=out
+fast-transport-belt 29,55 N
+fast-transport-belt 29,54 N
+fast-transport-belt 29,53 N
+fast-transport-belt 29,52 N
+fast-transport-belt 29,51 N
+fast-underground-belt 29,50 N ug=in
+fast-underground-belt 29,44 N ug=out
+fast-underground-belt 29,43 N ug=in
+fast-underground-belt 29,37 N ug=out
+fast-underground-belt 29,36 N ug=in
+fast-underground-belt 29,30 N ug=out
+fast-underground-belt 29,29 N ug=in
+fast-underground-belt 29,23 N ug=out
+fast-transport-belt 29,22 N
+fast-transport-belt 29,21 N
+fast-transport-belt 29,20 N
+fast-underground-belt 29,19 N ug=in
+fast-underground-belt 29,17 N ug=out
+fast-transport-belt 29,16 W
+fast-underground-belt 28,16 W ug=in
+fast-underground-belt 26,16 W ug=out
+fast-underground-belt 25,16 W ug=in
+fast-underground-belt 23,16 W ug=out
+fast-underground-belt 22,16 W ug=in
+fast-underground-belt 20,16 W ug=out
+fast-underground-belt 19,16 W ug=in
+fast-underground-belt 17,16 W ug=out
+fast-underground-belt 16,16 W ug=in
+fast-underground-belt 14,16 W ug=out
+fast-underground-belt 13,16 W ug=in
+fast-underground-belt 11,16 W ug=out
+fast-underground-belt 10,16 W ug=in
+fast-underground-belt 8,16 W ug=out
+fast-underground-belt 7,16 W ug=in
+fast-underground-belt 3,16 W ug=out
+fast-transport-belt 2,16 W
+fast-transport-belt 1,16 N
+fast-transport-belt 1,15 N
+fast-transport-belt 1,14 N
+fast-transport-belt 1,13 N
+fast-underground-belt 1,12 N ug=in
+fast-underground-belt 1,7 N ug=out
+fast-transport-belt 1,6 E

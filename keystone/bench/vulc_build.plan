@@ -1,0 +1,37 @@
+# written by vulc_build_gen.py: the works and the half yard by robots from the tungsten line's end (vtung), in three stages,
+# every good from home in rockets of one tonne at 32 an hour
+from vtung
+on probe repeat 1m when time >= 1s do game --file vulc_build_probe.lua
+on ship repeat 112s when time >= 1s do game --file vulc_build_give.lua
+[
+  request @-99,22 cargo-landing-pad roboport=9 big-electric-pole=18 medium-electric-pole=273 logistic-robot=500 pumpjack=10 pipe=1367 pipe-to-ground=636 steam-turbine=24 advanced-circuit=800 assembling-machine-2=80 big-mining-drill=2 chemical-plant=18 electric-engine-unit=1200 electric-furnace=1 electric-mining-drill=80 fast-inserter=294 fast-splitter=15 fast-transport-belt=3509 fast-underground-belt=182 foundry=16 long-handed-inserter=107 oil-refinery=9 passive-provider-chest=10 requester-chest=4 solar-panel=6 storage-chest=6 storage-tank=3 on vulcanus
+  game --file vulc_build_safe.lua
+  game --file vulc_works_start_off.lua
+  game --file vulc_works_limit.lua
+  game --file vulc_build_rocks1.lua
+  s1: paste vulc_build_s1.fkp @0,0 ghosts on vulcanus
+  carry logistic-robot 25 in @-46,96 on vulcanus
+  carry logistic-robot 25 in @46,96 on vulcanus
+  when built s1
+  warn "WORKS BUILT"
+  game --file vulc_build_rocks2.lua
+  s2: paste vulc_build_s2.fkp @0,0 ghosts on vulcanus
+  carry logistic-robot 75 in @-46,96 on vulcanus
+  carry logistic-robot 75 in @46,96 on vulcanus
+  carry logistic-robot 75 in @0,56 on vulcanus
+  carry logistic-robot 75 in @-90,24 on vulcanus
+  when built s2
+  warn "YARD WITH ONE SILO BUILT"
+  game --file vulc_build_ask.lua
+  game --file vulc_build_rocks3.lua
+  s3: paste vulc_build_s3.fkp @0,0 ghosts on vulcanus
+  carry logistic-robot 50 in @113,199 on vulcanus
+  carry logistic-robot 50 in @103,199 on vulcanus
+  carry logistic-robot 50 in @151,204 on vulcanus
+  when built s3
+  warn "SECOND SILO BUILT"
+]
+on enough when made rocket-silo >= 2 on vulcanus do request @92,198 requester-chest on vulcanus
+on filter repeat 5m when time >= 1s do game --file vulc_build_filter.lua
+on drain repeat 30m when time >= 200m do game --file vulc_yard_drain.lua
+end +360m
