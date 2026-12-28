@@ -121,28 +121,28 @@ net ore5
 net south
 cover power
 cover robots
-w 0 copper +power/p0 +power/p2
-w 0 copper +power/p0 +power/p3
-w 0 copper +power/p0 +power/p6
-w 0 copper +power/p0_pw_ a/row/1/b/7
-w 0 copper +power/p1 +power/p7
-w 0 copper +power/p1_pw_ +power/p7_pw_
-w 0 copper +power/p1_pw_ d/row/0/b/7
-w 0 copper +power/p2 +power/p4
-w 0 copper +power/p2_pw_ +power/p4_pw_
-w 0 copper +power/p2_pw_ a/row/0/b/7
-w 0 copper +power/p3 +power/p9
-w 0 copper +power/p3_pw_ +power/p9_pw_
-w 0 copper +power/p3_pw_ a/row/0/b/7
-w 0 copper +power/p4 +power/p8
-w 0 copper +power/p4_pw_ b/row/0/b/7
-w 0 copper +power/p5 +power/p8
-w 0 copper +power/p5_pw_ b/row/2/b/7
-w 0 copper +power/p6_pw_ a/row/2/b/7
-w 0 copper +power/p7 +power/p8
-w 0 copper +power/p7_pw_ +power/p8_pw_
-w 0 copper +power/p8_pw_ b/row/1/b/7
-w 0 copper +power/p9_pw_ c/row/0/b/7
+w 0 copper +power/tung_p0 +power/tung_p2
+w 0 copper +power/tung_p0 +power/tung_p3
+w 0 copper +power/tung_p0 +power/tung_p6
+w 0 copper +power/tung_p0_pw_ a/row/1/b/7
+w 0 copper +power/tung_p1 +power/tung_p7
+w 0 copper +power/tung_p1_pw_ +power/tung_p7_pw_
+w 0 copper +power/tung_p1_pw_ d/row/0/b/7
+w 0 copper +power/tung_p2 +power/tung_p4
+w 0 copper +power/tung_p2_pw_ +power/tung_p4_pw_
+w 0 copper +power/tung_p2_pw_ a/row/0/b/7
+w 0 copper +power/tung_p3 +power/tung_p9
+w 0 copper +power/tung_p3_pw_ +power/tung_p9_pw_
+w 0 copper +power/tung_p3_pw_ a/row/0/b/7
+w 0 copper +power/tung_p4 +power/tung_p8
+w 0 copper +power/tung_p4_pw_ b/row/0/b/7
+w 0 copper +power/tung_p5 +power/tung_p8
+w 0 copper +power/tung_p5_pw_ b/row/2/b/7
+w 0 copper +power/tung_p6_pw_ a/row/2/b/7
+w 0 copper +power/tung_p7 +power/tung_p8
+w 0 copper +power/tung_p7_pw_ +power/tung_p8_pw_
+w 0 copper +power/tung_p8_pw_ b/row/1/b/7
+w 0 copper +power/tung_p9_pw_ c/row/0/b/7
 w 0 copper a/row/0/b/7 a/row/1/b/7
 w 0 copper a/row/1/b/7 a/row/2/b/7
 w 0 copper a/row/2/b/7 a/row/3/b/7
@@ -150,23 +150,23 @@ w 0 copper b/row/0/b/7 b/row/1/b/7
 w 0 copper b/row/1/b/7 b/row/2/b/7
 w 0 copper b/row/2/b/7 b/row/3/b/7
 w 0 copper d/row/0/b/7 d/row/1/b/7
-e +power/p0_pw_ medium-electric-pole -441,-19 power=0
-e +power/p1_pw_ medium-electric-pole -438,15 power=0
-e +power/p2_pw_ medium-electric-pole -436,-13 power=0
-e +power/p3_pw_ medium-electric-pole -435,-24 power=0
-e +power/p4_pw_ medium-electric-pole -434,-7 power=0
-e +power/p5_pw_ medium-electric-pole -446,-7 power=0
-e +power/p6_pw_ medium-electric-pole -447,-19 power=0
-e +power/p7_pw_ medium-electric-pole -438,6 power=0
-e +power/p8_pw_ medium-electric-pole -440,-2 power=0
-e +power/p9_pw_ medium-electric-pole -435,-33 power=0
-e +robots/r0_rp1_ roboport -399,-16
-e +robots/r1_rp1_ roboport -252,-3
-e +robots/r2_rp1_ roboport -176,-3
-e +robots/r3_rp1_ roboport -353,1
-e +robots/r4_rp1_ roboport -303,1
-e +robots/r5_rp1_ roboport -253,1
-e +robots/r6_rp1_ roboport -202,2
+e +power/tung_p0_pw_ medium-electric-pole -441,-19 power=0
+e +power/tung_p1_pw_ medium-electric-pole -438,15 power=0
+e +power/tung_p2_pw_ medium-electric-pole -436,-13 power=0
+e +power/tung_p3_pw_ medium-electric-pole -435,-24 power=0
+e +power/tung_p4_pw_ medium-electric-pole -434,-7 power=0
+e +power/tung_p5_pw_ medium-electric-pole -446,-7 power=0
+e +power/tung_p6_pw_ medium-electric-pole -447,-19 power=0
+e +power/tung_p7_pw_ medium-electric-pole -438,6 power=0
+e +power/tung_p8_pw_ medium-electric-pole -440,-2 power=0
+e +power/tung_p9_pw_ medium-electric-pole -435,-33 power=0
+e +robots/tung_r0_rp1_ roboport -399,-16
+e +robots/tung_r1_rp1_ roboport -252,-3
+e +robots/tung_r2_rp1_ roboport -176,-3
+e +robots/tung_r3_rp1_ roboport -353,1
+e +robots/tung_r4_rp1_ roboport -303,1
+e +robots/tung_r5_rp1_ roboport -253,1
+e +robots/tung_r6_rp1_ roboport -202,2
 e a/row/0/b/1 fast-transport-belt -430,-21 E
 e a/row/0/b/2 fast-transport-belt -431,-21 E
 e a/row/0/b/3 fast-transport-belt -432,-21 E
@@ -854,36 +854,36 @@ e ~south/b77 fast-transport-belt -420,17 E net=south
 e ~south/b78 fast-transport-belt -419,17 E net=south
 e ~south/b79 fast-transport-belt -418,17 E net=south
 e +power/seam big-electric-pole -118,9
-e +power/b1 big-electric-pole -179,-3
-e +power/b2 big-electric-pole -146,3
-e +power/b3 big-electric-pole -175,0
-e +power/b4 big-electric-pole -205,2
-e +power/b5 big-electric-pole -255,-3
-e +power/b6 big-electric-pole -233,0
-e +power/b7 big-electric-pole -256,1
-e +power/b8 big-electric-pole -304,-2
-e +power/b9 big-electric-pole -285,0
-e +power/b10 big-electric-pole -356,1
-e +power/b11 big-electric-pole -332,0
-e +power/b12 big-electric-pole -402,-16
-e +power/b13 big-electric-pole -383,-9
-e +power/b14 big-electric-pole -427,-19
-w 0 copper +power/seam +power/b2
-w 0 copper +power/b2 +power/b3
-w 0 copper +power/b3 +power/b1
-w 0 copper +power/b1 +power/b4
-w 0 copper +power/b4 +power/b6
-w 0 copper +power/b6 +power/b5
-w 0 copper +power/b5 +power/b7
-w 0 copper +power/b7 +power/b9
-w 0 copper +power/b9 +power/b8
-w 0 copper +power/b8 +power/b11
-w 0 copper +power/b11 +power/b10
-w 0 copper +power/b10 +power/b13
-w 0 copper +power/b13 +power/b12
-w 0 copper +power/b12 +power/b14
-w 0 copper +power/b14 a/row/0/b/7
-e +power/join_rp roboport -134,-2
-e +power/join_bp big-electric-pole -137,-1
-w 0 copper +power/b2 +power/join_bp
-w 0 copper +power/seam +power/join_bp
+e +power/tung_b1 big-electric-pole -179,-3
+e +power/tung_b2 big-electric-pole -146,3
+e +power/tung_b3 big-electric-pole -175,0
+e +power/tung_b4 big-electric-pole -205,2
+e +power/tung_b5 big-electric-pole -255,-3
+e +power/tung_b6 big-electric-pole -233,0
+e +power/tung_b7 big-electric-pole -256,1
+e +power/tung_b8 big-electric-pole -304,-2
+e +power/tung_b9 big-electric-pole -285,0
+e +power/tung_b10 big-electric-pole -356,1
+e +power/tung_b11 big-electric-pole -332,0
+e +power/tung_b12 big-electric-pole -402,-16
+e +power/tung_b13 big-electric-pole -383,-9
+e +power/tung_b14 big-electric-pole -427,-19
+w 0 copper +power/seam +power/tung_b2
+w 0 copper +power/tung_b2 +power/tung_b3
+w 0 copper +power/tung_b3 +power/tung_b1
+w 0 copper +power/tung_b1 +power/tung_b4
+w 0 copper +power/tung_b4 +power/tung_b6
+w 0 copper +power/tung_b6 +power/tung_b5
+w 0 copper +power/tung_b5 +power/tung_b7
+w 0 copper +power/tung_b7 +power/tung_b9
+w 0 copper +power/tung_b9 +power/tung_b8
+w 0 copper +power/tung_b8 +power/tung_b11
+w 0 copper +power/tung_b11 +power/tung_b10
+w 0 copper +power/tung_b10 +power/tung_b13
+w 0 copper +power/tung_b13 +power/tung_b12
+w 0 copper +power/tung_b12 +power/tung_b14
+w 0 copper +power/tung_b14 a/row/0/b/7
+e +power/tung_join_rp roboport -134,-2
+e +power/tung_join_bp big-electric-pole -137,-1
+w 0 copper +power/tung_b2 +power/tung_join_bp
+w 0 copper +power/seam +power/tung_join_bp

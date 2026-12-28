@@ -1,0 +1,6 @@
+local hub for _, q in pairs(game.forces.player.platforms) do hub = q.hub end
+local sec=hub.get_requester_point().sections local n
+for _,x in pairs(sec) do if x.is_manual then n=x end end
+for i, w in ipairs{{"calcite", 500}, {"metallurgic-science-pack", 4000}, {"foundry", 20}, {"big-mining-drill", 20}} do
+ n.set_slot(i, {value = {type = "item", name = w[1], quality = "normal", comparator = "="}, min = w[2], import_from = "vulcanus"}) end
+rcon.print('mix changed')

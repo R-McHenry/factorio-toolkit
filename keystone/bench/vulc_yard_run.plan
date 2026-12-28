@@ -1,0 +1,26 @@
+# step 3 (the bench: works and half yard pasted at once over the running base), three hours
+from vtung
+on probe repeat 10m when time >= 1s do game --file vulc_yard_probe.lua
+on drain repeat 30m when time >= 150m do game --file vulc_yard_drain.lua
+[
+  game --file vulc_yard_give.lua
+  request @-99,22 cargo-landing-pad advanced-circuit=2000 electric-engine-unit=2000 electric-mining-drill=200 logistic-robot=500 on vulcanus
+  game --file vulc_works_start_off.lua
+  game --file vulc_works_limit.lua
+  game --file vulc_works_clear.lua
+  game --file vulc_yard_clear.lua
+  paste ../../.game/mod/vulc_works.fkp @0,0 on vulcanus
+  paste ../../.game/mod/vulc_yard.fkp @0,0 on vulcanus
+  at +90s
+  carry logistic-robot 60 in @-90,24 on vulcanus
+  carry logistic-robot 60 in @0,56 on vulcanus
+  carry logistic-robot 60 in @-46,96 on vulcanus
+  carry logistic-robot 60 in @46,96 on vulcanus
+  carry logistic-robot 60 in @103,199 on vulcanus
+  carry logistic-robot 60 in @113,199 on vulcanus
+  carry logistic-robot 60 in @151,204 on vulcanus
+  carry logistic-robot 60 in @163,111 on vulcanus
+  at 300m
+  save vyard
+]
+end +181m

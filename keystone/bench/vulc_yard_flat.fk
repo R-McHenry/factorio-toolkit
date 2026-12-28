@@ -1,0 +1,53 @@
+# HALF the launch yard (14 to 18 parts a minute, two silos), from bench/vulc2_joinB.fk (B) joined end to end: casting, green and red circuits, plastic, coal oil and cracking, structures by
+# foundry, processing units, rocket fuel, three silos. Given at the west edge: molten iron and copper, coal, calcite, acid, water.
+# Power is free. Freight and the platform are the bench's.
+import Cast from "../blocks/vulcw_cast.fk"
+import Lds from "../blocks/vulcw_solid.fk"
+import Liquefy, Crack from "../blocks/vulcw_coal.fk"
+import Circuits from "../blocks/circuits.fk"
+import RedCircuits from "../blocks/red.fk"
+import Plastic from "../blocks/plastic.fk"
+import Processors from "../blocks/processors.fk"
+import RocketFuel from "../blocks/rocketfuel.fk"
+import Yard from "../blocks/yard.fk"
+
+fe = Cast<n=2, recipe=casting-iron, item=iron-plate, each=3.75> @(14, 4)
+cua = Cast<n=3, recipe=casting-copper, fluid=molten-copper, item=copper-plate, each=3.75> @(14, 18)
+cur = Cast<n=1, recipe=casting-copper, fluid=molten-copper, item=copper-plate, each=3.75> @(14, 46)
+green = Circuits<n=1> @(48, 12)
+red = RedCircuits<n=1> @(78, 12)
+proc = Processors<n=4> @(136, 16)
+lds = Lds<n=1> @(78, 40)
+plas = Plastic<n=1> @(48, 44)
+fuel = RocketFuel<n=3, gas=30000> @(68, 62)
+yard = Yard<n=2> @(164, 40)
+liqa = Liquefy<n=4> @(14, 82)
+liqb = Liquefy<n=4> @(14, 98)
+hc = Crack<n=4> @(70, 84)
+lc = Crack<n=2, recipe=light-oil-cracking, from=light-oil, to=petroleum-gas> @(70, 100)
+
+port miron: in molten-iron @(0, 14, w)
+port mcopper: in molten-copper @(0, 28, w)
+port coal: in coal @(0, 56, w)
+port calcite: in calcite @(0, 60, w)
+port acid: in sulfuric-acid @(0, 72, w)
+port water: in water @(0, 78, w)
+
+net mi: miron -> fe.metal, lds.iron
+net mc: mcopper -> cua.metal, cur.metal, lds.copper
+net c1: cua.out -> green.copper, green.copper2
+net c3: cur.out -> red.copper
+net fe1: fe.out -> green.iron
+net gc: green.out -> red.green, proc.green
+net rc: red.out -> proc.red
+net pl: plas.out -> red.plastic, lds.plastic
+net co: coal -> liqa.coal.l, liqb.coal.l, plas.coal
+net ca: calcite -> liqa.coal.r, liqb.coal.r
+net ac: acid -> liqa.acid, liqb.acid, proc.acid
+net wa: water -> hc.water, lc.water
+net hv: liqa.heavy, liqb.heavy -> hc.oil
+net lt: hc.out -> lc.oil, fuel.light
+net gs: lc.out -> plas.gas
+net ld: lds.out -> yard.structures
+net rf: fuel.out -> yard.fuel
+net pu: proc.out -> yard.units

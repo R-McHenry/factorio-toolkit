@@ -1,0 +1,93 @@
+# HALF the launch yard of Vulcanus on its real ground (two silos, 16 to 18 parts a minute), joined to the base and the works
+# that stand (world cells: paste at @0,0). The shared supplies are grown, not copied: a copper melt row, an iron melt, coal
+# drills, a calcite drill pair, a second steam head with turbines and a condenser, six pumpjacks. The one landing pad of
+# the planet is the start's, so the silo cells stand without a yard head: their nets come straight from the makers.
+# The second half goes east of x 180 and in the free ground at x 60..120, y 150..215 (not drawn).
+# Compiled by bench/vulc_yard_make.py.
+import Cast from "../blocks/vulcw_cast.fk"
+import Lds from "../blocks/vulcw_solid.fk"
+import Liquefy, Crack from "../blocks/vulcw_coal.fk"
+import Circuits from "../blocks/circuits.fk"
+import RedCircuits from "../blocks/red.fk"
+import Plastic from "../blocks/plastic.fk"
+import Processors from "../blocks/processors.fk"
+import RocketFuel from "../blocks/rocketfuel.fk"
+import SiloCell from "../blocks/yard.fk"
+import Melt, Void from "../blocks/vulc_melt.fk"
+import SteamHead, TurbineSeg, Condense from "../blocks/vulc_steam.fk"
+import BigMine from "../blocks/vulc_mine.fk"
+import Jack from "vulc_base.fk"
+import Provider from "machines.fk"
+
+box (-112, -110) (214, 221)
+
+voida = Void<n=1> @(171, 40, rot 3)
+voidb = Void<n=1> @(173, 48, rot 3)
+voidc = Void<n=1> @(169, 32, rot 3)
+head2 = SteamHead @(58, 75)
+turb = Stack<cell=TurbineSeg, n=4, along=s_o> @(65, 75)
+cond2 = Condense<n=1> @(24, 171)
+coaly = BigMine<ore=coal, n=2> @(-58, 65)
+coalz = BigMine<ore=coal, n=2> @(-42, 91)
+calc2 = BigMine<ore=calcite, n=1> @(165, 76)
+calc3 = BigMine<ore=calcite, n=1> @(172, 76)
+cu2 = Melt<n=2> @(140, 34)
+fe2 = Melt<n=1, recipe=molten-iron-from-lava, fluid=molten-iron, stone_rate=3.75> @(114, 71)
+fe = Cast<n=2, recipe=casting-iron, item=iron-plate, each=3.75> @(114, 106)
+cua = Cast<n=3, recipe=casting-copper, fluid=molten-copper, item=copper-plate, each=3.75> @(150, 113)
+cur = Cast<n=1, recipe=casting-copper, fluid=molten-copper, item=copper-plate, each=3.75> @(165, 124)
+green = Circuits<n=1> @(111, 159)
+red = RedCircuits<n=1> @(166, 143)
+proc = Processors<n=4> @(173, 165)
+lds = Lds<n=1> @(178, 114)
+silos = Stack<cell=SiloCell, n=2, along=f_o> @(101, 184)
+liqa = Liquefy<n=7> @(-36, 152)
+hc = Crack<n=4> @(-10, 186)
+lc = Crack<n=2, recipe=light-oil-cracking, from=light-oil, to=petroleum-gas> @(14, 186)
+plas = Plastic<n=1> @(13, 170)
+fuel = RocketFuel<n=1, gas=30000> @(30, 180)
+fuelb = RocketFuel<n=1, gas=30000> @(51, 198)
+fuelc = RocketFuel<n=1, gas=30000> @(64, 211)
+ch1 = Provider @(146, 209)
+ch2 = Provider @(150, 208)
+ch3 = Provider @(154, 210)
+ch4 = Provider @(153, 204)
+j0 = Jack @(107, -37, rot 3)
+j1 = Jack @(112, -42, rot 3)
+j2 = Jack @(118, -54, rot 3)
+j3 = Jack @(117, -50, rot 3)
+j4 = Jack @(106, -53, rot 3)
+j5 = Jack @(101, -28, rot 3)
+
+port miron: in molten-iron @(40, 129, w)
+port mcopper: in molten-copper @(-21, 146, n)
+port acid_src: in sulfuric-acid @(20, 59, w)
+port lava: in lava @(-84, 96, w)
+
+net co: coaly.out, coalz.out -> liqa.coal.l, plas.coal
+net wa: cond2.out -> hc.water, lc.water
+net lv: lava -> cu2.lava, fe2.lava
+net ca: calc2.out -> cu2.calcite, fe2.calcite, head2.calcite, liqa.coal.r
+net cf: calc3.out -> ch1.fill, ch2.fill, ch3.fill, ch4.fill
+net sa: cu2.stone -> voida.stone, voidb.stone
+net sb: fe2.stone -> voidc.stone
+net mc: mcopper, cu2.out -> cua.metal, cur.metal, lds.copper
+net mi: miron, fe2.out -> fe.metal, lds.iron
+net ac: acid_src, j0.out, j1.out, j2.out, j3.out, j4.out, j5.out -> head2.acid, liqa.acid, proc.acid
+net st0: head2.s_o -> turb[0].s_i
+net st: turb[-1].s_o -> cond2.steam
+net c1: cua.out -> green.copper, green.copper2
+net c3: cur.out -> red.copper
+net fe1: fe.out -> green.iron
+net gc: green.out -> red.green, proc.green
+net rc: red.out -> proc.red
+net pl: plas.out -> red.plastic, lds.plastic
+net hv: liqa.heavy -> hc.oil
+net lt: hc.out -> lc.oil, fuel.light, fuelb.light, fuelc.light
+net gs: lc.out -> plas.gas
+net ld: lds.out -> silos[0].ul_i.r
+net rf: fuel.out, fuelb.out, fuelc.out -> silos[0].f_i
+net pu: proc.out -> silos[0].ul_i.l
+net u2: silos[0].ul_o.l -> silos[1].ul_i.l
+net l2: silos[0].ul_o.r -> silos[1].ul_i.r
+net f2: silos[0].f_o -> silos[1].f_i

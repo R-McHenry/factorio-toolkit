@@ -21,6 +21,16 @@ bp, bc = spot("big-electric-pole", (rp[0] - 3, rp[1] + 1), lambda p: bool({(x + 
 text = open(os.path.join(ROOT, ".game", "mod", "vulc_tungsten.fkp")).read().rstrip("\n").split("\n")
 text += [f"e +power/join_rp roboport {rp[0]},{rp[1]}", f"e +power/join_bp big-electric-pole {bp[0]},{bp[1]}", "w 0 copper +power/b2 +power/join_bp",
          "w 0 copper +power/seam +power/join_bp"]      # and to the pole that stands: by b2 alone the port had no power until b2 stood, which only that port reaches
+# the line's covers number their keys as the start's do (+power/p0 ...): renamed, so that the two files can be laid into one.
+# +power/seam is the one pole both name, and keeps its name
+def own(k):
+    if k == "+power/seam" or not k.startswith("+"): return k
+    cover, rest = k.split("/", 1); return f"{cover}/tung_{rest}"
+for i, l in enumerate(text):
+    f = l.split(" ")
+    if f[0] == "e": f[1] = own(f[1])
+    elif f[0] == "w": f[3], f[4] = own(f[3]), own(f[4])
+    text[i] = " ".join(f)
 open(os.path.join(H, "vulc_tung_line.fkp"), "w").write("\n".join(text) + "\n")
 lay = read_layout(os.path.join(H, "vulc_tung_line.fkp"))
 cells = sorted({c for e in lay.entities.values() for c in lay.cells(cat, e)})

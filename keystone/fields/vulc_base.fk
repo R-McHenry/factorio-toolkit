@@ -21,6 +21,12 @@ import Provider from "machines.fk"
 
 box (-121, -112) (180, 96)
 
+# a provider chest of one stack: what the packs leave of the carbide goes on down its belt to the works instead of filling it
+module OneStack box (0, 0) (0, 0) {
+  m = Literal<file="ents/single.ent", entity=passive-provider-chest> @(0, 0)
+  set m/m: bar = 1
+  port fill: in @cells (0, 0)
+}
 module Island box (0, 0) (20, 18) {
   b = Literal<file="vulc_island.ent"> @(0, 0)
 }
@@ -56,7 +62,7 @@ packs = Packs<n=2> @(-60, 18)
 coalmine = BigMine<ore=coal, n=2> @(-40, 66)
 calmine = BigMine<ore=calcite, n=2> @(150, 76)
 
-carb_chest = Provider @(-66, 8)
+carb_chest = OneStack @(-66, 8)
 pack_chest = Provider @(-66, 28)
 cal_chest1 = Provider @(2, 6)
 cal_chest2 = Provider @(4, 6)
