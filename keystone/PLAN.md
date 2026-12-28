@@ -261,10 +261,13 @@ Not made yet: the start by robots.
 
 ## Gleba, and what comes home from it
 
-Sized and charted (`bench/gleb_size.py`, `fields/gleb_base.ground`); its blocks are being drawn.
+Sized and charted (`bench/gleb_size.py`, `fields/gleb_base.ground`); the pack chain is drawn, the farm and the yard are not.
 
 - **What rots decides.** The path to the edge takes 12,000 of its packs, and a pack is worth what is left of its hour: at half fresh, some thirty minutes from making to use, 24,000 have to be made. So it is small loads often, two ships in turn if one is too slow, and perhaps packs made only when a ship is near.
-- **One segment first, 45 packs a minute**, eleven biochambers fed by one tower of each fruit, with room for a second and a third. Labs stay at home. Processing units and structures for its rockets come from Fulgora, which has them over; fuel it makes itself. No iron and no copper is made there.
+- **Two segments, some 87 packs a minute.** One makes 35 to 43, so the 24,000 take it ten hours and two five. The second is added to the first while it runs, with nothing standing changed. Labs stay at home. Processing units and structures for its rockets come from Fulgora, which has them over; fuel it makes itself. No iron and no copper is made there.
+- **The chain is drawn and does not die** (`blocks/gleb_chain.fk`, 38 x 46, nine biochambers a segment; `bench/gleb_bench_hard.py`, my run, nine hours on flat ground with fruit given fresh): a pair from the start and a pair grown after an hour both held 84 to 88 a minute; without fruit for three and a half hours, when all of it had rotted, it stood at nothing and was at 31 a minute in the first half hour after; without power for an hour and a half, at 38 within the hour; shut for four hours, at 30 in the first half hour. Its five guns shot the 33 that hatched and none was lost; in the helper's runs one to three were, so there are more of them, and robots to put them back. Packs leave it 85 % fresh.
+- What it stands on: a breeder on its own sun and accumulators lives on nutrients out of stored spoilage and starts the others again; an egg enters a machine only when it can be used; every belt ends in the fire, a store, or a hand that takes nothing but spoilage.
+- Packs held back until a ship is near gain eight parts in a hundred of freshness and cost half the output: not done.
 - It gives home carbon fiber besides, about 5,000 for all turrets and processors on the path, fifteen a minute.
 - The eggs hatch after a quarter of an hour, so every egg is used or burned, the breeder stands beside the pack chamber, and guns stand over both. One breeder lives on nutrients out of stored spoilage, so that the line of eggs outlives a failed harvest; a lost line means killing a nest again.
 - **The ground of our seed:** clear ground of 96 x 64 at 68 tiles from the landing place, natural soil for yumako 219 tiles south and for jellynut 216 north, 1,400 tiles each, more than two segments need. Stone near by, no other ore. The nearest nests are small, 118 tiles from the one farm and 125 from the other; five lie within the spores' reach of the farms, and one of them is large.
