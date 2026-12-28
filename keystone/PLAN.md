@@ -263,14 +263,37 @@ Not made yet: the start by robots.
 
 Sized and charted (`bench/gleb_size.py`, `fields/gleb_base.ground`); the pack chain is drawn, the farm and the yard are not.
 
-- **What rots decides.** The path to the edge takes 12,000 of its packs, and a pack is worth what is left of its hour: at half fresh, some thirty minutes from making to use, 24,000 have to be made. So it is small loads often, two ships in turn if one is too slow, and perhaps packs made only when a ship is near.
-- **Two segments, some 87 packs a minute.** One makes 35 to 43, so the 24,000 take it ten hours and two five. The second is added to the first while it runs, with nothing standing changed. Labs stay at home. Processing units and structures for its rockets come from Fulgora, which has them over; fuel it makes itself. No iron and no copper is made there.
+- **What rots decides.** The path to the edge takes 12,000 of its packs, 8,000 with biolabs, and a pack is worth what is left of its hour: at half fresh, some thirty minutes from making to use, twice as many have to be made. So it is small loads often, two ships in turn if one is too slow, and perhaps packs made only when a ship is near.
+- **One segment, some 40 packs a minute** (with biolabs, below, 16,000 made are enough: under seven hours); room for a second beside it, some 87 together. The second is added to the first while it runs, with nothing standing changed. Labs stay at home. Processing units and structures for its rockets come from Fulgora, which has them over; fuel it makes itself. No iron and no copper is made there.
 - **The chain is drawn and does not die** (`blocks/gleb_chain.fk`, 38 x 46, nine biochambers a segment; `bench/gleb_bench_hard.py`, my run, nine hours on flat ground with fruit given fresh): a pair from the start and a pair grown after an hour both held 84 to 88 a minute; without fruit for three and a half hours, when all of it had rotted, it stood at nothing and was at 31 a minute in the first half hour after; without power for an hour and a half, at 38 within the hour; shut for four hours, at 30 in the first half hour. Its five guns shot the 33 that hatched and none was lost; in the helper's runs one to three were, so there are more of them, and robots to put them back. Packs leave it 85 % fresh.
 - What it stands on: a breeder on its own sun and accumulators lives on nutrients out of stored spoilage and starts the others again; an egg enters a machine only when it can be used; every belt ends in the fire, a store, or a hand that takes nothing but spoilage.
 - Packs held back until a ship is near gain eight parts in a hundred of freshness and cost half the output: not done.
 - It gives home carbon fiber besides, about 5,000 for all turrets and processors on the path, fifteen a minute.
 - The eggs hatch after a quarter of an hour, so every egg is used or burned, the breeder stands beside the pack chamber, and guns stand over both. One breeder lives on nutrients out of stored spoilage, so that the line of eggs outlives a failed harvest; a lost line means killing a nest again.
 - **The ground of our seed:** clear ground of 96 x 64 at 68 tiles from the landing place, natural soil for yumako 219 tiles south and for jellynut 216 north, 1,400 tiles each, more than two segments need. Stone near by, no other ore. The nearest nests are small, 118 tiles from the one farm and 125 from the other; five lie within the spores' reach of the farms, and one of them is large.
+
+## Biolabs halve what the planets have to make
+
+A biolab uses a pack at half the rate. I had left that out of every sum. All studies on the path to the edge, by kind, once in plain labs and once with biolabs from the moment they can be had (they ask 2,000 of Gleba's packs and 2,100 of the simple kinds first, for `captivity` and `biolab`):
+
+| | red | green | blue | military | purple | yellow | space | Vulcanus | Fulgora | Gleba | Aquilo |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| plain labs | 26,800 | 26,500 | 22,200 | 6,300 | 8,500 | 12,000 | 17,100 | 9,000 | 8,500 | 12,000 | 5,500 |
+| biolabs | 18,900 | 18,600 | 15,400 | 5,300 | 5,300 | 7,000 | 11,300 | 4,500 | 4,300 | 8,000 | 2,750 |
+
+The second row is the best case: what is studied before they stand is paid in full. So **Gleba comes early among the planets, and `captivity` and `biolab` are the first things its packs are spent on**, before Aquilo's discovery (3,000 of nine kinds) and all that lies behind it. A biolab wants ten biter eggs, three uranium-235 and two capture rockets; the eggs come from a nest caught at home. Not drawn yet: the biolabs' block and the caught nest.
+
+So the bases are smaller than I had them: one Gleba segment (40 packs a minute) makes its 16,000 at half fresh in under seven hours while the others work, and Aquilo is built for fifteen packs a minute.
+
+## Aquilo
+
+Sized and charted (`bench/aqui_ground.py`, `fields/aqui_base.ground`), not drawn. Heat, power and rocket fuel come from what the island gives; there are no enemies.
+
+- **Fifteen packs a minute, 2,750 packs in some three hours**; beside them 1,100 quantum processors and eleven railguns. About 36 rockets of pieces and fewer than seventeen of goods, by sums to thirty in the hundred. Twice the size wants modules, two ship calls for its pieces, and gains an hour.
+- **The landing island carries it**: 5,640 tiles, seven crude wells 29 tiles from the landing place; lithium brine on a small island at 80 (three wells), a fluorine vent at 81. **Brine is what is short**: a pumpjack gives one a second there and no more, and fifteen packs with the processors ask 2.6.
+- A heat pipe warms only what touches it, corners counted; every belt, hand and machine draws heat whether it works or not, a pipe under the ground fifteen times one of ten tiles above it. Chests, poles and towers draw none.
+- **Heating towers on fuel made there** carry heat and power: five rockets, where nuclear would be fourteen and more, and fusion is one of the studies Aquilo pays for.
+- **Carbide, tungsten plate, superconductor and holmium plate have to lie at home before the ship leaves**, and the carbon fiber too: the ship calls at neither Vulcanus nor Fulgora.
 
 ## Ships gather as they fly
 
@@ -352,7 +375,7 @@ The order of building follows from the same sum. The power plant (7,700 iron) an
 - The bow cannot be hung on a ship that stands. **So the Aquilo ship is built to this drawing from the first**, and only the railguns are added over Aquilo. It has not been flown on the way to Aquilo in this form.
 - The rounds are 240 rockets from home, the greatest freight of all. Steel and cable for making them on deck would be 27: not built, worth it.
 - The studies: railgun and fusion reactor 2,000 each, stellar discovery 1,000, quantum processor 500: 5,500 of ten kinds of pack and 2,000 military. The fusion reactor is asked for by the last study, not by the ship.
-- From Aquilo: 5,500 cryogenic packs and 1,100 quantum processors, for which some 7,900 lithium plates, 23,000 fluoroketone and 16,500 ice.
+- From Aquilo, in plain labs: 5,500 cryogenic packs and 1,100 quantum processors, for which some 7,900 lithium plates, 23,000 fluoroketone and 16,500 ice. In biolabs half the packs.
 
 ## The opening
 
@@ -395,7 +418,7 @@ Home first, whole, then the arm. Two things I had not seen. Ports cannot be buil
 ## What I do not know yet
 
 - **Where the oil comes from.** Phase two asks for some 630 crude a second as built, half of it known need; a well starts near ten and sinks to two. Wells carry phase one. After that: coal made into oil (it wants Vulcanus's packs), modules that make more plastic of the same gas, or both.
-- **What Aquilo needs to make**: 5,500 cryogenic packs, 1,100 quantum processors and eleven railguns' worth of the rest (below, the ship to the edge). A base there is not sized or drawn.
+- **Aquilo's base** is sized, not drawn. **The biolabs** and the caught nest that gives their eggs are neither.
 - **Purple and yellow packs at home, and phase two's metal cast in foundries**: summed up, not drawn on their ground.
 - **How it all joins in time.** Each piece has its own hour measured from its own start. No play has yet carried one piece's end into the next one's beginning, but for home into the arm.
 
