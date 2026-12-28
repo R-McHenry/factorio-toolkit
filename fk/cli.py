@@ -351,6 +351,7 @@ def cmd_terrain(args) -> int:
     p.add_argument("word", choices=("read", "info"))
     p.add_argument("target", help="read: X0,Y0,X1,Y1; info: the file")
     p.add_argument("-o", "--output", help="read: the terrain file to write")
+    p.add_argument("--surface", help="read: the surface, such as vulcanus (default: the game's own)")
     _game_args(p, saves=True)
     o = p.parse_args(args)
     if o.word == "info":
@@ -359,7 +360,7 @@ def cmd_terrain(args) -> int:
         if not o.output:
             raise _misuse("fk terrain read AREA -o FILE: name the file to write")
         from .terrain.read import read_terrain
-        t = read_terrain(_game(o), _area(o.target))
+        t = read_terrain(_game(o), _area(o.target), o.surface)
         tfile.save(t, o.output)
         print(f"wrote {o.output}")
     n = lambda g: sum(len(v) for v in g.values())          # noqa: E731

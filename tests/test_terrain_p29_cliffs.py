@@ -108,5 +108,32 @@ class InTheApi(unittest.TestCase):
         self.assertIn("### `write_terrain`", text)
 
 
+
+class ReadASurface(unittest.TestCase):
+
+    def test_Z2_the_command_reads_the_surface_it_names(self):
+        """Z2: ``fk terrain read AREA --surface NAME`` asks the game for that surface, and
+        without it for the game's own."""
+        from unittest import mock
+        from fk import cli
+        asked = []
+
+        class Game(FakeGame):
+            def lua(self, code, *a, **k):
+                asked.append("'vulcanus'" in code or '"vulcanus"' in code)
+                return super().lua(code, *a, **k)
+
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(cli, "_game", lambda o: Game({})):
+            out = os.path.join(d, "g.ground")
+            words = ["read", "0,0,31,31", "-o", out]
+            self.assertEqual(cli.cmd_terrain(words + ["--surface", "vulcanus"]), 0)
+            self.assertTrue(asked and all(asked))
+            with open(out, encoding="utf-8") as fh:
+                self.assertTrue(fh.readline().startswith("terrain 1 vulcanus "))
+            asked.clear()
+            cli.cmd_terrain(words)
+            self.assertFalse(any(asked))
+
+
 if __name__ == "__main__":
     unittest.main()

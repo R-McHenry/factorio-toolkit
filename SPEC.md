@@ -1701,7 +1701,8 @@ the toolkit does not hold them.
   A terrain file written before rocks were read so holds each rock's centre cell alone, and
   reads as it did; reading the area again gives all their cells.
 - **Z2.** A terrain file is generated from a game's map by a call: an area in, a terrain file
-  out. The call changes nothing in the game and generates no chunk. A script can read a game's
+  out. The area is one of the surface named, else of the game's own. The call changes nothing in
+  the game and generates no chunk. A script can read a game's
   ground as terrain and write it as a terrain file, by calls of the API.
 - **Z3.** A make script may read a terrain file: one call gives its contents as documented
   data (B18). The file is plain text a player may also read directly.
