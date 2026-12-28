@@ -345,7 +345,7 @@ The order of building follows from the same sum. The power plant (7,700 iron) an
 
 ## The ship to the edge
 
-**It gets there** (`blocks/edge_ship.fk`, `bench/edge_*`): the Aquilo ship with a new bow, five railguns level with its front and collectors between them, eight more gun turrets, 1,200 railgun rounds in the hold. Three copies at 30 km/s arrived after 55 minutes and one at 42 after 39, no tile lost; at 55 and 75 the ship was lost (the helper's flights).
+**It gets there** (`blocks/edge_ship.fk`, `bench/edge_*`): the Aquilo ship with a new bow, five railguns level with its front and collectors between them, eight more gun turrets, 1,200 railgun rounds in the hold. Three copies at 30 km/s arrived after 55 minutes and one at 42 after 39, no tile lost; at 55 and 75 the ship was lost (the helper's flights). My two copies: at 39 km/s it arrived after 43 minutes with four of its five railguns and no spare left; at 51 it was lost at half way, its railguns gone. **So it flies at 30**, and the margin wanted is railguns that last: more of them over, or better cover.
 
 - **One railgun round breaks a huge rock, with no railgun study at all**; rockets do nothing to one. A flight uses about a thousand rounds and 260 huge rocks are on the way. Railguns also shoot the big ones: held to the huge ones, a flight wants 5,000 rockets, far more than the deck makes.
 - **Railguns are what is lost**: up to five a flight, put back at once out of the hold. So eleven are made, five to stand and six over. Set five rows ahead of the hull all died in four minutes.
