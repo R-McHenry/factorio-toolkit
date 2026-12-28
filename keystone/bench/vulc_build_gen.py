@@ -17,19 +17,6 @@ for n in ("start", "line", "works", "yard"):
         f = l.split(" ")
         if f[0] == "e" and f[1] not in ent: ent[f[1]] = (l, files[n], files[n].entities[f[1]], n)
         elif f[0] == "w": wires.append(l)
-# the copper wires the game strings between these poles when all is pasted at once (vulc_build_wires.plan): robots that
-# revive ghosts string only what the file lists, so every one of them is listed
-at = {}
-for k, v in ent.items():
-    if v[2].name.endswith("electric-pole"):
-        c = set(v[1].cells(cat, v[2])); at[(sum(a for a, b in c) / len(c) + .5, sum(b for a, b in c) / len(c) + .5)] = k
-have_w = {frozenset(w.split(" ")[3:5]) for w in wires}
-lost = 0
-for l in open(os.path.join(H, "vulc_build_wires.txt")).read().split():
-    a, b, c, d = map(float, l.split(",")); p, q = at.get((a, b)), at.get((c, d))
-    if p is None or q is None: lost += 1; continue
-    if frozenset((p, q)) not in have_w: have_w.add(frozenset((p, q))); wires.append(f"w 0 copper {p} {q}")
-print("wires", len(have_w), "of the game's, ends not found", lost)
 wires = sorted(set(wires))
 standing = {k for k, v in ent.items() if v[3] in ("start", "line")}
 def cells_of(k): _, lay, e, _n = ent[k]; return set(lay.cells(cat, e))

@@ -1,0 +1,28 @@
+# step 3 (a), the other ship: from minute 450 it leaves only when both loads are complete (the clock trips of this run
+# printed nothing: the script failed when given no word, since mended)
+# hours with the ship leaving every 17.5 minutes with what it has, then two with it waiting until both loads are full.
+from vtung
+on probe repeat 10m when time >= 1s do game --file vulc_late_probe.lua
+# (clock trips: see vulc_late.plan)
+on wait repeat 30s when time >= 450m do game --file vulc_late_trip.lua full
+[
+  game --file vulc_late_give.lua
+  request @-99,22 cargo-landing-pad logistic-robot=500 on vulcanus
+  game --file vulc_works_start_off.lua
+  game --file vulc_works_limit.lua
+  game --file vulc_works_clear.lua
+  game --file vulc_yard_clear.lua
+  paste ../../.game/mod/vulc_works.fkp @0,0 on vulcanus
+  paste ../../.game/mod/vulc_yard.fkp @0,0 on vulcanus
+  game --file vulc_late_limit.lua
+  at +90s
+  carry logistic-robot 50 in @-90,24 on vulcanus
+  carry logistic-robot 50 in @0,56 on vulcanus
+  carry logistic-robot 50 in @-46,96 on vulcanus
+  carry logistic-robot 50 in @46,96 on vulcanus
+  carry logistic-robot 50 in @103,199 on vulcanus
+  carry logistic-robot 50 in @113,199 on vulcanus
+  carry logistic-robot 50 in @151,204 on vulcanus
+  carry logistic-robot 50 in @163,111 on vulcanus
+]
+end +451m

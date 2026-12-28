@@ -17,7 +17,7 @@ from fk.geom import Node
 from fk.layout import InstRec, Layout, save as save_layout
 from fk.planner import checkpoints as CP, conditions as C, record as R
 from fk.planner.plan import Action, parse
-from fk.planner.play import Play, perform, play, unbuilt, undone_lines, LOOK_TICKS
+from fk.planner.play import Play, lua_args, perform, play, unbuilt, undone_lines, LOOK_TICKS
 from fk.report import Misuse
 from tests import _fake_link as F
 from tests._fake_planner import FakePlanner, rising
@@ -896,7 +896,7 @@ class PerformTest(PerformCase):
         with open(os.path.join(g.folder, "x.lua"), "w") as f:
             f.write("rcon.print('from a file')")
         self.do(g, "game --file x.lua")
-        self.assertIn("rcon.print('from a file')", g.sent)
+        self.assertIn(lua_args([]) + "\nrcon.print('from a file')", g.sent)
 
     def test_X15_game_lua_that_registers_a_handler_is_refused(self):
         g = self.game()

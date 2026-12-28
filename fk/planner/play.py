@@ -688,8 +688,8 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
         if args[0] == "--file":
             with open(_lua_file(path, args[1]), encoding="utf-8") as f:
                 text = f.read()
-            # the words after the file reach it as ARGS; a file with none is sent as written
-            return gwrite.lua(game, lua_args(args[2:]) + "\n" + text if args[2:] else text)
+            # the words after the file reach it as ARGS, an empty one where there are none
+            return gwrite.lua(game, lua_args(args[2:]) + "\n" + text)
         return gwrite.lua(game, " ".join(args))
     if w == "turn":
         return gwrite.turn(game, _cell(args[0]), args[1], _plan.dir_of(args[2]))    # K30

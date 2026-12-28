@@ -1549,7 +1549,8 @@ poles, roboports and beacons.
   and reported with the reason (R2).
   A recipe change reports the items the game removes as part of the change.
 - **X14.** Generic Lua is a call, for actions no named call covers. `game --file NAME WORD ...`
-  hands the file its words as `ARGS` (`ARGS.words` in order, `ARGS.kv` for `KEY=VALUE` words);
+  hands the file its words as `ARGS` (`ARGS.words` in order, `ARGS.kv` for `KEY=VALUE` words;
+  both empty where no word is given);
   a NAME the plan's folder does not hold is read from the library, whose Lua files are such
   calls: the spider's and the space platforms'.
 - **X15.** No write registers a handler or a command. Every game call takes seconds at most.

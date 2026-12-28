@@ -220,6 +220,8 @@ The home mines need not wait for all of it. A row of furnaces is changed for fou
 - Red circuits, electric engines and small drills come from home; five hundred carrying robots serve the silos.
 - **Robots build it from what the ships bring** (`bench/vulc_build.plan`, the helper's run, from the running base; 102 rockets at 32 an hour): the works at minute 63, the first foundry at 65, the first silo standing at 198, the first rocket at 232, then some 17 rockets an hour. What sets the time is the freight, so the works fly first and make what the yard needs on the spot: its 10 foundries, its 12 large drills, and **both silos, for a silo weighs ten tonnes and no rocket lifts one**.
 - With an eighth refinery the parts made carry 17 rockets an hour; then processing units bind, for want of plastic.
+- **No second half is wanted** (`bench/vulc_late.plan`, the helper's run of five hours). Once foundries and drills are delivered and the ship asks only for calcite and packs, the half yard sent up 18 rockets an hour: 7,460 calcite, over the 6,500 that all foundries at home will eat, and 3,430 packs. The ship asks at least 1,250 packs a trip, or the pack chests fill and the line waits.
+- Light oil is what binds then: a rocket part costs 220 of it and eight refineries give 3,600 a minute. A third light cracker alone gives nothing (four hours, tried). If more is ever wanted, it is a ninth refinery, a fifth heavy cracker and a third light one together, by sums some 21 rockets an hour.
 - The ship that waited overhead without guns was destroyed after 165 minutes. What stays over Vulcanus needs guns of its own.
 
 ## Fulgora, and what comes home from it

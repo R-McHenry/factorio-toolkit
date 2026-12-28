@@ -52,6 +52,13 @@ class LuaWords(unittest.TestCase):
         self.assertTrue(sent.startswith("local ARGS = helpers.json_to_table("), sent[:80])
         self.assertIn(_text(os.path.join(LIB, "spider.lua")), sent)
 
+    def test_X14_a_file_with_no_words_gets_an_empty_ARGS(self):
+        g = FakeGame(replies={"other": '{"ok": true}'})
+        self.addCleanup(g._tmp.cleanup)
+        pplay.perform(g, Action("game", ("--file", "spider.lua")), base_dir=g.folder)
+        sent = [c for c in g.sent if "spider" in c][0]
+        self.assertTrue(sent.startswith(pplay.lua_args([]) + "\n"), sent[:80])
+
     def test_X14_a_name_the_plans_folder_lacks_is_the_librarys(self):
         tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, tmp, True)
