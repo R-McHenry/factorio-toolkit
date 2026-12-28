@@ -19,6 +19,8 @@ def source(kind, n):
         return 'import Reserve from "../../keystone/blocks/fulg_mine.fk"\nm = Reserve @(0, 0)\n'
     if kind == "split":
         return 'import Split from "../../keystone/blocks/fulg_mine.fk"\nm = Split @(0, 0)\n'
+    if kind == "belts":
+        return 'import BeltWorks from "../../keystone/blocks/fulg_belts.fk"\nm = BeltWorks @(0, 0)\n'
     if kind == "accu":
         return 'import AccuWorks from "../../keystone/blocks/fulg_accu.fk"\nm = AccuWorks @(0, 0)\n'
     if kind == "export":
@@ -74,11 +76,11 @@ if __name__ == "__main__":
     for x in (*d.findings, *j.findings):
         if not x.warning: print("  ", "ERR", x.code, x.where, x.msg[:250])
     lay = r.layout
-    if kind in ("packs", "maker", "fuel", "yard", "accu"):
+    if kind in ("packs", "maker", "fuel", "yard", "accu", "belts"):
         cover = place_poles(lay, pole="medium-electric-pole", keep_off=off)
         for f in cover.findings: print("   pole:", f.code, f.msg[:200])
         lay = merge(lay, cover.layout)
-    if kind in ("maker", "fuel", "yard", "accu"):
+    if kind in ("maker", "fuel", "yard", "accu", "belts"):
         lay = place_wires(d, lay, keep_off=off).layout
     write_layout(lay, os.path.join(ROOT, ".game", "mod", f"fulg-{kind}-{n}.fkp"))
     if kind == "packs" and n > 1:

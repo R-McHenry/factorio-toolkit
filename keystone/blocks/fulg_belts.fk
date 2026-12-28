@@ -1,0 +1,28 @@
+# Belts made on Fulgora from the scrap's gears, which are otherwise thrown away: yellow belt is the largest freight the base
+# would ask (some 57 rockets). Gears in from the east (8, 0); a recycler gives iron for the belts; belts into a chest held
+# to a stock (bar 10: 1,000 belts). One assembler, 180 belts a minute from 270 gears.
+module Asm box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=transport-belt> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+}
+module Recyc box (-1, -2) (0, 1) {
+  m = Literal<file="ents/single.ent", entity=recycler> @(0, 0)
+  port feed: in iron-gear-wheel @cells box (-1, -2) (0, 1)
+  port take: out iron-plate @cells box (-1, -2) (0, 1) rate=1.5/s
+}
+module Stock<stacks = 10> box (0, 0) (0, 0) {
+  m = Literal<file="ents/single.ent", entity=passive-provider-chest> @(0, 0)
+  set m: bar = $stacks
+  port fill: in @cells (0, 0)
+}
+module BeltWorks<stacks = 10> box (0, 0) (13, 9) {
+  rods = Literal<file="ents/fulg_accu_rods.ent"> @(0, 0)
+  rec = Recyc @(3, 5)
+  am = Asm @(8, 5)
+  chest = Stock<stacks=$stacks> @(11, 5)
+  port ge: in iron-gear-wheel @(13, 0, e) rate=4.5/s
+  net g: ge -> rec.feed, am.feed
+  net i: rec.take -> am.feed
+  net o: am.take -> chest.fill
+}

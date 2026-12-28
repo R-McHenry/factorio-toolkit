@@ -1,0 +1,15 @@
+# The gate on the scrap: the base stands with its chests full and the mines dig nothing. A roboport reads what the robots'
+# network holds; one decider a good is a latch (on below nine tenths of the limit, off at the limit); their signals add on
+# one red wire to the two belt cells at the sorter's heads, which run while any latch asks. So the scrap is shut while
+# processing units AND structures AND packs AND the plants all stand at their limits, and opens as soon as one is drawn down.
+import StockReader, Refill from "stock.fk"
+
+module ScrapGate box (0, 0) (0, 0) {
+  m = Literal<file="ents/fulg_gate_belt.ent"> @(0, 0)
+  set m: circuit_enabled = true
+  set m: circuit_condition = {first_signal: {type: virtual, name: signal-G}, comparator: ">", constant: 0}
+  port gate: wire m.circuit
+}
+module Relay box (0, 0) (0, 0) {
+  p = Literal<file="ents/fulg_pole.ent"> @(0, 0)
+}

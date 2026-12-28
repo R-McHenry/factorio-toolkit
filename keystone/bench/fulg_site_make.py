@@ -11,7 +11,7 @@ def box(x0, y0, x1, y1): return {(x, y) for x in range(x0, x1 + 1) for y in rang
 BLOCKS = [("s", "fulg-scrap-2", -404, 13), ("k", "fulg-packs-seg", -418, -44), ("m", "fulg-maker-1", -273, -56), ("a", "fulg-accu-1", -422, -58),
           ("f", "fulg-fuel-1", -329, 95), ("y", "fulg-yard-2", -365, 86), ("xu", "fulg-export-1", -382, 89), ("xl", "fulg-export-2", -382, 94),
           ("xp", "fulg-export-3", -382, 84), ("oa", "fulg-mine-3", -402, 79), ("ob", "fulg-mine-3", -437, -39), ("oc", "fulg-mine-2", -433, 10), ("res", "fulg-reserve-1", -431, 27),
-          ("od", "fulg-mine-3", -211, 127), ("sp", "fulg-split-1", -424, 56), ("ra", "fulg-reserve-1", -416, 70), ("r2", "fulg-reserve-1", -431, 40)]
+          ("g", "fulg-gate-1", 0, 0), ("od", "fulg-mine-3", -211, 127), ("sp", "fulg-split-1", -424, 56), ("ra", "fulg-reserve-1", -416, 70), ("r2", "fulg-reserve-1", -431, 40)]
 SEGS = [(-259, -9), (-255, 9), (-241, -17), (-223, -17), (-223, -35), (-205, -17), (-250, 27), (-250, 45), (-223, -53), (-205, -35), (-187, -17), (-259, -77),
         (-241, -77), (-223, -71), (-205, -53), (-187, -35), (-169, -17), (-241, -95), (-223, -89), (-205, -71), (-187, -53), (-169, -35), (-151, -17), (-241, -113)]
 BLOCKS += [(f"r{i}", "fulg-rodpower-1", x, y) for i, (x, y) in enumerate(SEGS)]
@@ -23,6 +23,12 @@ cat = Catalog.load()
 g = read_terrain(os.path.join(ROOT, "keystone", "fields", "fulg_base.ground"))
 hard = set((c[0], c[1]) for c in g.blocking()) | set((c[0], c[1]) for c in g.cliffs)
 kept = set().union(*KEPT.values())
+
+# -- the gate on the scrap (fields/fulg_base_gate.fk), compiled here: its wires are laid by the toolkit
+if "reuse" not in sys.argv[1:]:
+    gd = elaborate(os.path.join(ROOT, "keystone", "fields", "fulg_base_gate.fk"))
+    gr = route(gd, standing_layout(gd), asks(gd))
+    write_layout(place_wires(gd, gr.layout).layout, os.path.join(MOD, "fulg-gate-1.fkp"))
 
 # -- the blocks as compiled, moved to their places
 ents, wires, cells = {}, [], {}
@@ -49,7 +55,7 @@ for prefix, name, dx, dy in BLOCKS:
     before = set(cells)
     stand(prefix, name, dx, dy)
     mine = set().union(*(cells[k] for k in set(cells) - before))
-    if name.startswith("fulg-mine"): boxes |= mine
+    if name.startswith("fulg-mine") or prefix == "g": boxes |= mine
     else:
         xs, ys = [c[0] for c in mine], [c[1] for c in mine]
         boxes |= box(min(xs), min(ys), max(xs), max(ys))
@@ -229,9 +235,9 @@ for p in sorted(occupied):
 say("rods added", n, "in all", len(rods) + n, "| pieces' cells left beyond 10 of a rod:", sum(1 for p in occupied if not covered(p)))
 
 # -- poles: every consumer supplied, then every pole in one grid
-SUPPLY = {"medium-electric-pole": 3.5, "substation": 9, "big-electric-pole": 2}
-REACH = {"medium-electric-pole": 9, "substation": 18, "big-electric-pole": 32}
-NEEDS = ("assembling-machine-2", "chemical-plant", "electromagnetic-plant", "foundry", "recycler", "electric-furnace", "big-mining-drill", "bulk-inserter",
+SUPPLY = {"small-electric-pole": 2.5, "medium-electric-pole": 3.5, "substation": 9, "big-electric-pole": 2}
+REACH = {"small-electric-pole": 7.5, "medium-electric-pole": 9, "substation": 18, "big-electric-pole": 32}
+NEEDS = ("decider-combinator", "assembling-machine-2", "chemical-plant", "electromagnetic-plant", "foundry", "recycler", "electric-furnace", "big-mining-drill", "bulk-inserter",
          "fast-inserter", "long-handed-inserter", "roboport", "rocket-silo", "cargo-landing-pad", "accumulator", "lightning-rod")
 def mid(k):
     c = cells[k]; return (sum(x for x, y in c) / len(c) + .5, sum(y for x, y in c) / len(c) + .5)

@@ -95,8 +95,8 @@ port ra_o: in scrap @(-416, 73, n) rate=30/s
 port r2_a: out scrap @(-431, 39, s)
 port r2_c: out scrap @(-430, 39, s)
 port r2_o: in scrap @(-431, 43, n) rate=30/s
-port in0: out scrap @(-387, 12, s) rate=30/s
-port in1: out scrap @(-351, 12, s) rate=30/s
+port in0: out scrap @(-387, 11, s) rate=30/s
+port in1: out scrap @(-351, 11, s) rate=30/s
 
 net ice: s_ice -> k_ice
 net stone: s_stone -> k_stone
