@@ -8,8 +8,8 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 225 |
-| Tests | 2331 |
+| Test files | 226 |
+| Tests | 2334 |
 | Of them xfail | 1 |
 | Tests naming no id | 57 |
 | Promises in SPEC.md | 301 |
@@ -34,7 +34,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 11 | 10 | 1 | 206 |
 | 14. Pictures | 9 | 9 | 0 | 24 |
-| 15. The planner and its plans | 39 | 38 | 1 | 381 |
+| 15. The planner and its plans | 39 | 38 | 1 | 384 |
 | 16. Covers | 14 | 14 | 0 | 114 |
 | 17. The language | 47 | 46 | 1 | 329 |
 | 18. Working with a game | 23 | 23 | 0 | 276 |
@@ -281,7 +281,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | K8 | 26 | test_planner_checkpoints.py (8), test_planner_kickoff.py (1), test_planner_p45_turned_built.py (1), test_planner_plan.py (1), test_planner_play.py (14), test_planner_upgrade.py (1) |
 | K9 | 11 | test_planner_conditions.py (1), test_planner_p45_turned_built.py (1), test_planner_play.py (8), test_runner_pass_table.py (1) |
 | K10 | 32 | test_game_live.py (1), test_planner_kickoff.py (21), test_planner_record.py (8), test_server_state.py (2) |
-| K11 | 14 | test_game_live.py (1), test_game_live_p26.py (1), test_planner_play.py (2), test_planner_record.py (5), test_planner_rest.py (5) |
+| K11 | 17 | test_game_live.py (1), test_game_live_p26.py (1), test_planner_play.py (2), test_planner_record.py (5), test_planner_rest.py (5), test_planner_slow_game.py (3) |
 | K12 | 9 | test_game_live.py (1), test_planner_kickoff.py (1), test_planner_play.py (1), test_planner_record.py (6) |
 | K13 | 2 | test_game_live.py (1), test_planner_record.py (1) |
 | K14 | 3 | test_planner_plan.py (2), test_planner_play.py (1) |
@@ -604,6 +604,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_planner_record.py | 55 | 0 | K5 K6 K10 K11 K12 K13 K17 K19 K20 K22 K23 K25 X17 | K6 K10 K11 K12 K17 K18 K19 K20 K21 K22 K23 |
 | test_planner_report_live.py | 5 | 0 | K32 K33 K34 K35 K36 K37 | K32 K33 K34 K35 K36 K37 |
 | test_planner_rest.py | 5 | 0 | K11 | K11 |
+| test_planner_slow_game.py | 3 | 0 | K11 | K11 |
 | test_planner_upgrade.py | 21 | 0 | B18 K5 K8 K16 K18 K19 K22 X10 X11 X17 | B18 K16 K19 X10 X11 X17 |
 | test_power_kinds_budget.py | 12 | 0 | B10 F2 M26 Q3 Q6 Q11 Q13 Q14 | Q13 Q14 |
 | test_power_sources.py | 11 | 0 | Q4 Q6 Q10 Q11 | Q4 Q10 Q11 |

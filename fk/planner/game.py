@@ -186,7 +186,9 @@ class PlannerGame(Game):
                      or 1)
 
     def run_to(self, tick: int, wait_s: float | None = None):
-        """Move time on to ``tick`` and stop."""
+        """Move time on to ``tick`` and stop. A game that stands still for the time these ticks may
+        take is given up; one that only runs slowly, on a busy computer, is waited for. With
+        ``wait_s`` that is the whole time it gets."""
         now = self.tick()
         n = int(tick) - now
         if n < 0:
@@ -196,11 +198,14 @@ class PlannerGame(Game):
         speed = self.wake()
         budget = wait_s if wait_s is not None else max(30.0, n / 60.0 / max(speed, 0.01) * 3 + 30)
         self.lua(f"game.tick_paused = true game.ticks_to_run = {n} rcon.print('ok')")
-        began = time.monotonic()
-        while time.monotonic() - began < budget:
+        began = since = time.monotonic()
+        least = n
+        while time.monotonic() - since < budget:
             left = int((self.lua("rcon.print(game.ticks_to_run)").strip() or "0"))
             if left == 0:
                 return self.tick()
+            if left < least and wait_s is None:
+                least, since = left, time.monotonic()
             # not before it can be there at its speed; most games are slower than MAX_SPEED
             time.sleep(link.pause(began, min(1.0, max(0.002, left / 60.0 / max(speed, 0.01))),
                                   1.0))
