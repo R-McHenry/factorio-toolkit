@@ -1,0 +1,5 @@
+fkp 3 j_u5_5
+e j_u5_5/e0 fast-inserter 25,16 W
+e j_u5_5/e1 long-handed-inserter 24,18 N
+e j_u5_5/e2 inserter 27,20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-wall"},"comparator":"<","constant":140}'
+e j_u5_5/e3 inserter 29,16 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-wall"},"comparator":"<","constant":140}'

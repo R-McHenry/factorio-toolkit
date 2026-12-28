@@ -595,6 +595,12 @@ def _remove_run(game, call, *, ops, area, order, catalog) -> Changed:
     rows = _json(game.lua(code), call)
     gone, ordered, findings = [], [], []
     for row in rows:
+        if row.get("how") == "left":            # a vehicle: no cell, a place
+            findings.append(Finding(f"{call}-vehicle",
+                                    f"{math.floor(row['x'])},{math.floor(row['y'])}",
+                                    f"{row['n']} stands in the area and is left as it is",
+                                    step=call, warning=True))
+            continue
         cell = _cell_of_row(catalog, row)
         if cell is None:
             continue
@@ -607,7 +613,8 @@ def _remove_run(game, call, *, ops, area, order, catalog) -> Changed:
                                     f"{row['n']}: the game refused the order", step=call))
     return _finish(game, call, {"ops": ops, "area": area}, removed=gone, ordered=ordered,
                    findings=findings,
-                   lines=(f"{call}: {len(gone)} removed, {len(ordered)} ordered out",))
+                   lines=(f"{call}: {len(gone)} removed, {len(ordered)} ordered out",
+                          *(f.text() for f in findings if f.warning)))
 
 
 def _entity_ops(entities):

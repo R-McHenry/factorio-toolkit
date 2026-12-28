@@ -269,6 +269,13 @@ class RemoveTest(GameCase):
         self.assertIn("local FREE, ORDER = true, true", g.sent_of("remove")[-1])
         self.assertEqual((ch.call, ch.ordered, ch.removed), ("decon", (((0, 0), "wooden-chest"),), ()))
 
+    def test_X11_an_area_leaves_a_vehicle_and_says_so(self):
+        g = self.game(replies={"remove": removed(("wooden-chest", 0.5, 0.5, "ordered"),
+                                                 ("spidertron", 1.4, 1.2, "left"))})
+        ch = W.decon(g, area="0,0,3,3", catalog=CAT)
+        self.assertEqual(ch.ordered, (((0, 0), "wooden-chest"),))
+        self.assertEqual([(f.code, f.warning) for f in ch.findings], [("decon-vehicle", True)])
+
     def test_X11_decon_dropped_orders_out_exactly_what_remove_dropped_would_remove(self):
         g = self.game(free=True)
         REC.save(REC.Record((REC.Row((0, 0), "wooden-chest", "s/c", None, "stage1", 1),

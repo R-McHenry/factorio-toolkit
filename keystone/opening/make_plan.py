@@ -258,6 +258,10 @@ extra = ()
 if ARM:
     sys.path.insert(0, os.path.join(HERE, "arm")); import plan_arm
     extra, pieces = plan_arm.tracks(), []
+EAST = len(sys.argv) > 2 and sys.argv[2] == "east"    # the eastern iron, fairly: see east/east_plan.py
+if EAST:
+    sys.path.insert(0, os.path.join(HERE, "east")); import east_plan
+    extra, pieces, after = east_plan.tracks(), [], east_plan.AFTER
 out = ["# written by make_plan.py: the third opening, from the kickoff save `start`; ghosts and the kit's stock only",
        "from start",
        *refuel,
@@ -270,4 +274,6 @@ out += ["  )", "]", "end +" + (sys.argv[1] if len(sys.argv) > 1 else "85m")]
 if ARM:
     out = [l.replace("do research steel-processing logistics logistic-science-pack fast-inserter advanced-material-processing electric-energy-distribution-1 logistics-2",
                      "do research steel-processing gun-turret logistics logistic-science-pack fast-inserter logistics-2 electric-energy-distribution-1 advanced-material-processing") for l in out]
-open(os.path.join(HERE, "arm.plan" if ARM else "home.plan"), "w").write("\n".join(out) + "\n")
+if EAST:
+    out = east_plan.finish(out)
+open(os.path.join(HERE, "east/east.plan" if EAST else "arm.plan" if ARM else "home.plan"), "w").write("\n".join(out) + "\n")

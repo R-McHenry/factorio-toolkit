@@ -1,0 +1,144 @@
+# written by fulg_start_gen.py: Fulgora's half-size base from the first dropped pod; ghosts, robots, the spider and the hub.
+from start
+on probe repeat 30s when time >= 1s do game --file fulg_start_probe.lua
+[
+
+  game --file fulg_start_setup.lua
+  at +90s
+  game --file spider.lua deploy surface=fulgora x=0 y=0 radius=80 label=fspider
+  at +10s
+  game --file spider.lua empty unit=fspider radius=10
+  at +15s
+  game --file spider.lua go -40,-90 unit=fspider
+  when arrived fspider
+  game --file fulg_start_vault.lua
+  when research recycling
+  warn "RECYCLING STUDY (vault mined)"
+  game --file spider.lua go -346,113 unit=fspider
+  when arrived fspider
+  game --file fulg_start_clear.lua C
+  c: paste ../../.game/mod/fulg2_C.fkp @0,0 ghosts on fulgora
+  when stands roboport >= 1 on fulgora
+  warn "FIRST PORT"
+  when stands cargo-landing-pad >= 1 on fulgora
+  warn "PAD STANDS"
+  at +30s
+  game --file spider.lua go -342,104 unit=fspider
+  when arrived fspider
+  at +25s
+  game --file spider.lua go -338,94 unit=fspider
+  when arrived fspider
+  at +25s
+  game --file spider.lua go -333,85 unit=fspider
+  when arrived fspider
+  at +25s
+  game --file spider.lua go -329,75 unit=fspider
+  when arrived fspider
+  at +25s
+  game --file spider.lua go -325,66 unit=fspider
+  when arrived fspider
+  at +25s
+  game --file spider.lua go -333,85 unit=fspider
+  when arrived fspider
+  at +15s
+  game --file spider.lua go -346,113 unit=fspider
+  when arrived fspider
+  at +15s
+  when stands solar-panel >= 24 on fulgora
+  warn "FIRST POWER (the sun whole)"
+  carry logistic-robot 40 in @-346,105 on fulgora
+  at +30s
+  game --file spider.lua trash construction-robot unit=fspider
+  at +1m
+  game --file spider.lua trash cargo-landing-pad construction-robot fast-inserter lightning-rod logistic-robot medium-electric-pole roboport solar-panel storage-chest unit=fspider
+  request @-358,94 cargo-landing-pad construction-robot=320 logistic-robot=200 roboport=12 accumulator=238 big-electric-pole=26 fast-splitter=1 fast-transport-belt=3 lightning-rod=68 medium-electric-pole=28 requester-chest=1 substation=6 on fulgora
+  save pad
+  game --file fulg_start_clear.lua F
+  r0: paste ../../.game/mod/fulg2_F0.fkp @0,0 ghosts on fulgora
+  f: paste ../../.game/mod/fulg2_F.fkp @0,0 ghosts on fulgora
+  when stands requester-chest >= 1 on fulgora
+  request @-348,108 requester-chest construction-robot=270 on fulgora
+  (
+  [
+    when built f
+    warn "FRAME stands"
+    carry logistic-robot 160 in @-346,105 on fulgora
+    request @-358,94 cargo-landing-pad logistic-robot=250 roboport=2 assembling-machine-2=9 bulk-inserter=9 chemical-plant=3 concrete=740 fast-inserter=25 foundry=1 iron-gear-wheel=1480 lightning-rod=9 medium-electric-pole=32 passive-provider-chest=21 processing-unit=222 requester-chest=13 steel-plate=740 on fulgora
+    game --file fulg_start_clear.lua S
+    s1: paste ../../.game/mod/fulg2_S1.fkp @0,0 ghosts on fulgora
+    when stands assembling-machine-2 >= 8 on fulgora
+    at +2m
+    warn "STARTER WORKS stands"
+    carry logistic-robot 90 in @-355,101 on fulgora
+    carry logistic-robot 90 in @-351,101 on fulgora
+    carry logistic-robot 70 in @-341,101 on fulgora
+    request @-330,31 requester-chest processing-unit=30 steel-plate=100 iron-gear-wheel=200 concrete=100 on fulgora
+    request @-323,31 requester-chest processing-unit=30 steel-plate=100 iron-gear-wheel=200 concrete=100 on fulgora
+    at +1m
+
+    request @-358,94 cargo-landing-pad logistic-robot=250 roboport=2 assembling-machine-2=9 big-mining-drill=6 bulk-inserter=59 chemical-plant=3 concrete=740 fast-inserter=25 fast-splitter=30 fast-transport-belt=549 fast-underground-belt=126 foundry=1 iron-gear-wheel=1480 lightning-rod=31 medium-electric-pole=46 passive-provider-chest=21 processing-unit=222 requester-chest=13 steel-plate=740 transport-belt=479 on fulgora
+    game --file fulg_start_clear.lua M
+    m: paste ../../.game/mod/fulg2_M.fkp @0,0 ghosts on fulgora
+    when made iron-gear-wheel >= 100 on fulgora
+    warn "FIRST SCRAP SORTED"
+    save scrap
+    request @-315,46 requester-chest iron-gear-wheel=400 on fulgora
+    request @-323,39 requester-chest iron-plate=200 iron-gear-wheel=200 on fulgora
+    request @-358,94 cargo-landing-pad roboport=5 big-electric-pole=6 big-mining-drill=16 bulk-inserter=100 fast-splitter=60 fast-transport-belt=1177 fast-underground-belt=264 lightning-rod=122 medium-electric-pole=36 refined-concrete=750 substation=18 transport-belt=479 on fulgora
+    game --file fulg_start_clear.lua M2
+    m2: paste ../../.game/mod/fulg2_M2.fkp @0,0 ghosts on fulgora
+    request @-330,47 requester-chest iron-plate=200 iron-gear-wheel=200 on fulgora
+    request @-323,47 requester-chest iron-plate=40 battery=100 on fulgora
+    request @-330,55 requester-chest iron-plate=40 battery=100 on fulgora
+    request @-323,55 requester-chest iron-plate=40 battery=100 on fulgora
+  ]
+  [
+    when research holmium-processing
+    warn "HOLMIUM STUDY"
+    s2: paste ../../.game/mod/fulg2_S2.fkp @0,0 ghosts on fulgora
+    when built s2
+    request @-316,33 requester-chest holmium-ore=20 stone=20 on fulgora
+    request @-316,36 requester-chest ice=30 on fulgora
+    when research electromagnetic-plant
+    warn "PLANT STUDY (50 holmium plate)"
+    recipe @-330,36 assembling-machine-2 electromagnetic-plant on fulgora
+    request @-330,39 requester-chest holmium-plate=300 processing-unit=100 steel-plate=100 refined-concrete=100 on fulgora
+    when made electromagnetic-plant >= 1 on fulgora
+    warn "FIRST PLANT"
+    when have electromagnetic-plant >= 3 on fulgora
+    when stands recycler >= 72 on fulgora
+    request @-358,94 cargo-landing-pad roboport=8 storage-chest=20 accumulator=20 assembling-machine-2=11 big-electric-pole=23 big-mining-drill=16 bulk-inserter=50 chemical-plant=9 electric-furnace=1 fast-inserter=34 fast-splitter=33 fast-transport-belt=1496 fast-underground-belt=160 foundry=2 lightning-rod=215 long-handed-inserter=65 medium-electric-pole=72 offshore-pump=3 passive-provider-chest=13 pipe=212 pipe-to-ground=80 refined-concrete=750 rocket-silo=2 splitter=17 substation=18 underground-belt=424 on fulgora
+    game --file fulg_start_clear.lua R
+    r0e: paste ../../.game/mod/fulg2_R0.fkp @0,0 ghosts on fulgora
+    when stands electromagnetic-plant >= 3 on fulgora
+    r: paste ../../.game/mod/fulg2_R1.fkp @0,0 ghosts on fulgora
+    warn "THE REST is ghosted"
+    save rest
+    when free transport-belt >= 30 on fulgora
+    at +3m
+    when free transport-belt >= 30 on fulgora
+    warn "BELTS FOR THE REST: taps come down"
+    game --file fulg_start_take.lua starter
+    at +1m
+    r2: paste ../../.game/mod/fulg2_R.fkp @0,0 ghosts on fulgora
+    when research electromagnetic-science-pack
+    warn "PACK STUDY (first supercapacitor)"
+    k: paste ../../.game/mod/fulg2_K.fkp @0,0 ghosts on fulgora
+    when made electromagnetic-science-pack >= 1 on fulgora
+    warn "FIRST PACK"
+    when built r2 and built m2
+    warn "WHOLE BASE STANDS"
+    game --file fulg_start_take.lua heads
+    at +1m
+    request @-358,94 cargo-landing-pad roboport=3 storage-chest=20 accumulator=20 assembling-machine-2=11 big-electric-pole=18 big-mining-drill=6 chemical-plant=9 decider-combinator=4 electric-furnace=1 fast-inserter=34 fast-splitter=3 fast-transport-belt=870 fast-underground-belt=22 foundry=2 lightning-rod=115 long-handed-inserter=65 medium-electric-pole=50 offshore-pump=3 passive-provider-chest=13 pipe=212 pipe-to-ground=80 rocket-silo=2 small-electric-pole=3 splitter=17 underground-belt=424 on fulgora
+    g: paste ../../.game/mod/fulg2_G.fkp @0,0 ghosts on fulgora
+    when built g
+    warn "GATE STANDS"
+  ]
+  [
+    when flow electromagnetic-science-pack >= 0.5/s on fulgora
+    warn "THIRTY PACKS A MINUTE"
+  ]
+  )
+]
+end +3h

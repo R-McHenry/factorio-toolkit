@@ -1,0 +1,114 @@
+# Metal at home in foundries (phase two): ore and calcite to molten metal, molten metal cast to plates and steel. Recipe
+# iron-ore-melting / copper-ore-melting: 50 ore + 1 calcite -> 500 molten, x1.5 in a foundry = 93.75 molten a second from
+# 6.25 ore a second and 7.5 calcite a minute. Casting: an iron or copper plate takes 6.67 molten, a steel 20.
+# All ports on the west edge and never move; every row grows east (a larger number pasted at the same place).
+#   OreMelt<n, ore, recipe, fluid>: a segment is one foundry, 6 x 9.
+#       calcite in row 0, ore in row 1 (belts eastward, on to the next segment), molten out row 8 (pipe).
+#       A fast ore belt feeds 4 segments (25 a second), an express one 7. A foundry holds two crafts of calcite: no more.
+#   IronFoundry<m, p, s>: OreMelt<m> over Pairs<p> of iron plate casters over Pairs<s> of steel casters, joined by one molten pipe
+#       the router lays down the head. A plate caster takes 25 molten a second (3.75 plates), a steel caster 37.5 (1.875 steel). 4, 4, 2
+#       uses 350 of 375: 30 iron plates and 7.5 steel a second (1,800 and 450 a minute) from 25 ore. m, p, s grow separately;
+#       p to 4 (a fast belt), s to 8. Plates and steel leave west on rows 17 and 33.
+#   CopperFoundry<m, p, q>: the same with copper, two plate rows with an outlet each; 4, 4, 3 takes 350 of 375 and gives
+#       30 and 22.5 plates a second.
+module Melter<recipe> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/crafter.ent", entity=foundry, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-2, -2) (2, 2)
+  port out1: out @m.fluid3
+}
+
+module OreMeltSeg<ore, recipe, fluid> box (0, 0) (5, 8) {
+  b = Literal<file="ents/foundry_melt.ent"> @(0, 0)
+  f = Melter<recipe=$recipe> @(2, 5, rot 2)
+  port c_i: in calcite @(0, 0, w)
+  port c_o: out calcite @(5, 0, e)
+  port o_i: in $ore @(0, 1, w)
+  port o_o: out $ore @(5, 1, e)
+  port m_i: in $fluid @(5, 8, e)
+  port m_o: out $fluid @(0, 8, w)
+  net c: c_i -> c_o, f.feed
+  net o: o_i -> o_o, f.feed
+  net m: m_i, f.out1 -> m_o
+}
+
+module OreMelt<n = 1, ore = iron-ore, recipe = iron-ore-melting, fluid = molten-iron> box (0, 0) (6 * $n - 1, 8) {
+  row = Stack<cell=OreMeltSeg, ore=$ore, recipe=$recipe, fluid=$fluid, n=$n, along=o_o> @(0, 0)
+  port calcite: in calcite @(0, 0, w) rate=(0.125 * $n)/s
+  port ore: in $ore @(0, 1, w) rate=(6.25 * $n)/s
+  port out: out $fluid @(0, 8, w) rate=(93.75 * $n)/s
+  net c: calcite -> row[0].c_i
+  net o: ore -> row[0].o_i
+  net m: row[0].m_o -> out
+}
+
+
+module Press<recipe> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/crafter.ent", entity=foundry, recipe=$recipe> @(0, 0)
+  port take: out @cells box (-2, -2) (2, 2)
+  port in1: in @m.fluid1
+}
+
+# two casting foundries, one a side of the outlet, so both lanes of the belt are filled (a hand drops on the far lane only:
+# a single row of casters, as in vulcw_cast.fk, carries 15 a second, half a belt)
+module PairSeg<recipe, fluid, item, each> box (0, 0) (5, 14) {
+  b = Literal<file="ents/foundry_cast.ent"> @(0, 0)
+  n = Press<recipe=$recipe> @(2, 3, rot 2)
+  s = Press<recipe=$recipe> @(2, 11)
+  port a_i: in $fluid @(0, 0, w)
+  port a_o: out $fluid @(5, 0, e)
+  port c_i: in $fluid @(0, 14, w)
+  port c_o: out $fluid @(5, 14, e)
+  port o_i: in $item @(5, 7, e)
+  port o_o: out $item @(0, 7, w)
+  net a: a_i -> a_o, n.in1
+  net c: c_i -> c_o, s.in1
+  net o: o_i, n.take rate=($each)/s, s.take rate=($each)/s -> o_o
+}
+
+module Pairs<n = 1, recipe = casting-iron, fluid = molten-iron, item = iron-plate, each = 3.75> box (0, 0) (6 * $n - 1, 14) {
+  row = Stack<cell=PairSeg, recipe=$recipe, fluid=$fluid, item=$item, each=$each, n=$n, along=a_o> @(0, 0)
+  port north: in $fluid @(0, 0, w)
+  port south: in $fluid @(0, 14, w)
+  port out: out $item @(0, 7, w) rate=(2 * $each * $n)/s
+  net a: north -> row[0].a_i
+  net c: south -> row[0].c_i
+  net o: row[0].o_o -> out
+}
+
+module FoundryPole box (0, 0) (0, 0) {
+  b = Literal<file="ents/foundry_pole.ent"> @(0, 0)
+}
+
+module IronFoundry<m = 4, p = 4, s = 2> box (-3, 0) (47, 40) {
+  melt = OreMelt<n=$m> @(0, 0)
+  plates = Pairs<n=$p> @(0, 10)
+  steel = Pairs<n=$s, recipe=casting-steel, item=steel-plate, each=1.875> @(0, 26)
+  p1 = FoundryPole @(5, 9)
+  p2 = FoundryPole @(5, 25)
+  port calcite: in calcite @(-3, 0, w) rate=(0.125 * $m)/s
+  port ore: in iron-ore @(-3, 1, w) rate=(6.25 * $m)/s
+  port plate: out iron-plate @(-3, 17, w) rate=(7.5 * $p)/s
+  port steelout: out steel-plate @(-3, 33, w) rate=(3.75 * $s)/s
+  net c: calcite -> melt.calcite
+  net o: ore -> melt.ore
+  net pl: plates.out -> plate
+  net st: steel.out -> steelout
+  net mm: melt.out -> plates.north, plates.south, steel.north, steel.south
+}
+
+module CopperFoundry<m = 4, p = 4, q = 3> box (-3, 0) (47, 40) {
+  melt = OreMelt<n=$m, ore=copper-ore, recipe=copper-ore-melting, fluid=molten-copper> @(0, 0)
+  plates = Pairs<n=$p, recipe=casting-copper, fluid=molten-copper, item=copper-plate> @(0, 10)
+  more = Pairs<n=$q, recipe=casting-copper, fluid=molten-copper, item=copper-plate> @(0, 26)
+  p1 = FoundryPole @(5, 9)
+  p2 = FoundryPole @(5, 25)
+  port calcite: in calcite @(-3, 0, w) rate=(0.125 * $m)/s
+  port ore: in copper-ore @(-3, 1, w) rate=(6.25 * $m)/s
+  port plate: out copper-plate @(-3, 17, w) rate=(7.5 * $p)/s
+  port plate2: out copper-plate @(-3, 33, w) rate=(7.5 * $q)/s
+  net c: calcite -> melt.calcite
+  net o: ore -> melt.ore
+  net pl: plates.out -> plate
+  net p2l: more.out -> plate2
+  net mm: melt.out -> plates.north, plates.south, more.north, more.south
+}

@@ -14,3 +14,5 @@
 - `carry construction-robot N in @PORT` never completes (the request stays, the spider's robots idle beside it); `logistic-robot` works. Way round: filtered inserters from storage chests into the port (`bench/fulg_start_gen.py`).
 - A paste over a standing requester chest or landing pad clears its requests without a word; `request` on a chest that is still a ghost is lost when it is built. Ask after the paste, and after it stands.
 - `have`, `free`, `stands` without `on PLANET` read Nauvis.
+- **Mended: a spidertron that stood for good.** A `decon` of the cell it stood on marked the spidertron itself, and a marked one sleeps and takes no destination. By area `decon` and `remove` now leave cars and spidertrons and warn (`decon-vehicle`, X11). A spidertron ordered out by hand is freed by cancelling the mark.
+- `trash_not_requested` of the opening's bench chests turns false somewhere; smallest case being sought.

@@ -1,2 +1,0 @@
-crater-cliff,131,71,142,75
-crater-cliff,127,80,136,84

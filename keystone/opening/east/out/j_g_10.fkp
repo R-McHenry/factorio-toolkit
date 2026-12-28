@@ -1,0 +1,4 @@
+fkp 3 j_g_10
+e j_g_10/e0 inserter -9,30 W
+e j_g_10/e1 inserter -7,28 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pipe-to-ground"},"comparator":"<","constant":8}'
+e j_g_10/e2 requester-chest -10,30 request_filters='{"sections":[{"filters":[{"comparator":"=","count":25,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"pipe","quality":"normal"}],"index":1}]}' trash_not_requested=true

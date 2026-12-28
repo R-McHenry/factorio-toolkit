@@ -1,0 +1,26 @@
+# one pair of casting foundries (6 x 15) either side of the outlet belt, a lane each: molten in rows 0 and 14, product west on row 7
+pipe 0,0
+pipe 1,0
+pipe 2,0
+pipe 3,0
+pipe 4,0
+pipe 5,0
+fast-inserter 2,6 N
+fast-inserter 3,6 N
+fast-inserter 4,6 N
+fast-transport-belt 0,7 W
+fast-transport-belt 1,7 W
+fast-transport-belt 2,7 W
+fast-transport-belt 3,7 W
+fast-transport-belt 4,7 W
+fast-transport-belt 5,7 W
+fast-inserter 2,8 S
+fast-inserter 3,8 S
+fast-inserter 4,8 S
+medium-electric-pole 5,6
+pipe 0,14
+pipe 1,14
+pipe 2,14
+pipe 3,14
+pipe 4,14
+pipe 5,14

@@ -1,0 +1,6 @@
+fkp 3 lim_u3_lab
+inst lim_u3_lab literal origin 0,0 rot 0
+e lim_u3_lab/e1 long-handed-inserter 24,-6
+e lim_u3_lab/e2 fast-inserter 26,-6
+e lim_u3_lab/e3 inserter 27,-4 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lab"},"comparator":"<","constant":14}'
+e lim_u3_two/hp fast-inserter 25,-8 W

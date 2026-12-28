@@ -1,0 +1,450 @@
+fkp 3 sci2
+e s2/sciin_e34 splitter -16,-29 W
+e s2/sciin_e35 transport-belt -17,-29 W
+e s2/sciin_e36 transport-belt -18,-29 W
+e s2/sciin_e37 transport-belt -19,-29 W
+e s2/sciin_e38 transport-belt -20,-29 W
+e s2/sciin_e39 transport-belt -21,-29 W
+e s2/sciin_e40 transport-belt -22,-29 W
+e s2/sciin_e41 transport-belt -23,-29 W
+e s2/sciin_e42 transport-belt -24,-29 W
+e s2/sciin_e43 transport-belt -17,-28 S
+e s2/sciin_e44 transport-belt -17,-27 S
+e s2/sciin_e45 transport-belt -17,-26 S
+e s2/sciin_e46 transport-belt -17,-25 S
+e s2/sciin_e47 underground-belt -17,-24 S type=input
+e s2/sciin_e48 underground-belt -17,-22 S type=output
+e s2/sciin_e49 transport-belt -17,-21 S
+e s2/sciin_e50 transport-belt -17,-20 S
+e s2/sciin_e51 transport-belt -17,-19 S
+e s2/sciin_e52 transport-belt -17,-18 S
+e s2/sciin_e53 transport-belt -17,-17 S
+e s2/sciin_e54 transport-belt -17,-16 S
+e s2/sciin_e55 transport-belt -17,-15 W
+e s2/sciin_e56 transport-belt -18,-15 W
+e s2/sciin_e57 transport-belt -19,-15 W
+e s2/sciin_e58 transport-belt -20,-15 W
+e s2/sciin_e59 transport-belt -21,-15 W
+e s2/sciin_e60 splitter -18,-23 W
+e s2/sciin_e61 transport-belt -19,-23 W
+e s2/sciin_e62 transport-belt -20,-23 W
+e s2/sciin_e63 transport-belt -21,-23 W
+e s2/sciin_e64 transport-belt -19,-22 S
+e s2/sciin_e65 transport-belt -19,-21 S
+e s2/sciin_e66 transport-belt -19,-20 S
+e s2/sciin_e67 transport-belt -19,-19 S
+e s2/sciin_e68 transport-belt -19,-18 S
+e s2/sciin_e69 transport-belt -19,-17 S
+e s2/sciin_e70 underground-belt -19,-16 S type=input
+e s2/sciin_e71 underground-belt -19,-14 S type=output
+e s2/sciin_e72 transport-belt -19,-13 W
+e s2/sciin_e73 transport-belt -20,-13 W
+e s2/sciin_e74 transport-belt -21,-13 W
+e s2/sciin_e75 transport-belt -22,-13 W
+e s2/sciin_e76 transport-belt -23,-20
+e s2/sciin_e77 transport-belt -23,-19
+e s2/sciin_e78 transport-belt -23,-18
+e s2/sciin_e79 transport-belt -23,-17
+e s2/sciin_e80 transport-belt -23,-16
+e s2/sciin_e81 transport-belt -23,-15
+e s2/sciin_e82 transport-belt -23,-14
+e s2/sciin_e83 transport-belt -23,-13
+e s2/scigreen_e1 transport-belt -25,-29 W
+e s2/scigreen_e2 transport-belt -26,-29 W
+e s2/scigreen_e3 transport-belt -27,-29 W
+e s2/scigreen_e4 transport-belt -28,-29 W
+e s2/scigreen_e5 transport-belt -29,-29 W
+e s2/scigreen_e6 transport-belt -30,-29 W
+e s2/scigreen_e7 transport-belt -31,-29 W
+e s2/scigreen_e8 transport-belt -32,-29 W
+e s2/scigreen_e9 transport-belt -33,-29 W
+e s2/scigreen_e10 transport-belt -34,-29 W
+e s2/scigreen_e11 transport-belt -35,-29 W
+e s2/scigreen_e12 transport-belt -36,-29 W
+e s2/scigreen_e13 transport-belt -37,-29 W
+e s2/scigreen_e14 inserter -25,-28
+e s2/scigreen_e15 inserter -29,-28
+e s2/scigreen_e16 fast-inserter -33,-28
+e s2/scigreen_e17 inserter -37,-28
+e s2/scigreen_e18 assembling-machine-1 -21,-26 recipe=copper-cable
+e s2/scigreen_e19 assembling-machine-1 -25,-26 recipe=electronic-circuit
+e s2/scigreen_e20 assembling-machine-1 -29,-26 recipe=inserter
+e s2/scigreen_e21 assembling-machine-1 -33,-26 recipe=iron-gear-wheel
+e s2/scigreen_e22 assembling-machine-1 -37,-26 recipe=transport-belt
+e s2/scigreen_e23 fast-inserter -23,-26 E
+e s2/scigreen_e24 inserter -27,-26 E
+e s2/scigreen_e25 inserter -31,-26 W
+e s2/scigreen_e26 inserter -35,-26 E
+e s2/scigreen_e27 inserter -21,-24 S
+e s2/scigreen_e28 inserter -29,-24
+e s2/scigreen_e29 inserter -39,-26 E
+e s2/scigreen_e30 transport-belt -40,-26 S
+e s2/scigreen_e31 transport-belt -40,-25 S
+e s2/scigreen_e32 transport-belt -40,-24 S
+e s2/scigreen_e33 transport-belt -29,-23 W
+e s2/scigreen_e34 transport-belt -30,-23 W
+e s2/scigreen_e35 transport-belt -31,-23 W
+e s2/scigreen_e36 transport-belt -32,-23 W
+e s2/scigreen_e37 transport-belt -33,-23 W
+e s2/scigreen_e38 transport-belt -34,-23 W
+e s2/scigreen_e39 transport-belt -35,-23 W
+e s2/scigreen_e40 transport-belt -36,-23 W
+e s2/scigreen_e41 transport-belt -37,-23 W
+e s2/scigreen_e42 transport-belt -38,-23 W
+e s2/scigreen_e43 transport-belt -39,-23 W
+e s2/scigreen_e44 transport-belt -40,-23 W
+e s2/scigreen_e45 transport-belt -41,-23 W
+e s2/scigreen_e46 transport-belt -42,-23 W
+e s2/scigreen_e47 transport-belt -43,-23 W
+e s2/scigreen_e48 transport-belt -44,-23 W
+e s2/scigreen_e49 transport-belt -45,-23 W
+e s2/scigreen_e50 transport-belt -46,-23 W
+e s2/scigreen_e51 transport-belt -47,-23 W
+e s2/scigreen_e52 transport-belt -48,-23 W
+e s2/scigreen_e53 transport-belt -49,-23 W
+e s2/scigreen_e54 transport-belt -50,-23 W
+e s2/scigreen_e55 transport-belt -51,-23 W
+e s2/scigreen_e56 transport-belt -52,-23 W
+e s2/scigreen_e57 transport-belt -53,-23 W
+e s2/scigreen_e58 transport-belt -54,-23 W
+e s2/scigreen_e59 transport-belt -55,-23 W
+e s2/scigreen_e60 transport-belt -56,-23 W
+e s2/scigreen_e61 transport-belt -57,-23 W
+e s2/scigreen_e62 transport-belt -58,-23 W
+e s2/scigreen_e63 transport-belt -59,-23 W
+e s2/scigreen_e64 transport-belt -60,-23 W
+e s2/scigreen_e65 transport-belt -61,-23 W
+e s2/scigreen_e66 transport-belt -62,-23 W
+e s2/scigreen_e67 transport-belt -63,-23 W
+e s2/scigreen_e68 assembling-machine-1 -43,-26 recipe=logistic-science-pack
+e s2/scigreen_e69 inserter -43,-24 S
+e s2/scigreen_e70 inserter -43,-28 S
+e s2/scigreen_e71 assembling-machine-1 -47,-26 recipe=logistic-science-pack
+e s2/scigreen_e72 inserter -47,-24 S
+e s2/scigreen_e73 inserter -47,-28 S
+e s2/scigreen_e74 assembling-machine-1 -51,-26 recipe=logistic-science-pack
+e s2/scigreen_e75 inserter -51,-24 S
+e s2/scigreen_e76 inserter -51,-28 S
+e s2/scigreen_e77 assembling-machine-1 -55,-26 recipe=logistic-science-pack
+e s2/scigreen_e78 inserter -55,-24 S
+e s2/scigreen_e79 inserter -55,-28 S
+e s2/scigreen_e80 assembling-machine-1 -59,-26 recipe=logistic-science-pack
+e s2/scigreen_e81 inserter -59,-24 S
+e s2/scigreen_e82 inserter -59,-28 S
+e s2/scigreen_e83 assembling-machine-1 -63,-26 recipe=logistic-science-pack
+e s2/scigreen_e84 inserter -63,-24 S
+e s2/scigreen_e85 inserter -63,-28 S
+e s2/scigreen_e86 transport-belt -43,-29 W
+e s2/scigreen_e87 transport-belt -44,-29 W
+e s2/scigreen_e88 transport-belt -45,-29 W
+e s2/scigreen_e89 transport-belt -46,-29 W
+e s2/scigreen_e90 transport-belt -47,-29 W
+e s2/scigreen_e91 transport-belt -48,-29 W
+e s2/scigreen_e92 transport-belt -49,-29 W
+e s2/scigreen_e93 transport-belt -50,-29 W
+e s2/scigreen_e94 transport-belt -51,-29 W
+e s2/scigreen_e95 transport-belt -52,-29 W
+e s2/scigreen_e96 transport-belt -53,-29 W
+e s2/scigreen_e97 transport-belt -54,-29 W
+e s2/scigreen_e98 transport-belt -55,-29 W
+e s2/scigreen_e99 transport-belt -56,-29 W
+e s2/scigreen_e100 transport-belt -57,-29 W
+e s2/scigreen_e101 transport-belt -58,-29 W
+e s2/scigreen_e102 transport-belt -59,-29 W
+e s2/scigreen_e103 transport-belt -60,-29 W
+e s2/scigreen_e104 transport-belt -61,-29 W
+e s2/scigreen_e105 transport-belt -62,-29 W
+e s2/scigreen_e106 transport-belt -63,-29 W
+e s2/scigreen_e107 transport-belt -64,-29 W
+e s2/scigreen_e108 transport-belt -65,-29 S
+e s2/scigreen_e109 transport-belt -65,-28 S
+e s2/scigreen_e110 transport-belt -65,-27 S
+e s2/scigreen_e111 transport-belt -65,-26 S
+e s2/scigreen_e112 transport-belt -65,-25 S
+e s2/scigreen_e113 transport-belt -65,-24 S
+e s2/scigreen_e114 transport-belt -65,-23 S
+e s2/scigreen_e115 transport-belt -65,-22 S
+e s2/scigreen_e116 transport-belt -65,-21 S
+e s2/scigreen_e117 transport-belt -65,-20 S
+e s2/scigreen_e118 transport-belt -65,-19 S
+e s2/scigreen_e119 transport-belt -65,-18 S
+e s2/scigreen_e120 transport-belt -65,-17 S
+e s2/scigreen_e121 transport-belt -65,-16 S
+e s2/scigreen_e122 transport-belt -65,-15 S
+e s2/scigreen_e123 transport-belt -65,-14 S
+e s2/scigreen_e124 transport-belt -65,-13 S
+e s2/scigreen_e125 transport-belt -65,-12 S
+e s2/scigreen_e126 transport-belt -65,-11 S
+e s2/scigreen_e127 transport-belt -65,-10 S
+e s2/scigreen_e128 transport-belt -65,-9 S
+e s2/scigreen_e129 transport-belt -65,-8 S
+e s2/scigreen_e130 small-electric-pole -23,-27
+e s2/scigreen_e131 small-electric-pole -27,-27
+e s2/scigreen_e132 small-electric-pole -31,-27
+e s2/scigreen_e133 small-electric-pole -35,-27
+e s2/scigreen_e134 small-electric-pole -23,-25
+e s2/scigreen_e135 small-electric-pole -27,-25
+e s2/scigreen_e136 small-electric-pole -41,-27
+e s2/scigreen_e137 small-electric-pole -45,-26
+e s2/scigreen_e138 small-electric-pole -49,-26
+e s2/scigreen_e139 small-electric-pole -53,-26
+e s2/scigreen_e140 small-electric-pole -57,-26
+e s2/scigreen_e141 small-electric-pole -61,-26
+e s2/scigreen_e142 small-electric-pole -45,-22
+e s2/scired_e1 assembling-machine-1 -21,-18 recipe=iron-gear-wheel
+e s2/scired_e2 fast-inserter -21,-16 S
+e s2/scired_e3 inserter -21,-20 S
+e s2/scired_e4 transport-belt -21,-21 W
+e s2/scired_e5 transport-belt -22,-21 W
+e s2/scired_e6 transport-belt -23,-21 W
+e s2/scired_e7 transport-belt -24,-21 W
+e s2/scired_e8 transport-belt -25,-21 W
+e s2/scired_e9 transport-belt -26,-21 W
+e s2/scired_e10 transport-belt -27,-21 W
+e s2/scired_e11 transport-belt -28,-21 W
+e s2/scired_e12 transport-belt -29,-21 W
+e s2/scired_e13 transport-belt -30,-21 W
+e s2/scired_e14 transport-belt -31,-21 W
+e s2/scired_e15 transport-belt -32,-21 W
+e s2/scired_e16 transport-belt -33,-21 W
+e s2/scired_e17 transport-belt -34,-21 W
+e s2/scired_e18 transport-belt -35,-21 W
+e s2/scired_e19 transport-belt -36,-21 W
+e s2/scired_e20 transport-belt -37,-21 W
+e s2/scired_e21 transport-belt -38,-21 W
+e s2/scired_e22 transport-belt -39,-21 W
+e s2/scired_e23 transport-belt -40,-21 W
+e s2/scired_e24 transport-belt -41,-21 W
+e s2/scired_e25 transport-belt -42,-21 W
+e s2/scired_e26 assembling-machine-1 -26,-18 recipe=automation-science-pack
+e s2/scired_e27 inserter -26,-20
+e s2/scired_e28 inserter -26,-16
+e s2/scired_e29 assembling-machine-1 -30,-18 recipe=automation-science-pack
+e s2/scired_e30 inserter -30,-20
+e s2/scired_e31 inserter -30,-16
+e s2/scired_e32 assembling-machine-1 -34,-18 recipe=automation-science-pack
+e s2/scired_e33 inserter -34,-20
+e s2/scired_e34 inserter -34,-16
+e s2/scired_e35 assembling-machine-1 -38,-18 recipe=automation-science-pack
+e s2/scired_e36 inserter -38,-20
+e s2/scired_e37 inserter -38,-16
+e s2/scired_e38 assembling-machine-1 -42,-18 recipe=automation-science-pack
+e s2/scired_e39 inserter -42,-20
+e s2/scired_e40 inserter -42,-16
+e s2/scired_e41 transport-belt -26,-15 W
+e s2/scired_e42 transport-belt -27,-15 W
+e s2/scired_e43 transport-belt -28,-15 W
+e s2/scired_e44 transport-belt -29,-15 W
+e s2/scired_e45 transport-belt -30,-15 W
+e s2/scired_e46 transport-belt -31,-15 W
+e s2/scired_e47 transport-belt -32,-15 W
+e s2/scired_e48 transport-belt -33,-15 W
+e s2/scired_e49 transport-belt -34,-15 W
+e s2/scired_e50 transport-belt -35,-15 W
+e s2/scired_e51 transport-belt -36,-15 W
+e s2/scired_e52 transport-belt -37,-15 W
+e s2/scired_e53 transport-belt -38,-15 W
+e s2/scired_e54 transport-belt -39,-15 W
+e s2/scired_e55 transport-belt -40,-15 W
+e s2/scired_e56 transport-belt -41,-15 W
+e s2/scired_e57 transport-belt -42,-15 W
+e s2/scired_e58 transport-belt -43,-15 W
+e s2/scired_e59 transport-belt -44,-15 W
+e s2/scired_e60 transport-belt -45,-15 W
+e s2/scired_e61 transport-belt -46,-15 W
+e s2/scired_e62 transport-belt -47,-15 W
+e s2/scired_e63 transport-belt -48,-15 W
+e s2/scired_e64 transport-belt -49,-15 W
+e s2/scired_e65 transport-belt -50,-15 W
+e s2/scired_e66 transport-belt -51,-15 W
+e s2/scired_e67 transport-belt -52,-15 W
+e s2/scired_e68 transport-belt -53,-15 S
+e s2/scired_e69 transport-belt -53,-14 S
+e s2/scired_e70 transport-belt -53,-13 S
+e s2/scired_e71 transport-belt -53,-12 S
+e s2/scired_e72 transport-belt -53,-11 S
+e s2/scired_e73 transport-belt -53,-10 S
+e s2/scired_e74 transport-belt -53,-9 S
+e s2/scired_e75 transport-belt -53,-8 S
+e s2/scired_e76 small-electric-pole -22,-20
+e s2/scired_e77 small-electric-pole -22,-16
+e s2/scired_e78 small-electric-pole -28,-18
+e s2/scired_e79 small-electric-pole -32,-18
+e s2/scired_e80 small-electric-pole -36,-18
+e s2/scired_e81 small-electric-pole -40,-18
+e s2/scired_e82 small-electric-pole -40,-13
+e s2/scilabs_e1 transport-belt -21,-7 E
+e s2/scilabs_e2 transport-belt -22,-7 E
+e s2/scilabs_e3 transport-belt -23,-7 E
+e s2/scilabs_e4 transport-belt -24,-7 E
+e s2/scilabs_e5 transport-belt -25,-7 E
+e s2/scilabs_e6 transport-belt -26,-7 E
+e s2/scilabs_e7 transport-belt -27,-7 E
+e s2/scilabs_e8 transport-belt -28,-7 E
+e s2/scilabs_e9 transport-belt -29,-7 E
+e s2/scilabs_e10 transport-belt -30,-7 E
+e s2/scilabs_e11 transport-belt -31,-7 E
+e s2/scilabs_e12 transport-belt -32,-7 E
+e s2/scilabs_e13 transport-belt -33,-7 E
+e s2/scilabs_e14 transport-belt -34,-7 E
+e s2/scilabs_e15 transport-belt -35,-7 E
+e s2/scilabs_e16 transport-belt -36,-7 E
+e s2/scilabs_e17 transport-belt -37,-7 E
+e s2/scilabs_e18 transport-belt -38,-7 E
+e s2/scilabs_e19 transport-belt -39,-7 E
+e s2/scilabs_e20 transport-belt -40,-7 E
+e s2/scilabs_e21 transport-belt -41,-7 E
+e s2/scilabs_e22 transport-belt -42,-7 E
+e s2/scilabs_e23 transport-belt -43,-7 E
+e s2/scilabs_e24 transport-belt -44,-7 E
+e s2/scilabs_e25 transport-belt -45,-7 E
+e s2/scilabs_e26 transport-belt -46,-7 E
+e s2/scilabs_e27 transport-belt -47,-7 E
+e s2/scilabs_e28 transport-belt -48,-7 E
+e s2/scilabs_e29 transport-belt -49,-7 E
+e s2/scilabs_e30 transport-belt -50,-7 E
+e s2/scilabs_e31 transport-belt -51,-7 E
+e s2/scilabs_e32 transport-belt -52,-7 E
+e s2/scilabs_e33 transport-belt -53,-7 E
+e s2/scilabs_e34 transport-belt -54,-7 E
+e s2/scilabs_e35 transport-belt -55,-7 E
+e s2/scilabs_e36 transport-belt -56,-7 E
+e s2/scilabs_e37 transport-belt -57,-7 E
+e s2/scilabs_e38 transport-belt -58,-7 E
+e s2/scilabs_e39 transport-belt -59,-7 E
+e s2/scilabs_e40 transport-belt -60,-7 E
+e s2/scilabs_e41 transport-belt -61,-7 E
+e s2/scilabs_e42 transport-belt -62,-7 E
+e s2/scilabs_e43 transport-belt -63,-7 E
+e s2/scilabs_e44 transport-belt -64,-7 E
+e s2/scilabs_e45 transport-belt -65,-7 E
+e s2/scilabs_e46 lab -21,-10
+e s2/scilabs_e47 inserter -21,-8 S
+e s2/scilabs_e48 lab -21,-4
+e s2/scilabs_e49 inserter -21,-6
+e s2/scilabs_e50 lab -25,-10
+e s2/scilabs_e51 inserter -25,-8 S
+e s2/scilabs_e52 lab -25,-4
+e s2/scilabs_e53 inserter -25,-6
+e s2/scilabs_e54 lab -29,-10
+e s2/scilabs_e55 inserter -29,-8 S
+e s2/scilabs_e56 lab -29,-4
+e s2/scilabs_e57 inserter -29,-6
+e s2/scilabs_e58 lab -33,-10
+e s2/scilabs_e59 inserter -33,-8 S
+e s2/scilabs_e60 lab -33,-4
+e s2/scilabs_e61 inserter -33,-6
+e s2/scilabs_e62 lab -37,-10
+e s2/scilabs_e63 inserter -37,-8 S
+e s2/scilabs_e64 lab -37,-4
+e s2/scilabs_e65 inserter -37,-6
+e s2/scilabs_e66 lab -41,-10
+e s2/scilabs_e67 inserter -41,-8 S
+e s2/scilabs_e70 lab -45,-10
+e s2/scilabs_e71 inserter -45,-8 S
+e s2/scilabs_e74 lab -49,-10
+e s2/scilabs_e75 inserter -49,-8 S
+e s2/scilabs_e76 lab -49,-4
+e s2/scilabs_e77 inserter -49,-6
+e s2/scilabs_e78 small-electric-pole -23,-8
+e s2/scilabs_e79 small-electric-pole -27,-8
+e s2/scilabs_e80 small-electric-pole -31,-8
+e s2/scilabs_e81 small-electric-pole -35,-8
+e s2/scilabs_e82 small-electric-pole -39,-8
+e s2/scilabs_e83 small-electric-pole -43,-8
+e s2/scilabs_e84 small-electric-pole -47,-8
+e s2/scilabs_e85 small-electric-pole -23,-6
+e s2/scilabs_e86 small-electric-pole -27,-6
+e s2/scilabs_e87 small-electric-pole -31,-6
+e s2/scilabs_e88 small-electric-pole -35,-6
+e s2/scilabs_e89 small-electric-pole -39,-6
+e s2/scilabs_e90 small-electric-pole -43,-6
+e s2/scilabs_e91 small-electric-pole -47,-6
+e s2/r1 splitter 22,-28 N
+e s2/r2 underground-belt -1,-29 W type=input
+e s2/r3 underground-belt -3,-29 W type=output
+e s2/r4 underground-belt -7,-29 W type=input
+e s2/r5 underground-belt -9,-29 W type=output
+e s2/r6 transport-belt -15,-29 W
+e s2/r7 transport-belt -14,-29 W
+e s2/r8 transport-belt -13,-29 W
+e s2/r9 transport-belt -12,-29 W
+e s2/r10 transport-belt -11,-29 W
+e s2/r11 transport-belt -10,-29 W
+e s2/r12 transport-belt -6,-29 W
+e s2/r13 transport-belt -5,-29 W
+e s2/r14 transport-belt -4,-29 W
+e s2/r15 transport-belt 0,-29 W
+e s2/r16 transport-belt 1,-29 W
+e s2/r17 transport-belt 2,-29 W
+e s2/r18 transport-belt 3,-29 W
+e s2/r19 transport-belt 4,-29 W
+e s2/r20 transport-belt 5,-29 W
+e s2/r21 transport-belt 6,-29 W
+e s2/r22 transport-belt 7,-29 W
+e s2/r23 transport-belt 8,-29 W
+e s2/r24 transport-belt 9,-29 W
+e s2/r25 transport-belt 10,-29 W
+e s2/r26 transport-belt 11,-29 W
+e s2/r27 transport-belt 12,-29 W
+e s2/r28 transport-belt 13,-29 W
+e s2/r29 transport-belt 14,-29 W
+e s2/r30 transport-belt 15,-29 W
+e s2/r31 transport-belt 16,-29 W
+e s2/r32 transport-belt 17,-29 W
+e s2/r33 transport-belt 18,-29 W
+e s2/r34 transport-belt 19,-29 W
+e s2/r35 transport-belt 20,-29 W
+e s2/r36 transport-belt 21,-29 W
+e s2/r37 splitter -2,-22 N
+e s2/r38 underground-belt -7,-23 W type=input
+e s2/r39 underground-belt -9,-23 W type=output
+e s2/r40 transport-belt -17,-23 W
+e s2/r41 transport-belt -16,-23 W
+e s2/r42 transport-belt -15,-23 W
+e s2/r43 transport-belt -14,-23 W
+e s2/r44 transport-belt -13,-23 W
+e s2/r45 transport-belt -12,-23 W
+e s2/r46 transport-belt -11,-23 W
+e s2/r47 transport-belt -10,-23 W
+e s2/r48 transport-belt -6,-23 W
+e s2/r49 transport-belt -5,-23 W
+e s2/r50 transport-belt -4,-23 W
+e s2/r51 transport-belt -3,-23 W
+e s2/r52 small-electric-pole -18,-2
+e grid/e10 medium-electric-pole -20,-1
+w 0 copper s2/scigreen_e130 s2/scigreen_e134
+w 0 copper s2/scigreen_e131 s2/scigreen_e135
+w 0 copper s2/scilabs_e78 s2/scilabs_e85
+w 0 copper s2/scilabs_e79 s2/scilabs_e86
+w 0 copper s2/scilabs_e80 s2/scilabs_e87
+w 0 copper s2/scilabs_e81 s2/scilabs_e88
+w 0 copper s2/scilabs_e82 s2/scilabs_e89
+w 0 copper s2/scilabs_e83 s2/scilabs_e90
+w 0 copper s2/scilabs_e84 s2/scilabs_e91
+w 0 copper grid/e10 s2/r52
+w 0 copper s2/scigreen_e130 s2/scigreen_e131
+w 0 copper s2/scigreen_e131 s2/scigreen_e132
+w 0 copper s2/scigreen_e132 s2/scigreen_e133
+w 0 copper s2/scigreen_e137 s2/scigreen_e138
+w 0 copper s2/scigreen_e137 s2/scigreen_e142
+w 0 copper s2/scigreen_e138 s2/scigreen_e139
+w 0 copper s2/scigreen_e139 s2/scigreen_e140
+w 0 copper s2/scigreen_e140 s2/scigreen_e141
+w 0 copper s2/scilabs_e78 s2/scilabs_e79
+w 0 copper s2/scilabs_e79 s2/scilabs_e80
+w 0 copper s2/scilabs_e80 s2/scilabs_e81
+w 0 copper s2/scilabs_e81 s2/scilabs_e82
+w 0 copper s2/scilabs_e82 s2/scilabs_e83
+w 0 copper s2/scilabs_e83 s2/scilabs_e84
+w 0 copper s2/scired_e76 s2/scired_e77
+w 0 copper s2/scired_e78 s2/scired_e79
+w 0 copper s2/scired_e79 s2/scired_e80
+w 0 copper s2/scired_e80 s2/scired_e81
+w 0 copper s2/scigreen_e136 s2/scigreen_e137
+w 0 copper s2/scired_e81 s2/scired_e82
+w 0 copper s2/scigreen_e134 s2/scired_e76
+w 0 copper s2/scilabs_e82 s2/scired_e82
+w 0 copper grid/e10 s2/scilabs_e85
+w 0 copper s2/scigreen_e133 s2/scigreen_e136
+w 0 copper s2/scired_e76 s2/scired_e78

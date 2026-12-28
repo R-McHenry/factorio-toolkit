@@ -1,0 +1,6 @@
+fkp 3 j_u1_1
+e j_u1_1/e0 fast-inserter 25,0 W
+e j_u1_1/e1 long-handed-inserter 24,2 N
+e j_u1_1/e2 inserter 27,4 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"piercing-rounds-magazine"},"comparator":"<","constant":72}'
+e j_u1_1/e3 fast-inserter 26,2 N
+e j_u1_1/e4 requester-chest 24,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"iron-plate","quality":"normal"}],"index":1}]}' trash_not_requested=true

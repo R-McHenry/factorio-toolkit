@@ -1,0 +1,6 @@
+-- written by fulg_start_gen.py: a decon planner over exactly these: the starter works (ARGS starter) or the two plain belts at the sorter's heads (ARGS heads)
+local P = {starter = {{"bulk-inserter",-404.5,48.5},{"passive-provider-chest",-405.5,48.5},{"fast-inserter",-404.5,50.5},{"passive-provider-chest",-405.5,50.5},{"fast-inserter",-404.5,52.5},{"passive-provider-chest",-405.5,52.5},{"fast-inserter",-404.5,57.5},{"passive-provider-chest",-405.5,57.5},{"bulk-inserter",-404.5,64.5},{"passive-provider-chest",-405.5,64.5},{"bulk-inserter",-404.5,66.5},{"passive-provider-chest",-405.5,66.5},{"fast-inserter",-404.5,69.5},{"passive-provider-chest",-405.5,69.5},{"fast-inserter",-404.5,71.5},{"passive-provider-chest",-405.5,71.5},{"bulk-inserter",-403.5,47.5},{"passive-provider-chest",-403.5,46.5},{"medium-electric-pole",-405.5,49.5},{"medium-electric-pole",-405.5,54.5},{"medium-electric-pole",-405.5,61.5},{"medium-electric-pole",-405.5,68.5},{"roboport",-413,65}}, heads = {{"fast-transport-belt",-386.5,12.5},{"fast-transport-belt",-350.5,12.5}}}
+local s, F, n = game.planets.fulgora.surface, game.forces.player, 0
+for _, q in pairs(P[ARGS.words[1]]) do local e = s.find_entities_filtered{name = q[1], position = {q[2], q[3]}, radius = 0.4}[1]
+  if e and e.order_deconstruction(F) then n = n + 1 end end
+rcon.print("ordered out: " .. n .. " of " .. #P[ARGS.words[1]])

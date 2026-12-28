@@ -1,0 +1,4 @@
+fkp 3 j_g_11
+e j_g_11/e0 inserter -9,30 W
+e j_g_11/e1 inserter -7,28 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-gear-wheel"},"comparator":"<","constant":120}'
+e j_g_11/e2 requester-chest -10,30 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}' trash_not_requested=true

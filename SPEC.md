@@ -812,7 +812,7 @@ commands on the live game (K17).
   end is a cell and the entity on it (`wire @X,Y NAME @X,Y NAME red`), with its connector
   after a dot where it has several (`decider-combinator.out`). A word that is no area
   (`X0,Y0,X1,Y1`) where the action takes one is refused the same way, and so is a word after
-  the area of a `remove` or a `decon`: they take all that stands there. The cell of a layout
+  the area of a `remove` or a `decon`: they take all that stands there (X11). The cell of a layout
   comes right after its file (`paste FILE @X,Y ghosts`, `remove --dropped FILE @X,Y`); a cell
   written without its `@` or later in the line, or a word the action does not know, is refused.
 - **K30.** Where an action takes a direction it reads `N`, `E`, `S`, `W` as a layout writes
@@ -1531,7 +1531,8 @@ poles, roboports and beacons.
 - **X11.** Removal is a call: by area, by a list of entities, by a comparison's "not in the
   layout" list, or everything the record has that the layout dropped (`--dropped LAYOUT`).
   `remove` takes the pieces away at once; `decon` orders them out, for the game's robots to
-  carry to storage. An entity the layout replaces in place by another of its fast-replace
+  carry to storage. By area either leaves a car or a spidertron that stands there and says so in
+  a warning: ordered out it would stand still for good. An entity the layout replaces in place by another of its fast-replace
   group (an upgrade) is not dropped: the paste swaps it. A paste removes nothing for being
   absent from the layout.
 - **X12.** One entity is pasted by name at a cell, `paste NAME @X,Y [DIR] [force]`, for what a

@@ -1,0 +1,5 @@
+fkp 3 j_u3_2
+e j_u3_2/e0 fast-inserter 25,-8 W
+e j_u3_2/e1 long-handed-inserter 24,-6 N
+e j_u3_2/e2 inserter 27,-4 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"piercing-rounds-magazine"},"comparator":"<","constant":60}'
+e j_u3_2/e3 fast-inserter 26,-6 N
