@@ -1,5 +1,4 @@
 fkp 3 mend
-e m/sa splitter 5,47 E output_priority=left
 e m/sb splitter 1,50 E output_priority=left
 e m/f0 transport-belt 7,52 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":1300}'
 e m/f2 transport-belt 27,54 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":1300}'

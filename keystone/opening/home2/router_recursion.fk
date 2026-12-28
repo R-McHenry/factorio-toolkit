@@ -1,0 +1,198 @@
+# Home's second half: the oil block extended and the works, on home's supplies. Written by gen.py; change it there.
+import Pumpjack, Refinery, ChemPlant, Assembler, Chest, Requester from "machines.fk"
+import OffshorePump from "power.fk"
+
+# a splitter into a home belt; the branch leaves by the module's one port
+module TapFe box (22, 3) (23, 4) {
+  l = Literal<file="tap_fe.ent"> @(0, 0)
+  port out: out iron-plate @(23, 3, n)
+}
+module TapCu box (10, -45) (11, -44) {
+  l = Literal<file="../oil/tap_cu.ent"> @(0, 0)
+  port out: out copper-plate @(11, -45, e)
+}
+module TapCo box (48, 35) (49, 36) {
+  l = Literal<file="../oil/tap_co.ent"> @(0, 0)
+  port out: out coal @(49, 35, n)
+}
+
+# a chest of home's, saying what a hand takes from it
+module Source<entity, item> box (0, 0) (0, 0) {
+  m = Literal<file="one.ent", entity=$entity> @(0, 0)
+  port take: out $item @cells (0, 0)
+}
+# the north iron trunk ends in a steel column the home play cuts off at (17,52): from there it goes on to the works
+module TapFe2 box (17, 51) (17, 51) {
+  l = Literal<file="tap_fe2.ent"> @(0, 0)
+  port out: out iron-plate @(17, 51, e)
+}
+module TapFe3 box (22, -13) (23, -12) {
+  l = Literal<file="tap_fe3.ent"> @(0, 0)
+  port out: out iron-plate @(23, -13, n)
+}
+box (-20, -52) (136, 115)
+
+k0 = Pumpjack @(6, -10, rot 2)
+k1 = Pumpjack @(11, -10, rot 2)
+k2 = Pumpjack @(16, -10, rot 2)
+r1 = Refinery<recipe=advanced-oil-processing> @(72, -16)
+r2 = Refinery<recipe=advanced-oil-processing> @(80, -16)
+pl = ChemPlant<recipe=plastic-bar> @(88, -16)
+su = ChemPlant<recipe=sulfur> @(94, -16)
+tfe = TapFe @(0, 0)
+tfe2 = TapFe2 @(0, 0)
+tfe3 = TapFe3 @(0, 0)
+tcu = TapCu @(0, 0)
+tco = TapCo @(0, 0)
+pump = OffshorePump @(-11, -49, rot 3)
+cg1 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(72, -4)
+cg2 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(77, -4)
+cg3 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(92, -4)
+cr = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(87, -4)
+g1 = Assembler<entity=assembling-machine-1, recipe=electronic-circuit> @(82, -4)
+a1 = Assembler<entity=assembling-machine-1, recipe=advanced-circuit> @(70, 6)
+a2 = Assembler<entity=assembling-machine-1, recipe=advanced-circuit> @(75, 6)
+a3 = Assembler<entity=assembling-machine-1, recipe=advanced-circuit> @(80, 6)
+a4 = Assembler<entity=assembling-machine-1, recipe=advanced-circuit> @(85, 6)
+a5 = Assembler<entity=assembling-machine-1, recipe=advanced-circuit> @(90, 6)
+a6 = Assembler<entity=assembling-machine-1, recipe=advanced-circuit> @(95, 6)
+newport = Literal<file="port.ent"> @(0, 0)
+hc = ChemPlant<recipe=heavy-oil-cracking> @(66, 20)
+lc1 = ChemPlant<recipe=light-oil-cracking> @(86, 20)
+lc2 = ChemPlant<recipe=light-oil-cracking> @(96, 20)
+lub = ChemPlant<recipe=lubricant> @(106, 20)
+acid = ChemPlant<recipe=sulfuric-acid> @(116, 20)
+bat = ChemPlant<recipe=battery> @(126, 20)
+exp = ChemPlant<recipe=explosives> @(66, 29)
+electric_engine_unit_0 = WetAssembler<recipe=electric-engine-unit> @(76, 29)
+electric_engine_unit_1 = WetAssembler<recipe=electric-engine-unit> @(86, 29)
+roboport = Assembler<entity=assembling-machine-1, recipe=roboport> @(96, 29)
+iron_gear_wheel_0 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(106, 29)
+iron_gear_wheel_1 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(116, 29)
+iron_gear_wheel_2 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(126, 29)
+copper_cable_0 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(66, 38)
+copper_cable_1 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(76, 38)
+copper_cable_2 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(86, 38)
+electronic_circuit_0 = Assembler<entity=assembling-machine-1, recipe=electronic-circuit> @(96, 38)
+electronic_circuit_1 = Assembler<entity=assembling-machine-1, recipe=electronic-circuit> @(106, 38)
+iron_stick = Assembler<entity=assembling-machine-1, recipe=iron-stick> @(116, 38)
+pipe_0 = Assembler<entity=assembling-machine-1, recipe=pipe> @(126, 38)
+pipe_1 = Assembler<entity=assembling-machine-1, recipe=pipe> @(66, 47)
+pipe_2 = Assembler<entity=assembling-machine-1, recipe=pipe> @(76, 47)
+engine_unit_0 = Assembler<entity=assembling-machine-1, recipe=engine-unit> @(86, 47)
+engine_unit_1 = Assembler<entity=assembling-machine-1, recipe=engine-unit> @(96, 47)
+flying_robot_frame_0 = Assembler<entity=assembling-machine-2, recipe=flying-robot-frame> @(106, 47)
+flying_robot_frame_1 = Assembler<entity=assembling-machine-2, recipe=flying-robot-frame> @(116, 47)
+flying_robot_frame_2 = Assembler<entity=assembling-machine-2, recipe=flying-robot-frame> @(126, 47)
+construction_robot = Assembler<entity=assembling-machine-1, recipe=construction-robot> @(106, 56)
+gun_turret = Assembler<entity=assembling-machine-1, recipe=gun-turret> @(116, 56)
+rocket_0 = Assembler<entity=assembling-machine-1, recipe=rocket> @(126, 56)
+rocket_1 = Assembler<entity=assembling-machine-1, recipe=rocket> @(106, 65)
+transport_belt = Assembler<entity=assembling-machine-1, recipe=transport-belt> @(116, 65)
+fast_transport_belt = Assembler<entity=assembling-machine-1, recipe=fast-transport-belt> @(126, 65)
+underground_belt = Assembler<entity=assembling-machine-1, recipe=underground-belt> @(96, 74)
+fast_underground_belt = Assembler<entity=assembling-machine-1, recipe=fast-underground-belt> @(106, 74)
+splitter = Assembler<entity=assembling-machine-1, recipe=splitter> @(116, 74)
+fast_splitter = Assembler<entity=assembling-machine-1, recipe=fast-splitter> @(126, 74)
+inserter = Assembler<entity=assembling-machine-1, recipe=inserter> @(66, 83)
+burner_inserter = Assembler<entity=assembling-machine-1, recipe=burner-inserter> @(76, 83)
+fast_inserter = Assembler<entity=assembling-machine-1, recipe=fast-inserter> @(86, 83)
+electric_mining_drill = Assembler<entity=assembling-machine-1, recipe=electric-mining-drill> @(96, 83)
+steel_furnace = Assembler<entity=assembling-machine-1, recipe=steel-furnace> @(106, 83)
+stone_furnace = Assembler<entity=assembling-machine-1, recipe=stone-furnace> @(116, 83)
+firearm_magazine_0 = Assembler<entity=assembling-machine-1, recipe=firearm-magazine> @(126, 83)
+firearm_magazine_1 = Assembler<entity=assembling-machine-1, recipe=firearm-magazine> @(66, 92)
+boiler = Assembler<entity=assembling-machine-1, recipe=boiler> @(76, 92)
+steam_engine = Assembler<entity=assembling-machine-1, recipe=steam-engine> @(86, 92)
+medium_electric_pole = Assembler<entity=assembling-machine-1, recipe=medium-electric-pole> @(96, 92)
+pipe_to_ground = Assembler<entity=assembling-machine-1, recipe=pipe-to-ground> @(106, 92)
+offshore_pump = Assembler<entity=assembling-machine-1, recipe=offshore-pump> @(116, 92)
+iron_chest = Assembler<entity=assembling-machine-1, recipe=iron-chest> @(126, 92)
+box0 = Chest<entity=passive-provider-chest> @(66, 56)
+box1 = Chest<entity=passive-provider-chest> @(76, 56)
+box2 = Chest<entity=passive-provider-chest> @(86, 56)
+box3 = Chest<entity=passive-provider-chest> @(96, 56)
+box4 = Chest<entity=passive-provider-chest> @(66, 65)
+box5 = Chest<entity=passive-provider-chest> @(86, 65)
+box6 = Chest<entity=passive-provider-chest> @(96, 65)
+box7 = Chest<entity=passive-provider-chest> @(66, 74)
+box8 = Chest<entity=passive-provider-chest> @(76, 74)
+sk0 = Source<entity=storage-chest, item=iron-plate> @(1, 44)
+sk1 = Source<entity=storage-chest, item=iron-plate> @(1, 45)
+sk2 = Source<entity=storage-chest, item=iron-plate> @(5, 44)
+sk3 = Source<entity=storage-chest, item=iron-plate> @(5, 45)
+sk4 = Source<entity=storage-chest, item=iron-plate> @(18, -21)
+sk5 = Source<entity=storage-chest, item=iron-plate> @(19, -21)
+sk6 = Source<entity=storage-chest, item=iron-plate> @(19, -17)
+st0 = Requester<item=steel-plate, count=200> @(86, 74)
+br = Source<entity=storage-chest, item=stone-brick> @(57, 10)
+stn = Source<entity=passive-provider-chest, item=stone> @(57, -11)
+gd0 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(66, 101)
+gd1 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(76, 101)
+cbd = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(86, 101)
+ecd = Assembler<entity=assembling-machine-1, recipe=electronic-circuit> @(96, 101)
+
+module WetAssembler<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="wet.ent", recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+  port wet: in @m.fluid1
+}
+
+net crude: k0.out, k1.out, k2.out -> r1.in2, r2.in2
+net gas: r1.out3, r2.out3, lc1.out1, lc2.out1 -> pl.in1, su.in2
+net light: r1.out2, r2.out2, hc.out1 -> lc1.in2, lc2.in2
+net heavy: r1.out1, r2.out1 -> hc.in2, lub.in1
+net wa: pump.out -> su.in1, r1.in1, r2.in1, hc.in1, lc1.in1, lc2.in1, acid.in1, exp.in1
+net lube: lub.out1 -> electric_engine_unit_0.wet, electric_engine_unit_1.wet
+net acidnet: acid.out1 -> bat.in1
+net co: tco.out rate=1/s -> pl.feed, exp.feed
+net cu: tcu.out rate=8/s -> cg1.feed, cg2.feed, cg3.feed, cr.feed, copper_cable_0.feed, copper_cable_1.feed, copper_cable_2.feed, gun_turret.feed, cbd.feed, bat.feed
+net kg: cg1.take rate=1/s, cg2.take rate=1/s, cg3.take rate=1/s -> g1.feed
+net kr: cr.take -> a1.feed, a2.feed, a3.feed, a4.feed, a5.feed, a6.feed
+net gcb: g1.take -> a1.feed, a2.feed, a3.feed, a4.feed, a5.feed, a6.feed
+net pa: pl.take -> a1.feed, a2.feed, a3.feed, a4.feed, a5.feed, a6.feed
+net ir1: tfe.out rate=1.2/s -> g1.feed
+net dg: gd0.take, gd1.take -> electric_mining_drill.feed, splitter.feed, gun_turret.feed
+net dk: cbd.take -> ecd.feed
+net dc: ecd.take -> electric_mining_drill.feed, splitter.feed
+net n_advanced_circuit: a1.take, a2.take, a3.take, a4.take, a5.take, a6.take -> roboport.feed
+net n_battery: bat.take -> flying_robot_frame_0.feed, flying_robot_frame_1.feed, flying_robot_frame_2.feed
+net n_boiler: boiler.take -> box4.fill
+net n_burner_inserter: burner_inserter.take -> box2.fill
+net n_construction_robot: construction_robot.take -> box8.fill
+net n_copper_cable: copper_cable_0.take, copper_cable_1.take, copper_cable_2.take -> electronic_circuit_0.feed, electronic_circuit_1.feed, medium_electric_pole.feed
+net n_electric_engine_unit: electric_engine_unit_0.take, electric_engine_unit_1.take -> flying_robot_frame_0.feed, flying_robot_frame_1.feed, flying_robot_frame_2.feed
+net n_electric_mining_drill: electric_mining_drill.take -> box3.fill
+net n_electronic_circuit: electronic_circuit_0.take, electronic_circuit_1.take -> electric_engine_unit_0.feed, electric_engine_unit_1.feed, flying_robot_frame_0.feed, flying_robot_frame_1.feed, flying_robot_frame_2.feed, construction_robot.feed, fast_splitter.feed, inserter.feed, fast_inserter.feed
+net n_engine_unit: engine_unit_0.take, engine_unit_1.take -> electric_engine_unit_0.feed, electric_engine_unit_1.feed
+net n_explosives: exp.take -> rocket_0.feed, rocket_1.feed
+net n_fast_inserter: fast_inserter.take -> box2.fill
+net n_fast_splitter: fast_splitter.take -> box1.fill
+net n_fast_transport_belt: fast_transport_belt.take -> box1.fill
+net n_fast_underground_belt: fast_underground_belt.take -> box1.fill
+net n_firearm_magazine: firearm_magazine_0.take, firearm_magazine_1.take -> box7.fill
+net n_flying_robot_frame: flying_robot_frame_0.take, flying_robot_frame_1.take, flying_robot_frame_2.take -> construction_robot.feed
+net n_gun_turret: gun_turret.take -> box6.fill
+net n_inserter: inserter.take -> fast_inserter.feed, box2.fill
+net n_iron_chest: iron_chest.take -> box8.fill
+net n_iron_gear_wheel: iron_gear_wheel_0.take, iron_gear_wheel_1.take, iron_gear_wheel_2.take -> roboport.feed, engine_unit_0.feed, engine_unit_1.feed, transport_belt.feed, fast_transport_belt.feed, fast_underground_belt.feed, fast_splitter.feed, inserter.feed, burner_inserter.feed, steam_engine.feed, offshore_pump.feed
+net ir2: sk4.take rate=2/s, sk5.take rate=2/s, sk6.take rate=2/s, tfe3.out rate=5/s -> iron_gear_wheel_0.feed, iron_gear_wheel_1.feed, iron_gear_wheel_2.feed, gd0.feed, gd1.feed
+net n_iron_plate: sk0.take rate=2/s, sk1.take rate=2/s, sk2.take rate=2/s, sk3.take rate=2/s, tfe2.out rate=8/s -> electronic_circuit_0.feed, electronic_circuit_1.feed, iron_stick.feed, pipe_0.feed, pipe_1.feed, pipe_2.feed, gun_turret.feed, rocket_0.feed, rocket_1.feed, transport_belt.feed, underground_belt.feed, splitter.feed, inserter.feed, burner_inserter.feed, fast_inserter.feed, electric_mining_drill.feed, firearm_magazine_0.feed, firearm_magazine_1.feed, steam_engine.feed, pipe_to_ground.feed, iron_chest.feed, ecd.feed, acid.feed, bat.feed
+net n_iron_stick: iron_stick.take -> medium_electric_pole.feed
+net n_medium_electric_pole: medium_electric_pole.take -> box4.fill
+net n_offshore_pump: offshore_pump.take -> box5.fill
+net n_pipe: pipe_0.take, pipe_1.take, pipe_2.take -> engine_unit_0.feed, engine_unit_1.feed, boiler.feed, steam_engine.feed, pipe_to_ground.feed, offshore_pump.feed, box5.fill
+net n_pipe_to_ground: pipe_to_ground.take -> box5.fill
+net n_roboport: roboport.take -> box3.fill
+net n_rocket: rocket_0.take, rocket_1.take -> box6.fill
+net n_splitter: splitter.take -> fast_splitter.feed, box0.fill
+net n_steam_engine: steam_engine.take -> box4.fill
+net n_steel_furnace: steel_furnace.take -> box3.fill
+net n_steel_plate: st0.take rate=1/s -> roboport.feed, engine_unit_0.feed, engine_unit_1.feed, flying_robot_frame_0.feed, flying_robot_frame_1.feed, flying_robot_frame_2.feed, steel_furnace.feed, medium_electric_pole.feed
+net n_stone: stn.take rate=0.5/s -> stone_furnace.feed
+net n_stone_brick: br.take rate=0.5/s -> steel_furnace.feed
+net n_stone_furnace: stone_furnace.take -> boiler.feed
+net n_sulfur: su.take -> acid.feed, exp.feed
+net n_transport_belt: transport_belt.take -> fast_transport_belt.feed, underground_belt.feed, splitter.feed, box0.fill
+net n_underground_belt: underground_belt.take -> fast_underground_belt.feed, box0.fill

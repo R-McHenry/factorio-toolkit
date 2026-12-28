@@ -9,19 +9,19 @@ from fk.facts.catalog import Catalog
 CAT = Catalog.load()
 
 # ---- the works: good -> machines of it
-BENCH = {"iron-gear-wheel": 3, "copper-cable": 3, "electronic-circuit": 2, "iron-stick": 1, "pipe": 1, "engine-unit": 2,
+BENCH = {"iron-gear-wheel": 3, "copper-cable": 3, "electronic-circuit": 2, "iron-stick": 1, "pipe": 2, "engine-unit": 2,
          "electric-engine-unit": 2, "flying-robot-frame": 3, "construction-robot": 1, "roboport": 1, "gun-turret": 1, "rocket": 2,
          "transport-belt": 1, "fast-transport-belt": 1, "underground-belt": 1, "fast-underground-belt": 1, "splitter": 1, "fast-splitter": 1,
          "inserter": 1, "burner-inserter": 1, "fast-inserter": 1, "electric-mining-drill": 1, "steel-furnace": 1, "stone-furnace": 1,
-         "boiler": 1, "steam-engine": 1, "medium-electric-pole": 1, "pipe-to-ground": 1, "offshore-pump": 1, "iron-chest": 1}
+         "firearm-magazine": 2, "boiler": 1, "steam-engine": 1, "medium-electric-pole": 1, "pipe-to-ground": 1, "offshore-pump": 1, "iron-chest": 1}
 MACHINE = {"electric-engine-unit": "assembling-machine-2", "flying-robot-frame": "assembling-machine-2"}
 # goods that lie in chests for the bill (limit: the bill's number), three or four to a chest
 CHESTS = [["transport-belt", "underground-belt", "splitter"], ["fast-transport-belt", "fast-underground-belt", "fast-splitter"],
           ["inserter", "burner-inserter", "fast-inserter"], ["electric-mining-drill", "steel-furnace", "roboport"],
           ["boiler", "steam-engine", "medium-electric-pole"], ["pipe", "pipe-to-ground", "offshore-pump"],
-          ["gun-turret", "rocket"], ["construction-robot", "iron-chest"]]
+          ["gun-turret", "rocket"], ["firearm-magazine"], ["construction-robot", "iron-chest"]]
 BILL = {"transport-belt": 591, "fast-transport-belt": 307, "rocket": 300, "electric-mining-drill": 120, "medium-electric-pole": 102,
-        "construction-robot": 100, "gun-turret": 100, "steam-engine": 86, "fast-inserter": 62, "inserter": 48, "steel-furnace": 48,
+        "construction-robot": 100, "gun-turret": 148, "firearm-magazine": 960, "steam-engine": 86, "fast-inserter": 62, "inserter": 48, "steel-furnace": 48,
         "boiler": 43, "burner-inserter": 43, "pipe": 37, "iron-chest": 14, "underground-belt": 10, "roboport": 10, "pipe-to-ground": 8,
         "splitter": 6, "fast-splitter": 5, "offshore-pump": 3, "fast-underground-belt": 2}
 CHEMS = [("hc", "heavy-oil-cracking"), ("lc1", "light-oil-cracking"), ("lc2", "light-oil-cracking"), ("lub", "lubricant"),

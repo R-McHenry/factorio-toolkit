@@ -1,0 +1,129 @@
+61 done 4/23 | missing boiler 0/43; burner-inserter 0/43; construction-robot 0/100; electric-mining-drill 6/120; fast-inserter 0/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; firearm-magazine 0/960; gun-turret 0/148; iron-chest 1/14; medium-electric-pole 0/102; pipe-to-ground 0/8; roboport 0/10; rocket 0/300; splitter 0/6; steam-engine 0/86; steel-furnace 0/48; transport-belt 448/591; underground-belt 6/10
+62 done 4/23 | missing boiler 0/43; burner-inserter 0/43; construction-robot 0/100; electric-mining-drill 6/120; fast-inserter 0/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; firearm-magazine 0/960; gun-turret 0/148; iron-chest 1/14; medium-electric-pole 0/102; pipe-to-ground 0/8; roboport 0/10; rocket 0/300; splitter 0/6; steam-engine 0/86; steel-furnace 0/48; transport-belt 448/591; underground-belt 6/10
+63 done 5/23 | missing boiler 0/43; burner-inserter 18/43; construction-robot 0/100; electric-mining-drill 7/120; fast-inserter 0/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; firearm-magazine 39/960; gun-turret 0/148; medium-electric-pole 0/102; pipe-to-ground 4/8; roboport 0/10; rocket 0/300; splitter 0/6; steam-engine 0/86; steel-furnace 6/48; transport-belt 448/591; underground-belt 6/10
+64 done 7/23 | missing boiler 0/43; construction-robot 0/100; electric-mining-drill 10/120; fast-inserter 0/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; firearm-magazine 99/960; gun-turret 0/148; medium-electric-pole 0/102; roboport 0/10; rocket 0/300; splitter 0/6; steam-engine 0/86; steel-furnace 13/48; transport-belt 448/591; underground-belt 6/10
+65 done 7/23 | missing boiler 0/43; construction-robot 0/100; electric-mining-drill 18/120; fast-inserter 0/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; firearm-magazine 159/960; gun-turret 0/148; medium-electric-pole 0/102; roboport 0/10; rocket 0/300; splitter 0/6; steam-engine 0/86; steel-furnace 20/48; transport-belt 448/591; underground-belt 6/10
+66 done 7/23 | missing boiler 0/43; construction-robot 0/100; electric-mining-drill 25/120; fast-inserter 0/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; firearm-magazine 219/960; gun-turret 0/148; medium-electric-pole 0/102; roboport 0/10; rocket 0/300; splitter 0/6; steam-engine 0/86; steel-furnace 27/48; transport-belt 448/591; underground-belt 6/10
+67 done 7/23 | missing boiler 0/43; construction-robot 0/100; electric-mining-drill 32/120; fast-inserter 0/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; firearm-magazine 279/960; gun-turret 0/148; medium-electric-pole 0/102; roboport 0/10; rocket 0/300; splitter 0/6; steam-engine 0/86; steel-furnace 34/48; transport-belt 448/591; underground-belt 6/10
+68 done 7/23 | missing boiler 0/43; construction-robot 0/100; electric-mining-drill 39/120; fast-inserter 0/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; firearm-magazine 339/960; gun-turret 0/148; medium-electric-pole 0/102; roboport 0/10; rocket 0/300; splitter 0/6; steam-engine 0/86; steel-furnace 41/48; transport-belt 448/591; underground-belt 6/10
+69 done 8/23 | missing boiler 0/43; construction-robot 0/100; electric-mining-drill 46/120; fast-inserter 0/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; firearm-magazine 399/960; gun-turret 0/148; medium-electric-pole 0/102; roboport 0/10; rocket 0/300; splitter 0/6; steam-engine 0/86; transport-belt 448/591; underground-belt 6/10
+70 done 8/23 | missing boiler 0/43; construction-robot 0/100; electric-mining-drill 53/120; fast-inserter 12/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; firearm-magazine 459/960; gun-turret 0/148; medium-electric-pole 0/102; roboport 0/10; rocket 0/300; splitter 0/6; steam-engine 0/86; transport-belt 449/591; underground-belt 6/10
+71 done 9/23 | missing boiler 0/43; construction-robot 0/100; electric-mining-drill 60/120; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; firearm-magazine 519/960; gun-turret 0/148; medium-electric-pole 0/102; roboport 0/10; rocket 0/300; splitter 0/6; steam-engine 0/86; transport-belt 464/591
+72 done 10/23 | missing boiler 0/43; construction-robot 0/100; electric-mining-drill 67/120; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; firearm-magazine 579/960; gun-turret 0/148; medium-electric-pole 0/102; roboport 0/10; rocket 0/300; steam-engine 0/86; transport-belt 490/591
+73 done 10/23 | missing boiler 0/43; construction-robot 0/100; electric-mining-drill 74/120; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; firearm-magazine 639/960; gun-turret 0/148; medium-electric-pole 0/102; roboport 0/10; rocket 0/300; steam-engine 0/86; transport-belt 518/591
+74 done 11/23 | missing boiler 0/43; construction-robot 0/100; electric-mining-drill 81/120; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; firearm-magazine 699/960; gun-turret 0/148; medium-electric-pole 0/102; roboport 0/10; rocket 0/300; steam-engine 0/86
+75 done 11/23 | missing boiler 0/43; construction-robot 0/100; electric-mining-drill 88/120; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; firearm-magazine 759/960; gun-turret 0/148; medium-electric-pole 0/102; roboport 0/10; rocket 0/300; steam-engine 0/86
+76 done 11/23 | missing boiler 0/43; construction-robot 0/100; electric-mining-drill 96/120; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; firearm-magazine 819/960; gun-turret 0/148; medium-electric-pole 0/102; roboport 0/10; rocket 0/300; steam-engine 0/86
+77 done 11/23 | missing boiler 0/43; construction-robot 0/100; electric-mining-drill 103/120; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; firearm-magazine 879/960; gun-turret 0/148; medium-electric-pole 0/102; roboport 0/10; rocket 0/300; steam-engine 0/86
+78 done 11/23 | missing boiler 0/43; construction-robot 0/100; electric-mining-drill 110/120; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; firearm-magazine 939/960; gun-turret 0/148; medium-electric-pole 0/102; roboport 0/10; rocket 0/300; steam-engine 0/86
+79 done 12/23 | missing boiler 0/43; construction-robot 0/100; electric-mining-drill 116/120; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; gun-turret 0/148; medium-electric-pole 0/102; roboport 0/10; rocket 0/300; steam-engine 0/86
+80 done 13/23 | missing boiler 0/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; gun-turret 0/148; medium-electric-pole 0/102; roboport 0/10; rocket 0/300; steam-engine 0/86
+81 done 13/23 | missing boiler 0/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; gun-turret 0/148; medium-electric-pole 0/102; roboport 0/10; rocket 0/300; steam-engine 0/86
+82 done 13/23 | missing boiler 0/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; gun-turret 0/148; medium-electric-pole 0/102; roboport 0/10; rocket 0/300; steam-engine 0/86
+83 done 13/23 | missing boiler 0/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; gun-turret 0/148; medium-electric-pole 0/102; roboport 0/10; rocket 0/300; steam-engine 0/86
+84 done 13/23 | missing boiler 0/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; gun-turret 0/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300; steam-engine 0/86
+85 done 13/23 | missing boiler 0/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; gun-turret 0/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300; steam-engine 0/86
+86 done 13/23 | missing boiler 0/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; gun-turret 0/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300; steam-engine 0/86
+87 done 13/23 | missing boiler 0/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; gun-turret 0/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300; steam-engine 2/86
+88 done 13/23 | missing boiler 0/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; gun-turret 2/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300; steam-engine 14/86
+89 done 13/23 | missing boiler 0/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; gun-turret 2/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300; steam-engine 26/86
+90 done 13/23 | missing boiler 0/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; gun-turret 2/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300; steam-engine 38/86
+91 done 13/23 | missing boiler 0/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; gun-turret 2/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300; steam-engine 50/86
+92 done 13/23 | missing boiler 0/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 0/5; fast-transport-belt 0/307; fast-underground-belt 0/2; gun-turret 2/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300; steam-engine 62/86
+93 done 14/23 | missing boiler 0/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 15/307; gun-turret 2/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300; steam-engine 74/86
+94 done 15/23 | missing boiler 0/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 48/307; gun-turret 2/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300
+95 done 15/23 | missing boiler 0/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 81/307; gun-turret 2/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300
+96 done 15/23 | missing boiler 0/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 113/307; gun-turret 2/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300
+97 done 15/23 | missing boiler 0/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 123/307; gun-turret 2/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300
+98 done 15/23 | missing boiler 2/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 125/307; gun-turret 2/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300
+99 done 15/23 | missing boiler 7/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 143/307; gun-turret 2/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300
+100 done 15/23 | missing boiler 11/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 165/307; gun-turret 2/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300
+101 done 15/23 | missing boiler 14/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 183/307; gun-turret 2/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300
+102 done 15/23 | missing boiler 18/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 194/307; gun-turret 2/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300
+103 done 15/23 | missing boiler 20/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 199/307; gun-turret 2/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300
+104 done 15/23 | missing boiler 23/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 199/307; gun-turret 2/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300
+105 done 15/23 | missing boiler 26/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 201/307; gun-turret 2/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300
+106 done 15/23 | missing boiler 29/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 203/307; gun-turret 2/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300
+107 done 15/23 | missing boiler 33/43; construction-robot 0/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 205/307; gun-turret 3/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300
+108 done 16/23 | missing construction-robot 0/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 213/307; gun-turret 4/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300
+109 done 16/23 | missing construction-robot 0/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 242/307; gun-turret 5/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300
+110 done 16/23 | missing construction-robot 0/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 253/307; gun-turret 5/148; medium-electric-pole 1/102; roboport 0/10; rocket 0/300
+111 done 16/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 265/307; gun-turret 5/148; medium-electric-pole 1/102; roboport 2/10; rocket 0/300
+112 done 16/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 273/307; gun-turret 6/148; medium-electric-pole 1/102; roboport 4/10; rocket 0/300
+113 done 16/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 278/307; gun-turret 6/148; medium-electric-pole 1/102; roboport 5/10; rocket 0/300
+114 done 16/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 283/307; gun-turret 6/148; medium-electric-pole 1/102; roboport 6/10; rocket 0/300
+115 done 16/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 286/307; gun-turret 3/148; medium-electric-pole 0/102; roboport 7/10; rocket 0/300
+116 done 16/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 292/307; gun-turret 0/148; medium-electric-pole 0/102; roboport 8/10; rocket 0/300
+117 done 15/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 293/307; firearm-magazine 938/960; gun-turret 0/148; medium-electric-pole 0/102; roboport 9/10; rocket 0/300
+118 done 16/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 300/307; firearm-magazine 910/960; gun-turret 0/148; medium-electric-pole 0/102; rocket 0/300
+119 done 16/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; fast-transport-belt 303/307; firearm-magazine 892/960; gun-turret 0/148; medium-electric-pole 0/102; rocket 0/300
+120 done 17/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; firearm-magazine 863/960; gun-turret 0/148; medium-electric-pole 0/102; rocket 0/300
+121 done 17/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; firearm-magazine 887/960; gun-turret 0/148; medium-electric-pole 0/102; rocket 0/300
+122 done 17/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; firearm-magazine 911/960; gun-turret 0/148; medium-electric-pole 0/102; rocket 0/300
+123 done 17/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; firearm-magazine 936/960; gun-turret 0/148; medium-electric-pole 0/102; rocket 0/300
+124 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 0/300
+125 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 0/300
+126 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 0/300
+127 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 0/300
+128 done 17/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; firearm-magazine 957/960; gun-turret 0/148; medium-electric-pole 0/102; rocket 0/300
+129 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 13/300
+130 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 21/300
+131 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 29/300
+132 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 30/300
+133 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 30/300
+134 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 30/300
+135 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 38/300
+136 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 40/300
+137 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 40/300
+138 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 40/300
+139 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 47/300
+140 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 48/300
+141 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 58/300
+142 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 64/300
+143 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 64/300
+144 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 71/300
+145 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 71/300
+146 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 81/300
+147 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 97/300
+148 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 0/148; medium-electric-pole 0/102; rocket 100/300
+149 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 1/148; medium-electric-pole 0/102; rocket 113/300
+150 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 1/148; medium-electric-pole 0/102; rocket 119/300
+151 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 4/148; medium-electric-pole 0/102; rocket 133/300
+152 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 7/148; medium-electric-pole 5/102; rocket 149/300
+153 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 10/148; medium-electric-pole 14/102; rocket 163/300
+154 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 14/148; medium-electric-pole 18/102; rocket 179/300
+155 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 15/148; medium-electric-pole 34/102; rocket 193/300
+156 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 17/148; medium-electric-pole 36/102; rocket 209/300
+157 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 18/148; medium-electric-pole 36/102; rocket 223/300
+158 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 20/148; medium-electric-pole 37/102; rocket 239/300
+159 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 22/148; medium-electric-pole 37/102; rocket 253/300
+160 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 24/148; medium-electric-pole 38/102; rocket 269/300
+161 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 26/148; medium-electric-pole 38/102; rocket 283/300
+162 done 18/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 28/148; medium-electric-pole 39/102; rocket 299/300
+163 done 19/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 30/148; medium-electric-pole 40/102
+164 done 19/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 31/148; medium-electric-pole 41/102
+165 done 19/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 34/148; medium-electric-pole 42/102
+166 done 19/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 38/148; medium-electric-pole 45/102
+167 done 19/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 40/148; medium-electric-pole 59/102
+168 done 19/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 43/148; medium-electric-pole 59/102
+169 done 19/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 46/148; medium-electric-pole 72/102
+170 done 19/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 47/148; medium-electric-pole 75/102
+171 done 19/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 49/148; medium-electric-pole 75/102
+172 done 19/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 50/148; medium-electric-pole 76/102
+173 done 19/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 53/148; medium-electric-pole 77/102
+174 done 19/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 56/148; medium-electric-pole 78/102
+175 done 19/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 59/148; medium-electric-pole 80/102
+176 done 19/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 62/148; medium-electric-pole 82/102
+177 done 19/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 66/148; medium-electric-pole 85/102
+178 done 19/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 70/148; medium-electric-pole 89/102
+179 done 20/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 74/148
+180 done 20/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 77/148
+181 done 20/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 81/148
+182 done 20/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 85/148
+183 done 20/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 89/148
+184 done 20/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 92/148
+185 done 20/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 96/148
+186 done 20/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 100/148
+187 done 20/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 104/148
+188 done 20/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 107/148
+189 done 20/23 | missing construction-robot 1/100; fast-inserter 22/62; fast-splitter 2/5; gun-turret 111/148

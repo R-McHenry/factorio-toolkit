@@ -13,7 +13,9 @@ def lines(part):
 
 rows = []
 # the splitters: trunk A's second one gives the works' side first (north of an eastward splitter is its left), trunk B's too
-rows.append("e m/sa splitter 5,47 E output_priority=left")
+# the steel's guaranteed share: trunk A's second splitter keeps no side (as home.plan laid it), so steel column 0 takes half
+# of what comes, the other half going on to the works, until 1,300 steel lie in store; trunk B's gives the works first
+# (the gear wheels live on it), and column 2 gets what they leave
 rows.append("e m/sb splitter 1,50 E output_priority=left")
 rows.append("e m/f0 transport-belt 7,52 S" + cond("steel-plate", 1300))
 rows.append("e m/f2 transport-belt 27,54 S" + cond("steel-plate", 1300))
