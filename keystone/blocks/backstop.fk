@@ -1,0 +1,41 @@
+# Backstop: the feed of a row shuts while its outgoing belt is backed up, so the row does not first fill every machine's
+# output slot. A sensor in the outgoing belt, a gate at the head of the feed, one red wire, no combinator:
+#     out_end = BackstopSensor<item=iron-plate> @(X, Y, rot 2)
+#     feed = BackstopGate<item=iron-plate> @(U, V)       ;  wire bs red: out_end.read -> feed.gate
+# (item is the good on the OUTGOING belt for both pieces; the gate's own belt carries whatever the feed is.)
+#
+# BackstopSensor, 3 long x 2 wide, 2 splitters and 2 belts; written flowing east (in row 0 from the west, out east). The
+# first splitter keeps everything on the main path (row 0) and lets items onto the side tile (row 1) only when the main
+# path cannot take them; the second drains the side tile first. So the side tile is empty on a flowing belt, however
+# dense, and on an empty or starting one, and it holds items while the end is backed up. It reads them on its wire.
+# Put it well before the end of the belt: what lies past it serves the takers while the row starts again. Measured on
+# Plates<8> at half demand: 18 tiles past the sensor lose 9 % of the draw, 60 lose nothing. After a full stop with a taker
+# that wants all the row makes, the side tile stays filled until the row's own outlet belt has run through, and the row then
+# starts from dry: one gap of some 20 s of output (Plates<8>, about 640 plates), once a stop, however long the belt.
+# Shuts at "backed up", a slowly moving backed-up belt included, which is what keeps the machines from filling at part
+# demand. Belts with stacked goods are not tried.
+# BackstopGate, 1 belt tile: it runs while the wire shows fewer than 4*lanes-3 of `item`. lanes=2 (the good fills both
+# lanes of the outgoing belt) shuts when more than one lane's worth lies on the side tile, so one lane standing while
+# the other still flows does not starve it; lanes=1 (one lane, or one lane shared with another good) shuts at the first.
+# A hand can be the gate too: wire `read` to it and give it the same condition. A chest or tank read (`.read`) can
+# drive a gate too, with a condition of your own.
+
+module BackstopSensor<item = iron-plate, belt = fast-transport-belt> box (0, 0) (2, 1) {
+  b = Literal<file="ents/backstop_sensor.ent", belt=$belt> @(0, 0)
+  set s: circuit_read_hand_contents = true
+  set s: circuit_contents_read_mode = 1
+  port i: in $item @(0, 0, w)
+  port o: out $item @(2, 0, e)
+  port read: wire s.circuit
+  net run: i -> o
+}
+
+module BackstopGate<item = iron-plate, feed = iron-ore, belt = fast-transport-belt, lanes = 2> box (0, 0) (0, 0) {
+  b = Literal<file="ents/backstop_gate.ent", belt=$belt> @(0, 0)
+  set g: circuit_enabled = true
+  set g: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: ($lanes - 1) * 4 + 1}
+  port i: in $feed @(0, 0, w)
+  port o: out $feed @(0, 0, e)
+  port gate: wire g.circuit
+  net run: i -> o
+}

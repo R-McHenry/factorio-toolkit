@@ -1,0 +1,5 @@
+# facing east: main path on row 0, the overflow tile `s` on row 1
+$belt.splitter 0,1 E output_priority=left
+$belt 1,0 E
+s: $belt 1,1 E
+$belt.splitter 2,1 E input_priority=right output_priority=left

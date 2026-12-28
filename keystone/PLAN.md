@@ -94,7 +94,19 @@ The first joined base is this core alone: iron, copper, steel, coal, stone brick
 
 Copper is therefore smelted at a full belt more than the sums ask: 8 + 8 segments, 60 a second.
 
-**A row stops at its head when its end is full.** Left to itself a full belt stops the last furnace first, and every one before it goes on until it holds a hundred plates of its own: a row of 48 steel furnaces takes some 24,000 iron before the head feels it. So the belt that leaves the row is read near its end, and a wire from there closes the feed at the head: nothing passes there, shut here. What tells a full belt that stands from a full belt that runs is being tried in three ways: an overflow lane between two splitters, which gets something only when the main lane is backed up and needs no logic at all; pulses, which count what passes; and the plain contents. A row that is only empty must never be shut. It is a small piece of its own, with no counting of stocks, one for every kind of factory. It belongs wherever much is laid up between feed and outlet: steel first, then plate rows, circuits, the long rows on the planets. The reading stands far enough before the end that the belt behind it bridges the time until the first new plate arrives. (`blocks/backstop.fk`, being built.)
+**A row stops at its head when its end is full.** Left to itself a full belt stops the last furnace first, and every one before it goes on until it holds a hundred plates of its own: a row of 48 steel furnaces takes some 24,000 iron before the head feels it. So the belt that leaves the row is read near its end, and a wire from there closes the feed at the head: nothing passes there, shut here. What tells a full belt that stands from a full belt that runs was tried in three ways, and **an overflow lane between two splitters won**: it gets something only when the main lane is backed up, and needs one red wire and no combinator (`blocks/backstop.fk`; `SteelBackstop<n>` and `PlatesBackstop<n>` in `blocks/smelter.fk`). The plain contents shut a row that ran near its full rate and lost a third of it; pulses, as we tried them, never shut a row that is only partly used.
+
+My own run, eight segments each, plates taken per 20 minutes at 70 % demand, and iron lying in the row after 25 minutes with nothing taken:
+
+| | taken at 70 % | laid up when stopped |
+|---|---|---|
+| steel, plain | 7,199 | 32,500, still growing |
+| steel with the backstop | 7,199 | 1,700 |
+| plates, plain | 25,201 | 6,100 |
+| plates with it, 18 tiles of belt behind the reading | 20,788 | 490 |
+| plates with it, 60 tiles behind | 22,778 | 1,100 or so |
+
+So **steel gets it now, wherever it is made**. Its furnaces hold enough of their own to bridge the time to the first new plate. A plate row does not: shut whole, it sends a gap through itself and gives its users a tenth to a sixth too little, so plate rows wait for a gentler form (half the feed first, the rest only when that is not enough), which is being tried. After steel the most is laid up in red circuits (some 34,000 plates and 9,600 plastic a cell) and in the science rows (36,000 a segment).
 
 ## How we work
 
