@@ -28,7 +28,7 @@ CHEMS = [("hc", "heavy-oil-cracking"), ("lc1", "light-oil-cracking"), ("lc2", "l
          ("acid", "sulfuric-acid"), ("bat", "battery"), ("exp", "explosives")]
 
 # ---- where: a grid south of the oil block
-COLS, ROWS = (66, 76, 86, 96, 106, 116, 126), (20, 29, 38, 47, 56, 65, 74, 83, 92)
+COLS, ROWS = (66, 76, 86, 96, 106, 116, 126), (20, 29, 38, 47, 56, 65, 74, 83, 92, 101)
 _g = read_terrain(os.path.join(OP, "ground.txt"))
 _off = set(_g.blocking()) | set(_g.cliffs) | {c for v in _g.rocks.values() for c in v}
 slots = [(x, y) for y in ROWS for x in COLS if not any((x + i, y + j) in _off for i in range(-2, 3) for j in range(-2, 3))]
@@ -42,7 +42,7 @@ def design():
            'import Pumpjack, Refinery, ChemPlant, Assembler, Chest, Requester from "machines.fk"', 'import OffshorePump from "power.fk"', '']
     oil = open(os.path.join(OP, "oil", "oil.fk")).read()
     mods = oil[oil.index("# a splitter into"):oil.index("\nbox (")]
-    src.append(mods.replace('file="tap', 'file="../oil/tap'))
+    src.append(mods.replace('file="tap_cu', 'file="../oil/tap_cu').replace('file="tap_co', 'file="../oil/tap_co'))
     src.append('''# a chest of home's, saying what a hand takes from it
 module Source<entity, item> box (0, 0) (0, 0) {
   m = Literal<file="one.ent", entity=$entity> @(0, 0)
@@ -58,10 +58,10 @@ module TapFe2 box (17, 51) (17, 51) {
   l = Literal<file="tap_fe3.ent"> @(0, 0)
   port out: out iron-plate @(23, -13, n)
 }''')
-    open(os.path.join(HERE, "tap_fe3.ent"), "w").write("sp: splitter 23,-12 N\nb: transport-belt 23,-13 N\n")
+    open(os.path.join(HERE, "tap_fe3.ent"), "w").write("sp: splitter 23,-12 N output_priority=right\nb: transport-belt 23,-13 N\n")
+    open(os.path.join(HERE, "tap_fe.ent"), "w").write("sp: splitter 23,4 N output_priority=right\nb: transport-belt 23,3 N\n")
     # home cuts its steel columns at 850 plates: two of the three are fed again
-    open(os.path.join(HERE, "steelfeed.ent"), "w").write("a: transport-belt 7,52 S\nb: transport-belt 27,54 S\n")
-    src.append("box (-20, -52) (136, 110)\n")
+    src.append("box (-20, -52) (136, 115)\n")
     srcs, sinks = collections.defaultdict(list), collections.defaultdict(list)
     def use(machine, item_in=None, item_out=None):
         for i in item_in or []: sinks[i].append(f"{machine}.feed")
@@ -71,7 +71,7 @@ module TapFe2 box (17, 51) (17, 51) {
         src.append(f"{k} = Pumpjack @({x}, -10, rot 2)")
     src += ["r1 = Refinery<recipe=advanced-oil-processing> @(72, -16)", "r2 = Refinery<recipe=advanced-oil-processing> @(80, -16)",
             "pl = ChemPlant<recipe=plastic-bar> @(88, -16)", "su = ChemPlant<recipe=sulfur> @(94, -16)",
-            "tfe = TapFe @(0, 0)", "tfe2 = TapFe2 @(0, 0)", "tfe3 = TapFe3 @(0, 0)", "steelfeed = Literal<file=\"steelfeed.ent\"> @(0, 0)", "tcu = TapCu @(0, 0)", "tco = TapCo @(0, 0)",
+            "tfe = TapFe @(0, 0)", "tfe2 = TapFe2 @(0, 0)", "tfe3 = TapFe3 @(0, 0)", "tcu = TapCu @(0, 0)", "tco = TapCo @(0, 0)",
             "pump = OffshorePump @(-11, -49, rot 3)"]
     for n, r, x, y in [("cg1", "copper-cable", 72, -4), ("cg2", "copper-cable", 77, -4), ("cg3", "copper-cable", 92, -4),
                        ("cr", "copper-cable", 87, -4), ("g1", "electronic-circuit", 82, -4)] + [(f"a{i + 1}", "advanced-circuit", 70 + 5 * i, 6) for i in range(6)]:
@@ -99,8 +99,11 @@ module TapFe2 box (17, 51) (17, 51) {
     chests = []
     for k, goods in enumerate(CHESTS):
         x, y = boxes[k]; src.append(f"box{k} = Chest<entity=passive-provider-chest> @({x}, {y})"); chests.append((x, y))
-    print("slots used", len(slots) - len(list(free)), "of", len(slots))
+    rest = list(free); print("slots used", len(slots) - len(rest), "of", len(slots)); free = iter(rest)
     # home's own chests as the sources of steel, brick and stone (a hand takes from them)
+    sinks_ = [(1, 44), (1, 45), (5, 44), (5, 45), (18, -21), (19, -21), (19, -17)]
+    src += [f"sk{i} = Source<entity=storage-chest, item=iron-plate> @({x}, {y})" for i, (x, y) in enumerate(sinks_)]
+    srcs["iron-plate"] += [f"sk{i}.take rate=2/s" for i in range(len(sinks_))]
     src += [f"st0 = Requester<item=steel-plate, count=200> @({boxes[-1][0]}, {boxes[-1][1]})",
             "br = Source<entity=storage-chest, item=stone-brick> @(57, 10)", "stn = Source<entity=passive-provider-chest, item=stone> @(57, -11)"]
     for good, ns in benches.items():
@@ -108,7 +111,15 @@ module TapFe2 box (17, 51) (17, 51) {
             ins = [i for i, _ in ingredients(good) if i not in ("lubricant",)]
             use(n, ins, [good])
     for i in range(3): srcs["copper-cable"]
-    # the block's own machines stay their own nets; the works' share the rest
+    own = [("gd0", "iron-gear-wheel"), ("gd1", "iron-gear-wheel"), ("cbd", "copper-cable"), ("ecd", "electronic-circuit")]
+    for n, r in own:
+        x, y = next(free); src.append(f"{n} = Assembler<entity=assembling-machine-1, recipe={r}> @({x}, {y})")
+    first = ["electric_mining_drill", "splitter", "gun_turret"]
+    for item in ("iron-gear-wheel", "electronic-circuit"):
+        sinks[item] = [x for x in sinks[item] if x.split(".")[0] not in first]
+    sinks["iron-plate"] += ["gd0.feed", "gd1.feed", "ecd.feed"]; sinks["copper-plate"] += ["cbd.feed"]
+    own_nets = ["net dg: gd0.take, gd1.take -> electric_mining_drill.feed, splitter.feed, gun_turret.feed",
+                "net dk: cbd.take -> ecd.feed", "net dc: ecd.take -> electric_mining_drill.feed, splitter.feed"]
     for n in ("lub",): pass
     for good in BENCH:
         if good in ("copper-cable",): continue
@@ -135,11 +146,18 @@ module TapFe2 box (17, 51) (17, 51) {
             "net ir1: tfe.out rate=1.2/s -> g1.feed"]
     sinks.pop("coal", None)
     where = {g: f"box{k}" for k, goods in enumerate(CHESTS) for g in goods}
+    nets += own_nets
     items = sorted(set(srcs) | set(sinks) | set(where))
     for item in items:
         so, si = srcs.get(item, []), list(sinks.get(item, []))
         if item in where: si.append(f"{where[item]}.fill")
         if not so or not si: continue
+        if item == "iron-plate":
+            gears = [x for x in si if x.startswith(("iron_gear_wheel", "gd"))]
+            si = [x for x in si if x not in gears]
+            two = [x for x in so if x.startswith(("tfe3", "sk4", "sk5", "sk6"))]
+            so = [x for x in so if x not in two]
+            nets.append("net ir2: " + ", ".join(two) + " -> " + ", ".join(gears))
         nets.append(f"net n_{item.replace('-', '_')}: {', '.join(so)} -> {', '.join(si)}")
     wet = '''module WetAssembler<recipe> box (-1, -1) (1, 1) {
   m = Literal<file="wet.ent", recipe=$recipe> @(0, 0)
@@ -153,6 +171,7 @@ module TapFe2 box (17, 51) (17, 51) {
     return chests, where
 
 TAPS = {(22, 4), (23, 4), (10, -45), (10, -44), (48, 36), (49, 36), (17, 51), (22, -12), (23, -12)}
+MEND = {(7, 52), (27, 54), (7, 51)}
 ROBO = [(8, 8), (14, 38), (33, -9), (43, 32), (-36, 20), (75, 66)]          # the west port at -44,66 is moved east
 
 def compile_():
@@ -162,6 +181,7 @@ def compile_():
     off = set(g.blocking()) | set(g.cliffs) | {c for v in g.rocks.values() for c in v} | set(g.trees)
     stand = read_reading(os.path.join(OP, "oil", "home60.json")).layout
     taken = {tuple(c) for e in stand.entities.values() for c in stand.cells(CAT, e)} - TAPS
+    off |= MEND
     off |= {(x, y) for x in range(-30, 160) for y in range(-60, 120) if not any(max(abs(x - a), abs(y - b)) <= 54 for a, b in ROBO)}
     T = time.time()
     d = elaborate(os.path.join(HERE, "home2.fk"))

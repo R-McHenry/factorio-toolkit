@@ -6,14 +6,14 @@ if ARGS.words[1] == "clear" then
     for _, e in pairs(s.find_entities_filtered{position = {p[1] + 0.5, p[2] + 0.5}, type = "transport-belt"}) do e.destroy() end
   end
   local n = 0
-  for _, e in pairs(s.find_entities_filtered{area = {{-20, -52}, {130, 100}}, type = {"tree", "simple-entity"}}) do
+  for _, e in pairs(s.find_entities_filtered{area = {{-20, -52}, {136, 115}}, type = {"tree", "simple-entity"}}) do
     local x, y = e.position.x, e.position.y
     if x > 55 then e.destroy() n = n + 1 end
   end
   rcon.print("cleared " .. n)
 else
   local n, left = 0, 0
-  for _, g in pairs(s.find_entities_filtered{name = "entity-ghost", area = {{-60, -60}, {150, 110}}}) do
+  for _, g in pairs(s.find_entities_filtered{name = "entity-ghost", area = {{-60, -60}, {160, 130}}}) do
     local _, e = g.revive{raise_revive = true}
     if e then n = n + 1 else left = left + 1 end
   end

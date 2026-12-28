@@ -22,9 +22,18 @@ local parts = {}
 for r, v in pairs(st) do local q = {} for k, c in pairs(v) do q[#q + 1] = k .. (c > 1 and ("x" .. c) or "") end parts[#parts + 1] = r .. ":" .. table.concat(q, ",") end
 table.sort(parts)
 local P = game.forces.player.get_item_production_statistics(s)
-local made = {} for _, i in pairs{"iron-plate", "copper-plate", "advanced-circuit", "sulfur", "battery", "flying-robot-frame", "iron-gear-wheel"} do made[#made + 1] = i .. "=" .. P.get_input_count(i) end
+local made = {} for _, i in pairs{"iron-plate", "steel-plate", "electronic-circuit", "iron-gear-wheel", "pipe", "firearm-magazine", "automation-science-pack", "logistic-science-pack", "iron-stick"} do made[#made + 1] = i .. "=" .. P.get_input_count(i) end
+local onbelt = 0 for _, e in pairs(s.find_entities_filtered{type = {"transport-belt", "underground-belt", "splitter"}, force = "player"}) do
+  for i = 1, e.get_max_transport_line_index() do onbelt = onbelt + e.get_transport_line(i).get_item_count("iron-plate") end end
+local inchest = 0 for _, c in pairs(s.find_entities_filtered{type = {"container", "logistic-container"}, force = "player"}) do local inv = c.get_inventory(defines.inventory.chest) if inv then inchest = inchest + inv.get_item_count("iron-plate") end end
+local drills, dry = 0, 0 for _, d in pairs(s.find_entities_filtered{name = "electric-mining-drill", area = {{-40, 40}, {10, 100}}}) do drills = drills + 1 if d.status == defines.entity_status.no_minable_resources then dry = dry + 1 end end
+local stc = 0 for _, c in pairs(s.find_entities_filtered{type = {"container", "logistic-container"}, force = "player"}) do local inv = c.get_inventory(defines.inventory.chest) if inv then stc = stc + inv.get_item_count("steel-plate") end end
+local rq = 0 for _, c in pairs(s.find_entities_filtered{name = "requester-chest", area = {{62, 40}, {130, 110}}}) do rq = rq + c.get_inventory(1).get_item_count("steel-plate") end
+made[#made + 1] = "steelchests=" .. stc made[#made + 1] = "req=" .. rq
+made[#made + 1] = "used=" .. P.get_output_count("iron-plate") made[#made + 1] = "onbelt=" .. onbelt made[#made + 1] = "inchest=" .. inchest made[#made + 1] = "dry=" .. dry
 helpers.write_file("h2.txt", string.format("%.0f done %d/23 | missing %s\n", game.tick / 3600, done, table.concat(miss, "; ")), true)
-helpers.write_file("h2m.txt", string.format("%.0f %s\n   %s\n", game.tick / 3600, table.concat(made, " "), table.concat(parts, " ")), true)
+helpers.write_file("h2m.txt", string.format("%.0f %s\n", game.tick / 3600, table.concat(made, " ")), true)
+helpers.write_file("h2s.txt", string.format("%.0f %s\n", game.tick / 3600, table.concat(parts, " ")), true)
 
 do
   local out = {}

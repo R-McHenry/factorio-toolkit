@@ -1,11 +1,40 @@
-# TEST (private game): the second half pasted whole on the minute-60 save with its parts given; studies given at schedule.py's minutes
+# TEST (private game): mend.fkp and home2.fkp pasted on the minute-60 save, parts given, studies at schedule.py's minutes;
+# home.plan's standing orders carried over, for they end with the old plan
 from h60
+on fd0 repeat 3m when time >= 8m do carry coal 6 in @-33,75
+on ff0 repeat 3m when time >= 8m do carry coal 4 in @-33,73
+on fd1 repeat 3m when time >= 8m do carry coal 6 in @-31,75
+on ff1 repeat 3m when time >= 8m do carry coal 4 in @-31,73
+on fd2 repeat 3m when time >= 8m do carry coal 6 in @-29,75
+on ff2 repeat 3m when time >= 8m do carry coal 4 in @-29,73
+on fd3 repeat 3m when time >= 8m do carry coal 6 in @-27,75
+on ff3 repeat 3m when time >= 8m do carry coal 4 in @-27,73
+on fd4 repeat 3m when time >= 8m do carry coal 6 in @-25,75
+on ff4 repeat 3m when time >= 8m do carry coal 4 in @-25,73
+on fd5 repeat 3m when time >= 8m do carry coal 6 in @-31,81
+on ff5 repeat 3m when time >= 8m do carry coal 4 in @-31,79
+on gd0 repeat 3m when time >= 8m do carry coal 6 in @-35,37
+on gf0 repeat 3m when time >= 8m do carry coal 4 in @-35,35
+on gd1 repeat 3m when time >= 8m do carry coal 6 in @-33,37
+on gf1 repeat 3m when time >= 8m do carry coal 4 in @-33,35
+on po0 repeat 100s when time >= 7m do carry iron-plate 25 out @-33,73
+on po1 repeat 100s when time >= 7m do carry iron-plate 25 out @-31,73
+on po2 repeat 100s when time >= 7m do carry iron-plate 25 out @-29,73
+on po3 repeat 100s when time >= 7m do carry iron-plate 25 out @-27,73
+on po4 repeat 100s when time >= 7m do carry iron-plate 25 out @-25,73
+on po5 repeat 100s when time >= 7m do carry iron-plate 25 out @-31,79
+on qo0 repeat 100s when time >= 7m do carry copper-plate 25 out @-35,35
+on qo1 repeat 100s when time >= 7m do carry copper-plate 25 out @-33,35
+on fc0 repeat 3m when time >= 8m do carry coal 8 in @53,54
+on fc1 repeat 3m when time >= 8m do carry coal 8 in @53,57
+on queue repeat 30s when research electric-mining-drill and alert no-research do research steel-processing logistics logistic-science-pack fast-inserter advanced-material-processing electric-energy-distribution-1 logistics-2
 on mon repeat 1m when time >= 61m do game --file t_mon.lua
 (
   [
     game --file t_place.lua clear
     decon -44,66,-44,66
     at +5s
+    paste mend.fkp @0,0 ghosts
     paste home2.fkp @0,0 ghosts
     at +2s
     game --file t_place.lua build
@@ -171,4 +200,4 @@ on mon repeat 1m when time >= 61m do game --file t_mon.lua
     game --file t_place.lua build
   ]
 )
-end +200m
+end +125m

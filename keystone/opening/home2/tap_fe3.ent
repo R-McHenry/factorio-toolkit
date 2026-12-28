@@ -1,2 +1,2 @@
-sp: splitter 23,-12 N
+sp: splitter 23,-12 N output_priority=right
 b: transport-belt 23,-13 N

@@ -1,0 +1,17 @@
+fkp 3 mend
+e m/sa splitter 5,47 E output_priority=left
+e m/sb splitter 1,50 E output_priority=left
+e m/f0 transport-belt 7,52 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":1300}'
+e m/f2 transport-belt 27,54 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":1300}'
+e m/br transport-belt 55,-8 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"stone-brick"},"comparator":"<","constant":2200}'
+e steel0/e90 fast-inserter 13,56 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":1300}'
+e steel1/e90 fast-inserter 23,56 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":1300}'
+e steel2/e90 fast-inserter 33,56 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":1300}'
+e sinkA/e5 fast-inserter 2,44 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":12000}'
+e sinkA/e7 fast-inserter 4,44 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":12000}'
+e sinkA/e9 fast-inserter 2,45 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":12000}'
+e sinkA/e11 fast-inserter 4,45 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":12000}'
+e sinkF/e8 fast-inserter 19,-20 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":12000}'
+e sinkF/e10 fast-inserter 19,-18 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":12000}'
+e sinkF/e12 fast-inserter 18,-20 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":12000}'
+e sinkC/e1 fast-inserter -12,7 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"copper-plate"},"comparator":"<","constant":1500}'

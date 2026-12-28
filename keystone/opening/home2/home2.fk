@@ -4,7 +4,7 @@ import OffshorePump from "power.fk"
 
 # a splitter into a home belt; the branch leaves by the module's one port
 module TapFe box (22, 3) (23, 4) {
-  l = Literal<file="../oil/tap_fe.ent"> @(0, 0)
+  l = Literal<file="tap_fe.ent"> @(0, 0)
   port out: out iron-plate @(23, 3, n)
 }
 module TapCu box (10, -45) (11, -44) {
@@ -30,7 +30,7 @@ module TapFe3 box (22, -13) (23, -12) {
   l = Literal<file="tap_fe3.ent"> @(0, 0)
   port out: out iron-plate @(23, -13, n)
 }
-box (-20, -52) (136, 110)
+box (-20, -52) (136, 115)
 
 k0 = Pumpjack @(6, -10, rot 2)
 k1 = Pumpjack @(11, -10, rot 2)
@@ -42,7 +42,6 @@ su = ChemPlant<recipe=sulfur> @(94, -16)
 tfe = TapFe @(0, 0)
 tfe2 = TapFe2 @(0, 0)
 tfe3 = TapFe3 @(0, 0)
-steelfeed = Literal<file="steelfeed.ent"> @(0, 0)
 tcu = TapCu @(0, 0)
 tco = TapCo @(0, 0)
 pump = OffshorePump @(-11, -49, rot 3)
@@ -113,9 +112,20 @@ box4 = Chest<entity=passive-provider-chest> @(66, 65)
 box5 = Chest<entity=passive-provider-chest> @(86, 65)
 box6 = Chest<entity=passive-provider-chest> @(96, 65)
 box7 = Chest<entity=passive-provider-chest> @(66, 74)
+sk0 = Source<entity=storage-chest, item=iron-plate> @(1, 44)
+sk1 = Source<entity=storage-chest, item=iron-plate> @(1, 45)
+sk2 = Source<entity=storage-chest, item=iron-plate> @(5, 44)
+sk3 = Source<entity=storage-chest, item=iron-plate> @(5, 45)
+sk4 = Source<entity=storage-chest, item=iron-plate> @(18, -21)
+sk5 = Source<entity=storage-chest, item=iron-plate> @(19, -21)
+sk6 = Source<entity=storage-chest, item=iron-plate> @(19, -17)
 st0 = Requester<item=steel-plate, count=200> @(76, 74)
 br = Source<entity=storage-chest, item=stone-brick> @(57, 10)
 stn = Source<entity=passive-provider-chest, item=stone> @(57, -11)
+gd0 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(86, 92)
+gd1 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(96, 92)
+cbd = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(106, 92)
+ecd = Assembler<entity=assembling-machine-1, recipe=electronic-circuit> @(116, 92)
 
 module WetAssembler<recipe> box (-1, -1) (1, 1) {
   m = Literal<file="wet.ent", recipe=$recipe> @(0, 0)
@@ -132,12 +142,15 @@ net wa: pump.out -> su.in1, r1.in1, r2.in1, hc.in1, lc1.in1, lc2.in1, acid.in1, 
 net lube: lub.out1 -> electric_engine_unit_0.wet, electric_engine_unit_1.wet
 net acidnet: acid.out1 -> bat.in1
 net co: tco.out rate=1/s -> pl.feed, exp.feed
-net cu: tcu.out rate=8/s -> cg1.feed, cg2.feed, cg3.feed, cr.feed, copper_cable_0.feed, copper_cable_1.feed, copper_cable_2.feed, gun_turret.feed, bat.feed
+net cu: tcu.out rate=8/s -> cg1.feed, cg2.feed, cg3.feed, cr.feed, copper_cable_0.feed, copper_cable_1.feed, copper_cable_2.feed, gun_turret.feed, cbd.feed, bat.feed
 net kg: cg1.take rate=1/s, cg2.take rate=1/s, cg3.take rate=1/s -> g1.feed
 net kr: cr.take -> a1.feed, a2.feed, a3.feed, a4.feed, a5.feed, a6.feed
 net gcb: g1.take -> a1.feed, a2.feed, a3.feed, a4.feed, a5.feed, a6.feed
 net pa: pl.take -> a1.feed, a2.feed, a3.feed, a4.feed, a5.feed, a6.feed
 net ir1: tfe.out rate=1.2/s -> g1.feed
+net dg: gd0.take, gd1.take -> electric_mining_drill.feed, splitter.feed, gun_turret.feed
+net dk: cbd.take -> ecd.feed
+net dc: ecd.take -> electric_mining_drill.feed, splitter.feed
 net n_advanced_circuit: a1.take, a2.take, a3.take, a4.take, a5.take, a6.take -> roboport.feed
 net n_battery: bat.take -> flying_robot_frame_0.feed, flying_robot_frame_1.feed, flying_robot_frame_2.feed
 net n_boiler: boiler.take -> box4.fill
@@ -146,7 +159,7 @@ net n_construction_robot: construction_robot.take -> box7.fill
 net n_copper_cable: copper_cable_0.take, copper_cable_1.take, copper_cable_2.take -> electronic_circuit_0.feed, electronic_circuit_1.feed, medium_electric_pole.feed
 net n_electric_engine_unit: electric_engine_unit_0.take, electric_engine_unit_1.take -> flying_robot_frame_0.feed, flying_robot_frame_1.feed, flying_robot_frame_2.feed
 net n_electric_mining_drill: electric_mining_drill.take -> box3.fill
-net n_electronic_circuit: electronic_circuit_0.take, electronic_circuit_1.take -> electric_engine_unit_0.feed, electric_engine_unit_1.feed, flying_robot_frame_0.feed, flying_robot_frame_1.feed, flying_robot_frame_2.feed, construction_robot.feed, splitter.feed, fast_splitter.feed, inserter.feed, fast_inserter.feed, electric_mining_drill.feed
+net n_electronic_circuit: electronic_circuit_0.take, electronic_circuit_1.take -> electric_engine_unit_0.feed, electric_engine_unit_1.feed, flying_robot_frame_0.feed, flying_robot_frame_1.feed, flying_robot_frame_2.feed, construction_robot.feed, fast_splitter.feed, inserter.feed, fast_inserter.feed
 net n_engine_unit: engine_unit_0.take, engine_unit_1.take -> electric_engine_unit_0.feed, electric_engine_unit_1.feed
 net n_explosives: exp.take -> rocket_0.feed, rocket_1.feed
 net n_fast_inserter: fast_inserter.take -> box2.fill
@@ -157,8 +170,9 @@ net n_flying_robot_frame: flying_robot_frame_0.take, flying_robot_frame_1.take, 
 net n_gun_turret: gun_turret.take -> box6.fill
 net n_inserter: inserter.take -> fast_inserter.feed, box2.fill
 net n_iron_chest: iron_chest.take -> box7.fill
-net n_iron_gear_wheel: iron_gear_wheel_0.take, iron_gear_wheel_1.take, iron_gear_wheel_2.take -> roboport.feed, engine_unit_0.feed, engine_unit_1.feed, gun_turret.feed, transport_belt.feed, fast_transport_belt.feed, fast_underground_belt.feed, fast_splitter.feed, inserter.feed, burner_inserter.feed, electric_mining_drill.feed, steam_engine.feed, offshore_pump.feed
-net n_iron_plate: tfe2.out rate=8/s, tfe3.out rate=5/s -> iron_gear_wheel_0.feed, iron_gear_wheel_1.feed, iron_gear_wheel_2.feed, electronic_circuit_0.feed, electronic_circuit_1.feed, iron_stick.feed, pipe.feed, gun_turret.feed, rocket_0.feed, rocket_1.feed, transport_belt.feed, underground_belt.feed, splitter.feed, inserter.feed, burner_inserter.feed, fast_inserter.feed, electric_mining_drill.feed, steam_engine.feed, pipe_to_ground.feed, iron_chest.feed, acid.feed, bat.feed
+net n_iron_gear_wheel: iron_gear_wheel_0.take, iron_gear_wheel_1.take, iron_gear_wheel_2.take -> roboport.feed, engine_unit_0.feed, engine_unit_1.feed, transport_belt.feed, fast_transport_belt.feed, fast_underground_belt.feed, fast_splitter.feed, inserter.feed, burner_inserter.feed, steam_engine.feed, offshore_pump.feed
+net ir2: sk4.take rate=2/s, sk5.take rate=2/s, sk6.take rate=2/s, tfe3.out rate=5/s -> iron_gear_wheel_0.feed, iron_gear_wheel_1.feed, iron_gear_wheel_2.feed, gd0.feed, gd1.feed
+net n_iron_plate: sk0.take rate=2/s, sk1.take rate=2/s, sk2.take rate=2/s, sk3.take rate=2/s, tfe2.out rate=8/s -> electronic_circuit_0.feed, electronic_circuit_1.feed, iron_stick.feed, pipe.feed, gun_turret.feed, rocket_0.feed, rocket_1.feed, transport_belt.feed, underground_belt.feed, splitter.feed, inserter.feed, burner_inserter.feed, fast_inserter.feed, electric_mining_drill.feed, steam_engine.feed, pipe_to_ground.feed, iron_chest.feed, ecd.feed, acid.feed, bat.feed
 net n_iron_stick: iron_stick.take -> medium_electric_pole.feed
 net n_medium_electric_pole: medium_electric_pole.take -> box4.fill
 net n_offshore_pump: offshore_pump.take -> box5.fill
