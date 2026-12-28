@@ -14,3 +14,8 @@ All helpers and all games are stopped. The commit that adds this file also holds
 | Vulcanus | the yard built by robots, 19 rockets an hour (mine) | - | nothing |
 
 After these: purple and yellow packs at home, then how the pieces join in time.
+
+## Fulgora, two improvements to draw (asked for after the pause)
+
+- **Two goods on a belt.** The sorter's thirteen goods each run on a belt of their own with only the north lane fed (`blocks/fulg_scrap.fk`, rows 35 to 63). Paired, one good a lane, they are seven belts; a lane carries what it carried before (15 a second), so nothing is lost. Pair goods that go to the same user, so that a belt need not be parted again. Each good keeps its own overflow splitter, or a full one would stop its partner. The second good has to come in from the south side. Then the nets of `fields/fulg_base.fk` behind it.
+- **Productivity modules in the scrap drills.** Four slots each. By sums, not tried: level 1 gives 16 % more scrap out of the same ground at 7 % less scrap a minute; level 3 gives 40 % at 44 % less. Level 1 in twelve working drills is 48 modules and wants a thirteenth drill; the red and green circuits for them come out of the scrap. The strips stand reserves already.
