@@ -294,11 +294,15 @@ So the bases are smaller than I had them: one Gleba segment (40 packs a minute) 
 
 ## Aquilo
 
-Sized and charted (`bench/aqui_ground.py`, `fields/aqui_base.ground`), not drawn. Heat, power and rocket fuel come from what the island gives; there are no enemies.
+Sized and charted (`bench/aqui_ground.py`, `fields/aqui_base.ground`); its blocks are drawn and benched, not joined yet. Heat, power and rocket fuel come from what the island gives; there are no enemies.
 
 - **Fifteen packs a minute, 2,750 packs in some three hours**; beside them 1,100 quantum processors and eleven railguns. About 36 rockets of pieces and fewer than seventeen of goods, by sums to thirty in the hundred. Twice the size wants modules, two ship calls for its pieces, and gains an hour.
 - **The landing island carries it**: 5,640 tiles, seven crude wells 29 tiles from the landing place; lithium brine on a small island at 80 (three wells), a fluorine vent at 81. **Brine is what is short**: a pumpjack gives one a second there and no more, and fifteen packs with the processors ask 2.6.
 - A heat pipe warms only what touches it, corners counted; every belt, hand and machine draws heat whether it works or not, a pipe under the ground fifteen times one of ten tiles above it. Chests, poles and towers draw none.
+- **The five blocks** (`blocks/aqui_*.fk`, the helper's benches): heat and power, 30 MW; ice, ammonia and fuel; lithium with the cooling fluid; packs, 18 a minute from three plants, a fourth to come; processors 12 a minute with a railgun every ten minutes. Each ran four hours and came back alone from a power cut and from the cold. By sums some 75 rockets for all, not 53: the heat pipe alone is 23.
+- **Productivity modules in the lithium plant and its furnaces, nowhere else**: twelve of them, a quarter of a rocket, give 23.8 lithium a minute out of the three brine a second where 18 came (measured), and end the work an hour sooner by sums, some 3 h 10 after landing. In the pack plants they cost 15 MW and gain nothing.
+- **What must not run out is fuel.** Two hours without any froze the fuel belt and the base did not come back alone. So chests stand beside the towers, handed over by burner hands: with them it did not dip. Crude gone stops the ice and then all else, for the ammonia has nowhere to go; four tanks of crude carry two hours.
+- Two heat networks: a tower for the exchangers alone, which want 500 degrees, and one or two for all that only has to be warm. Robots lay the first fuel into the towers.
 - **Heating towers on fuel made there** carry heat and power: five rockets, where nuclear would be fourteen and more, and fusion is one of the studies Aquilo pays for.
 - **Carbide, tungsten plate, superconductor and holmium plate have to lie at home before the ship leaves**, and the carbon fiber too: the ship calls at neither Vulcanus nor Fulgora.
 
