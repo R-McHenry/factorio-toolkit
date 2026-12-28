@@ -1,0 +1,5 @@
+# a belt's end into a heating tower: what nobody takes is burned
+fast-transport-belt 0,0 E
+fast-inserter 1,0 W
+heating-tower 3,0
+medium-electric-pole 1,1

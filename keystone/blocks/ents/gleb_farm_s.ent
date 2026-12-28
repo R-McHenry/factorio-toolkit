@@ -1,0 +1,16 @@
+# written by bench/gleb_farm_gen.py: one agricultural tower, its fruit belt and its seed belt
+t: agricultural-tower 0,0
+fast-transport-belt -2,3 E
+fast-transport-belt -2,4 W
+fast-transport-belt -1,3 E
+fast-transport-belt -1,4 W
+fast-transport-belt 0,3 E
+fast-transport-belt 0,4 W
+fast-transport-belt 1,3 E
+fast-transport-belt 1,4 W
+r: fast-transport-belt 2,3 E control_behavior='{"circuit_read_hand_contents":true,"circuit_contents_read_mode":2}'
+fast-transport-belt 2,4 W
+h0: fast-inserter -1,2 N control_behavior='{"circuit_enabled":true,"circuit_condition":{"first_signal":{"type":"virtual","name":"signal-everything"},"comparator":"<","constant":300}}'
+h1: fast-inserter 0,2 N control_behavior='{"circuit_enabled":true,"circuit_condition":{"first_signal":{"type":"virtual","name":"signal-everything"},"comparator":"<","constant":300}}'
+long-handed-inserter 1,2 S
+medium-electric-pole -2,2

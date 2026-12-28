@@ -1,0 +1,6 @@
+-- the game only, on Gleba as the seed makes it: the surface made and charted a slice at a time. ARGS: cx cy radius (chunks)
+local s = game.planets.gleba.surface or game.planets.gleba.create_surface()
+local cx, cy, r = tonumber(ARGS.words[1]), tonumber(ARGS.words[2]), tonumber(ARGS.words[3])
+s.request_to_generate_chunks({cx * 32, cy * 32}, r) s.force_generate_chunk_requests()
+game.forces.player.chart(s, {{(cx - r) * 32, (cy - r) * 32}, {(cx + r) * 32, (cy + r) * 32}})
+rcon.print("generated " .. cx .. "," .. cy)

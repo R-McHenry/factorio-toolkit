@@ -1,0 +1,36 @@
+# The farms of the first base (one tower of each fruit; gleb_farm2.fk is the grown form, two of each).
+# The two farms of the first base on Gleba, on the ground of our seed (cells as the world has them), for two chain
+# segments whose west end stands at 8,-12. Yumako from the soil 219 south, jellynut from the soil 216 north; the chain's
+# seeds go back, parted by a splitter, and what no tower takes is burned past the last one.
+# The top level's ports are the chain's: fruit handed to its west edge, seeds taken from it.
+import TowerS from "../blocks/gleb_farm.fk"
+
+module Split box (-1, -1) (0, 1) {
+  b = Literal<file="../blocks/ents/gleb_seedsplit.ent"> @(0, 0)
+  port y: out yumako-seed @(-1, 1, s)
+  port j: out jellynut-seed @(-1, 0, n)
+}
+module Burn<item> box (0, -1) (4, 1) {
+  b = Literal<file="../blocks/ents/gleb_burn.ent"> @(0, 0)
+  port i: in $item @(0, 0, w)
+}
+module Dive box (0, 0) (0, 0) {
+  b = Literal<file="../blocks/ents/gleb_dive.ent"> @(0, 0)
+  port i: in jellynut @(0, 0, w)
+}
+
+ya = TowerS<fruit=yumako, pip=yumako-seed> @(-19, 221)
+jb = TowerS<fruit=jellynut, pip=jellynut-seed> @(23, -210)
+split = Split @(7, -3)
+yburn = Burn<item=yumako-seed> @(-27, 225)
+jburn = Burn<item=jellynut-seed> @(15, -206)
+dive = Dive @(7, -10)
+
+port yc: out yumako @(7, -12, e) rate=4.2/s
+
+net y2: ya.fruit_o -> yc
+net j2: jb.fruit_o -> dive.i
+net ys1: split.y -> ya.seed_i
+net ys2: ya.seed_o -> yburn.i
+net js1: split.j -> jb.seed_i
+net js2: jb.seed_o -> jburn.i

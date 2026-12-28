@@ -1,0 +1,20 @@
+# A farm of Gleba: one agricultural tower (radius 3 plots of 3 x 3) a piece, the belts beside it on the south (TowerS) or
+# the north (TowerN). Fruit runs east through every tower, seeds come the other way. The tower plants and harvests by
+# itself wherever its plots lie wholly on the fruit's soil; its two hands hold back when the belt is full (over 300 fruit).
+# Written by bench/gleb_farm_gen.py.
+module TowerS<fruit, pip> box (-2, -1) (2, 4) {
+  b = Literal<file="ents/gleb_farm_s.ent"> @(0, 0)
+  wire full red: r -> h0, h1
+  port fruit_i: in $fruit @(-2, 3, w)
+  port fruit_o: out $fruit @(2, 3, e) rate=4/s
+  port seed_i: in $pip @(2, 4, e)
+  port seed_o: out $pip @(-2, 4, w)
+}
+module TowerN<fruit, pip> box (-2, -4) (2, 1) {
+  b = Literal<file="ents/gleb_farm_n.ent"> @(0, 0)
+  wire full red: r -> h0, h1
+  port fruit_i: in $fruit @(-2, -3, w)
+  port fruit_o: out $fruit @(2, -3, e) rate=4/s
+  port seed_i: in $pip @(2, -4, e)
+  port seed_o: out $pip @(-2, -4, w)
+}

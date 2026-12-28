@@ -1,0 +1,19 @@
+# a guard post: four gun turrets, a hand and a requester chest to each for their rounds, a roboport and a storage chest
+# of spares, so that what dies is put back. 18 x 6; faces any way.
+gun-turret 1,1
+gun-turret 4,1
+gun-turret 7,1
+gun-turret 10,1
+fast-inserter 0,2 S
+fast-inserter 3,2 S
+fast-inserter 6,2 S
+fast-inserter 9,2 S
+requester-chest 0,3
+requester-chest 3,3
+requester-chest 6,3
+requester-chest 9,3
+medium-electric-pole 2,3
+medium-electric-pole 8,3
+roboport 14,2
+storage-chest 12,4
+medium-electric-pole 11,3

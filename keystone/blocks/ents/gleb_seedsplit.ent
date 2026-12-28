@@ -1,0 +1,4 @@
+# the chain's seeds, westward: yumako seeds go on south, jellynut seeds north
+fast-splitter 0,0 W filter=yumako-seed output_priority=left
+fast-transport-belt -1,1 S
+fast-transport-belt -1,0 N
