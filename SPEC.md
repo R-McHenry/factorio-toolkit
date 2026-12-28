@@ -1695,7 +1695,8 @@ the toolkit does not hold them.
 - **Z1.** A terrain file is data about the ground of a game over a box of cells: the cells that
   block building (water and other tiles), the resource cells with their amounts, cliffs, trees
   and rocks, nests, and the cells not yet generated. Every position in it is a cell. A cliff is
-  the cells it occupies, as measured from the game for each cliff kind and orientation. A rock
+  the cells it occupies, as measured from the game for each cliff kind and orientation; a crater,
+  which stands at any fraction of a cell, is every cell that shape touches. A rock
   is every cell its collision box, as the game gives it, overlaps, so one rock is several cells.
   A terrain file written before rocks were read so holds each rock's centre cell alone, and
   reads as it did; reading the area again gives all their cells.

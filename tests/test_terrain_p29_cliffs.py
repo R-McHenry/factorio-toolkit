@@ -36,6 +36,17 @@ class CliffFacts(unittest.TestCase):
         self.assertGreaterEqual(CL.reach(), 4)
 
 
+    def test_Z1_a_crater_off_the_grid_takes_every_cell_it_touches(self):
+        """Z1: a crater at a fraction of a cell, as Vulcanus has them, covers the cells its box
+        reaches on both sides; a cliff where it was measured keeps its measured cells."""
+        got = CL.cells("crater-cliff", "west-to-east", (136, 73), (136.8125, 73.86328125))
+        box = {(x, y) for x in range(131, 143) for y in range(71, 76)}
+        self.assertLessEqual(box, got)
+        self.assertNotIn((143, 73), got)
+        on = CL.cells("cliff", "west-to-east", (30, 1), (30.0, 1.5))
+        self.assertEqual(on, CL.cells("cliff", "west-to-east", (30, 1)))
+
+
 class ReadCliffs(unittest.TestCase):
     ITEMS = {"cliff": ["cliff north-to-east 10.0000 10.5000 9.1289 8.6914 13.3711 10.8086",
                        "odd-cliff west-to-east 20.0000 20.5000 18.0000 19.0000 22.0000 22.0000",

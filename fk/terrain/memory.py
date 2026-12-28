@@ -108,7 +108,7 @@ def ground(m, game, box, surface: str):
     ways = _cliff_ways(m)
     for (e, name, cell), way in zip(stones, p.gather(
             [e[0] + at["Cliff.cliffOrientation"] for e, _n, _c in stones], 1)):
-        on = _cliffs.cells(name, ways[way], cell)
+        on = _cliffs.cells(name, ways[way], cell, (e[3] / 256, e[4] / 256))
         if on is None:
             on = {(x, y) for x in range(e[5] >> 8, -(-e[7] >> 8))
                   for y in range(e[6] >> 8, -(-e[8] >> 8))}

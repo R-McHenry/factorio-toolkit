@@ -3,7 +3,7 @@
 ``tools/read_cliffs.py`` creates every cliff prototype in each of its orientations in a private
 game and keeps the cells round it where the game refuses a 1x1 entity, relative to the cell the
 cliff's position falls in (G7: ``floor`` of each coordinate). The game snaps a cliff to a grid of
-whole steps, so the offsets hold wherever it stands. A cliff occupies 4 to 14 cells (a crater's up
+whole steps, so the offsets hold wherever it stands; a crater alone stands off the grid (``point``). A cliff occupies 4 to 14 cells (a crater's up
 to 60), off its position's cell by up to 4 (a crater's 6), by orientation.
 
 Pure, stdlib only.
@@ -34,14 +34,26 @@ def load(path=None) -> dict:
     return _CACHE[path]
 
 
-def cells(name, orientation, at) -> frozenset | None:
+def cells(name, orientation, at, point=None) -> frozenset | None:
     """The cells a cliff ``name`` in ``orientation`` whose position falls in cell ``at`` occupies;
-    None for a cliff or orientation the file does not hold."""
+    None for a cliff or orientation the file does not hold. ``point`` is the position itself: a
+    crater stands off the grid, at any fraction of a cell, and occupies every cell its measured
+    shape touches when moved by that fraction."""
     row = (load().get(name) or {}).get(orientation)
     if row is None:
         return None
     x, y = at
-    return frozenset((x + dx, y + dy) for dx, dy in row["cells"])
+    moves = [(0, 0)]
+    if point is not None:
+        sx, sy = (_off(p, q) for p, q in zip(point, row["position"]))
+        moves = [(mx, my) for mx in {0, sx} for my in {0, sy}]
+    return frozenset((x + dx + mx, y + dy + my) for dx, dy in row["cells"] for mx, my in moves)
+
+
+def _off(p, measured) -> int:
+    """The side a cliff at ``p`` lies off the place in its cell it was measured at: -1, 0 or 1."""
+    d = p % 1 - measured % 1
+    return (d > 0) - (d < 0)
 
 
 def reach() -> int:

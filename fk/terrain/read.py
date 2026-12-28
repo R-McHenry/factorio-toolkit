@@ -181,7 +181,7 @@ def _cliff_cells(w) -> frozenset:
     if len(w) == 2:
         return frozenset({boundary.cell_of(float(w[0]), float(w[1]))})
     at = boundary.cell_of(float(w[2]), float(w[3]))
-    got = _cliffs.cells(w[0], w[1], at)
+    got = _cliffs.cells(w[0], w[1], at, (float(w[2]), float(w[3])))
     if got is not None:
         return got
     left, top, right, bottom = (float(v) for v in w[4:8])
