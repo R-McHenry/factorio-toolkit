@@ -359,7 +359,9 @@ Everything phase one is built of hangs on 27 studies: some 2,000 red and 1,800 g
 ## What I do not know yet
 
 - **Where the oil comes from.** Phase two asks for some 630 crude a second as built, half of it known need; a well starts near ten and sinks to two. Wells carry phase one. After that: coal made into oil (it wants Vulcanus's packs), modules that make more plastic of the same gas, or both.
-- **What the way to Aquilo asks of a ship.** To Vulcanus plain magazines do. Farther out come big rocks that shrug off bullets, and there is no railgun before Aquilo: rockets made on deck, and how many, is the next thing to measure.
+- **What the way from Aquilo to the edge asks of a ship.** The way to Aquilo is flown without a railgun (the Aquilo ship, above). Beyond it come huge rocks, and only railguns, made on Aquilo, break them: how many, on what power, and how much ammunition a flight to the edge uses is to be measured on a ship given its railguns.
+- **Purple and yellow packs at home, and phase two's metal cast in foundries**: summed up, not drawn on their ground.
+- **How it all joins in time.** Each piece has its own hour measured from its own start. No play has yet carried one piece's end into the next one's beginning, but for home into the arm.
 
 ## The second power supply, on its ground
 
