@@ -9,7 +9,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | | |
 |---|---|
 | Test files | 225 |
-| Tests | 2329 |
+| Tests | 2330 |
 | Of them xfail | 1 |
 | Tests naming no id | 57 |
 | Promises in SPEC.md | 301 |
@@ -39,7 +39,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 17. The language | 47 | 46 | 1 | 329 |
 | 18. Working with a game | 23 | 23 | 0 | 276 |
 | 19. Circuits | 20 | 18 | 2 | 102 |
-| 20. Terrain | 9 | 7 | 2 | 77 |
+| 20. Terrain | 9 | 7 | 2 | 78 |
 
 ## By promise
 
@@ -436,7 +436,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 
 | Promise | Tests | Files |
 |---|---|---|
-| Z1 | 28 | test_facts_p30_cliffs_pumps.py (12), test_game_live_p26.py (1), test_game_live_p29.py (2), test_game_live_p30.py (4), test_terrain_p26.py (5), test_terrain_p29_cliffs.py (4) |
+| Z1 | 29 | test_facts_p30_cliffs_pumps.py (12), test_game_live_p26.py (1), test_game_live_p29.py (2), test_game_live_p30.py (4), test_terrain_p26.py (5), test_terrain_p29_cliffs.py (5) |
 | Z2 | 12 | test_game_live_p26.py (1), test_game_live_p29.py (1), test_game_memory.py (1), test_terrain_p26.py (6), test_terrain_p29_cliffs.py (3) |
 | Z3 | 3 | test_facts_p30_cliffs_pumps.py (1), test_terrain_p26.py (2) |
 | Z4 | 6 | test_facts_p30_cliffs_pumps.py (1), test_terrain_p26.py (5) |
@@ -682,7 +682,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_server_state.py | 8 | 0 | K10 | - |
 | test_sushi.py | 27 | 0 | G14 J8 M32 M33 M34 M35 N7 N8 N9 N10 N11 N12 N13 | J8 M32 M33 M34 M35 N7 N8 N9 N10 N11 N12 N13 |
 | test_terrain_p26.py | 17 | 0 | G1 Z1 Z2 Z3 Z4 Z5 | Z1 Z2 Z3 Z4 |
-| test_terrain_p29_cliffs.py | 7 | 0 | B18 G1 Z1 Z2 | B18 G1 Z1 Z2 |
+| test_terrain_p29_cliffs.py | 8 | 0 | B18 G1 Z1 Z2 | B18 G1 Z1 Z2 |
 | test_test_map.py | 2 | 0 | D2 | D2 |
 | test_tools_reword.py | 4 | 0 | - | - |
 | test_w1.py | 5 | 0 | W1 X16 | W1 X10 X14 X16 |
