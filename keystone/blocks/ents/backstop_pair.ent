@@ -1,0 +1,5 @@
+# facing east: main path on row 1, the overflow tile `s` on row 0 (BackstopSensorFlip)
+$belt.splitter 0,1 E output_priority=right
+$belt 1,1 E
+s: $belt 1,0 E
+$belt.splitter 2,1 E input_priority=left output_priority=right

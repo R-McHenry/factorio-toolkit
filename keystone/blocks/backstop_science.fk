@@ -1,0 +1,46 @@
+# Science with its backstop. A file of its own: bench/science_gen.py writes science.fk afresh. Measured (Science<2>): no loss
+# at any steady draw from 50 to 100 %, or with a draw that jumps between 30 and 100 % of what the block makes; a taker
+# that jumps from 30 % to more than the block makes gets 5 to 8 % less of green and blue than from the plain block.
+import Science from "science.fk"
+import BackstopSensor, BackstopSensorFlip, BackstopGate from "backstop.fk"
+
+
+# The same block with a backstop (backstop.fk), only for who asks, 3 cells further west. Each kind is shut by its own
+# outlet lane, on the feed that no other kind uses: red packs the copper, green packs the green circuits, blue packs the
+# red circuits and the steel (or the engines would pile up). So one kind standing never stops another. The sensors' side
+# tiles take row 2 and row 33. Ports are on the west edge at x = -3.
+module ScienceBackstop<n = 1> box (-3, 0) (28 * $n + 6, 35) {
+  row = Science<n=$n> @(0, 0)
+  rg = BackstopSensorFlip<item=logistic-science-pack, other=automation-science-pack> @(-1, 2, rot 2)
+  bl = BackstopSensor<item=chemical-science-pack> @(-1, 34, rot 2)
+  cu = BackstopGate<item=automation-science-pack, feed=copper-plate, lanes=1> @(-1, 0)
+  gc = BackstopGate<item=logistic-science-pack, feed=electronic-circuit, lanes=1> @(-1, 9)
+  st = BackstopGate<item=chemical-science-pack, feed=steel-plate, lanes=1> @(-1, 20)
+  rc = BackstopGate<item=chemical-science-pack, feed=advanced-circuit, lanes=1> @(-1, 35)
+  wire rgw red: rg.read -> cu.gate, gc.gate
+  wire blw red: bl.read -> st.gate, rc.gate
+  port copper: in copper-plate @(-3, 0, w) rate=(0.6 * $n)/s
+  port green: in electronic-circuit @(-3, 9, w) rate=(0.5 * $n)/s
+  port iron: in iron-plate @(-3, 18, w) rate=(5.45 * $n)/s
+  port steel: in steel-plate @(-3, 20, w) rate=(0.5 * $n)/s
+  port sulfur: in sulfur @(-3, 27, w) rate=(0.25 * $n)/s
+  port red: in advanced-circuit @(-3, 35, w) rate=(0.75 * $n)/s
+  port gp, rp: out logistic-science-pack | automation-science-pack @(-3, 1, w)
+  port bp: out chemical-science-pack @(-3, 34, w) rate=(0.5 * $n)/s
+  net a: copper -> cu.i
+  net aa: cu.o -> row.copper
+  net g: green -> gc.i
+  net gg: gc.o -> row.green
+  net fe: iron -> row.iron
+  net s: steel -> st.i
+  net ss: st.o -> row.steel
+  net su: sulfur -> row.sulfur
+  net r: red -> rc.i
+  net rr: rc.o -> row.red
+  net pg: row.gp -> rg.i.l
+  net pr: row.rp -> rg.i.r
+  net ppg: rg.o.l -> gp
+  net ppr: rg.o.r -> rp
+  net q: row.bp -> bl.i
+  net qq: bl.o -> bp
+}

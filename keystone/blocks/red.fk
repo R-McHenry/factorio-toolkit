@@ -5,6 +5,7 @@
 #   in, west:  copper row 0, green row 9, plastic row 10 (6 a second a cell each)      out, west: row 2 (3 a second a cell)
 # One row of fast belts (30 a second) feeds 5 cells, 900 a minute; a second row of cells goes below, with belts of its own.
 import Assembler from "machines.fk"
+import BackstopSensor, BackstopGate from "backstop.fk"
 
 module RedCell<m = assembling-machine-2, hand = fast-inserter, belt = fast-transport-belt, under = fast-underground-belt, split = fast-splitter, pole = medium-electric-pole> box (0, 0) (44, 17) {
   l = Literal<file="ents/red_cell.ent", hand=$hand, belt=$belt, under=$under, split=$split, pole=$pole> @(0, 0)
@@ -67,4 +68,26 @@ module RedCircuits<n = 1, belt = fast-transport-belt, under = fast-underground-b
   net b: green -> row[0].gc_i
   net c: plastic -> row[0].pl_i
   net d: row[0].ra_o, row[0].rb_o -> out
+}
+
+# The same row with a backstop (backstop.fk), only for who asks, 3 cells further west: the outlet passes a sensor (its
+# side tile takes row 1) and the green circuits pass a gate that shuts while the outlet is backed up. The reds stop for
+# want of green ones; the cable makers fill their own outputs and stop. Ports are on the west edge at x = -3.
+# NOT FOR A DRAW THAT JUMPS (RedCircuits<2>): no loss at a steady 50 to 100 %, but 5 % lost when it jumps between 30 and
+# 100 % of what the row makes, and 22 % against the plain row when the taker then takes all the belt gives.
+module RedCircuitsBackstop<n = 1> box (-3, 0) (45 * $n + 2, 17) {
+  row = RedCircuits<n=$n> @(0, 0)
+  end = BackstopSensor<item=advanced-circuit> @(-1, 2, rot 2)
+  feed = BackstopGate<item=advanced-circuit, feed=electronic-circuit> @(-1, 9)
+  wire bs red: end.read -> feed.gate
+  port copper: in copper-plate @(-3, 0, w) rate=(6 * $n)/s
+  port green: in electronic-circuit @(-3, 9, w) rate=(6 * $n)/s
+  port plastic: in plastic-bar @(-3, 10, w) rate=(6 * $n)/s
+  port out: out advanced-circuit @(-3, 2, w) rate=(3 * $n)/s
+  net a: copper -> row.copper
+  net b: green -> feed.i
+  net bb: feed.o -> row.green
+  net c: plastic -> row.plastic
+  net d: row.out -> end.i
+  net dd: end.o -> out
 }
