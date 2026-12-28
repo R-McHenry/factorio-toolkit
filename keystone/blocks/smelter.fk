@@ -11,7 +11,7 @@
 # Coal and ore share the input belts a lane each: coal is a thirtieth of the ore, so a belt of its own would carry next to
 # nothing and cost a row of height and a second hand a furnace. A lane is fed from one side only, so neither gets into the other's.
 import Furnace from "machines.fk"
-import BackstopSensor, BackstopGate from "backstop.fk"
+import BackstopSensor, BackstopGate, BackstopCount from "backstop.fk"
 
 
 module PlateHead<ore, plate> box (0, 0) (5, 12) {
@@ -139,24 +139,24 @@ module Steel<n = 1> box (0, 0) (6 + 6 * $n, 20) {
 }
 
 
-# The same rows with a backstop (backstop.fk), only for who asks: 3 cells further west, the outlet passes a sensor and
-# the ore passes a gate that shuts while the outlet is backed up. The row itself stands where Plates<n> and Steel<n> do.
-# Ports move 3 west (x = -3); the sensor's side tile takes a row above the outlet (5, for steel 10).
+# The same rows with a backstop (backstop.fk), only for who asks: 3 cells further west. The row itself stands where
+# Plates<n> and Steel<n> do. Ports move 3 west (x = -3).
+# Plates counts: an ore goes in for each plate that leaves and 375 a segment over (BackstopCount, powered by its own pole
+# off the row's); the splitter sensor was tried and starved the takers at part demand.
 module PlatesBackstop<ore = iron-ore, plate = iron-plate, n = 1> box (-3, 0) (5 + 6 * $n, 12) {
   row = Plates<ore=$ore, plate=$plate, n=$n> @(0, 0)
-  end = BackstopSensor<item=$plate> @(-1, 6, rot 2)
-  feed = BackstopGate<item=$plate, feed=$ore> @(-1, 4)
-  wire bs red: end.read -> feed.gate
+  count = BackstopCount<item=$plate, feed=$ore, keep=375 * $n> @(-3, 4)
   port ore: in $ore @(-3, 4, w) rate=(3.75 * $n)/s
   port coal: in coal @(-3, 8, w) rate=(0.135 * $n)/s
   port out: out $plate @(-3, 6, w) rate=(3.75 * $n)/s
-  net o: ore -> feed.i
-  net f: feed.o -> row.ore
+  net o: ore -> count.i
+  net f: count.o -> row.ore
   net c: coal -> row.coal
-  net p: row.out -> end.i
-  net e: end.o -> out
+  net p: row.out -> count.pi
+  net e: count.po -> out
 }
 
+# Steel: the splitter sensor before the outlet (its side tile takes row 10), a gate on the ore.
 module SteelBackstop<n = 1> box (-3, 0) (6 + 6 * $n, 20) {
   row = Steel<n=$n> @(0, 0)
   end = BackstopSensor<item=steel-plate> @(-1, 11, rot 2)

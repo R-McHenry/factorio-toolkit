@@ -1,0 +1,10 @@
+# feed flows east on row 0 (gate, then its meter), the outgoing good flows west on row 2 (its meter)
+g: $belt 0,0 E
+mf: $belt 1,0 E
+$belt 2,0 E
+acc: arithmetic-combinator 0,1 E
+medium-electric-pole 2,1
+$belt 2,2 W
+mo: $belt 1,2 W
+$belt 0,2 W
+k: constant-combinator 2,3

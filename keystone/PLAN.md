@@ -106,7 +106,7 @@ My own run, eight segments each, plates taken per 20 minutes at 70 % demand, and
 | plates with it, 18 tiles of belt behind the reading | 20,788 | 490 |
 | plates with it, 60 tiles behind | 22,778 | 1,100 or so |
 
-So **steel gets it now, wherever it is made**. Its furnaces hold enough of their own to bridge the time to the first new plate. A plate row does not: shut whole, it sends a gap through itself and gives its users a tenth to a sixth too little, so plate rows wait for a gentler form (half the feed first, the rest only when that is not enough), which is being tried. After steel the most is laid up in red circuits (some 34,000 plates and 9,600 plastic a cell) and in the science rows (36,000 a segment).
+So **steel gets it now, wherever it is made**. Its furnaces hold enough of their own to bridge the time to the first new plate. A plate row does not: shut whole, it sends a gap through itself and gives its users a tenth to a sixth too little. More belt behind the reading and shutting half the feed were tried and still lose a tenth near full demand (the helper's runs). What loses nothing there counts: one ore in for each plate out and a fixed number over (`BackstopCount`, 375 a segment; the helper's runs at 30 to 100 %, one row length). It halves what lies in the row, 6,100 to 3,200, but it needs power and two combinators, and a plate taken by hand or lost to an enemy is counted as still there for good. **So plate rows stay plain**: 6,100 plates are three and a half minutes of their own work, not worth a count that can go wrong. After steel the most is laid up in red circuits (some 34,000 plates and 9,600 plastic a cell) and in the science rows (36,000 a segment).
 
 ## How we work
 

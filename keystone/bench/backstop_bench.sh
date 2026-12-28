@@ -18,8 +18,9 @@ P8expr plates back 250 13
 P8pulse plates back 270 13"
 case $1 in
 setup)
-  python3.12 $H/backstop_make.py plates 8; python3.12 $H/backstop_make.py plates 8 back
+  python3.12 $H/backstop_make.py plates 8; python3.12 $H/backstop_make.py plates 8 split
   python3.12 $H/backstop_make.py steel 8; python3.12 $H/backstop_make.py steel 8 back
+  cp $M/plates-8-split.fkp $M/plates-8-back.fkp    # the comparisons here are all of the splitter sensor
   for k in plates steel; do sed 's/input_priority=right/input_priority=left/' $M/$k-8-back.fkp > $M/$k-8-main.fkp; done
   while read name kind v y h tail; do
     west=0; f=$M/$kind-8.fkp

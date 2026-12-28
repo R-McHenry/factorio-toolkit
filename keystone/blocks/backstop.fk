@@ -1,5 +1,6 @@
 # Backstop: the feed of a row shuts while its outgoing belt is backed up, so the row does not first fill every machine's
-# output slot. A sensor in the outgoing belt, a gate at the head of the feed, one red wire, no combinator:
+# output slot. Two forms. Rows that keep up with their takers after a gap (Steel): a sensor in the outgoing belt, a gate
+# at the head of the feed, one red wire, no combinator. Plate rows: BackstopCount, below. The first:
 #     out_end = BackstopSensor<item=iron-plate> @(X, Y, rot 2)
 #     feed = BackstopGate<item=iron-plate> @(U, V)       ;  wire bs red: out_end.read -> feed.gate
 # (item is the good on the OUTGOING belt for both pieces; the gate's own belt carries whatever the feed is.)
@@ -9,7 +10,8 @@
 # path cannot take them; the second drains the side tile first. So the side tile is empty on a flowing belt, however
 # dense, and on an empty or starting one, and it holds items while the end is backed up. It reads them on its wire.
 # Put it well before the end of the belt: what lies past it serves the takers while the row starts again. Measured on
-# Plates<8> at half demand: 18 tiles past the sensor lose 9 % of the draw, 60 lose nothing. After a full stop with a taker
+# Plates<8> at part demand it is not enough (18 tiles past the sensor lose 9 % at half demand and 17 % at 70 %, 150 tiles
+# 10 % at 90 %): use BackstopCount there. After a full stop with a taker
 # that wants all the row makes, the side tile stays filled until the row's own outlet belt has run through, and the row then
 # starts from dry: one gap of some 20 s of output (Plates<8>, about 640 plates), once a stop, however long the belt.
 # Shuts at "backed up", a slowly moving backed-up belt included, which is what keeps the machines from filling at part
@@ -38,4 +40,37 @@ module BackstopGate<item = iron-plate, feed = iron-ore, belt = fast-transport-be
   port o: out $feed @(0, 0, e)
   port gate: wire g.circuit
   net run: i -> o
+}
+
+# BackstopCount: for a row whose splitter sensor would starve its takers at part demand (a plate row: the gate shuts, the
+# row runs dry, the refill takes longer than the belt behind the sensor lasts). It lets in one item of feed for each item
+# that leaves and `keep` over, so the row never holds more than `keep` and is never cut off while something is drawn. One
+# belt tile gates, two count in pulse, one arithmetic combinator adds them up, a constant holds `keep`; the pole feeds them.
+# 3 x 4: feed in at (0,0) out (2,0) eastward; the good in at (2,2) out (0,2) westward. It needs power (it keeps its count
+# through a power cut; unpowered when new, the gate is open).
+# `keep` is what the row may hold. A Plates row needs about 100 a segment at full work; 125 a segment loses nothing at
+# any steady draw, but a draw that jumps 30 % -> 100 % waits for far furnaces that stood idle: 125 lost 28 % of the full
+# spells, 250 lost 6 %, 310 lost 3 %, 375 about 1 %, 500 nothing (Plates<8>, 3 minute spells).
+# For rows that make one item of each item of feed (no productivity modules). Items taken out of the row by hand, or
+# lost with a destroyed piece, stay counted: they come off `keep` for good (mine the arithmetic combinator and set it
+# again to start the count afresh). Put in on a row already full, what stood in it comes on top of `keep`.
+module BackstopCount<item = iron-plate, feed = iron-ore, belt = fast-transport-belt, keep = 3000> box (0, 0) (2, 3) {
+  b = Literal<file="ents/backstop_count.ent", belt=$belt> @(0, 0)
+  set g: circuit_enabled = true
+  set g: circuit_condition = {first_signal: {type: item, name: $feed}, comparator: "<", second_signal: {type: item, name: $item}}
+  set mf: circuit_read_hand_contents = true
+  set mf: circuit_contents_read_mode = 0
+  set mo: circuit_read_hand_contents = true
+  set mo: circuit_contents_read_mode = 0
+  set acc: arithmetic_conditions = {first_signal: {type: virtual, name: signal-each}, second_constant: 0, operation: "+", output_signal: {type: virtual, name: signal-each}}
+  set k: sections = {sections: [{index: 1, filters: [{index: 1, type: item, name: $item, quality: normal, comparator: "=", count: $keep}]}]}
+  wire in red: mf.circuit, mo.circuit -> acc.in
+  wire sum green: acc.out -> acc.in
+  wire count red: acc.out, k -> g.circuit
+  port i: in $feed @(0, 0, w)
+  port o: out $feed @(2, 0, e)
+  port pi: in $item @(2, 2, e)
+  port po: out $item @(0, 2, w)
+  net run: i -> o
+  net back: pi -> po
 }
