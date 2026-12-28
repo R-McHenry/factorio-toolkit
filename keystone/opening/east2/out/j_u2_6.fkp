@@ -1,0 +1,4 @@
+fkp 3 j_u2_6
+e j_u2_6/e0 long-handed-inserter 24,10 N
+e j_u2_6/e1 inserter 27,12 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"grenade"},"comparator":"<","constant":80}'
+e j_u2_6/e2 requester-chest 24,8 request_filters='{"sections":[{"filters":[{"comparator":"=","count":120,"index":1,"name":"coal","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"iron-plate","quality":"normal"}],"index":1}]}'

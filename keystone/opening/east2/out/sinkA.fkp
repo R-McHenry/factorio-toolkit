@@ -1,0 +1,9 @@
+fkp 3 sinkA
+e sinkA/e1 transport-belt 3,43
+e sinkA/e2 transport-belt 3,44
+e sinkA/e3 transport-belt 3,45
+e sinkA/e4 transport-belt 3,46
+e sinkA/e9 fast-inserter 2,45 E
+e sinkA/e10 storage-chest 1,45
+e sinkA/e11 fast-inserter 4,45 W
+e sinkA/e12 storage-chest 5,45

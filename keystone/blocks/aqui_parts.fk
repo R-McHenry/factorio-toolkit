@@ -1,0 +1,84 @@
+# The crafters of the Aquilo blocks (blocks/aqui_*.fk), one module a machine with its pipe ports by fluid box
+# (machines.fk has only the chemical plant and the refinery). Ports a recipe leaves unused stay out of every net.
+module Cryo<recipe> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/aqui_crafter.ent", entity=cryogenic-plant, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-2, -2) (2, 2)
+  port take: out @cells box (-2, -2) (2, 2)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port in3: in @m.fluid3
+  port out1: out @m.fluid4
+  port out2: out @m.fluid5
+}
+module Chem<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/aqui_crafter.ent", entity=chemical-plant, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port out1: out @m.fluid3
+}
+module Electric box (-1, -1) (1, 1) {
+  m = Literal<file="ents/aqui_machine.ent", entity=electric-furnace> @(0, 0)
+  port feed: in lithium @cells box (-1, -1) (1, 1)
+  port take: out lithium-plate @cells box (-1, -1) (1, 1)
+}
+
+# A priority splitter: what comes in at (-1, 0) goes on east at (1, 0) while that side takes it; only what is left over goes to
+# the recyclers, which stand facing each other and grind it to nothing. So nothing made upstream is ever stopped by a full user.
+module Spill<item> box (-1, -10) (6, 1) {
+  m = Literal<file="ents/aqui_spill.ent"> @(0, 0)
+  port in: in $item @(-1, 0, w)
+  port out: out $item @(6, 0, e)
+}
+module Offshore box (0, 0) (0, 0) {
+  m = Literal<file="ents/aqui_offshore.ent"> @(0, 0)
+  port out: out ammoniacal-solution @m.fluid1
+}
+
+# the loop's own tank and the pump the make-up goes through: the pump runs only while the cold tank holds less than the mark,
+# so the loop can never hold more than its tanks and lock (hot full, cold full, nothing able to move)
+module Makeup box (-1, -2) (3, 1) {
+  m = Literal<file="ents/aqui_makeup.ent"> @(0, 0)
+  wire low red: tk -> pu
+  port tank: in fluoroketone-cold @cells box (-1, -1) (1, 1)
+  port back: in fluoroketone-hot @(3, 1, s)
+  port front: out fluoroketone-hot @(3, -2, n)
+}
+module Magnet<recipe> box (-2, -2) (1, 1) {
+  m = Literal<file="ents/aqui_crafter.ent", entity=electromagnetic-plant, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-2, -2) (1, 1)
+  port take: out @cells box (-2, -2) (1, 1)
+  port cold: in @m.fluid1
+  port hot: out @m.fluid3
+}
+
+# the same two with productivity modules (level 1): +4 % and -5 % speed, +40 % power each
+module CryoP<recipe> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/aqui_crafter_p8.ent", entity=cryogenic-plant, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-2, -2) (2, 2)
+  port take: out @cells box (-2, -2) (2, 2)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port in3: in @m.fluid3
+  port out1: out @m.fluid4
+  port out2: out @m.fluid5
+}
+module ElectricP box (-1, -1) (1, 1) {
+  m = Literal<file="ents/aqui_machine_p2.ent", entity=electric-furnace> @(0, 0)
+  port feed: in lithium @cells box (-1, -1) (1, 1)
+  port take: out lithium-plate @cells box (-1, -1) (1, 1)
+}
+
+# A priority splitter: what comes in at (-1, 0) goes on east at (1, 0) while that side takes it; only what is left over goes to
+# the recyclers, which stand facing each other and grind it to nothing. So nothing made upstream is ever stopped by a full user.
+module Spill<item> box (-1, -10) (6, 1) {
+  m = Literal<file="ents/aqui_spill.ent"> @(0, 0)
+  port in: in $item @(-1, 0, w)
+  port out: out $item @(6, 0, e)
+}
+module Offshore box (0, 0) (0, 0) {
+  m = Literal<file="ents/aqui_offshore.ent"> @(0, 0)
+  port out: out ammoniacal-solution @m.fluid1
+}
+

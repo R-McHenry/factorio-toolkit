@@ -1,0 +1,4 @@
+fkp 3 j_u2_5
+e j_u2_5/e0 long-handed-inserter 24,10 N
+e j_u2_5/e1 inserter 27,12 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"gun-turret"},"comparator":"<","constant":42}'
+e j_u2_5/e2 requester-chest 24,8 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":120,"index":2,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"copper-plate","quality":"normal"}],"index":1}]}'

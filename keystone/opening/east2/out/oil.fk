@@ -1,0 +1,11 @@
+import Pumpjack, Refinery, ChemPlant from "machines.fk"
+box (-12, -26) (52, 26)
+net water: wat -> su.in1, ex.in1
+net crude: k.out -> r.in2
+net gas: r.out3 -> su.in2
+port wat: in water @(-7, -18, w) rate=40/s
+k = Pumpjack @(11, -10)
+r = Refinery<recipe=basic-oil-processing> @(10, -17)
+su = ChemPlant<recipe=sulfur> @(4, -17)
+ex = ChemPlant<recipe=explosives> @(0, -17)
+hand = Literal<file="oil_items.ent"> @(0, 0)

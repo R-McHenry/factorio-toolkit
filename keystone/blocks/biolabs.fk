@@ -1,0 +1,120 @@
+# Biolabs in a row on six belts of two packs each: a lane to each of the eleven kinds, the twelfth lane for promethium.
+# A kind that is not fed is an empty lane; adding it is only packs on that lane. A hand takes only what its lab wants.
+# A segment is 7 x 13: one biolab (5 x 5) and two columns for the rot. Growing is Biolabs<n+1> pasted at the same place.
+#   in, west (row: left lane, right lane):  0: chemical, military    1: automation, logistic    2: agricultural, space
+#                                          10: production, utility  11: metallurgic, electromagnetic  12: cryogenic, promethium
+# Rot: only agricultural packs rot, and they ride row 2. Out of the lab's waste slot and off row 2 (a sweep hand at the far
+# end of every segment) spoilage goes into an active provider chest a segment, from which robots take it to the base's store.
+# BiolabsModules<mod=productivity-module|-2|-3> is the same with four modules a lab.
+# Written by bench/biolab_fk.py (and bench/biolab_gen.py for ents/biolab_seg*.ent).
+
+import Lab from "machines.fk"
+
+# the lab's taker for the judge: a biolab is 5 x 5 and its hands are the segment's own
+module BiolabFeed box (-2, -2) (2, 2) {
+  port feed: in @cells box (-2, -2) (2, 2)
+}
+
+module BiolabSeg<belt = transport-belt, under = underground-belt, r0a = chemical-science-pack, r0b = military-science-pack, r1a = automation-science-pack, r1b = logistic-science-pack, r2a = agricultural-science-pack, r2b = space-science-pack, r10a = production-science-pack, r10b = utility-science-pack, r11a = metallurgic-science-pack, r11b = electromagnetic-science-pack, r12a = cryogenic-science-pack, r12b = promethium-science-pack> box (0, 0) (6, 12) {
+  c = Literal<file="ents/biolab_seg.ent", belt=$belt, under=$under> @(0, 0)
+  a = BiolabFeed @(2, 6)
+  port r0a_i, r0b_i: in $r0a | $r0b @(0, 0, w)
+  port r0a_o, r0b_o: out $r0a | $r0b @(6, 0, e)
+  port r1a_i, r1b_i: in $r1a | $r1b @(0, 1, w)
+  port r1a_o, r1b_o: out $r1a | $r1b @(6, 1, e)
+  port r2a_i, r2b_i: in $r2a | $r2b @(0, 2, w)
+  port r2a_o, r2b_o: out $r2a | $r2b @(6, 2, e)
+  port r10a_i, r10b_i: in $r10a | $r10b @(0, 10, w)
+  port r10a_o, r10b_o: out $r10a | $r10b @(6, 10, e)
+  port r11a_i, r11b_i: in $r11a | $r11b @(0, 11, w)
+  port r11a_o, r11b_o: out $r11a | $r11b @(6, 11, e)
+  port r12a_i, r12b_i: in $r12a | $r12b @(0, 12, w)
+  port r12a_o, r12b_o: out $r12a | $r12b @(6, 12, e)
+  net n0a: r0a_i -> r0a_o, a.feed
+  net n0b: r0b_i -> r0b_o, a.feed
+  net n1a: r1a_i -> r1a_o, a.feed
+  net n1b: r1b_i -> r1b_o, a.feed
+  net n2a: r2a_i -> r2a_o, a.feed
+  net n2b: r2b_i -> r2b_o, a.feed
+  net n10a: r10a_i -> r10a_o, a.feed
+  net n10b: r10b_i -> r10b_o, a.feed
+  net n11a: r11a_i -> r11a_o, a.feed
+  net n11b: r11b_i -> r11b_o, a.feed
+  net n12a: r12a_i -> r12a_o, a.feed
+  net n12b: r12b_i -> r12b_o, a.feed
+}
+
+module BiolabModSeg<mod = productivity-module, belt = transport-belt, under = underground-belt, r0a = chemical-science-pack, r0b = military-science-pack, r1a = automation-science-pack, r1b = logistic-science-pack, r2a = agricultural-science-pack, r2b = space-science-pack, r10a = production-science-pack, r10b = utility-science-pack, r11a = metallurgic-science-pack, r11b = electromagnetic-science-pack, r12a = cryogenic-science-pack, r12b = promethium-science-pack> box (0, 0) (6, 12) {
+  c = Literal<file="ents/biolab_segm.ent", belt=$belt, under=$under, module=$mod> @(0, 0)
+  a = BiolabFeed @(2, 6)
+  port r0a_i, r0b_i: in $r0a | $r0b @(0, 0, w)
+  port r0a_o, r0b_o: out $r0a | $r0b @(6, 0, e)
+  port r1a_i, r1b_i: in $r1a | $r1b @(0, 1, w)
+  port r1a_o, r1b_o: out $r1a | $r1b @(6, 1, e)
+  port r2a_i, r2b_i: in $r2a | $r2b @(0, 2, w)
+  port r2a_o, r2b_o: out $r2a | $r2b @(6, 2, e)
+  port r10a_i, r10b_i: in $r10a | $r10b @(0, 10, w)
+  port r10a_o, r10b_o: out $r10a | $r10b @(6, 10, e)
+  port r11a_i, r11b_i: in $r11a | $r11b @(0, 11, w)
+  port r11a_o, r11b_o: out $r11a | $r11b @(6, 11, e)
+  port r12a_i, r12b_i: in $r12a | $r12b @(0, 12, w)
+  port r12a_o, r12b_o: out $r12a | $r12b @(6, 12, e)
+  net n0a: r0a_i -> r0a_o, a.feed
+  net n0b: r0b_i -> r0b_o, a.feed
+  net n1a: r1a_i -> r1a_o, a.feed
+  net n1b: r1b_i -> r1b_o, a.feed
+  net n2a: r2a_i -> r2a_o, a.feed
+  net n2b: r2b_i -> r2b_o, a.feed
+  net n10a: r10a_i -> r10a_o, a.feed
+  net n10b: r10b_i -> r10b_o, a.feed
+  net n11a: r11a_i -> r11a_o, a.feed
+  net n11b: r11b_i -> r11b_o, a.feed
+  net n12a: r12a_i -> r12a_o, a.feed
+  net n12b: r12b_i -> r12b_o, a.feed
+}
+
+# n labs in a row.
+module Biolabs<n = 1, belt = transport-belt, under = underground-belt, r0a = chemical-science-pack, r0b = military-science-pack, r1a = automation-science-pack, r1b = logistic-science-pack, r2a = agricultural-science-pack, r2b = space-science-pack, r10a = production-science-pack, r10b = utility-science-pack, r11a = metallurgic-science-pack, r11b = electromagnetic-science-pack, r12a = cryogenic-science-pack, r12b = promethium-science-pack> box (0, 0) (7 * $n - 1, 12) {
+  row = Stack<cell=BiolabSeg, belt=$belt, under=$under, r0a=$r0a, r0b=$r0b, r1a=$r1a, r1b=$r1b, r2a=$r2a, r2b=$r2b, r10a=$r10a, r10b=$r10b, r11a=$r11a, r11b=$r11b, r12a=$r12a, r12b=$r12b, n=$n, along=r0a_o> @(0, 0)
+  port r0a, r0b: in $r0a | $r0b @(0, 0, w)
+  port r1a, r1b: in $r1a | $r1b @(0, 1, w)
+  port r2a, r2b: in $r2a | $r2b @(0, 2, w)
+  port r10a, r10b: in $r10a | $r10b @(0, 10, w)
+  port r11a, r11b: in $r11a | $r11b @(0, 11, w)
+  port r12a, r12b: in $r12a | $r12b @(0, 12, w)
+  net n0a_: r0a -> row[0].r0a_i
+  net n0b_: r0b -> row[0].r0b_i
+  net n1a_: r1a -> row[0].r1a_i
+  net n1b_: r1b -> row[0].r1b_i
+  net n2a_: r2a -> row[0].r2a_i
+  net n2b_: r2b -> row[0].r2b_i
+  net n10a_: r10a -> row[0].r10a_i
+  net n10b_: r10b -> row[0].r10b_i
+  net n11a_: r11a -> row[0].r11a_i
+  net n11b_: r11b -> row[0].r11b_i
+  net n12a_: r12a -> row[0].r12a_i
+  net n12b_: r12b -> row[0].r12b_i
+}
+
+# n labs in a row.
+module BiolabsModules<n = 1, mod = productivity-module, belt = transport-belt, under = underground-belt, r0a = chemical-science-pack, r0b = military-science-pack, r1a = automation-science-pack, r1b = logistic-science-pack, r2a = agricultural-science-pack, r2b = space-science-pack, r10a = production-science-pack, r10b = utility-science-pack, r11a = metallurgic-science-pack, r11b = electromagnetic-science-pack, r12a = cryogenic-science-pack, r12b = promethium-science-pack> box (0, 0) (7 * $n - 1, 12) {
+  row = Stack<cell=BiolabModSeg, belt=$belt, under=$under, mod=$mod, r0a=$r0a, r0b=$r0b, r1a=$r1a, r1b=$r1b, r2a=$r2a, r2b=$r2b, r10a=$r10a, r10b=$r10b, r11a=$r11a, r11b=$r11b, r12a=$r12a, r12b=$r12b, n=$n, along=r0a_o> @(0, 0)
+  port r0a, r0b: in $r0a | $r0b @(0, 0, w)
+  port r1a, r1b: in $r1a | $r1b @(0, 1, w)
+  port r2a, r2b: in $r2a | $r2b @(0, 2, w)
+  port r10a, r10b: in $r10a | $r10b @(0, 10, w)
+  port r11a, r11b: in $r11a | $r11b @(0, 11, w)
+  port r12a, r12b: in $r12a | $r12b @(0, 12, w)
+  net n0a_: r0a -> row[0].r0a_i
+  net n0b_: r0b -> row[0].r0b_i
+  net n1a_: r1a -> row[0].r1a_i
+  net n1b_: r1b -> row[0].r1b_i
+  net n2a_: r2a -> row[0].r2a_i
+  net n2b_: r2b -> row[0].r2b_i
+  net n10a_: r10a -> row[0].r10a_i
+  net n10b_: r10b -> row[0].r10b_i
+  net n11a_: r11a -> row[0].r11a_i
+  net n11b_: r11b -> row[0].r11b_i
+  net n12a_: r12a -> row[0].r12a_i
+  net n12b_: r12b -> row[0].r12b_i
+}

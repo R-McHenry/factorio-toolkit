@@ -8,7 +8,7 @@ from fk.api import *
 
 force(research="efficiency-module,bulk-inserter,inserter-capacity-bonus-2,construction-robotics,stone-wall,planet-discovery-aquilo,"
       "rocket-turret,advanced-asteroid-processing,asteroid-reprocessing,foundry,explosives,rocketry,logistics-2,bioflux-processing,"
-      "nuclear-power,space-platform-thruster,railgun")
+      "nuclear-power,space-platform-thruster,railgun,automation-3,speed-module-3")
 D = json.load(open(os.path.join(ROOT, "keystone", "bench", "edge_deck.json")))
 d = elaborate(os.path.join(ROOT, "keystone", "blocks", "edge_ship.fk"))
 t = asks(d)

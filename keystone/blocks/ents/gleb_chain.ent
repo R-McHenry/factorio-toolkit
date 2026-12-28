@@ -51,7 +51,7 @@ fast-transport-belt 6,2 E
 fast-transport-belt 7,2 E
 fast-underground-belt 8,2 E ug=in
 fast-underground-belt 10,2 E ug=out
-fast-transport-belt 11,2 E
+jread: fast-transport-belt 11,2 E control_behavior='{"circuit_read_hand_contents":true,"circuit_contents_read_mode":2}'
 fast-transport-belt 12,2 E
 fast-transport-belt 13,2 E
 fast-transport-belt 14,2 E
@@ -77,7 +77,7 @@ fast-transport-belt 33,2 E
 fast-transport-belt 34,2 E
 fast-transport-belt 35,2 E
 fast-underground-belt 36,2 E ug=in
-fast-transport-belt 11,3 E
+bread: fast-transport-belt 11,3 E control_behavior='{"circuit_read_hand_contents":true,"circuit_contents_read_mode":2}'
 fast-transport-belt 12,3 E
 fast-transport-belt 13,3 E
 fast-transport-belt 14,3 E
@@ -315,8 +315,8 @@ fast-transport-belt 30,20 E
 fast-transport-belt 31,20 E
 fast-transport-belt 32,20 E
 fast-transport-belt 33,20 N
-fast-inserter 37,1 N filter=spoilage
-fast-inserter 36,3 N filter=spoilage
+dy: fast-inserter 37,1 N use_filters=true control_behavior='{"circuit_set_filters":true}'
+dj: fast-inserter 36,3 N use_filters=true control_behavior='{"circuit_set_filters":true}'
 fast-transport-belt 36,4 E
 fast-transport-belt 37,2 S
 fast-transport-belt 37,3 S
@@ -380,7 +380,13 @@ e3b: bulk-inserter 22,12 N control_behavior='{"circuit_enabled":true,"circuit_co
 fast-inserter 26,12 N
 fast-inserter 27,12 S filter=spoilage
 fast-inserter 28,14 E
-fast-inserter 30,14 W filter=spoilage
+df: fast-inserter 30,14 W use_filters=true control_behavior='{"circuit_set_filters":true}'
+qy: decider-combinator 30,5 E control_behavior='{"decider_conditions":{"conditions":[{"first_signal":{"type":"item","name":"spoilage"},"comparator":">","constant":0}],"outputs":[{"signal":{"type":"item","name":"yumako"},"copy_count_from_input":false}]}}'
+ry: constant-combinator 33,7 control_behavior='{"sections":{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"spoilage","quality":"normal","comparator":"=","count":1}]}]}}'
+qj: decider-combinator 32,5 E control_behavior='{"decider_conditions":{"conditions":[{"first_signal":{"type":"item","name":"spoilage"},"comparator":">","constant":0}],"outputs":[{"signal":{"type":"item","name":"jellynut"},"copy_count_from_input":false}]}}'
+rj: constant-combinator 34,7 control_behavior='{"sections":{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"spoilage","quality":"normal","comparator":"=","count":1}]}]}}'
+qf: decider-combinator 30,7 E control_behavior='{"decider_conditions":{"conditions":[{"first_signal":{"type":"item","name":"spoilage"},"comparator":">","constant":0}],"outputs":[{"signal":{"type":"item","name":"bioflux"},"copy_count_from_input":false}]}}'
+rf: constant-combinator 35,7 control_behavior='{"sections":{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"spoilage","quality":"normal","comparator":"=","count":1}]}]}}'
 fast-inserter 12,16 N
 e1i: fast-inserter 14,16 S control_behavior='{"circuit_enabled":true,"circuit_condition":{"first_signal":{"type":"virtual","name":"signal-E"},"comparator":">","constant":0}}' override_stack_size=1
 fast-inserter 16,16 N

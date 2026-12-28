@@ -1,0 +1,17 @@
+fkp 3 sinkF
+e +power/p3 medium-electric-pole 25,-14 power=0
+e sinkF/e1 transport-belt 22,-18
+e sinkF/e2 transport-belt 22,-17
+e sinkF/e3 transport-belt 18,-19 W
+e sinkF/e4 transport-belt 19,-19 W
+e sinkF/e5 transport-belt 20,-19 W
+e sinkF/e6 transport-belt 21,-19 W
+e sinkF/e7 transport-belt 22,-19 W
+e sinkF/e8 fast-inserter 19,-20 S
+e sinkF/e9 storage-chest 19,-21
+e sinkF/e10 fast-inserter 19,-18
+e sinkF/e11 storage-chest 19,-17
+e sinkF/e14 small-electric-pole 20,-20
+e sinkF/e15 small-electric-pole 20,-18
+w 0 copper +power/p3 sinkF/e15
+w 0 copper sinkF/e14 sinkF/e15

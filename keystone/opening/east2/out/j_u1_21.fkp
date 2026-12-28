@@ -1,0 +1,4 @@
+fkp 3 j_u1_21
+e j_u1_21/e0 long-handed-inserter 24,2 N
+e j_u1_21/e1 inserter 27,4 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"military-science-pack"},"comparator":"<","constant":160}'
+e j_u1_21/e2 requester-chest 24,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":12,"index":1,"name":"grenade","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":24,"index":3,"name":"stone-wall","quality":"normal"}],"index":1}]}'

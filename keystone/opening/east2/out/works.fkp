@@ -1,0 +1,158 @@
+fkp 3 works
+e w/spl0 splitter 23,25 N
+e w/tra1 transport-belt 23,24 E
+e w/tra2 transport-belt 24,24 E
+e w/tra3 transport-belt 25,24 E
+e w/tra4 transport-belt 26,24 E
+e w/tra5 transport-belt 27,24 E
+e w/tra6 transport-belt 28,24 E
+e w/tra7 transport-belt 29,24 E
+e w/tra8 transport-belt 30,24 E
+e w/tra9 transport-belt 31,24 E
+e w/tra10 transport-belt 32,24 E
+e w/tra11 transport-belt 33,24 E
+e w/tra12 transport-belt 34,24 E
+e w/tra13 transport-belt 35,24 E
+e w/tra14 transport-belt 36,24 E
+e w/tra15 transport-belt 37,24 E
+e w/tra16 transport-belt 38,24 E
+e w/tra17 transport-belt 39,24 E
+e w/tra18 transport-belt 40,24 S
+e w/tra19 transport-belt 40,25 S
+e w/tra20 transport-belt 40,26 S
+e w/tra21 transport-belt 40,27 S
+e w/tra22 transport-belt 40,28 S
+e w/tra23 transport-belt 40,29 S
+e w/tra24 transport-belt 40,30 S
+e w/tra25 transport-belt 40,31 S
+e w/tra26 transport-belt 40,32 S
+e w/tra27 transport-belt 40,33 S
+e w/tra28 transport-belt 40,34 S
+e w/tra29 transport-belt 40,35 S
+e w/tra30 transport-belt 40,36 S
+e w/tra31 transport-belt 40,37 W
+e w/tra32 transport-belt 25,37 W
+e w/tra33 transport-belt 26,37 W
+e w/tra34 transport-belt 27,37 W
+e w/tra35 transport-belt 28,37 W
+e w/tra36 transport-belt 29,37 W
+e w/tra37 transport-belt 30,37 W
+e w/tra38 transport-belt 31,37 W
+e w/tra39 transport-belt 32,37 W
+e w/tra40 transport-belt 33,37 W
+e w/tra41 transport-belt 34,37 W
+e w/tra42 transport-belt 35,37 W
+e w/tra43 transport-belt 36,37 W
+e w/tra44 transport-belt 37,37 W
+e w/tra45 transport-belt 38,37 W
+e w/tra46 transport-belt 39,37 W
+e w/tra47 transport-belt 25,30 W
+e w/tra48 transport-belt 26,30 W
+e w/tra49 transport-belt 27,30 W
+e w/tra50 transport-belt 28,30 W
+e w/tra51 transport-belt 29,30 W
+e w/tra52 transport-belt 30,30 W
+e w/tra53 transport-belt 31,30 W
+e w/tra54 transport-belt 32,30 W
+e w/tra55 transport-belt 33,30 W
+e w/tra56 transport-belt 34,30 W
+e w/tra57 transport-belt 35,30 W
+e w/tra58 transport-belt 36,30 W
+e w/tra59 transport-belt 37,30 W
+e w/tra60 transport-belt 38,30 W
+e w/tra61 transport-belt 39,30 W
+e w/tra62 transport-belt 24,30 S
+e w/tra63 transport-belt 24,31 S
+e w/tra64 transport-belt 24,32 S
+e w/tra65 transport-belt 24,33 S
+e w/tra66 transport-belt 24,34 S
+e w/tra67 transport-belt 24,35 S
+e w/und68 underground-belt 24,36 S type=input
+e w/und69 underground-belt 24,38 S type=output
+e w/tra70 transport-belt 24,39 S
+e w/tra71 transport-belt 24,40 S
+e w/tra72 transport-belt 24,41 S
+e w/tra73 transport-belt 24,42 S
+e w/tra74 transport-belt 24,43 S
+e w/tra75 transport-belt 24,44 S
+e w/tra76 transport-belt 24,45 S
+e w/tra77 transport-belt 24,46 S
+e w/tra78 transport-belt 24,47 S
+e w/tra79 transport-belt 24,48 S
+e w/tra80 transport-belt 24,49 S
+e w/tra81 transport-belt 25,43 W
+e w/tra82 transport-belt 26,43 W
+e w/tra83 transport-belt 27,43 W
+e w/tra84 transport-belt 28,43 W
+e w/tra85 transport-belt 29,43 W
+e w/tra86 transport-belt 30,43 W
+e w/tra87 transport-belt 31,43 W
+e w/tra88 transport-belt 32,43 W
+e w/tra89 transport-belt 33,43 W
+e w/tra90 transport-belt 34,43 W
+e w/tra91 transport-belt 35,43 W
+e w/tra92 transport-belt 36,43 W
+e w/tra93 transport-belt 37,43 W
+e w/tra94 transport-belt 38,43 W
+e w/tra95 transport-belt 39,43 W
+e w/ins96 inserter 26,25 N
+e w/ass97 assembling-machine-1 26,27 recipe=iron-gear-wheel
+e w/ins98 inserter 30,25 N
+e w/ass99 assembling-machine-1 30,27 recipe=transport-belt
+e w/ins100 inserter 30,29 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"transport-belt"},"comparator":"<","constant":900}'
+e w/ins101 inserter 34,25 N
+e w/ass102 assembling-machine-1 34,27 recipe=iron-gear-wheel
+e w/ins103 inserter 34,29 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-gear-wheel"},"comparator":"<","constant":1600}'
+e w/ins104 inserter 38,25 N
+e w/ass105 assembling-machine-1 38,27 recipe=firearm-magazine
+e w/ins106 inserter 38,29 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":500}'
+e w/ins107 inserter 26,38 N
+e w/ass108 assembling-machine-1 26,40 recipe=firearm-magazine
+e w/ins109 inserter 26,42 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":500}'
+e w/ins110 inserter 30,38 N
+e w/ass111 assembling-machine-1 30,40 recipe=pipe
+e w/ins112 inserter 30,42 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pipe"},"comparator":"<","constant":350}'
+e w/ins113 inserter 34,38 N
+e w/ass114 assembling-machine-1 34,40
+e w/ins115 inserter 34,42 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-stick"},"comparator":"<","constant":400}'
+e w/ins116 inserter 38,38 N
+e w/ass117 assembling-machine-1 38,40 recipe=iron-gear-wheel
+e w/ins118 inserter 38,42 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-gear-wheel"},"comparator":"<","constant":1600}'
+e w/ins119 inserter 28,27 W
+e w/ins120 inserter 25,45 W
+e w/sto121 storage-chest 26,45
+e w/ins122 inserter 25,47 W
+e w/sto123 storage-chest 26,47
+e w/ins124 inserter 25,49 W
+e w/sto125 storage-chest 26,49
+e w/sma126 small-electric-pole 24,25
+e w/sma127 small-electric-pole 28,25
+e w/sma128 small-electric-pole 32,25
+e w/sma129 small-electric-pole 36,25
+e w/sma130 small-electric-pole 28,29
+e w/sma131 small-electric-pole 32,29
+e w/sma132 small-electric-pole 36,29
+e w/sma133 small-electric-pole 28,38
+e w/sma134 small-electric-pole 32,38
+e w/sma135 small-electric-pole 36,38
+e w/sma136 small-electric-pole 28,42
+e w/sma137 small-electric-pole 32,42
+e w/sma138 small-electric-pole 36,42
+e w/sma139 small-electric-pole 23,19
+e w/sma140 small-electric-pole 32,33
+e stands/p4 medium-electric-pole 21,17
+w 0 copper stands/p4 w/sma139
+w 0 copper w/sma126 w/sma127
+w 0 copper w/sma127 w/sma128
+w 0 copper w/sma127 w/sma130
+w 0 copper w/sma128 w/sma129
+w 0 copper w/sma128 w/sma131
+w 0 copper w/sma129 w/sma132
+w 0 copper w/sma131 w/sma140
+w 0 copper w/sma133 w/sma134
+w 0 copper w/sma133 w/sma136
+w 0 copper w/sma134 w/sma135
+w 0 copper w/sma134 w/sma137
+w 0 copper w/sma135 w/sma138
+w 0 copper w/sma134 w/sma140
+w 0 copper w/sma126 w/sma139

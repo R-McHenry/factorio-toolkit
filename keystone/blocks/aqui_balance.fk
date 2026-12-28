@@ -1,0 +1,40 @@
+# (b) Ammonia, ice, water and fuel. An offshore pump and two separators make ice and ammonia; solid fuel from ammonia and crude
+# for the towers and for rocket fuel; rocket fuel from it for the silo and the towers. Nothing full stops anything: ice and
+# solid fuel that nobody takes go over a priority splitter into two recyclers, and the ammonia is taken by the solid fuel
+# plant for as long as there is crude.
+#   in   crude (pipe, south)
+#   out  ice (belt), solid fuel (belt), rocket fuel (belt), ammonia (pipe)
+import Chem, Spill, Offshore from "aqui_parts.fk"
+import Tank from "power.fk"
+
+module Balance box (-6, -10) (44, 40) {
+  pump = Offshore @(-5, 6)
+  s0 = Chem<recipe=ammoniacal-solution-separation> @(2, 4)
+  s1 = Chem<recipe=ammoniacal-solution-separation> @(2, 10)
+  ice = Spill<item=ice> @(10, 4)
+  fuel = Spill<item=solid-fuel> @(26, 4)
+  sf = Chem<recipe=solid-fuel-from-ammonia> @(18, 14)
+  rf = Chem<recipe=ammonia-rocket-fuel> @(30, 18)
+  melt = Chem<recipe=ice-melting> @(14, 22)
+  # the crude reserve: 100,000, two hours of solid fuel at the towers' full draw. With no crude the solid fuel stops, the
+  # ammonia has nowhere to go and the separators, the ice and the water stop with it (no recipe takes ammonia and gives back
+  # as much ice as separating it made), so what can be had is time: these tanks.
+  t0 = Tank<fluid=crude-oil> @(6, 36)
+  t1 = Tank<fluid=crude-oil> @(10, 36)
+  t2 = Tank<fluid=crude-oil> @(24, 36)
+  t3 = Tank<fluid=crude-oil> @(28, 36)
+  port crude: in crude-oil @(18, 40, s) rate=20/s
+  port iceout: out ice @(44, 10, e) rate=2.4/s
+  port fuelout: out solid-fuel @(44, 14, e) rate=1.0/s
+  port rocket: out rocket-fuel @(44, 18, e) rate=0.1/s
+  port nh3: out ammonia @(44, 28, e) rate=10/s
+  net sol: pump.out -> s0.in1, s1.in1
+  net gas: s0.out1, s1.out1 -> sf.in1, rf.in2, nh3
+  net crude: crude -> sf.in2, t0.fill, t1.fill, t2.fill, t3.fill
+  net water: melt.out1 -> rf.in1
+  net rawice: s0.take, s1.take -> ice.in
+  net goodice: ice.out -> melt.feed, iceout
+  net rawfuel: sf.take -> fuel.in
+  net goodfuel: fuel.out -> rf.feed, fuelout
+  net rocket: rf.take -> rocket
+}

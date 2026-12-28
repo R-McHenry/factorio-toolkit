@@ -1,0 +1,4 @@
+fkp 3 j_g_28
+e j_g_28/e0 inserter -9,30 W
+e j_g_28/e1 inserter -7,28 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"pumpjack"},"comparator":"<","constant":1}'
+e j_g_28/e2 requester-chest -10,30 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":5,"index":3,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":4,"name":"pipe","quality":"normal"}],"index":1}]}'

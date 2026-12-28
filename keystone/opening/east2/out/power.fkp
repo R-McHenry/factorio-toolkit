@@ -1,0 +1,83 @@
+fkp 3 power
+e +power/p5 medium-electric-pole -12,1 power=0
+e +power/p15 medium-electric-pole -12,-11 power=0
+e +power/p18 medium-electric-pole -16,-7 power=0
+e +power/p21 medium-electric-pole -12,2 power=0
+e grid/e10 medium-electric-pole -20,-1
+e plant/c/3 heat-pipe -14,-11
+e plant/c/4 heat-pipe -14,-10
+e plant/c/5 heat-pipe -14,-9
+e plant/c/6 heat-pipe -13,-9
+e plant/c/7 heat-pipe -12,-9
+e plant/c/8 heat-pipe -11,-9
+e plant/c/9 heat-pipe -10,-11
+e plant/c/10 heat-pipe -10,-10
+e plant/c/11 heat-pipe -10,-9
+e plant/c/12 pipe -12,-8
+e plant/c/feed inserter -15,-14 W circuit_condition='{"comparator":"<","constant":650,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true
+e plant/c/req requester-chest -16,-14 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"uranium-fuel-cell","quality":"normal"}],"index":1}]}'
+e plant/e1/m/m steam-turbine -10,-4 S
+e plant/e2/m/m steam-turbine -10,1 S
+e plant/east/m/m heat-exchanger -10,-8 S
+e plant/reactor/m/m nuclear-reactor -12,-14 fuel=uranium-fuel-cell read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
+e plant/w1/m/m steam-turbine -14,-4 S
+e plant/w2/m/m steam-turbine -14,1 S
+e plant/west/m/m heat-exchanger -14,-8 S
+e pump/m/m offshore-pump -33,-33
+e tie/e2 medium-electric-pole -9,10
+e ~water/p0 pipe -8,-8 W net=water
+e ~water/p1 pipe -8,-9 W net=water
+e ~water/p2 pipe -8,-10 W net=water
+e ~water/p3 pipe -8,-11 W net=water
+e ~water/p4 pipe -8,-12 W net=water
+e ~water/p5 pipe -8,-13 W net=water
+e ~water/p6 pipe -8,-14 W net=water
+e ~water/p7 pipe -8,-15 W net=water
+e ~water/p8 pipe -8,-16 W net=water
+e ~water/p9 pipe -8,-17 W net=water
+e ~water/p10 pipe -8,-18 W net=water
+e ~water/p11 pipe -8,-19 W net=water
+e ~water/p12 pipe -8,-20 W net=water
+e ~water/p13 pipe -8,-21 W net=water
+e ~water/p14 pipe -8,-22 W net=water
+e ~water/p15 pipe -8,-23 W net=water
+e ~water/p16 pipe -8,-24 W net=water
+e ~water/p17 pipe -8,-25 W net=water
+e ~water/p18 pipe -8,-26 W net=water
+e ~water/p19 pipe -8,-27 W net=water
+e ~water/p20 pipe -8,-28 W net=water
+e ~water/p21 pipe -8,-29 W net=water
+e ~water/p22 pipe -8,-30 W net=water
+e ~water/p23 pipe -8,-31 W net=water
+e ~water/p24 pipe -9,-31 W net=water
+e ~water/p25 pipe -10,-31 W net=water
+e ~water/p26 pipe -11,-31 W net=water
+e ~water/p27 pipe -12,-31 W net=water
+e ~water/p28 pipe -13,-31 W net=water
+e ~water/p29 pipe -14,-31 W net=water
+e ~water/p30 pipe -15,-31 W net=water
+e ~water/p31 pipe -16,-31 W net=water
+e ~water/p32 pipe -17,-31 W net=water
+e ~water/p33 pipe -18,-31 W net=water
+e ~water/p34 pipe -19,-31 W net=water
+e ~water/p35 pipe -20,-31 W net=water
+e ~water/p36 pipe -21,-31 W net=water
+e ~water/p37 pipe -22,-31 W net=water
+e ~water/p38 pipe -23,-31 W net=water
+e ~water/p39 pipe -24,-31 W net=water
+e ~water/p40 pipe -25,-31 W net=water
+e ~water/p41 pipe -26,-31 W net=water
+e ~water/p42 pipe -27,-31 W net=water
+e ~water/p43 pipe -28,-31 W net=water
+e ~water/p44 pipe -29,-31 W net=water
+e ~water/p45 pipe -30,-31 W net=water
+e ~water/p46 pipe -31,-31 W net=water
+e ~water/p47 pipe -32,-31 W net=water
+e ~water/p48 pipe -33,-31 W net=water
+e ~water/p49 pipe -33,-32 W net=water
+w 0 copper +power/p5 +power/p18
+w 0 copper +power/p5 +power/p21
+w 0 copper +power/p15 +power/p18
+w 0 copper +power/p18 grid/e10
+w 0 copper +power/p21 tie/e2
+w 0 red plant/c/feed plant/reactor/m/m

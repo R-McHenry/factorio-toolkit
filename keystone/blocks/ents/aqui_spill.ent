@@ -1,0 +1,17 @@
+# priority splitter to the recyclers (aqui_parts.fk). Heading east, "right" is the south lane: that one goes on
+splitter 0,0 E output_priority=right
+transport-belt -1,0 E
+transport-belt 1,0 E
+transport-belt 2,0 E
+transport-belt 3,0 E
+transport-belt 4,0 E
+transport-belt 5,0 E
+transport-belt 6,0 E
+transport-belt 1,-1 E
+transport-belt 2,-1 N
+transport-belt 2,-2 N
+transport-belt 2,-3 N
+h: fast-inserter 3,-3 W
+h2: fast-inserter 3,-2 W
+recycler 5,-3 N
+recycler 4,-8 S

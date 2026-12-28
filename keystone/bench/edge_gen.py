@@ -192,6 +192,57 @@ put("fast-transport-belt", 1, 6, "E")
 print("rounds' way laid")
 
 
+# ---- rounds made on deck: two assemblers against the hub's west side, steel and copper cable out of the hold,
+# explosives off a splitter on the rockets' belt, the rounds back into the hold
+def gone(x, y):
+    i = at(x, y)
+    for c in cells(ents[i][1], x, y, ents[i][4]):
+        used.pop(c, None)
+    del ents[i]
+
+
+def ptunnel(x, y0, y1):
+    """The pipe down column x goes under, from y0 to y1."""
+    for y in range(y0, y1 + 1):
+        if (x, y) in used:
+            drop(x, y)
+    put("pipe-to-ground", x, y0, "N")
+    put("pipe-to-ground", x, y1, "S")
+
+
+for c in ((7, 109), (4, 113)):                                   # the two western bays move east of the others
+    gone(*c)
+ptunnel(7, 106, 115)
+ptunnel(28, 106, 115)
+for y in (109, 113):
+    put("cargo-bay", 27, y)
+FAST = G["json"].dumps([{"id": {"name": "speed-module-3"}, "items": {"in_inventory": [{"inventory": 4, "stack": k} for k in range(4)]}}],
+                       separators=(",", ":"))
+for y in (108, 112):
+    put("assembling-machine-3", 6, y, label="rounds%d" % y, recipe="railgun-ammo", items=FAST)
+    put("bulk-inserter", 8, y - 1, "E", "rin%d" % y)             # steel and cable out of the hub
+    put("fast-inserter", 8, y + 1, "W", "rout%d" % y)            # the rounds back into it
+    put("fast-inserter", 4, y, "W", "rex%d" % y, filter="explosives")
+G["used"].clear(); G["used"].update(used); G["ents"].clear(); G["ents"].extend(ents)
+ents, used = G["ents"], G["used"]
+gone_at = at(16, 79)
+del ents[gone_at]; del used[(16, 79)]
+G["put"]("splitter", 16, 79, "E", "sexp")
+run([(17, 78), (17, 77), (3, 77), (3, 112)], last="S")
+ents, used = list(G["ents"]), dict(G["used"])
+
+
+# the magazine machines carry speed modules here: on efficiency modules they make 180 a minute and the edge takes
+# 200, so the guns at the far end of the belt (the eastern bow) run dry late in the flight and the railguns are lost
+MAGFAST = G["json"].dumps([{"id": {"name": "speed-module"}, "items": {"in_inventory": [{"inventory": 4, "stack": k} for k in range(2)]}}],
+                          separators=(",", ":"))
+# and so do the three carbon crushers: the rounds on deck doubled the explosives wanted, carbon is what runs short
+# for the coal, and one of the three stands jammed at times on the chunk it cannot put back
+for e in ents:
+    if e[5].get("recipe") in ("firearm-magazine", "advanced-carbonic-asteroid-crushing"):
+        e[5]["items"] = MAGFAST
+
+
 def line_of(label, name, x, y, d, kv):
     s = (f"{label}: " if label else "") + f"{name} {x},{y}" + (f" {d}" if d else "")
     for k, v in kv.items():
@@ -229,6 +280,11 @@ def NETS_MORE():
     T["ports"].append("  port raw0: in railgun-ammo @cells (%d, %d)" % (HUBHAND[0], HUBHAND[1] - 1))
     T["ports"].append("  port raw_0: out railgun-ammo @cells (31, 6)")
     T["nets"].append("  net rounds: raw0 -> raw_0")
+    T["ports"].append("  port expl_deck: out explosives @cells (3, 112)")
+    N = T["nets"]
+    for i, n in enumerate(N):
+        if n.startswith("  net expl"):
+            N[i] = n + ", expl_deck"
     P = T["PNETS"]
     for i, p in enumerate(P):
         if p.startswith("  net water"):

@@ -1,0 +1,33 @@
+# (c) Lithium, its plates, and the fluoroketone loop. One plant makes lithium from brine, ammonia and holmium (18 a minute from
+# three wells: 24 with eight productivity modules in that plant); two furnaces, two modules each, make plates of it; one makes fluoroketone to replace what packs and processors keep, and one cools
+# all that comes back hot.
+#   in   lithium brine, ammonia, fluorine (pipes, west), holmium plate, solid fuel (belts, west), hot fluoroketone (pipe, east)
+#   out  lithium plate (belt, east), cold fluoroketone (pipe, east)
+import Cryo, CryoP, ElectricP, Makeup from "aqui_parts.fk"
+
+module Lithium box (-3, -3) (48, 23) {
+  li = CryoP<recipe=lithium> @(5, 5)
+  fk = Cryo<recipe=fluoroketone> @(21, 5)
+  cool = Cryo<recipe=fluoroketone-cooling> @(37, 5)
+  f0 = ElectricP @(10, 16)
+  f1 = ElectricP @(16, 16)
+  loop = Makeup @(38, 17)
+  port brine: in lithium-brine @(-3, 2, w) rate=3/s
+  port nh3: in ammonia @(-3, 8, w) rate=10/s
+  port fluorine: in fluorine @(21, 23, s) rate=2/s
+  port holmium: in holmium-plate @(-3, 15, w) rate=0.1/s
+  port solid: in solid-fuel @(-3, 19, w) rate=0.1/s
+  port hot: in fluoroketone-hot @(48, 5, e) rate=2/s
+  port plate: out lithium-plate @(48, 16, e) rate=0.3/s
+  port cold: out fluoroketone-cold @(48, 11, e) rate=2/s
+  net brine: brine -> li.in1
+  net gas: nh3 -> li.in3, fk.in3
+  net fl: fluorine -> fk.in1
+  net ho: holmium -> li.feed
+  net sf: solid -> fk.feed
+  net lith: li.take -> f0.feed, f1.feed, fk.feed
+  net plate: f0.take, f1.take -> plate
+  net make: fk.out1 -> loop.back
+  net back: loop.front, hot -> cool.in1
+  net chill: cool.out1 -> loop.tank, cold
+}

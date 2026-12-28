@@ -1,0 +1,184 @@
+# (a) the two towers, their reserves and hands. t: the power tower, touching four exchangers by a few heat pipes of its own;
+# t2: the warm tower for everything that only has to stay over 30 degrees. Reserves: steel chests in a row between the fuel belt
+# and the tower, burner hands between them (no power, never frozen, nothing that freezes on the way; only the hand that fills the
+# row from the belt is a fast one, or the chests take hours to fill under load). A burner hand moves 0.8 a
+# second: t takes up to 1.3 solid fuel a second, so it has two rows of two chests; t2 takes under 0.8 and has one row of three.
+t: heating-tower 10,15 control_behavior='{"read_temperature":true,"temperature_signal":{"type":"virtual","name":"signal-T"}}'
+t2: heating-tower 1,3 control_behavior='{"read_temperature":true,"temperature_signal":{"type":"virtual","name":"signal-T"}}'
+ha: burner-inserter 9,17 S control_behavior='{"circuit_enabled":true,"circuit_condition":{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":700}}'
+ca1: steel-chest 9,18
+ma1: burner-inserter 9,19 S
+ca2: steel-chest 9,20
+ma2: fast-inserter 9,21 S
+hb: burner-inserter 11,17 S control_behavior='{"circuit_enabled":true,"circuit_condition":{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":700}}'
+cb1: steel-chest 11,18
+mb1: burner-inserter 11,19 S
+cb2: steel-chest 11,20
+mb2: fast-inserter 11,21 S
+h2: burner-inserter -1,3 W control_behavior='{"circuit_enabled":true,"circuit_condition":{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":100}}'
+d1: steel-chest -2,3
+n1: burner-inserter -3,3 W
+d2: steel-chest -4,3
+n2: burner-inserter -5,3 W
+d3: steel-chest -6,3
+n3: fast-inserter -7,3 W
+underground-belt -8,0 S ug=in
+underground-belt -8,2 S ug=out
+transport-belt -8,3 S
+transport-belt -8,4 S
+transport-belt -8,5 S
+transport-belt -8,6 S
+transport-belt -8,7 S
+transport-belt -8,8 S
+transport-belt -8,9 S
+transport-belt -8,10 S
+transport-belt -8,11 S
+transport-belt -8,12 S
+transport-belt -8,13 S
+transport-belt -8,14 S
+transport-belt -8,15 S
+transport-belt -8,16 S
+transport-belt -8,17 S
+transport-belt -8,18 S
+transport-belt -8,19 S
+transport-belt -8,20 S
+transport-belt -8,21 S
+transport-belt -8,22 E
+transport-belt -7,22 E
+transport-belt -6,22 E
+transport-belt -5,22 E
+transport-belt -4,22 E
+transport-belt -3,22 E
+transport-belt -2,22 E
+transport-belt -1,22 E
+transport-belt 0,22 E
+transport-belt 1,22 E
+transport-belt 2,22 E
+transport-belt 3,22 E
+transport-belt 4,22 E
+transport-belt 5,22 E
+transport-belt 6,22 E
+transport-belt 7,22 E
+transport-belt 8,22 E
+transport-belt 9,22 E
+transport-belt 10,22 E
+transport-belt 11,22 E
+heat-pipe 6,14
+heat-pipe 7,14
+heat-pipe 8,14
+heat-pipe 12,14
+heat-pipe 13,14
+heat-pipe 14,14
+heat-pipe 15,14
+heat-pipe 16,14
+heat-pipe 17,14
+heat-pipe 18,14
+heat-pipe 8,15
+heat-pipe 12,15
+heat-pipe -9,1
+heat-pipe -8,1
+heat-pipe -7,1
+heat-pipe -6,1
+heat-pipe -5,1
+heat-pipe -4,1
+heat-pipe -3,1
+heat-pipe -2,1
+heat-pipe -1,1
+heat-pipe 0,1
+heat-pipe 1,1
+heat-pipe 2,1
+heat-pipe 3,1
+heat-pipe 4,1
+heat-pipe 5,1
+heat-pipe 6,1
+heat-pipe 7,1
+heat-pipe 8,1
+heat-pipe 9,1
+heat-pipe 10,1
+heat-pipe 11,1
+heat-pipe 12,1
+heat-pipe 13,1
+heat-pipe 14,1
+heat-pipe 15,1
+heat-pipe 16,1
+heat-pipe 17,1
+heat-pipe 18,1
+heat-pipe 19,1
+heat-pipe 20,1
+heat-pipe 21,1
+heat-pipe 22,1
+heat-pipe 23,1
+heat-pipe 24,1
+heat-pipe 25,1
+heat-pipe -9,2
+heat-pipe -9,3
+heat-pipe -9,4
+heat-pipe -9,5
+heat-pipe -9,6
+heat-pipe -9,7
+heat-pipe -9,8
+heat-pipe -9,9
+heat-pipe -9,10
+heat-pipe -9,11
+heat-pipe -9,12
+heat-pipe -9,13
+heat-pipe -9,14
+heat-pipe -9,15
+heat-pipe -9,16
+heat-pipe -9,17
+heat-pipe -9,18
+heat-pipe -9,19
+heat-pipe -9,20
+heat-pipe -9,21
+heat-pipe -9,22
+heat-pipe 3,2
+heat-pipe 3,3
+heat-pipe 3,4
+heat-pipe 3,5
+heat-pipe 3,6
+heat-pipe 3,7
+heat-pipe 3,8
+heat-pipe 3,9
+heat-pipe 3,10
+heat-pipe 3,11
+heat-pipe 3,12
+heat-pipe 8,2
+heat-pipe 8,3
+heat-pipe 8,4
+heat-pipe 8,5
+heat-pipe 8,6
+heat-pipe 8,7
+heat-pipe 8,8
+heat-pipe 8,9
+heat-pipe 8,10
+heat-pipe 8,11
+heat-pipe 8,12
+heat-pipe 16,2
+heat-pipe 16,3
+heat-pipe 16,4
+heat-pipe 16,5
+heat-pipe 16,6
+heat-pipe 16,7
+heat-pipe 16,8
+heat-pipe 16,9
+heat-pipe 16,10
+heat-pipe 16,11
+heat-pipe 16,12
+heat-pipe 25,2
+heat-pipe 25,3
+heat-pipe 25,4
+heat-pipe 25,5
+heat-pipe 25,6
+heat-pipe 25,7
+heat-pipe 25,8
+heat-pipe 25,9
+heat-pipe 25,10
+heat-pipe 25,11
+heat-pipe 25,12
+pipe 3,13
+pipe 4,13
+pipe 8,13
+pipe 12,13
+pipe 16,13
+pipe 20,13
+pipe 21,13

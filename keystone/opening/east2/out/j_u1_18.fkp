@@ -1,0 +1,4 @@
+fkp 3 j_u1_18
+e j_u1_18/e0 long-handed-inserter 24,2 N
+e j_u1_18/e1 inserter 27,4 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-chest"},"comparator":"<","constant":15}'
+e j_u1_18/e2 requester-chest 24,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'

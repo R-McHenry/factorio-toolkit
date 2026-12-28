@@ -1,0 +1,32 @@
+# (e) Quantum processors and railgun turrets: two electromagnetic plants (12 processors a minute) and one cryogenic plant for
+# the turrets (100 processors each), which takes of the processors first what its belt holds and leaves the rest to the store.
+#   in   processing unit, tungsten carbide, superconductor, carbon fiber, lithium plate, tungsten plate (belts, west),
+#        cold fluoroketone (pipe, west)
+#   out  processors and turrets (belts, east), hot fluoroketone (pipe, west)
+import Magnet, Cryo from "aqui_parts.fk"
+
+module Processors box (0, 0) (44, 30) {
+  e0 = Magnet<recipe=quantum-processor> @(12, 11)
+  e1 = Magnet<recipe=quantum-processor> @(24, 11)
+  tu = Cryo<recipe=railgun-turret> @(34, 20)
+  port pu: in processing-unit @(0, 3, w) rate=0.2/s
+  port wc: in tungsten-carbide @(0, 6, w) rate=0.2/s
+  port sc: in superconductor @(0, 17, w) rate=1.0/s
+  port cf: in carbon-fiber @(0, 20, w) rate=0.5/s
+  port lp: in lithium-plate @(0, 24, w) rate=0.4/s
+  port wp: in tungsten-plate @(0, 27, w) rate=0.3/s
+  port cold: in fluoroketone-cold @(0, 14, w) rate=3/s
+  port hot: out fluoroketone-hot @(0, 10, w)
+  port qp: out quantum-processor @(44, 11, e) rate=0.2/s
+  port turret: out railgun-turret @(44, 24, e) rate=0.01/s
+  net pu: pu -> e0.feed, e1.feed
+  net wc: wc -> e0.feed, e1.feed
+  net sc: sc -> e0.feed, e1.feed, tu.feed
+  net cf: cf -> e0.feed, e1.feed, tu.feed
+  net lp: lp -> e0.feed, e1.feed
+  net wp: wp -> tu.feed
+  net cold: cold -> e0.cold, e1.cold, tu.in1
+  net hot: e0.hot, e1.hot -> hot
+  net qp: e0.take, e1.take -> tu.feed, qp
+  net turret: tu.take -> turret
+}

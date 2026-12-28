@@ -1,0 +1,27 @@
+# The caught biter nest (captive spawner) that gives biter eggs, built round a nest where it stands: the 5 x 5 at cells
+# 6..10 is the nest's, and the capture turns the wild one into it (it cannot be moved or deconstructed). 19 x 27.
+#   feed    a requester chest of bioflux (20), a burner hand into the nest, a burner hand giving it coal from a chest of
+#           its own: the nest eats 1 bioflux a minute and needs no power. Unfed it lasts its 5 held pieces and 350 s.
+#   eggs    eggs stay in the nest (they do not spoil there; what it makes over 100 is lost). The egg hand moves them into
+#           a passive provider only while the chest holds fewer than signal W of the constant combinator (W = 0 as laid).
+#           A burner hand burns the chest in the heating tower whenever W is 0, and 3 minutes in every 20, so no egg
+#           gets 30 minutes old outside the nest. All spoilage goes into the same tower.
+#   keeper  a rocket turret holding one capture rocket takes the nest back when it goes wild (the wild nest is a
+#           "protected" spawner that guns leave alone). It is given the next rocket only while the flux chest holds
+#           bioflux, so an unfed nest costs one rocket and not one every 6 minutes. 17 tiles south: nothing nearer than 15.
+#           Keep other nests out of its 36 tiles, or it spends rockets on them.
+#   guns    NestGuns: four turrets with chests of rounds (physical damage 4..5 and speed 4 wanted). Paste it at the same
+#           place only AFTER the capture: a wild nest that never was captive is an ordinary target and the guns kill it.
+# Written by bench/nest_gen.py (ents/nest.ent); its copper wires (ents/nest.wires) are added by bench/nest_make.py.
+module Nest box (0, 0) (18, 26) {
+  b = Literal<file="ents/nest.ent"> @(0, 0)
+  wire eggs red: eggs, want -> egghand, keep.in
+  wire tick green: one, clock.out -> clock.in, keep.in
+  wire go green: keep.out -> dump
+  wire stock red: flux, keeper -> p6, p9, kgate.in
+  wire gate green: kgate.out -> khand
+}
+
+module NestGuns box (0, 0) (18, 16) {
+  b = Literal<file="ents/nest_guns.ent"> @(0, 0)
+}

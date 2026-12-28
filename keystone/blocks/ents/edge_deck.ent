@@ -97,17 +97,17 @@ inserter 8,27 W filter=metallic-asteroid-chunk
 inserter 8,29 E filter=metallic-asteroid-chunk
 bulk-inserter 11,27 W filter=iron-ore
 bulk-inserter 11,28 W filter=iron-ore
-crusher 16,24 recipe=advanced-carbonic-asteroid-crushing items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+crusher 16,24 recipe=advanced-carbonic-asteroid-crushing items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
 inserter 14,23 W filter=carbonic-asteroid-chunk
 inserter 14,25 E filter=carbonic-asteroid-chunk
 fast-inserter 17,23 W filter=carbon
 long-handed-inserter 17,24 W filter=sulfur
-crusher 16,28 recipe=advanced-carbonic-asteroid-crushing items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+crusher 16,28 recipe=advanced-carbonic-asteroid-crushing items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
 inserter 14,27 W filter=carbonic-asteroid-chunk
 inserter 14,29 E filter=carbonic-asteroid-chunk
 fast-inserter 17,27 W filter=carbon
 long-handed-inserter 17,28 W filter=sulfur
-crusher 16,32 recipe=advanced-carbonic-asteroid-crushing items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+crusher 16,32 recipe=advanced-carbonic-asteroid-crushing items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
 inserter 14,31 W filter=carbonic-asteroid-chunk
 inserter 14,33 E filter=carbonic-asteroid-chunk
 fast-inserter 17,31 W filter=carbon
@@ -131,16 +131,16 @@ bulk-inserter 8,51 S
 bulk-inserter 13,51 S
 bulk-inserter 18,51 S
 bulk-inserter 23,51 S
-assembling-machine-2 9,61 recipe=firearm-magazine items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+assembling-machine-2 9,61 recipe=firearm-magazine items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
 bulk-inserter 9,59 N
 inserter 9,63 N
-assembling-machine-2 13,61 recipe=firearm-magazine items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+assembling-machine-2 13,61 recipe=firearm-magazine items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
 bulk-inserter 13,59 N
 inserter 13,63 N
-assembling-machine-2 17,61 recipe=firearm-magazine items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+assembling-machine-2 17,61 recipe=firearm-magazine items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
 bulk-inserter 17,59 N
 inserter 17,63 N
-assembling-machine-2 21,61 recipe=firearm-magazine items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+assembling-machine-2 21,61 recipe=firearm-magazine items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
 bulk-inserter 21,59 N
 inserter 21,63 N
 assembling-machine-2 8,71 recipe=rocket items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
@@ -183,7 +183,6 @@ cargo-bay 19,109
 cargo-bay 19,113
 cargo-bay 23,109
 cargo-bay 23,113
-cargo-bay 7,109
 reactor: nuclear-reactor 15,121 control_behavior='{"read_temperature":true,"temperature_signal":{"type":"virtual","name":"signal-T"},"read_fuel":true}'
 heat-pipe 13,124
 heat-pipe 13,125
@@ -1131,7 +1130,6 @@ fast-transport-belt 12,79 E
 fast-transport-belt 13,79 E
 fast-transport-belt 14,79 E
 fast-transport-belt 15,79 E
-fast-transport-belt 16,79 E
 fast-transport-belt 17,79 E
 fast-transport-belt 18,79 E
 fast-transport-belt 19,79 E
@@ -1352,12 +1350,6 @@ pipe 23,89
 pipe 24,89
 pipe 7,104
 pipe 7,105
-pipe-to-ground 7,106 N
-pipe-to-ground 7,111 S
-pipe 7,112
-pipe 7,113
-pipe 7,114
-pipe 7,115
 pipe 7,116
 pipe 7,117
 pipe 7,118
@@ -1451,16 +1443,6 @@ pipe-to-ground 23,106 W
 pipe-to-ground 25,106 E
 pipe 26,106
 pipe 27,106
-pipe 28,106
-pipe 28,107
-pipe 28,108
-pipe 28,109
-pipe 28,110
-pipe 28,111
-pipe 28,112
-pipe 28,113
-pipe 28,114
-pipe 28,115
 pipe 28,116
 pipe 28,117
 pipe 28,118
@@ -1594,7 +1576,6 @@ fast-underground-belt 3,6 E ug=in
 fast-transport-belt 2,6 E
 rounds_out: fast-inserter 12,106 S filter=railgun-ammo
 fast-transport-belt 12,105 N
-cargo-bay 4,113
 heat-pipe 10,126
 heat-pipe 11,126
 heat-pipe 12,126
@@ -2012,3 +1993,69 @@ fast-transport-belt 1,13 N
 fast-underground-belt 1,12 N ug=in
 fast-underground-belt 1,7 N ug=out
 fast-transport-belt 1,6 E
+pipe-to-ground 7,106 N
+pipe-to-ground 7,115 S
+pipe-to-ground 28,106 N
+pipe-to-ground 28,115 S
+cargo-bay 27,109
+cargo-bay 27,113
+rounds108: assembling-machine-3 6,108 recipe=railgun-ammo items='[{"id":{"name":"speed-module-3"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+rin108: bulk-inserter 8,107 E
+rout108: fast-inserter 8,109 W
+rex108: fast-inserter 4,108 W filter=explosives
+rounds112: assembling-machine-3 6,112 recipe=railgun-ammo items='[{"id":{"name":"speed-module-3"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+rin112: bulk-inserter 8,111 E
+rout112: fast-inserter 8,113 W
+rex112: fast-inserter 4,112 W filter=explosives
+sexp: splitter 16,79 E
+fast-transport-belt 17,78 N
+fast-transport-belt 17,77 W
+fast-transport-belt 16,77 W
+fast-transport-belt 15,77 W
+fast-transport-belt 14,77 W
+fast-transport-belt 13,77 W
+fast-transport-belt 12,77 W
+fast-transport-belt 11,77 W
+fast-transport-belt 10,77 W
+fast-transport-belt 9,77 W
+fast-transport-belt 8,77 W
+fast-transport-belt 7,77 W
+fast-transport-belt 6,77 W
+fast-transport-belt 5,77 W
+fast-transport-belt 4,77 W
+fast-transport-belt 3,77 S
+fast-transport-belt 3,78 S
+fast-transport-belt 3,79 S
+fast-transport-belt 3,80 S
+fast-transport-belt 3,81 S
+fast-transport-belt 3,82 S
+fast-transport-belt 3,83 S
+fast-transport-belt 3,84 S
+fast-transport-belt 3,85 S
+fast-transport-belt 3,86 S
+fast-transport-belt 3,87 S
+fast-transport-belt 3,88 S
+fast-transport-belt 3,89 S
+fast-transport-belt 3,90 S
+fast-transport-belt 3,91 S
+fast-transport-belt 3,92 S
+fast-transport-belt 3,93 S
+fast-transport-belt 3,94 S
+fast-transport-belt 3,95 S
+fast-transport-belt 3,96 S
+fast-transport-belt 3,97 S
+fast-transport-belt 3,98 S
+fast-transport-belt 3,99 S
+fast-transport-belt 3,100 S
+fast-transport-belt 3,101 S
+fast-transport-belt 3,102 S
+fast-transport-belt 3,103 S
+fast-transport-belt 3,104 S
+fast-transport-belt 3,105 S
+fast-transport-belt 3,106 S
+fast-transport-belt 3,107 S
+fast-transport-belt 3,108 S
+fast-transport-belt 3,109 S
+fast-transport-belt 3,110 S
+fast-transport-belt 3,111 S
+fast-transport-belt 3,112 S

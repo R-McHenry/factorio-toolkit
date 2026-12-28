@@ -1,0 +1,21 @@
+# (d) Cryogenic science packs: four cryogenic plants, 24 packs a minute.
+#   in   ice 72/min and lithium plate 24/min (belts, west), cold fluoroketone 144/min (pipe, west)
+#   out  packs (belt, east), hot fluoroketone 72/min (pipe, west: it goes back to the cooler)
+import Cryo from "aqui_parts.fk"
+
+module Packs box (0, 0) (50, 16) {
+  p0 = Cryo<recipe=cryogenic-science-pack> @(7, 8)
+  p1 = Cryo<recipe=cryogenic-science-pack> @(18, 8)
+  p2 = Cryo<recipe=cryogenic-science-pack> @(29, 8)
+  p3 = Cryo<recipe=cryogenic-science-pack> @(40, 8)
+  port ice: in ice @(0, 1, w) rate=1.2/s
+  port plate: in lithium-plate @(0, 3, w) rate=0.4/s
+  port cold: in fluoroketone-cold @(0, 15, w) rate=2.4/s
+  port hot: out fluoroketone-hot @(0, 13, w)
+  port packs: out cryogenic-science-pack @(50, 1, e)
+  net ice: ice -> p0.feed, p1.feed, p2.feed, p3.feed
+  net plate: plate -> p0.feed, p1.feed, p2.feed, p3.feed
+  net cold: cold -> p0.in1, p1.in1, p2.in1, p3.in1
+  net hot: p0.out1, p1.out1, p2.out1, p3.out1 -> hot
+  net packs: p0.take, p1.take, p2.take, p3.take -> packs
+}

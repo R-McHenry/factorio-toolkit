@@ -9,7 +9,9 @@
 # 34..44 the keeper: a branch of the loop, its own spoilage chest, assembler and breeder, panels and accumulators of its
 # own, a grid that touches no other.
 # What keeps it alive:
-#   every belt ends in the fire or in a hand that takes only spoilage;
+#   every belt ends in the fire or in a hand that takes spoilage, and while there is rot anywhere on the fruit or bioflux
+#   belts that hand takes the belt's good too: rot queued behind a fresh item at a belt's end would otherwise lie for ever
+#   where a chamber picks from, and after a power cut nothing would restart;
 #   the nutrient belt is a loop and its splitter takes the rot out of it;
 #   an assembler makes nutrients of stored spoilage for the loop whenever the loop is bare;
 #   eggs: a decider lets the hand put one egg into a breeder only while it holds 30 nutrients and no egg, and into the pack
@@ -30,7 +32,7 @@ module ChainSeg box (0, 0) (37, 45) {
   wire full green: store -> dr.in
   wire room green: dr.out -> rot
   wire kept green: branch -> kboot
-  wire fruit green: fruit, seedbelt, tmr.enable -> relay, sfeed, db.in
+  wire fruit green: fruit, seedbelt, tmr.enable -> relay, sfeed, db.in, qy.in
   wire one red: k -> kin
   wire go4 red: db.out -> sfeed
   wire egg1 red: e1 -> d1.in
@@ -39,6 +41,11 @@ module ChainSeg box (0, 0) (37, 45) {
   wire go2 green: d2.out -> e2i
   wire egg3 red: e3 -> d3.in
   wire go3 green: d3.out -> e3i
+  wire qj red: jread -> qj.in
+  wire qf red: bread -> qf.in
+  wire oy green: qy.out, ry -> dy
+  wire oj green: qj.out, rj -> dj
+  wire of green: qf.out, rf -> df
   wire flux red: p -> dp.in
   wire gop green: dp.out -> pi, pj
   port yumako: in yumako @(0, 0, w) rate=2.1/s

@@ -37,5 +37,9 @@ o.rail=F.get_item_production_statistics(s).output_counts["railgun-ammo"] or 0
 o.rg=s.count_entities_filtered{name="railgun-turret"} o.hub_rounds=h.get_item_count("railgun-ammo")
 local br=0 for _,b in pairs(s.find_entities_filtered{type={"transport-belt","underground-belt","splitter"}}) do for l=1,b.get_max_transport_line_index() do br=br+b.get_transport_line(l).get_item_count("railgun-ammo") end end o.belt_rounds=br
 local tr_=0 for _,e in pairs(s.find_entities_filtered{name="railgun-turret"}) do tr_=tr_+e.get_inventory(defines.inventory.turret_ammo).get_item_count() end o.rg_rounds=tr_
+-- every railgun by name (unit number), column and health, and the big rocks on or just ahead of the bow
+o.rgh={} for _,e in pairs(s.find_entities_filtered{name="railgun-turret"}) do o.rgh[#o.rgh+1]={e.unit_number,math.floor(e.position.x+13),math.floor(e.health),math.floor(e.energy/1e5)/10} end
+o.rocks={} for _,a in pairs(s.find_entities_filtered{type="asteroid",area={{-18,-111-25},{25,-111+14}}}) do o.rocks[#o.rocks+1]={a.name:match("^(%a+)"),math.floor(a.position.x+13),math.floor(a.position.y+111),math.floor(a.health)} end
+o.drypos={} for _,e in pairs(s.find_entities_filtered{name="gun-turret"}) do if e.get_inventory(defines.inventory.turret_ammo).is_empty() then o.drypos[#o.drypos+1]={math.floor(e.position.x+13),math.floor(e.position.y+111)} end end
 local kills={} for n,v in pairs(F.get_kill_count_statistics(s).input_counts) do if n:find("asteroid") then kills[n]=v end end o.kills=kills
 rcon.print(helpers.table_to_json(o))

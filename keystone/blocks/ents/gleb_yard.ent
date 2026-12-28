@@ -1,0 +1,332 @@
+# written by bench/gleb_yard_gen.py: the yard
+cargo-landing-pad 5,5
+rocket-silo 16,5
+fast-inserter 13,10 S
+requester-chest 13,11 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","quality":"normal","comparator":"=","count":100}]}]}'
+fast-inserter 16,10 S
+requester-chest 16,11 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"low-density-structure","quality":"normal","comparator":"=","count":100}]}]}'
+fast-inserter 19,10 S
+requester-chest 19,11 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"rocket-fuel","quality":"normal","comparator":"=","count":100}]}]}'
+biochamber 3,16 recipe=burnt-spoilage
+biochamber 7,16 recipe=carbon-fiber
+biochamber 11,16 recipe=yumako-processing
+biochamber 15,16 recipe=bioflux
+biochamber 19,16 recipe=jellynut-processing
+biochamber 23,16 E recipe=rocket-fuel-from-jelly
+biochamber 29,16 recipe=nutrients-from-bioflux
+bulk-inserter 5,16 W
+bulk-inserter 9,16 E
+bulk-inserter 13,16 W
+bulk-inserter 17,16 E
+bulk-inserter 21,16 W
+requester-chest 3,13 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"spoilage","quality":"normal","comparator":"=","count":100}]}]}'
+fast-inserter 3,14 N
+fast-inserter 7,14 S
+passive-provider-chest 7,13 bar=10
+fast-inserter 23,14 S
+passive-provider-chest 23,13 bar=20
+ytap: fast-inserter 52,13 E control_behavior='{"circuit_enabled":true,"circuit_condition":{"first_signal":{"type":"item","name":"yumako"},"comparator":"<","constant":30}}'
+fast-transport-belt 26,13 W
+fast-transport-belt 27,13 W
+fast-transport-belt 28,13 W
+fast-transport-belt 29,13 W
+fast-transport-belt 30,13 W
+fast-transport-belt 31,13 W
+fast-transport-belt 32,13 W
+fast-transport-belt 33,13 W
+fast-transport-belt 34,13 W
+fast-transport-belt 35,13 W
+fast-transport-belt 36,13 W
+fast-transport-belt 37,13 W
+fast-transport-belt 38,13 W
+fast-transport-belt 39,13 W
+fast-transport-belt 40,13 W
+fast-transport-belt 41,13 W
+fast-transport-belt 42,13 W
+fast-transport-belt 43,13 W
+fast-transport-belt 44,13 W
+fast-transport-belt 45,13 W
+fast-transport-belt 46,13 W
+fast-transport-belt 47,13 W
+fast-transport-belt 48,13 W
+fast-transport-belt 49,13 W
+fast-transport-belt 50,13 W
+fast-transport-belt 51,13 W
+fast-underground-belt 25,13 W ug=in
+fast-underground-belt 21,13 W ug=out
+fast-transport-belt 12,13 W
+fast-transport-belt 13,13 W
+fast-transport-belt 14,13 W
+fast-transport-belt 15,13 W
+fast-transport-belt 16,13 W
+fast-transport-belt 17,13 W
+fast-transport-belt 18,13 W
+fast-transport-belt 19,13 W
+fast-transport-belt 20,13 W
+yin: fast-transport-belt 11,13 W control_behavior='{"circuit_read_hand_contents":true,"circuit_contents_read_mode":2}'
+fast-inserter 11,14 N
+fast-inserter 10,13 E filter=spoilage
+active-provider-chest 9,13
+jtap: fast-inserter 48,-9 N control_behavior='{"circuit_enabled":true,"circuit_condition":{"first_signal":{"type":"item","name":"jellynut"},"comparator":"<","constant":30}}'
+fast-transport-belt 48,-8 S
+fast-transport-belt 48,-7 S
+fast-transport-belt 48,-6 S
+fast-transport-belt 48,-5 S
+fast-transport-belt 48,-4 S
+fast-transport-belt 48,-3 S
+fast-transport-belt 48,-2 S
+fast-transport-belt 48,-1 S
+fast-transport-belt 48,0 S
+fast-transport-belt 48,1 S
+fast-transport-belt 48,2 S
+fast-transport-belt 48,3 S
+fast-transport-belt 48,4 S
+fast-transport-belt 48,5 S
+fast-transport-belt 48,6 S
+fast-transport-belt 48,7 S
+fast-transport-belt 48,8 S
+fast-transport-belt 48,9 S
+fast-transport-belt 48,10 S
+fast-transport-belt 48,11 S
+fast-transport-belt 20,12 W
+fast-transport-belt 21,12 W
+fast-transport-belt 22,12 W
+fast-transport-belt 23,12 W
+fast-transport-belt 24,12 W
+fast-transport-belt 25,12 W
+fast-transport-belt 26,12 W
+fast-transport-belt 27,12 W
+fast-transport-belt 28,12 W
+fast-transport-belt 29,12 W
+fast-transport-belt 30,12 W
+fast-transport-belt 31,12 W
+fast-transport-belt 32,12 W
+fast-transport-belt 33,12 W
+fast-transport-belt 34,12 W
+fast-transport-belt 35,12 W
+fast-transport-belt 36,12 W
+fast-transport-belt 37,12 W
+fast-transport-belt 38,12 W
+fast-transport-belt 39,12 W
+fast-transport-belt 40,12 W
+fast-transport-belt 41,12 W
+fast-transport-belt 42,12 W
+fast-transport-belt 43,12 W
+fast-transport-belt 44,12 W
+fast-transport-belt 45,12 W
+fast-transport-belt 46,12 W
+fast-transport-belt 47,12 W
+fast-transport-belt 48,12 W
+jin: fast-transport-belt 19,12 W control_behavior='{"circuit_read_hand_contents":true,"circuit_contents_read_mode":2}'
+long-handed-inserter 19,14 N
+fast-inserter 18,12 E filter=spoilage
+active-provider-chest 17,12
+fast-inserter 15,18 N
+fast-transport-belt 15,19 E
+fast-transport-belt 16,19 E
+fast-transport-belt 17,19 E
+fast-transport-belt 18,19 E
+fast-transport-belt 19,19 E
+fast-transport-belt 20,19 E
+fast-transport-belt 21,19 E
+fast-transport-belt 22,19 E
+fast-transport-belt 23,19 E
+fast-transport-belt 24,19 E
+fast-underground-belt 25,19 E ug=in
+fast-underground-belt 27,19 E ug=out
+fast-transport-belt 28,19 E
+fast-transport-belt 29,19 E
+fast-transport-belt 30,19 E
+fast-transport-belt 31,19 E
+fast-inserter 29,18 S
+fast-inserter 31,18 S
+passive-provider-chest 31,17 bar=3
+fast-inserter 32,19 W filter=spoilage
+active-provider-chest 33,19
+bulk-inserter 27,16 E
+fast-transport-belt 26,16 S
+fast-transport-belt 26,17 S
+fast-transport-belt 26,18 S
+fast-transport-belt 26,19 S
+long-handed-inserter 2,18 S
+long-handed-inserter 4,18 N filter=spoilage
+long-handed-inserter 6,18 S
+long-handed-inserter 8,18 N filter=spoilage
+long-handed-inserter 10,18 S
+long-handed-inserter 12,18 N filter=spoilage
+long-handed-inserter 14,18 S
+long-handed-inserter 16,18 N filter=spoilage
+long-handed-inserter 18,18 S
+long-handed-inserter 20,18 N filter=spoilage
+long-handed-inserter 22,18 S
+long-handed-inserter 24,18 N filter=spoilage
+long-handed-inserter 28,18 S
+long-handed-inserter 30,18 N filter=spoilage
+long-handed-inserter 11,18 N filter=yumako-seed
+long-handed-inserter 19,18 N filter=jellynut-seed
+fast-transport-belt 2,20 W
+fast-transport-belt 3,20 W
+fast-transport-belt 4,20 W
+fast-transport-belt 5,20 W
+fast-transport-belt 6,20 W
+fast-transport-belt 7,20 W
+fast-transport-belt 8,20 W
+fast-transport-belt 9,20 W
+fast-transport-belt 10,20 W
+fast-transport-belt 11,20 W
+fast-transport-belt 12,20 W
+fast-transport-belt 13,20 W
+fast-transport-belt 14,20 W
+fast-transport-belt 15,20 W
+fast-transport-belt 16,20 W
+fast-transport-belt 17,20 W
+fast-transport-belt 18,20 W
+fast-transport-belt 19,20 W
+fast-transport-belt 20,20 W
+fast-transport-belt 21,20 W
+fast-transport-belt 22,20 W
+fast-transport-belt 23,20 W
+fast-transport-belt 24,20 W
+fast-transport-belt 25,20 W
+fast-transport-belt 26,20 W
+fast-transport-belt 27,20 W
+fast-transport-belt 28,20 W
+fast-transport-belt 29,20 W
+fast-transport-belt 30,20 W
+fast-transport-belt 31,20 W
+fast-transport-belt 32,20 W
+fast-transport-belt 33,20 W
+fast-transport-belt 34,20 W
+fast-transport-belt 35,20 W
+fast-transport-belt 36,20 W
+fast-transport-belt 37,20 W
+fast-transport-belt 38,20 W
+fast-transport-belt 39,20 W
+fast-transport-belt 1,20 S
+fast-transport-belt 1,21 E
+fast-transport-belt 2,21 E
+fast-transport-belt 3,21 E
+fast-transport-belt 5,21 E
+fast-transport-belt 6,21 E
+fast-transport-belt 7,21 E
+fast-transport-belt 9,21 E
+fast-transport-belt 10,21 E
+fast-transport-belt 11,21 E
+fast-transport-belt 12,21 E
+fast-transport-belt 14,21 E
+fast-transport-belt 15,21 E
+fast-transport-belt 16,21 E
+fast-transport-belt 17,21 E
+loop: fast-transport-belt 18,21 E control_behavior='{"circuit_read_hand_contents":true,"circuit_contents_read_mode":2}'
+fast-transport-belt 19,21 E
+fast-transport-belt 20,21 E
+fast-transport-belt 21,21 E
+fast-transport-belt 22,21 E
+fast-transport-belt 23,21 E
+fast-transport-belt 24,21 E
+fast-transport-belt 25,21 E
+fast-transport-belt 26,21 E
+fast-transport-belt 27,21 E
+fast-transport-belt 28,21 E
+fast-transport-belt 29,21 E
+fast-transport-belt 30,21 E
+fast-transport-belt 31,21 E
+fast-transport-belt 32,21 E
+fast-transport-belt 33,21 E
+fast-transport-belt 34,21 E
+fast-transport-belt 35,21 E
+fast-transport-belt 36,21 E
+fast-transport-belt 37,21 E
+fast-transport-belt 38,21 E
+fast-transport-belt 39,21 N
+fast-splitter 4,22 E filter=spoilage output_priority=right
+fast-splitter 8,22 E filter=yumako-seed output_priority=right
+fast-splitter 13,22 E filter=jellynut-seed output_priority=right
+fast-transport-belt 9,22 S
+fast-inserter 9,23 N
+active-provider-chest 9,24
+fast-transport-belt 14,22 S
+fast-inserter 14,23 N
+active-provider-chest 14,24
+fast-transport-belt 5,22 S
+fast-transport-belt 5,23 S
+fast-transport-belt 5,24 S
+fast-transport-belt 5,25 S
+fast-transport-belt 5,26 S
+fast-transport-belt 5,27 S
+fast-inserter 4,23 E
+active-provider-chest 3,23 bar=4
+assembling-machine-1 36,24 recipe=nutrients-from-spoilage
+fast-inserter 36,26 S
+requester-chest 36,27 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"spoilage","quality":"normal","comparator":"=","count":100}]}]}'
+boot: long-handed-inserter 36,22 S control_behavior='{"circuit_enabled":true,"circuit_condition":{"first_signal":{"type":"item","name":"nutrients"},"comparator":"<","constant":5}}'
+long-handed-inserter 37,22 S filter=spoilage
+tower: heating-tower 8,28 control_behavior='{"read_temperature":true,"temperature_signal":{"type":"virtual","name":"signal-T"}}'
+fuel: burner-inserter 10,28 E control_behavior='{"circuit_enabled":true,"circuit_condition":{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":600}}'
+fchest: requester-chest 11,28 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"rocket-fuel","quality":"normal","comparator":"=","count":20}]}]}'
+fast-inserter 6,28 W
+heat-pipe 8,30
+heat-pipe 8,31
+heat-pipe 6,31
+heat-pipe 7,31
+heat-pipe 9,31
+heat-pipe 10,31
+heat-exchanger 6,32 S
+steam-turbine 6,36 S
+steam-turbine 6,41 S
+heat-exchanger 10,32 S
+steam-turbine 10,36 S
+steam-turbine 10,41 S
+pipe 8,32
+pipe 8,33
+pipe 8,34
+pipe 8,35
+pipe 8,36
+pipe 8,37
+pipe 8,38
+pipe 8,39
+pipe 8,40
+pipe 8,41
+pipe 8,42
+pipe 8,43
+pipe 8,44
+pipe 8,45
+pipe 12,32
+pipe 13,32
+pipe 14,32
+pipe 15,32
+pipe 16,32
+pipe 17,32
+pipe 18,32
+pipe 19,32
+pipe 20,32
+pipe 21,32
+pipe 22,32
+pipe 23,32
+pipe 24,32
+pipe 25,32
+pipe 25,24
+pipe 25,25
+pipe 25,26
+pipe 25,27
+pipe 25,28
+pipe 25,29
+pipe 25,30
+pipe 25,31
+pipe-to-ground 25,23 S
+pipe-to-ground 25,17 N
+pipe 25,16
+pipe 25,15
+roboport 48,24
+roboport 20,40
+roboport 41,34
+radar 42,41
+gun-turret 16,44
+fast-inserter 15,42 N
+requester-chest 15,41 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"piercing-rounds-magazine","quality":"normal","comparator":"=","count":30}]}]}'
+gun-turret 28,44
+fast-inserter 27,42 N
+requester-chest 27,41 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"piercing-rounds-magazine","quality":"normal","comparator":"=","count":30}]}]}'
+gun-turret 34,44
+fast-inserter 33,42 N
+requester-chest 33,41 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"piercing-rounds-magazine","quality":"normal","comparator":"=","count":30}]}]}'

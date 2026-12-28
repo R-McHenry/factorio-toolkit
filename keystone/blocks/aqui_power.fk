@@ -1,0 +1,36 @@
+# (a) Heat and power: 40 MW (a margin: a base that goes dark freezes). The power tower heats four exchangers and nothing else (a
+# heat pipe holds 1 MJ a degree and an exchanger wants 500 degrees: pipe on that network is fuel burnt to warm it). A second tower
+# warms all else, which only wants 30 degrees. Two ice melters give the water. 30 panels and 10 accumulators start it from nothing.
+# Each tower has a reserve of solid fuel in chests beside it, two hours' worth, filled from the belt and emptied by burner hands.
+#   in   solid fuel (belt, down x -8), ice (belt, west)
+#   out  power; heat (the pipe row at y 1)
+import HeatExchanger, SteamTurbine from "power.fk"
+import Chem from "aqui_parts.fk"
+
+module Power box (-10, -1) (48, 23) {
+  b = Literal<file="ents/aqui_towers.ent"> @(0, 0)
+  solar = Literal<file="ents/aqui_solar.ent"> @(27, 0)
+  wire t red: t -> ha, hb
+  wire t2 red: t2 -> h2
+  x0 = HeatExchanger @(6, 13)
+  x1 = HeatExchanger @(10, 13)
+  x2 = HeatExchanger @(14, 13)
+  x3 = HeatExchanger @(18, 13)
+  a0 = SteamTurbine @(6, 9)
+  a1 = SteamTurbine @(6, 4)
+  b0 = SteamTurbine @(10, 9)
+  b1 = SteamTurbine @(10, 4)
+  c0 = SteamTurbine @(14, 9)
+  c1 = SteamTurbine @(14, 4)
+  d0 = SteamTurbine @(18, 9)
+  d1 = SteamTurbine @(18, 4)
+  w0 = Chem<recipe=ice-melting> @(1, 12, rot 3)
+  w1 = Chem<recipe=ice-melting> @(23, 12, rot 1)
+  port ice: in ice @(-10, 10, w) rate=2.1/s
+  port fuel: in solid-fuel @(-8, -1, n) rate=3/s
+  net ice: ice -> w0.feed, w1.feed
+  net sa: x0.steam -> a0.steam, a1.steam
+  net sb: x1.steam -> b0.steam, b1.steam
+  net sc: x2.steam -> c0.steam, c1.steam
+  net sd: x3.steam -> d0.steam, d1.steam
+}

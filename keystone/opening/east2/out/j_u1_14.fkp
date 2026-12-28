@@ -1,0 +1,4 @@
+fkp 3 j_u1_14
+e j_u1_14/e0 long-handed-inserter 24,2 N
+e j_u1_14/e1 inserter 27,4 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"boiler"},"comparator":"<","constant":13}'
+e j_u1_14/e2 requester-chest 24,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":55,"index":1,"name":"pipe","quality":"normal"},{"comparator":"=","count":13,"index":2,"name":"stone-furnace","quality":"normal"}],"index":1}]}'

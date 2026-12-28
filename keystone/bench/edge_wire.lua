@@ -33,7 +33,11 @@ local conds={{type="time",compare_type="and",ticks=3600}}
 for _,c in ipairs{{"item","firearm-magazine",M},{"item","rocket",R},{"fluid","thruster-fuel",Fl},{"fluid","thruster-oxidizer",Fl}} do
   conds[#conds+1]={type="circuit",compare_type="and",condition={first_signal={type=c[1],name=c[2]},comparator=">=",constant=c[3]}} end
 local recs={{station="aquilo",wait_conditions=conds},{station="solar-system-edge",wait_conditions={{type="time",compare_type="and",ticks=360000}}}}
-s.platform.schedule={current=1,records=recs}
+local cur=1
+if ARGS.words[6]=="home" then                        -- the first leg: Nauvis, Gleba, Aquilo, Gleba and home
+  recs={} for _,st in ipairs{"gleba","aquilo","gleba","nauvis"} do recs[#recs+1]={station=st,wait_conditions=conds} end cur=4
+elseif ARGS.words[6] then recs[1].wait_conditions[1]={type="time",compare_type="and",ticks=tonumber(ARGS.words[6])} end
+s.platform.schedule={current=cur,records=recs}
 s.platform.paused=false
 local sig=hub.get_signals(red,defines.wire_connector_id.circuit_green) or {}
 local h={} for _,v in pairs(sig) do h[#h+1]=v.signal.name.."="..v.count end

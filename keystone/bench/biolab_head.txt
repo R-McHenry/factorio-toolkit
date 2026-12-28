@@ -1,0 +1,9 @@
+# Biolabs in a row on six belts of two packs each: a lane to each of the eleven kinds, the twelfth lane for promethium.
+# A kind that is not fed is an empty lane; adding it is only packs on that lane. A hand takes only what its lab wants.
+# A segment is 7 x 13: one biolab (5 x 5) and two columns for the rot. Growing is Biolabs<n+1> pasted at the same place.
+#   in, west (row: left lane, right lane):  0: chemical, military    1: automation, logistic    2: agricultural, space
+#                                          10: production, utility  11: metallurgic, electromagnetic  12: cryogenic, promethium
+# Rot: only agricultural packs rot, and they ride row 2. Out of the lab's waste slot and off row 2 (a sweep hand at the far
+# end of every segment) spoilage goes into an active provider chest a segment, from which robots take it to the base's store.
+# BiolabsModules<mod=productivity-module|-2|-3> is the same with four modules a lab.
+# Written by bench/biolab_fk.py (and bench/biolab_gen.py for ents/biolab_seg*.ent).

@@ -16,7 +16,8 @@ HUB = (13, 111)
 SPARES = json.dumps(json.load(open(os.path.join(B, "edge_spares.json"))), separators=(",", ":"))
 TECH = ("stellar-discovery-solar-system-edge rocket-turret physical-projectile-damage-5 stronger-explosives-6 "
         "bulk-inserter advanced-asteroid-processing asteroid-reprocessing efficiency-module inserter-capacity-bonus-2 "
-        "construction-robotics stone-wall foundry explosives rocketry logistics-2 bioflux-processing nuclear-power").split()
+        "construction-robotics stone-wall foundry explosives rocketry logistics-2 bioflux-processing nuclear-power "
+        "railgun automation-3 speed-module-3").split()
 
 
 def sh(*a):
@@ -69,7 +70,7 @@ def fly(out, minutes):
         for name, surf, v in ships:
             if name not in gone:
                 lua("stat", surf, "feed")
-        run(20)
+        run(int(os.environ.get("STEP", "5")) if gone else 20)
         for name, surf, v in ships:
             if name in done:
                 continue

@@ -32,9 +32,9 @@ def hand(kind, x, y, d, filt=None, grid="main", label=None, rest=""):
 
 # ---- fruit (rows 0..3): yumako dips to row 3 for its chamber, jellynut runs straight on row 2
 belt(0, 0, "E"); run(1, 0, 1, 2); run(1, 3, 6, 3); belt(7, 3, "E", cb('{"circuit_read_hand_contents":true,"circuit_contents_read_mode":2}'), label="fruit"); belt(8, 3, "E"); run(9, 3, 9, 1); run(9, 0, 37, 0)
-ug(2, 2, "E", "out"); run(3, 2, 7, 2); ug(8, 2, "E", "in"); ug(10, 2, "E", "out"); run(11, 2, 35, 2); ug(36, 2, "E", "in")     # (in under the seam to the neighbour: its column 37 stays free for the rot)
+ug(2, 2, "E", "out"); run(3, 2, 7, 2); ug(8, 2, "E", "in"); ug(10, 2, "E", "out"); belt(11, 2, "E", cb('{"circuit_read_hand_contents":true,"circuit_contents_read_mode":2}'), label="jread"); run(12, 2, 35, 2); ug(36, 2, "E", "in")     # (in under the seam to the neighbour: its column 37 stays free for the rot)
 # bioflux: out of B to row 3, east, down column 29 past the waste belt and the loop, to the pack chamber
-run(11, 3, 28, 3); run(29, 3, 29, 7); ug(29, 8, "S", "in"); ug(29, 12, "S", "out"); run(29, 13, 29, 14)
+belt(11, 3, "E", cb('{"circuit_read_hand_contents":true,"circuit_contents_read_mode":2}'), label="bread"); run(12, 3, 28, 3); run(29, 3, 29, 7); ug(29, 8, "S", "in"); ug(29, 12, "S", "out"); run(29, 13, 29, 14)
 
 # ---- north chambers (rows 5..7): Y yumako, B bioflux, J jellynut, N nutrients
 def chamber(label, x, y, recipe, extra="", rot=""):
@@ -65,7 +65,11 @@ run(0, 34, 0, 24); ug(0, 23, "N", "in"); ug(0, 21, "N", "out"); belt(0, 20, "E")
 run(1, 20, 4, 20); belt(5, 20, "N"); ug(5, 19, "N", "in"); ug(5, 17, "N", "out"); belt(5, 16, "E"); belt(6, 16, "E"); belt(7, 16, "S"); ug(7, 17, "S", "in"); ug(7, 19, "S", "out"); run(7, 20, 12, 20)     # past the store: the keeper chest, upstream, fills first
 ug(13, 20, "E", "in"); ug(15, 20, "E", "out"); run(16, 20, 32, 20); belt(33, 20, "N")
 # the fruit belts' ends: what has rotted goes down column 37 to the fire (harmless in a segment that has a neighbour)
-hand("f", 37, 1, "N", filt="spoilage"); hand("f", 36, 3, "N", filt="spoilage"); belt(36, 4, "E")
+# (the three ends' filters come from the circuit: spoilage always, and the belt's own good too while there is rot anywhere
+# on that belt: rot queued behind a fresh item that nobody takes would lie there for ever, at the very place a chamber
+# picks from. What is burnt then is older than the rot behind it)
+DRAIN = "use_filters=true " + cb('{"circuit_set_filters":true}')
+hand("f", 37, 1, "N", label="dy", rest=DRAIN); hand("f", 36, 3, "N", label="dj", rest=DRAIN); belt(36, 4, "E")
 run(37, 2, 37, 7); ug(37, 8, "S", "in"); ug(37, 10, "S", "out"); run(37, 11, 37, 16); ug(37, 17, "S", "in"); ug(37, 19, "S", "out"); belt(37, 20, "W"); run(36, 20, 34, 20)
 
 # ---- south row (rows 13..15): the store and the assembler that starts the loop, breeders E1 E2 E3, the pack chamber P
@@ -98,7 +102,10 @@ for k, cx in ((1, 13), (2, 17), (3, 21)):
     hand("b", cx + 1, 12, "N", label=f"e{k}b", rest=cond("nutrients", ">", 60))
 hand("f", 26, 12, "N"); hand("f", 27, 12, "S", filt="spoilage")
 hand("f", 28, 14, "E")                                           # bioflux into P
-hand("f", 30, 14, "W", filt="spoilage")                          # the bioflux belt's end: what rots goes to the egg belt and the fire
+hand("f", 30, 14, "W", label="df", rest=DRAIN)                   # the bioflux belt's end: what rots goes to the egg belt and the fire
+for i, (k, item, x, y) in enumerate((("y", "yumako", 30, 5), ("j", "jellynut", 32, 5), ("f", "bioflux", 30, 7))):
+    put("decider-combinator", x, y, "E " + cb('{"decider_conditions":{"conditions":[{"first_signal":{"type":"item","name":"spoilage"},"comparator":">","constant":0}],"outputs":[{"signal":{"type":"item","name":"%s"},"copy_count_from_input":false}]}}' % item), [(x, y), (x + 1, y)], label="q" + k, grid="main")
+    put("constant-combinator", 33 + i, 7, cb('{"sections":{"sections":[{"index":1,"filters":[{"index":1,"type":"item","name":"spoilage","quality":"normal","comparator":"=","count":1}]}]}}'), label="r" + k)
 # eggs: fast hands (never burner ones: a burner hand takes an egg into its fuel slot, where it lies till it hatches). A breeder takes an egg only while it holds nutrients,
 # the pack chamber only while it holds bioflux: no egg lies in an idle machine. The keeper takes one whenever it has none.
 EGG = cb('{"circuit_enabled":true,"circuit_condition":{"first_signal":{"type":"virtual","name":"signal-E"},"comparator":">","constant":0}}') + " override_stack_size=1"

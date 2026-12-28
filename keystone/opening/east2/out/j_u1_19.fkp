@@ -1,0 +1,4 @@
+fkp 3 j_u1_19
+e j_u1_19/e0 long-handed-inserter 24,2 N
+e j_u1_19/e1 inserter 27,4 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"offshore-pump"},"comparator":"<","constant":3}'
+e j_u1_19/e2 requester-chest 24,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":9,"index":1,"name":"pipe","quality":"normal"},{"comparator":"=","count":6,"index":2,"name":"iron-gear-wheel","quality":"normal"}],"index":1}]}'

@@ -1,0 +1,6 @@
+fkp 3 lim_u3_am
+inst lim_u3_am literal origin 0,0 rot 0
+e lim_u3_am/e1 long-handed-inserter 24,-6
+e lim_u3_am/e2 fast-inserter 26,-6
+e lim_u3_am/e3 inserter 27,-4 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"assembling-machine-1"},"comparator":"<","constant":25}'
+e lim_u3_two/hp fast-inserter 25,-8 W

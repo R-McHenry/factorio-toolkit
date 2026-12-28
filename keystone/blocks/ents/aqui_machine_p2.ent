@@ -1,0 +1,2 @@
+# one furnace with two productivity modules (aqui_parts.fk)
+m: $entity 0,0 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'

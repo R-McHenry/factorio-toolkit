@@ -1,0 +1,6 @@
+fkp 3 j_u3_24
+e j_u3_24/e0 fast-inserter 25,-8 W
+e j_u3_24/e1 long-handed-inserter 24,-6 N
+e j_u3_24/e2 inserter 27,-4 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"medium-electric-pole"},"comparator":"<","constant":82}'
+e j_u3_24/e3 fast-inserter 26,-6 N
+e j_u3_24/e4 requester-chest 24,-8 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"iron-stick","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"steel-plate","quality":"normal"}],"index":1}]}'

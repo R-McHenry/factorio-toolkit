@@ -1,0 +1,19 @@
+# The yard of the first Gleba base, west of the chain, in the cells of x -48..2, y 0..46 (the module stands at -48,0).
+#   y 0..11   the landing pad (processing units, structures, rounds, rockets, parts come down) and the rocket silo, whose
+#             three ingredients come by requester chests; packs, fiber and bioflux go up by robots, as the ship asks
+#   y 12..13  fruit tapped from the farm's belts, only while the yard's own belts run short of it
+#   y 15..17  one biochamber each: carbon (from spoilage), carbon fiber, yumako, bioflux, jellynut, rocket fuel, nutrients,
+#             mash, jelly and carbon handed straight from machine to machine
+#   y 19..22  bioflux, and the nutrient loop with three splitters that take rot and seeds out into chests robots empty
+#   y 23..27  the boot: spoilage from the network into nutrients while the loop is bare
+#   y 28..45  one heating tower, two exchangers, four turbines (20 MW); fuel by a burner hand while it is under 600 degrees
+#   roboports, a radar, three gun turrets with their chests. Water by pipe from the south edge (an offshore pump).
+# Written by bench/gleb_yard_gen.py.
+module GlebYard box (0, -9) (52, 46) {
+  b = Literal<file="ents/gleb_yard.ent"> @(0, 0)
+  wire heat red: tower -> fuel
+  wire loop green: loop -> boot
+  wire yin red: yin -> ytap
+  wire jin green: jin -> jtap
+  port water: in water @(8, 45, s) rate=100/s
+}

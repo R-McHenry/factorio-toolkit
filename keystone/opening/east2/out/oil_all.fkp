@@ -1,0 +1,273 @@
+fkp 3 oil
+area box -12,-26,52,26
+inst ex module origin 0,-17 rot 0 box -1,-1,1,1
+inst ex/m literal origin 0,-17 rot 0
+inst hand literal origin 0,0 rot 0
+inst k module origin 11,-10 rot 0 box -1,-1,1,1
+inst k/m literal origin 11,-10 rot 0
+inst r module origin 10,-17 rot 0 box -2,-2,2,2
+inst r/m literal origin 10,-17 rot 0
+inst su module origin 4,-17 rot 0 box -1,-1,1,1
+inst su/m literal origin 4,-17 rot 0
+net crude
+net gas
+net water
+cover power
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +power/p6
+w 0 copper +power/p0 hand/sma196
+w 0 copper +power/p1 +power/p4
+w 0 copper +power/p2 +power/p4
+w 0 copper +power/p3 +power/p7
+w 0 copper +power/p3 +power/p8
+w 0 copper +power/p5 +power/p8
+w 0 copper +power/p5 +power/p13
+w 0 copper +power/p7 +power/p9
+w 0 copper +power/p9 hand/sma195
+w 0 copper +power/p10 +power/p11
+w 0 copper +power/p10 hand/sma196
+w 0 copper +power/p11 +power/p12
+w 0 copper +power/p12 +power/p13
+e +power/p0 small-electric-pole 41,11 power=0
+e +power/p1 small-electric-pole 41,17 power=0
+e +power/p2 small-electric-pole 48,14 power=0
+e +power/p3 small-electric-pole 2,-15 power=0
+e +power/p4 small-electric-pole 47,21 power=0
+e +power/p5 small-electric-pole 14,-13 power=0
+e +power/p6 small-electric-pole 45,7 power=0
+e +power/p7 small-electric-pole 2,-18 power=0
+e +power/p8 small-electric-pole 7,-15 power=0
+e +power/p9 small-electric-pole -5,-20 power=0
+e +power/p10 small-electric-pole 28,5 power=0
+e +power/p11 small-electric-pole 24,-1 power=0
+e +power/p12 small-electric-pole 23,-2 power=0
+e +power/p13 small-electric-pole 19,-8 power=0
+e ex/m/m chemical-plant 0,-17 recipe=explosives
+e hand/ass142 assembling-machine-1 39,11
+e hand/ass145 assembling-machine-1 39,17
+e hand/ass148 assembling-machine-1 43,11
+e hand/ass151 assembling-machine-1 43,17
+e hand/ass154 assembling-machine-1 47,11
+e hand/ass157 assembling-machine-1 47,17
+e hand/ins1 inserter 0,-15 S
+e hand/ins2 inserter 2,-17 E
+e hand/ins3 inserter 0,-19 S
+e hand/ins141 inserter 39,13 S
+e hand/ins143 inserter 39,9 S
+e hand/ins144 inserter 39,15
+e hand/ins146 inserter 39,19
+e hand/ins147 inserter 43,13 S
+e hand/ins149 inserter 43,9 S
+e hand/ins150 inserter 43,15
+e hand/ins152 inserter 43,19
+e hand/ins153 inserter 47,13 S
+e hand/ins155 inserter 47,9 S
+e hand/ins156 inserter 47,15
+e hand/ins158 inserter 47,19
+e hand/ins193 inserter 49,22 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket"},"comparator":"<","constant":200}'
+e hand/pas194 passive-provider-chest 49,23
+e hand/req0 requester-chest 0,-14 request_filters='{"sections":[{"filters":[{"comparator":"=","count":150,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e hand/sma195 small-electric-pole -6,-13
+e hand/sma196 small-electric-pole 34,9
+e hand/spl77 splitter 23,-19
+e hand/tra4 transport-belt 0,-21
+e hand/tra5 transport-belt 0,-20
+e hand/tra6 transport-belt 0,-22 E
+e hand/tra7 transport-belt 1,-22 E
+e hand/tra8 transport-belt 2,-22 E
+e hand/tra9 transport-belt 3,-22 E
+e hand/tra10 transport-belt 4,-22 E
+e hand/tra11 transport-belt 5,-22 E
+e hand/tra12 transport-belt 6,-22 E
+e hand/tra13 transport-belt 7,-22 E
+e hand/tra14 transport-belt 8,-22 E
+e hand/tra15 transport-belt 9,-22 E
+e hand/tra16 transport-belt 10,-22 E
+e hand/tra17 transport-belt 11,-22 E
+e hand/tra18 transport-belt 12,-22 E
+e hand/tra19 transport-belt 13,-22 E
+e hand/tra20 transport-belt 14,-22 E
+e hand/tra21 transport-belt 15,-22 E
+e hand/tra22 transport-belt 16,-22 E
+e hand/tra23 transport-belt 17,-22 E
+e hand/tra24 transport-belt 18,-22 E
+e hand/tra25 transport-belt 19,-22 E
+e hand/tra26 transport-belt 20,-22 E
+e hand/tra29 transport-belt 24,-22 E
+e hand/tra30 transport-belt 25,-22 E
+e hand/tra31 transport-belt 26,-22 E
+e hand/tra32 transport-belt 27,-22 E
+e hand/tra33 transport-belt 28,-22 E
+e hand/tra34 transport-belt 29,-22 E
+e hand/tra35 transport-belt 30,-22 E
+e hand/tra36 transport-belt 31,-22 E
+e hand/tra37 transport-belt 32,-22 E
+e hand/tra38 transport-belt 33,-22 E
+e hand/tra39 transport-belt 34,-22 E
+e hand/tra40 transport-belt 35,-22 E
+e hand/tra41 transport-belt 36,-22 S
+e hand/tra42 transport-belt 36,-21 S
+e hand/tra43 transport-belt 36,-20 S
+e hand/tra44 transport-belt 36,-19 S
+e hand/tra45 transport-belt 36,-18 S
+e hand/tra46 transport-belt 36,-17 S
+e hand/tra47 transport-belt 36,-16 S
+e hand/tra48 transport-belt 36,-15 S
+e hand/tra49 transport-belt 36,-14 S
+e hand/tra50 transport-belt 36,-13 S
+e hand/tra51 transport-belt 36,-12 S
+e hand/tra52 transport-belt 36,-11 S
+e hand/tra53 transport-belt 36,-10 S
+e hand/tra54 transport-belt 36,-9 S
+e hand/tra55 transport-belt 36,-8 S
+e hand/tra56 transport-belt 36,-7 S
+e hand/tra57 transport-belt 36,-6 S
+e hand/tra58 transport-belt 36,-5 S
+e hand/tra59 transport-belt 36,-4 S
+e hand/tra60 transport-belt 36,-3 S
+e hand/tra61 transport-belt 36,-2 S
+e hand/tra62 transport-belt 36,-1 S
+e hand/tra63 transport-belt 36,0 S
+e hand/tra64 transport-belt 36,1 S
+e hand/tra65 transport-belt 36,2 S
+e hand/tra66 transport-belt 36,3 S
+e hand/tra67 transport-belt 36,4 S
+e hand/tra68 transport-belt 36,5 S
+e hand/tra69 transport-belt 36,6 S
+e hand/tra70 transport-belt 36,7 S
+e hand/tra71 transport-belt 36,8 S
+e hand/tra72 transport-belt 36,9 S
+e hand/tra73 transport-belt 36,10 S
+e hand/tra74 transport-belt 36,11 S
+e hand/tra75 transport-belt 36,12 S
+e hand/tra76 transport-belt 36,13 S
+e hand/tra78 transport-belt 23,-20 E
+e hand/tra79 transport-belt 24,-20 E
+e hand/tra80 transport-belt 25,-20 E
+e hand/tra81 transport-belt 26,-20 E
+e hand/tra82 transport-belt 27,-20 E
+e hand/tra83 transport-belt 28,-20 E
+e hand/tra84 transport-belt 29,-20 E
+e hand/tra85 transport-belt 30,-20 E
+e hand/tra86 transport-belt 31,-20 E
+e hand/tra87 transport-belt 32,-20 E
+e hand/tra88 transport-belt 33,-20 E
+e hand/tra89 transport-belt 34,-20 E
+e hand/tra90 transport-belt 35,-20 S
+e hand/tra91 transport-belt 35,-19 S
+e hand/tra92 transport-belt 35,-18 S
+e hand/tra93 transport-belt 35,-17 S
+e hand/tra94 transport-belt 35,-16 S
+e hand/tra95 transport-belt 35,-15 S
+e hand/tra96 transport-belt 35,-14 S
+e hand/tra97 transport-belt 35,-13 S
+e hand/tra98 transport-belt 35,-12 S
+e hand/tra99 transport-belt 35,-11 S
+e hand/tra100 transport-belt 35,-10 S
+e hand/tra101 transport-belt 35,-9 S
+e hand/tra102 transport-belt 35,-8 S
+e hand/tra103 transport-belt 35,-7 S
+e hand/tra104 transport-belt 35,-6 S
+e hand/tra105 transport-belt 35,-5 S
+e hand/tra106 transport-belt 35,-4 S
+e hand/tra107 transport-belt 35,-3 S
+e hand/tra108 transport-belt 35,-2 S
+e hand/tra109 transport-belt 35,-1 S
+e hand/tra110 transport-belt 35,0 S
+e hand/tra111 transport-belt 35,1 S
+e hand/tra112 transport-belt 35,2 S
+e hand/tra113 transport-belt 35,3 S
+e hand/tra114 transport-belt 35,4 S
+e hand/tra115 transport-belt 35,5 S
+e hand/tra116 transport-belt 35,6 S
+e hand/tra117 transport-belt 35,7 S
+e hand/tra118 transport-belt 35,8 S
+e hand/tra119 transport-belt 35,9 S
+e hand/tra120 transport-belt 35,10 S
+e hand/tra121 transport-belt 35,11 S
+e hand/tra122 transport-belt 35,12 S
+e hand/tra123 transport-belt 35,13 S
+e hand/tra124 transport-belt 35,14 S
+e hand/tra125 transport-belt 35,15 S
+e hand/tra126 transport-belt 35,16 E
+e hand/tra127 transport-belt 36,15
+e hand/tra128 transport-belt 36,16
+e hand/tra129 transport-belt 36,14 E
+e hand/tra130 transport-belt 37,14 E
+e hand/tra131 transport-belt 38,14 E
+e hand/tra132 transport-belt 39,14 E
+e hand/tra133 transport-belt 40,14 E
+e hand/tra134 transport-belt 41,14 E
+e hand/tra135 transport-belt 42,14 E
+e hand/tra136 transport-belt 43,14 E
+e hand/tra137 transport-belt 44,14 E
+e hand/tra138 transport-belt 45,14 E
+e hand/tra139 transport-belt 46,14 E
+e hand/tra140 transport-belt 47,14 E
+e hand/tra159 transport-belt 39,8 E
+e hand/tra160 transport-belt 40,8 E
+e hand/tra161 transport-belt 41,8 E
+e hand/tra162 transport-belt 42,8 E
+e hand/tra163 transport-belt 43,8 E
+e hand/tra164 transport-belt 44,8 E
+e hand/tra165 transport-belt 45,8 E
+e hand/tra166 transport-belt 46,8 E
+e hand/tra167 transport-belt 47,8 E
+e hand/tra168 transport-belt 48,8 E
+e hand/tra169 transport-belt 49,8 S
+e hand/tra170 transport-belt 49,9 S
+e hand/tra171 transport-belt 49,10 S
+e hand/tra172 transport-belt 49,11 S
+e hand/tra173 transport-belt 49,12 S
+e hand/tra174 transport-belt 49,13 S
+e hand/tra175 transport-belt 49,14 S
+e hand/tra176 transport-belt 49,15 S
+e hand/tra177 transport-belt 49,16 S
+e hand/tra178 transport-belt 49,17 S
+e hand/tra179 transport-belt 49,18 S
+e hand/tra180 transport-belt 49,19 S
+e hand/tra181 transport-belt 49,20 S
+e hand/tra182 transport-belt 49,21 S
+e hand/tra183 transport-belt 39,20 E
+e hand/tra184 transport-belt 40,20 E
+e hand/tra185 transport-belt 41,20 E
+e hand/tra186 transport-belt 42,20 E
+e hand/tra187 transport-belt 43,20 E
+e hand/tra188 transport-belt 44,20 E
+e hand/tra189 transport-belt 45,20 E
+e hand/tra190 transport-belt 46,20 E
+e hand/tra191 transport-belt 47,20 E
+e hand/tra192 transport-belt 48,20 E
+e hand/und27 underground-belt 21,-22 E type=input
+e hand/und28 underground-belt 23,-22 E type=output
+e k/m/m pumpjack 11,-10
+e r/m/m oil-refinery 10,-17 recipe=basic-oil-processing
+e su/m/m chemical-plant 4,-17 recipe=sulfur
+e ~crude/p0 pipe 11,-14 S net=crude
+e ~crude/p1 pipe 11,-13 S net=crude
+e ~crude/p2 pipe 11,-12 S net=crude
+e ~crude/p3 pipe 12,-12 S net=crude
+e ~gas/g0 pipe-to-ground 6,-20 W net=gas
+e ~gas/g1 pipe-to-ground 11,-20 E net=gas
+e ~gas/p0 pipe 5,-19 S net=gas
+e ~gas/p1 pipe 5,-20 S net=gas
+e ~gas/p2 pipe 12,-20 S net=gas
+e ~water/g0 pipe-to-ground -1,-25 E net=water
+e ~water/g1 pipe-to-ground -6,-25 W net=water
+e ~water/g2 pipe-to-ground -7,-24 net=water
+e ~water/g3 pipe-to-ground -7,-19 S net=water
+e ~water/g4 pipe-to-ground 2,-19 E net=water
+e ~water/g5 pipe-to-ground -5,-19 W net=water
+e ~water/p0 pipe -1,-19 S net=water
+e ~water/p1 pipe -1,-20 S net=water
+e ~water/p2 pipe -1,-21 S net=water
+e ~water/p3 pipe -1,-22 S net=water
+e ~water/p4 pipe -1,-23 S net=water
+e ~water/p5 pipe -1,-24 S net=water
+e ~water/p6 pipe 0,-24 S net=water
+e ~water/p7 pipe 0,-25 S net=water
+e ~water/p8 pipe -7,-25 S net=water
+e ~water/p9 pipe -7,-18 S net=water
+e ~water/p10 pipe 3,-19 S net=water
+e ~water/p11 pipe -6,-19 S net=water
+e ~water/p12 pipe -6,-18 S net=water

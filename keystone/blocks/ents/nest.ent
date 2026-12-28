@@ -1,0 +1,32 @@
+# written by bench/nest_gen.py: the caught nest
+flux: requester-chest 12,8 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"bioflux","quality":"normal","comparator":"=","count":20}]}]}'
+feed: burner-inserter 11,8 E items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+stoke: burner-inserter 11,9 S items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+coal1: requester-chest 11,10 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'
+egghand: inserter 11,7 W control_behavior='{"circuit_enabled":true,"circuit_condition":{"first_signal":{"type":"item","name":"biter-egg"},"comparator":"<","second_signal":{"type":"virtual","name":"signal-W"}}}'
+eggs: passive-provider-chest 12,7
+dump: burner-inserter 13,7 W items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' control_behavior='{"circuit_enabled":true,"circuit_condition":{"first_signal":{"type":"virtual","name":"signal-K"},"comparator":"<","constant":1}}'
+stoke2: burner-inserter 13,6 N items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+coal2: requester-chest 13,5 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"coal","quality":"normal","comparator":"=","count":10}]}]}'
+rotc: inserter 13,8 W filter=spoilage
+rotn: long-handed-inserter 12,9 W filter=spoilage
+tower: heating-tower 15,8
+keeper: rocket-turret 8,25 items='[{"id":{"name":"capture-robot-rocket"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":1}]}}]' control_behavior='{"read_ammo":true}'
+khand: inserter 10,25 E control_behavior='{"circuit_enabled":true,"circuit_condition":{"first_signal":{"type":"virtual","name":"signal-R"},"comparator":">","constant":0}}'
+kgate: decider-combinator 13,22 N decider_conditions='{"conditions":[{"first_signal":{"type":"item","name":"bioflux"},"comparator":">","constant":0},{"first_signal":{"type":"item","name":"capture-robot-rocket"},"comparator":"<","constant":1,"compare_type":"and"}],"outputs":[{"signal":{"type":"virtual","name":"signal-R"},"copy_count_from_input":false}]}'
+kchest: requester-chest 11,25 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"capture-robot-rocket","quality":"normal","comparator":"=","count":1}]}]}'
+want: constant-combinator 12,4 sections='{"sections":[{"index":1,"filters":[{"index":1,"type":"virtual","name":"signal-W","quality":"normal","comparator":"=","count":0}]}]}'
+one: constant-combinator 13,3 sections='{"sections":[{"index":1,"filters":[{"index":1,"type":"virtual","name":"signal-T","quality":"normal","comparator":"=","count":1}]}]}'
+clock: decider-combinator 14,4 N decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":72000}],"outputs":[{"signal":{"type":"virtual","name":"signal-T"}}]}'
+keep: decider-combinator 15,4 N decider_conditions='{"conditions":[{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":">","constant":10800},{"first_signal":{"type":"virtual","name":"signal-W"},"comparator":">","constant":0,"compare_type":"and"}],"outputs":[{"signal":{"type":"virtual","name":"signal-K"},"copy_count_from_input":false}]}'
+port: roboport 9,2
+p1: medium-electric-pole 3,3
+p2: medium-electric-pole 6,5
+p3: medium-electric-pole 12,6
+p4: medium-electric-pole 15,2
+p5: medium-electric-pole 3,11
+p6: medium-electric-pole 12,12
+p7: medium-electric-pole 15,12
+p8: medium-electric-pole 7,12
+p9: medium-electric-pole 12,17
+p10: medium-electric-pole 12,22

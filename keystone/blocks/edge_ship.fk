@@ -87,6 +87,7 @@ module EdgeShip box (-1, -1) (34, 149) {
   port expl_0: out explosives @cells (9, 67)
   port raw0: in railgun-ammo @cells (12, 105)
   port raw_0: out railgun-ammo @cells (31, 6)
+  port expl_deck: out explosives @cells (3, 112)
   net chunks limited "the lanes end in overboard hands": c0, c1, c2, c3, c4, c5, c6, c7, c8 -> om.fill, oc.fill, oo.fill
   net ore: ore0 -> ore_0, ore_1
   net calcite: calcite0 -> calcite_0, calcite_1
@@ -98,7 +99,7 @@ module EdgeShip box (-1, -1) (34, 149) {
   net plate: plate0 -> plate_0
   net mag: mag0 -> mag_0, mag_1
   net rkt: rkt0 -> rkt_0
-  net expl: expl0 -> expl_0
+  net expl: expl0 -> expl_0, expl_deck
   net rounds: raw0 -> raw_0
   wire heat red: reactor -> dec.in
   wire go red: dec.out -> feed

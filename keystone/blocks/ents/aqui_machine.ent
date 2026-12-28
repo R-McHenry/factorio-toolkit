@@ -1,0 +1,2 @@
+# one machine at the origin: $entity comes from the Literal (aqui_parts.fk)
+m: $entity 0,0

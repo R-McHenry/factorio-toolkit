@@ -1,0 +1,5 @@
+# the cold tank and the make-up pump (aqui_parts.fk)
+tk: storage-tank 0,0
+pu: pump 3,0 control_behavior='{"circuit_enabled":true,"circuit_condition":{"first_signal":{"type":"fluid","name":"fluoroketone-cold"},"comparator":"<","constant":1000}}'
+pipe 3,1
+pipe 3,-2
